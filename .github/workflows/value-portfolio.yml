@@ -5,10 +5,11 @@ name: value-portfolio
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start from work branches only, never from a merge to master
     paths:
-      - .github/workflows/value-portfolio.yml
       - harness/value_portfolio.py
       - out/value/portfolio-runs.json
+      - .github/run/value-portfolio
 permissions:
   contents: read
   actions: read

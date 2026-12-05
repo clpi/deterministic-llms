@@ -3,9 +3,10 @@ name: value3-debug
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start from work branches only, never from a merge to master
     paths:
-      - .github/workflows/value3-debug.yml
       - harness/value_llama_debug.py
+      - .github/run/value3-debug
 env:
   LLAMA_TAG: b12699
 jobs:

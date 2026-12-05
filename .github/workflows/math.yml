@@ -6,9 +6,10 @@ name: math
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start from work branches only, never from a merge to master
     paths:
-      - .github/workflows/math.yml
       - harness/value_math.py
+      - .github/run/math
 permissions:
   contents: read
   actions: read

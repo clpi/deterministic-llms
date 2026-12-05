@@ -6,9 +6,10 @@ name: replay
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start from work branches only, never from a merge to master
     paths:
-      - .github/workflows/replay.yml
       - harness/replay.py
+      - .github/run/replay
 env:
   PINS: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors pyarrow
   LLAMA_TAG: b12699

@@ -6,8 +6,10 @@ name: conf
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start from work branches only, never from a merge to master
     paths:
       - out/value/conf-runs.json
+      - .github/run/conf
 permissions:
   contents: read
   actions: read
