@@ -1,0 +1,466 @@
+"""Value amendment 18 (tasks/VALUE_AMEND_18.json, record 5010): the generation of amendments 12, 15,
+16 and 17 on one GPU, many paths decoded at once, then the unchanged scorers on those rows.
+
+  python gpu_gen.py all OUTDIR [--hub REPO] [--limit N] [--batch B]   every model, rewards, scoring
+  python gpu_gen.py model MODEL OUTDIR [--limit N] [--batch B]        one model's generation
+  python gpu_gen.py prm OUTDIR                                        rewards for every stackgen file
+  python gpu_gen.py score OUTDIR                                      amendments 15, 16, 17 on OUTDIR
+
+Each path is decoded as value_eos_run.run_path does: greedy is the argmax of the logits; a sample
+draws u = rng.random() from the path's own numpy generator (the CPU runs' seeds) and takes the
+first index whose normalised cumulative probability at T=0.7 exceeds u, which is the rule of
+numpy's Generator.choice(p=...); the end-of-document token, the benchmark's stop strings (looked
+for in the whole decoded path) and the token limit end a path. Confidences (amendments 10/11)
+come from the logits of the forward passes that chose the tokens. Output files keep the CPU runs'
+names and fields, so the existing scorers read them unchanged.
+"""
+import glob, json, os, sys, threading, time
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+import value as V
+
+EOS_IDS = (151643, 151645)
+EOS_TEXT = ("<|endoftext|>", "<|im_end|>")
+K_TOP, QSCALE, BOUND = 20, 256, 4
+MODELS = ("Qwen/Qwen3-0.6B-Base", "Qwen/Qwen3-1.7B-Base", "Qwen/Qwen3-4B-Base")
+WORKERS = max(4, (os.cpu_count() or 4))
+T0 = time.time()
+
+
+def log(*a):
+    print(f"[{time.time() - T0:7.0f}s]", *a, flush=True)
+
+
+class LM:
+    """A causal LM that decodes many paths at once. model/tok may be injected (tests)."""
+
+    def __init__(self, model, tok, device, inputs):
+        import torch
+        self.torch, self.m, self.tok, self.device, self.inputs = torch, model, tok, device, inputs
+        self.pad = EOS_IDS[0]
+        got = [self.tok.decode([i], skip_special_tokens=False) for i in EOS_IDS]
+        assert got == list(EOS_TEXT), got
+
+    @classmethod
+    def hub(cls, repo, dtype):
+        import torch
+        from huggingface_hub import HfApi, snapshot_download
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        rev = HfApi().model_info(repo).sha
+        d = snapshot_download(repo, revision=rev, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.tiktoken"])
+        tok = AutoTokenizer.from_pretrained(d)
+        dt = {"float32": torch.float32, "bfloat16": torch.bfloat16}[dtype]
+        m = AutoModelForCausalLM.from_pretrained(d, dtype=dt, attn_implementation="sdpa").to("cuda").eval()
+        inputs = {"repo": repo, "commit": rev, "dtype": dtype, "device": torch.cuda.get_device_name(0), "torch": torch.__version__,
+                  "batched": True, "amendment": "VALUE_AMEND_18",
+                  "weights_sha256": {os.path.relpath(p, d): V.sha256_file(p) for p in sorted(glob.glob(os.path.join(d, "*.safetensors")))}}
+        return cls(m, tok, "cuda", inputs)
+
+    def encode(self, text):
+        return list(self.tok(text, add_special_tokens=False).input_ids)
+
+    def decode(self, ids):
+        """value_eos_run.patch: the text up to the first end-of-document token."""
+        ids = list(ids)
+        i = next((k for k, x in enumerate(ids) if x in EOS_IDS), None)
+        return self.tok.decode(ids if i is None else ids[:i], skip_special_tokens=False)
+
+    def generate(self, items, stops, max_new, batch=64):
+        """items: (prompt ids, "greedy" | "sample", seed). Returns per item (tokens, stats); stats per
+        token (C, SC, LP, AM, CERT) as value_conf.score_paths computes them."""
+        order = sorted(range(len(items)), key=lambda i: -len(items[i][0]))
+        out = [None] * len(items)
+        for s in range(0, len(order), batch):
+            idx = order[s:s + batch]
+            for i, r in zip(idx, self._batch([items[i] for i in idx], stops, max_new)):
+                out[i] = r
+        return out
+
+    def _batch(self, items, stops, max_new):
+        torch = self.torch
+        n, L = len(items), max(len(p) for p, _, _ in items)
+        ids = torch.full((n, L), self.pad, dtype=torch.long)
+        mask = torch.zeros((n, L), dtype=torch.long)
+        for r, (p, _, _) in enumerate(items):
+            ids[r, L - len(p):] = torch.tensor(p)
+            mask[r, L - len(p):] = 1
+        ids, mask = ids.to(self.device), mask.to(self.device)
+        pos = (mask.cumsum(-1) - 1).clamp(min=0)
+        rngs = [np.random.default_rng(seed) if mode == "sample" else None for _, mode, seed in items]
+        greedy = torch.tensor([g is None for g in rngs], device=self.device)
+        toks, stats, done = [[] for _ in range(n)], [[] for _ in range(n)], [False] * n
+        with torch.inference_mode():
+            o = self.m(input_ids=ids, attention_mask=mask, position_ids=pos, use_cache=True, logits_to_keep=1)
+            past, logits, last = o.past_key_values, o.logits[:, -1], pos[:, -1]
+            while True:
+                lg = logits.float().double()                       # value.HF: float32 logits, then float64
+                lp = torch.log_softmax(lg, -1)
+                am = lg.argmax(-1)
+                pr = torch.softmax(lg / V.TEMP, -1)                # value.sample: exp(l/T - max) / sum
+                cdf = pr.cumsum(-1)
+                cdf = cdf / cdf[:, -1:]
+                u = torch.tensor([g.random() if g is not None and not d else 0.0 for g, d in zip(rngs, done)],
+                                 dtype=torch.float64, device=self.device)
+                drawn = torch.searchsorted(cdf, u[:, None], right=True)[:, 0].clamp(max=lg.shape[-1] - 1)
+                v = torch.where(greedy, am, drawn)
+                C = -lp.topk(K_TOP, -1).values.mean(-1)
+                SC = -np.log(lg.shape[-1]) - lp.mean(-1)
+                LP = lp.gather(1, v[:, None])[:, 0]
+                q = torch.round(lg * QSCALE).topk(2, -1).values
+                CERT = (q[:, 0] - q[:, 1]) > 2 * BOUND
+                vv, cc, ss, ll, aa, ce = (x.tolist() for x in (v, C, SC, LP, am == v, CERT))
+                for r in range(n):
+                    if done[r]:
+                        continue
+                    toks[r].append(vv[r])
+                    stats[r].append((cc[r], ss[r], ll[r], bool(aa[r]), bool(ce[r])))
+                    if vv[r] in EOS_IDS or len(toks[r]) >= max_new or any(s in self.decode(toks[r]) for s in stops):
+                        done[r] = True
+                if all(done):
+                    break
+                nxt = torch.tensor([t[-1] for t in toks], device=self.device)[:, None]
+                mask = torch.cat([mask, torch.ones((n, 1), dtype=mask.dtype, device=self.device)], 1)
+                last = last + 1
+                o = self.m(input_ids=nxt, attention_mask=mask, position_ids=last[:, None], past_key_values=past, use_cache=True)
+                past, logits = o.past_key_values, o.logits[:, -1]
+        return list(zip(toks, stats))
+
+
+def conf_of(tokens, st):
+    """value_conf.score_paths for one path: the stats of the tokens before the first end-of-document token."""
+    import value_conf as CF
+    k = next((i for i, x in enumerate(tokens) if x in EOS_IDS), None)
+    st = st if k is None else st[:k]
+    if not st:
+        return None
+    C, SC, LP, AM, CERT = (list(x) for x in zip(*st))
+    return CF.summarize(C, SC, LP, AM, CERT)
+
+
+class _Locked:
+    """The finish functions only call lm.decode; decoding stays serial while programs run in parallel."""
+
+    def __init__(self, lm):
+        self.lm, self.lock = lm, threading.Lock()
+
+    def decode(self, ids):
+        with self.lock:
+            return self.lm.decode(ids)
+
+
+def finish_all(lm, token_lists, fin):
+    sh = _Locked(lm)
+
+    def one(t):
+        p = V.Path(list(t), [], None)
+        fin(sh, p)
+        return p
+    with ThreadPoolExecutor(WORKERS) as ex:
+        return list(ex.map(one, token_lists))
+
+
+def pmap(f, xs):
+    with ThreadPoolExecutor(WORKERS) as ex:
+        return list(ex.map(f, xs))
+
+
+# ---------------------------------------------------------------- benchmarks
+def bench_spec(bench):
+    """(question key, amendment, [(side, prompt(q), stops, finish, seed base, max_new)])."""
+    if bench == "gsm8k":
+        import value_pal as PAL
+        return "question", "VALUE_AMEND_12", [
+            ("cot", lambda q: V.PREFIX + f"Q: {q}\nA:", V.STOPS, V.finish, 1000, 256),
+            ("pal", lambda q: PAL.PAL_PREFIX + f"Q: {q}\n\n{PAL.HEAD}", ("\nQ:",), PAL.pal_finish, 2000, 256)]
+    import value_math as M
+    return "problem", "VALUE_AMEND_15", [
+        ("cot", lambda q: M.COT_PREFIX + f"Problem:\n{q}\n\nSolution:\n", M.STOPS, M.cot_finish, 1000, M.MAX_NEW),
+        ("pal", lambda q: M.PAL_PREFIX + f"Problem:\n{q}\n\n{M.HEAD}", M.STOPS, M.pal_finish, 2000, M.MAX_NEW)]
+
+
+def gen_rows(lm, bench, probs, batch, replay=3):
+    """Amendment 12 (gsm8k) or 15 (math) rows."""
+    qkey, amend, sides = bench_spec(bench)
+    rows = {}
+    for pr in probs:
+        r = {"index": pr["index"], "gold": pr["gold"], "repo": lm.inputs["repo"], "amendment": amend, "machine": V.machine(),
+             "inputs": lm.inputs, "data_sha256": pr["data_sha256"], "methods": {}, "conf": {}}
+        if bench == "math":
+            r["level"], r["subject"] = pr["level"], pr["subject"]
+        rows[pr["index"]] = r
+    for side, prompt, stops, fin, seed, mx in sides:
+        items, keys = [], []
+        for pr in probs:
+            ids, i = lm.encode(prompt(pr[qkey])), pr["index"]
+            items.append((ids, "greedy", None)); keys.append((i, -1))
+            items += [(ids, "sample", seed * i + j) for j in range(8)]
+            keys += [(i, j) for j in range(8)]
+        res = lm.generate(items, stops, mx, batch)
+        ps = finish_all(lm, [t for t, _ in res], fin)
+        for (i, j), (t, st), p in zip(keys, res, ps):
+            name = side + ("-greedy" if j < 0 else "-8")
+            m = rows[i]["methods"].setdefault(name, {"paths": [], "answers": []})
+            m["paths"].append(t)
+            m["answers"].append(p.answer)
+            if bench == "math" and side == "pal" and j >= 0:
+                m.setdefault("programs", []).append(p.program)
+            rows[i]["conf"].setdefault(name, []).append(conf_of(t, st))
+        # determinism record: greedy of the first problems again in an identical batch, and alone
+        g = [k for k in range(len(items)) if keys[k][1] < 0][:replay]
+        again = lm.generate([items[k] for k in g], stops, mx, batch)
+        for k, (t2, _) in zip(g, again):
+            i, t = keys[k][0], res[k][0]
+            alone = lm.generate([items[k]], stops, mx, 1)[0][0]
+            rows[i].setdefault("replay_identical", {})[side] = t2 == t
+            rows[i].setdefault("replay_alone_identical", {})[side] = alone == t
+        log(bench, side, "done", len(items), "paths")
+    return [rows[pr["index"]] for pr in probs]
+
+
+def gen_verify(lm, bench, rows, Q, batch):
+    """Amendment 16 rows: 8 problem-only checkers (seeds 3000*i+j) and one CSV program per CoT trace."""
+    import value_verify as W
+    ck_pre, ck_head, cv_pre, cv_head, stops = W.prompts(bench)
+    clus = W.gsm_clusters if bench == "gsm8k" else W.math_clusters
+    R = {r["index"]: r for r in rows}
+    idx = sorted(R)
+    nxt = {i: idx[(k + 1) % len(idx)] for k, i in enumerate(idx)}
+    items, keys = [], []
+    for i in idx:
+        ids = lm.encode(ck_pre + ck_head(Q[i]))
+        items += [(ids, "sample", 3000 * i + j) for j in range(W.N_CHECK)]
+        keys += [(i, "ck", j) for j in range(W.N_CHECK)]
+        for j, t in enumerate(R[i]["methods"]["cot-8"]["paths"]):
+            text = W.cut(lm.decode(t), ("\nQ:", "\n\n") if bench == "gsm8k" else ("\n\nProblem:",))
+            items.append((lm.encode(cv_pre + cv_head(Q[i], text)), "greedy", None))
+            keys.append((i, "cv", j))
+    res = lm.generate(items, stops, W.MAX_NEW, batch)
+    body = {k: (len(t), W.cut(lm.decode(t), stops)) for k, (t, _) in zip(keys, res)}
+    cl = {i: clus(R[i]) for i in idx}                       # math-verify parsing stays in this thread
+    jobs = []
+    for i in idx:
+        for j in range(W.N_CHECK):
+            prog = "def check(answer):\n" + body[(i, "ck", j)][1]
+            jobs += [(i, "ck", j, "own", prog, cl[i][1]), (i, "ck", j, "shuffled", prog, cl[nxt[i]][1])]
+        for j in range(8):
+            jobs.append((i, "cv", j, "own", "def verify():\n" + body[(i, "cv", j)][1], None))
+    got = pmap(lambda x: W.run_checker(x[4], x[5]) if x[1] == "ck" else W.run_verify(x[4]), jobs)
+    out_ = {(x[0], x[1], x[2], x[3]): g for x, g in zip(jobs, got)}
+    recs = []
+    for i in idx:
+        checkers = [{"tokens": body[(i, "ck", j)][0], "program": "def check(answer):\n" + body[(i, "ck", j)][1],
+                     "results": out_[(i, "ck", j, "own")], "shuffled": out_[(i, "ck", j, "shuffled")]} for j in range(W.N_CHECK)]
+        csv = [{"tokens": body[(i, "cv", j)][0], "program": "def verify():\n" + body[(i, "cv", j)][1],
+                "result": out_[(i, "cv", j, "own")]} for j in range(8)]
+        recs.append({"index": i, "repo": lm.inputs["repo"], "bench": bench, "amendment": "VALUE_AMEND_16", "machine": V.machine(),
+                     "inputs": lm.inputs, "clusters": [str(x) for x in cl[i][0]], "next_index": nxt[i],
+                     "next_clusters": [str(x) for x in cl[nxt[i]][0]], "checkers": checkers, "csv": csv})
+    log(bench, "verify done", len(items), "paths", len(jobs), "programs")
+    return recs
+
+
+def gen_extra(lm, bench, rows, Q, batch):
+    """Amendment 17, generation half: 8 more CoT samples (seeds 4000*i+j) with confidences, and the texts
+    the reward model scores (removed again when the rewards are added)."""
+    import value_stack as ST
+    _, _, sides = bench_spec(bench)
+    _, prompt, stops, fin, _, mx = sides[0]
+    items, keys = [], []
+    for r in rows:
+        ids = lm.encode(prompt(Q[r["index"]]))
+        items += [(ids, "sample", 4000 * r["index"] + j) for j in range(8)]
+        keys += [(r["index"], j) for j in range(8)]
+    res = lm.generate(items, stops, mx, batch)
+    ps = finish_all(lm, [t for t, _ in res], fin)
+    ex = {}
+    for (i, j), (t, st), p in zip(keys, res, ps):
+        e = ex.setdefault(i, {"paths": [], "answers": [], "conf": []})
+        e["paths"].append(t); e["answers"].append(p.answer); e["conf"].append(conf_of(t, st))
+    out = []
+    for r in rows:
+        e = ex[r["index"]]
+        paths16 = list(r["methods"]["cot-8"]["paths"]) + e["paths"]
+        out.append({"index": r["index"], "repo": lm.inputs["repo"], "bench": bench, "amendment": "VALUE_AMEND_17", "machine": V.machine(),
+                    "inputs": lm.inputs, "extra": {"paths": e["paths"], "answers": e["answers"]}, "conf_extra": e["conf"],
+                    "texts16": [ST.cut(bench, lm.decode(t)) for t in paths16]})
+    log(bench, "extra done", len(items), "paths")
+    return out
+
+
+# ---------------------------------------------------------------- files
+def read(path):
+    return [json.loads(l) for l in open(path) if l.strip()]
+
+
+def write(path, rows, hub=None):
+    with open(path + ".tmp", "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    os.replace(path + ".tmp", path)
+    push(path, hub)
+
+
+def push(path, hub):
+    if not hub:
+        return
+    from huggingface_hub import HfApi
+    for k in range(4):
+        try:
+            HfApi().upload_file(path_or_fileobj=path, path_in_repo=os.path.basename(path), repo_id=hub, repo_type="dataset")
+            return
+        except Exception as e:                              # a failed upload never loses the run
+            log("upload failed", os.path.basename(path), repr(e)[:200])
+            time.sleep(5 * (k + 1))
+
+
+def questions(bench):
+    if bench == "gsm8k":
+        import value_fresh as F
+        return F.fresh_problems()
+    import value_math as M
+    return M.load()
+
+
+def plan(model):
+    """(bench, number of problems, dtype) per model, as the CPU runs."""
+    if "0.6B" in model:
+        return [("gsm8k", 400)], "float32"
+    if "1.7B" in model:
+        return [("gsm8k", 400), ("math", 500)], "float32"
+    return [("math", 100)], "bfloat16"
+
+
+def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None):
+    os.makedirs(outdir, exist_ok=True)
+    tag = model.replace("/", "_")
+    benches, dtype = plan(model)
+    todo = [(b, n) for b, n in benches if not os.path.exists(os.path.join(outdir, f"stackgen-{b}-{tag}-gpu.jsonl"))]
+    if not todo:
+        return
+    lm = lm or LM.hub(model, dtype)
+    log("loaded", model, lm.inputs.get("device"))
+    for bench, n in todo:
+        probs = questions(bench)[:limit or n]
+        Q = {p["index"]: p["question" if bench == "gsm8k" else "problem"] for p in probs}
+        rp = os.path.join(outdir, f"{'fresh' if bench == 'gsm8k' else 'math'}-{tag}-gpu.jsonl")
+        rows = read(rp) if os.path.exists(rp) else None
+        if rows is None or len(rows) != len(probs):
+            rows = gen_rows(lm, bench, probs, batch)
+            write(rp, rows, hub)
+        vp = os.path.join(outdir, f"verify-{bench}-{tag}-gpu.jsonl")
+        if not os.path.exists(vp):
+            write(vp, gen_verify(lm, bench, rows, Q, batch), hub)
+        sp = os.path.join(outdir, f"stackgen-{bench}-{tag}-gpu.jsonl")
+        if not os.path.exists(sp):
+            write(sp, gen_extra(lm, bench, rows, Q, batch), hub)
+    del lm
+    import gc, torch
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+def run_prm(outdir, hub=None, batch=32):
+    """Reward-model scores of the 16 CoT traces of every stackgen row -> the stack-*.jsonl rows of amendment 17."""
+    import torch
+    import value_stack as ST
+    todo = [p for p in sorted(glob.glob(os.path.join(outdir, "stackgen-*-gpu.jsonl")))
+            if not os.path.exists(p.replace("stackgen-", "stack-"))]
+    if not todo:
+        return
+    prm = ST.PRM()
+    prm.m = prm.m.to("cuda")
+    w, b = prm.w.to("cuda"), prm.b.to("cuda")
+    for gp in todo:
+        rows = read(gp)
+        bench = rows[0]["bench"]
+        Q = {p["index"]: p["question" if bench == "gsm8k" else "problem"] for p in questions(bench)}
+        work = [(k, j, *prm.prepare(Q[r["index"]], t)) for k, r in enumerate(rows) for j, t in enumerate(r["texts16"])]
+        work.sort(key=lambda x: -len(x[2]))
+        score = {}
+        for s in range(0, len(work), batch):
+            chunk = work[s:s + batch]
+            L = max(len(x[2]) for x in chunk)
+            ids = torch.full((len(chunk), L), prm.tok.pad_token_id or 0, dtype=torch.long)
+            att = torch.zeros((len(chunk), L), dtype=torch.long)
+            for r_, x in enumerate(chunk):
+                ids[r_, :len(x[2])] = torch.tensor(x[2])
+                att[r_, :len(x[2])] = 1
+            with torch.inference_mode():
+                h = prm.m(input_ids=ids.to("cuda"), attention_mask=att.to("cuda")).last_hidden_state
+                rr = torch.sigmoid(h.float() @ w.T + b).squeeze(-1).tolist()
+            for r_, x in enumerate(chunk):
+                steps = [v for v, f in zip(rr[r_][:len(x[2])], x[3]) if f]
+                score[(x[0], x[1])] = ((sum(steps) / len(steps)) if steps else None, steps)
+        out = []
+        for k, r in enumerate(rows):
+            r = dict(r)
+            n16 = len(r.pop("texts16"))
+            r["prm_inputs"] = dict(prm.inputs, device="cuda", batched=True)
+            r["prm16"] = [score[(k, j)][0] for j in range(n16)]
+            r["prm16_steps"] = [score[(k, j)][1] for j in range(n16)]
+            out.append(r)
+        write(gp.replace("stackgen-", "stack-"), out, hub)
+        log("rewards", os.path.basename(gp), len(work), "traces")
+
+
+def score(outdir, hub=None):
+    import value_math as M
+    import value_verify as W
+    import stack_score as SS
+    final = os.path.join(V.ROOT, "out", "value", "final", "MATH.json")
+    os.makedirs(os.path.dirname(final), exist_ok=True)
+    res = {}
+    for name, f in (("MATH", lambda o: M.summary(o, outdir)),
+                    ("VERIFY", lambda o: W.summary(o, outdir, outdir, outdir)),
+                    ("STACK", lambda o: SS.main(o, outdir, outdir, outdir, outdir))):
+        o = os.path.join(outdir, f"{name}.json")
+        print(f"=== {name} ===", flush=True)
+        try:
+            f(o)
+            if name == "MATH":
+                import shutil
+                shutil.copy(o, final)                      # the scorers of 16 and 17 read the frozen MATH base here
+            push(o, hub)
+            res[name] = json.load(open(o))
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            res[name] = {"error": repr(e)}
+        print(f"=== end {name} ===", flush=True)
+    return res
+
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        raise SystemExit(__doc__)
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    limit = int(opt("--limit")) if opt("--limit") else None
+    batch, hub = int(opt("--batch", 64)), opt("--hub")
+    if a[0] == "model":
+        return run_model(a[1], a[2], limit, batch, hub)
+    if a[0] == "prm":
+        return run_prm(a[1], hub)
+    if a[0] == "score":
+        return score(a[1], hub)
+    if a[0] == "all":
+        out = a[1]
+        os.makedirs(out, exist_ok=True)
+        if hub:
+            from huggingface_hub import snapshot_download
+            try:                                           # resume: phases whose files exist are skipped
+                snapshot_download(hub, repo_type="dataset", local_dir=out, allow_patterns=["*.jsonl"])
+            except Exception as e:
+                log("no earlier files", repr(e)[:200])
+        for m in MODELS:
+            run_model(m, out, limit, batch, hub)
+        run_prm(out, hub)
+        if limit is None:
+            score(out, hub)
+        log("all done")
+
+
+if __name__ == "__main__":
+    main()
