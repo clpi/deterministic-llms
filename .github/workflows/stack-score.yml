@@ -1,0 +1,58 @@
+name: stack-score
+# Value amendment 17 (tasks/VALUE_AMEND_17.json, record 5009): scoring of the stacked decoder from
+# stored rows; no model is run. Sources: out/value/stack-runs.json and out/value/verify-runs.json.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/stack-score.yml
+      - harness/stack_score.py
+      - out/value/stack-runs.json
+      - out/value/verify-runs.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 transformers==5.24.1 huggingface_hub pyarrow sympy==1.14.0 math-verify==0.8.0
+      - name: Download every stored row, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 - <<'PY' > ids.env
+          import json
+          s, v = json.load(open("out/value/stack-runs.json")), json.load(open("out/value/verify-runs.json"))
+          for k, x in (("FRESH", s["fresh"]), ("MATH", s["math"]), ("SG", s["stack_gsm"]), ("SM", s["stack_math"]),
+                       ("VG", v["verify_gsm"]), ("VM", v["verify_math"])):
+              print(f"{k}={x or ''}")
+          PY
+          . ./ids.env
+          if [ -z "$SG" ] || [ -z "$VG" ]; then echo "GSM8K stack or verify rows not recorded yet: nothing to score"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
+          dl() { for t in 1 2 3 4 5; do gh run download "$1" -R "$GITHUB_REPOSITORY" -p "$2" -D "$3" && return 0; sleep $((60 * t)); done; return 1; }
+          mkdir -p fresh mathrows stk ver
+          dl "$FRESH" "fresh-[0-9]*" fresh
+          dl "$SG" "stack-[0-9]*" stk/gsm
+          dl "$VG" "verify-[0-9]*" ver/gsm
+          if [ -n "$SM" ] && [ -n "$VM" ] && [ -n "$MATH" ]; then dl "$MATH" "math-[0-9]*" mathrows; dl "$SM" "stack-[0-9]*" stk/math; dl "$VM" "verify-[0-9]*" ver/math; echo "USE_MATH=1" >> "$GITHUB_ENV"; fi
+          echo "fresh: $(ls fresh | wc -l), stack files: $(find stk -name 'stack-*.jsonl' | wc -l), verify files: $(find ver -name '*.jsonl' | wc -l)"
+      - name: Tests, then the score (printed in full)
+        if: env.SKIP != '1'
+        run: |
+          cd harness
+          python test_stack_score.py > /dev/null
+          if [ "$USE_MATH" = "1" ]; then M=../mathrows; else M=""; fi
+          python stack_score.py ../STACK.json ../stk ../ver ../fresh $M > /dev/null
+          python - <<'PY'
+          import json
+          r = json.load(open('../STACK.json'))
+          print("=== STACK", json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SKIP != '1'
+        with: {name: stack-summary, path: STACK.json}
