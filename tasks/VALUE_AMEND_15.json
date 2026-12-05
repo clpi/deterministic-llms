@@ -1,0 +1,18 @@
+{
+ "written": "2026-12-05T12:15Z (time typed before reading the clock; the commit time is authoritative), before any code for it existed and before any MATH-500 generation",
+ "ask": "Chris 2026-12-05T11:51Z and 12:12Z: not ambitious, powerful, useful, capable, novel or good enough. GSM8K at 8 samples leaves little room between rules; the test moves to a harder benchmark where it does not.",
+ "benchmark": "MATH-500 (HuggingFaceH4/MATH-500, test split, 500 problems, answers in LaTeX), problem index = position in the file. Answers compared with math-verify 0.8.0 (parse, verify); gold parsed from '$<answer>$'.",
+ "rows": "Qwen3-1.7B-Base, all 500 problems, float32. Qwen3-4B-Base, problems 0-99, bfloat16 with the pinned instruction set of VALUE_AMEND_7 (ATEN_CPU_CAPABILITY=avx2, ONEDNN_MAX_CPU_ISA=AVX2).",
+ "generation": "Per problem: CoT greedy and 8 CoT samples (T=0.7, seeds 1000*index+j) with a 4-exemplar prompt ending each solution in \\boxed{}; PAL greedy and 8 PAL samples (seeds 2000*index+j) with the same 4 problems as Python solution() bodies, executed once in the sandbox of VALUE_AMEND_9 with sympy importable, answer = str(solution()). Up to 512 new tokens, stops at the end-of-document token and at '\\n\\nProblem:'. Then the teacher-forced confidences of VALUE_AMEND_10/11 for every path in the same job. Exemplars are written in the code before any run and checked by executing the programs.",
+ "answers": "CoT answer = content of the last \\boxed{...} (brace-matched). Answers of one problem are clustered by math-verify equivalence (first-come representatives); votes are over clusters; a cluster is correct when its representative verifies against the gold.",
+ "rules": "The floor F0-F6 and F0-F5@16, the search space of VALUE_AMEND_11 restricted to pools CoT-8, PAL-8, CoT-4+PAL-4 and CoT-8+PAL-8 (with the corrected Borda of VALUE_AMEND_13), and the certified-override decoder of VALUE_AMEND_14 with certificate = a PAL answer and a CoT answer in the same cluster (no LaTeX equation check exists, stated as a difference from 14).",
+ "split": "1.7B: DEV = even indices, TEST = odd indices. The search rule and the decoder's base are selected on 1.7B DEV only and frozen; 4B (problems 0-99) is an extra held-out row scored with the frozen choices.",
+ "claims": {
+  "M1_primary": "the certified-override decoder (base frozen on DEV) is a McNemar WIN over the per-row best floor rule chosen after the fact, on the pooled TEST problems (1.7B odd indices and all 4B problems), and a LOSS on no row",
+  "M2": "the DEV-selected search rule at 16 generations is a McNemar WIN over the per-row best 16-generation floor rule on the same pooled TEST problems",
+  "M3": "override precision > 1/2 by an exact one-sided binomial test at 0.05 on the TEST problems",
+  "M4": "replay: the first 3 problems of every shard re-decoded with greedy CoT and greedy PAL give identical tokens (reported; a failure stops the claims)"
+ },
+ "controls": "F0 (plain self-consistency) on every row; the decoder with the certificate never firing (its base); the always-override variant; the rule picked on TEST reported as the ceiling, never the claim.",
+ "outcomes": "M1 false: NOT SUPPORTED; pooled LOSS: REFUTED."
+}
