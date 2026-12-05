@@ -18,6 +18,10 @@ def unit():
     assert S.aggregate(tr2, ("top", "mean", 0.1)) is None             # the top trace has no answer
     assert S.aggregate(tr2, ("maj",)) == 3.0
     assert S.aggregate(tr2, ("w", "mean", "x2")) == 3.0               # 3.0 in both formats: (1+1)*2 = 4 > 2
+    tr5 = [(None, C(9), "cot", 5), (1.0, C(5), "cot", 5), (2.0, C(4), "cot", 5), (2.0, C(3), "cot", 5)]
+    # all 4 ranked: 1.0 holds rank 2 (weight 3), 2.0 ranks 3 and 4 (2 + 1 = 3): tie, earliest index wins -> 1.0
+    # ranking only the answered three would give 1.0 weight 4 against 3 + 2 = 5 -> 2.0
+    assert S.aggregate(tr5, ("borda", "mean", 1.0)) == 1.0
     tr3 = [(1.0, C(5), "cot", 5), (2.0, C(6), "cot", 5), (1.0, C(4), "cot", 5)]
     assert S.aggregate(tr3, ("w", "mean")) == 1.0                     # weighted: 9 against 6
     assert S.aggregate(tr3, ("top", "mean", 0.1)) == 2.0              # the filter alone flips it: keeps only the 6

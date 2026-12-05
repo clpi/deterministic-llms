@@ -1,0 +1,26 @@
+{
+ "written": "2026-12-05T11:57Z (read from the clock), before any code for it existed and before the certificate below was computed on any problem",
+ "ask": "Chris 2026-12-05T11:51Z: 'Not even close to ambitious powerful useful capable or novel creative enough'; 2026-12-04 (abduction thread): 'Losses should not be possible by construction; the ceiling union of all SOTA is the floor by construction.'",
+ "idea": "A decoder whose pool contains every input of every published rule (CoT-8 and PAL-8: F0-F6 and their 16-generation forms) and which departs from the best published rule only where two independent checks agree on another answer: an executed program returns it, and a chain of thought reaches it with every arithmetic equation it writes verified exactly. Without an oracle no decoder can make losses impossible; this one confines every possible loss to problems where the base rule's answer has no such agreement and another answer does, and the Lean theorem says exactly that.",
+ "definitions": {
+  "checked_cot": "a CoT trace with at least one arithmetic equation '<expression> = <number>' (value_portfolio's pattern, an operator between two numbers on the left) and every such equation exact (value_portfolio.equations_ok)",
+  "certified_answer": "a number a such that some PAL trace's executed answer equals a and some checked CoT trace's answer equals a (value.same)",
+  "base": "per model, the rule among F0-F6 and F0-F5@16 with the highest accuracy on that model's 400 original problems (stored rows of conf run 46150760236; ties to fewer tokens, then to the order F0..F6, F0@16..F5@16), frozen before any fresh row is read",
+  "decoder_D": "if the base answer is certified, or no answer is certified: the base answer. Otherwise the certified answer with the most supporting traces (CoT and PAL), ties to the larger sum of DeepConf mean confidence, then to the earliest trace."
+ },
+ "theorem": "lean/Prlm/Certify.lean: for any base rule and certificate, D's answer differs from the base answer only if the base answer is not certified and D's answer is (override_only_if); D equals the base where no answer is certified (no_cert_eq_base); and D's correct count minus the base's equals the right overrides minus the wrong overrides (gain_eq).",
+ "data": "No model is run. Original problems: value5 CoT rows, pal rows, conf run 46150760236. Fresh problems: fresh run 46159395792 (400 unseen GSM8K problems per model, 0.6B and 1.7B). Rows checked complete (400 per model) before scoring.",
+ "claims": {
+  "K1_primary": "on the 800 pooled fresh problems D is a McNemar WIN over the per-row best of F0-F6 and F0-F5@16 chosen after the fact on the fresh problems (favors the floor), and a LOSS on no row",
+  "K2": "on the fresh problems, D's overrides are right more often than wrong, by an exact one-sided binomial test at 0.05 (override precision)",
+  "K3": "D against its own frozen base on the fresh problems (McNemar), reported per row and pooled",
+  "K4_cost": "D uses the 16 generations of CoT-8 + PAL-8; tokens reported against the floor rule's"
+ },
+ "controls": {
+  "do_nothing": "the base rule itself (D with the certificate never firing)",
+  "no_equation_check": "certificate = PAL and CoT agree, without the equation check: measures what the check adds",
+  "always_override": "pick the certified answer whenever one exists, even over a certified base answer: the gamed variant, reported, never the claim",
+  "original_rows": "the same decoder on the 400 original problems per model, reported, not a claim (the base was selected there)"
+ },
+ "outcomes": "K1 false: NOT SUPPORTED; a pooled LOSS: REFUTED; K2 false with K1 true: reported as a win not explained by the certificate."
+}
