@@ -3,9 +3,10 @@ name: value3-debug
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
-      - .github/workflows/value3-debug.yml
       - harness/value_llama_debug.py
+      - .github/run/value3-debug
 env:
   LLAMA_TAG: b12699
 jobs:

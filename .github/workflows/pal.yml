@@ -5,9 +5,10 @@ name: pal
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
-      - .github/workflows/pal.yml
       - harness/value_pal.py
+      - .github/run/pal
 permissions:
   contents: read
   actions: read

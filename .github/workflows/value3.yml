@@ -4,10 +4,11 @@ name: value3
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
-      - .github/workflows/value3.yml
       - harness/value_llama.py
       - harness/value_llama.cpp
+      - .github/run/value3
 env:
   LLAMA_TAG: b12699
 jobs:

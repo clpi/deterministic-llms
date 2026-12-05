@@ -6,9 +6,10 @@ name: math
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
-      - .github/workflows/math.yml
       - harness/value_math.py
+      - .github/run/math
 permissions:
   contents: read
   actions: read

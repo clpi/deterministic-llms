@@ -1,0 +1,7 @@
+{
+ "fresh": 46159395792,
+ "math": null,
+ "stack_gsm": null,
+ "stack_math": null,
+ "note": "Sources for amendment 17 (tasks/VALUE_AMEND_17.json). fresh/math: the runs whose stored rows are extended. stack_gsm/stack_math: once a stack run has produced a part's rows, its id goes here so a later run reuses them. Changing this file on a claude/ branch runs .github/workflows/stack.yml; scoring is .github/workflows/stack-score.yml."
+}

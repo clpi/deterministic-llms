@@ -5,11 +5,12 @@ name: xhw
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
-      - .github/workflows/xhw.yml
       - harness/xhw.py
       - harness/xhw_hf.py
       - tasks/XHW_*.json
+      - .github/run/xhw
 env:
   PINS_HF: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors
   PINS_ORT: onnxruntime==1.29.0 numpy==2.5.3 tiktoken==0.14.0

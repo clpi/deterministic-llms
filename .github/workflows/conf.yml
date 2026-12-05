@@ -6,8 +6,10 @@ name: conf
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
       - out/value/conf-runs.json
+      - .github/run/conf
 permissions:
   contents: read
   actions: read

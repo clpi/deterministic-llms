@@ -1,0 +1,24 @@
+{
+ "written": "2026-12-05T12:26Z (clock read at 12:25Z just before writing), before any code for it existed and before any checker or verification was generated",
+ "ask": "Chris 2026-12-05T11:51Z and 12:12Z: not ambitious, powerful, useful, capable, novel or good enough; 2026-12-04: the union of all state of the art is the floor by construction. Amendment 14's certificate was wrong more often than right (12 right vs 25 wrong overrides on 400 unseen GSM8K problems). This amendment raises the floor with the strongest published verification-weighted vote and replaces the certificate with checks that are independent of every solution.",
+ "rows": "GSM8K: the 400 unseen problems of VALUE_AMEND_12 for Qwen3-0.6B-Base and Qwen3-1.7B-Base (stored rows of fresh run 46159395792). MATH-500: the rows of VALUE_AMEND_15 (Qwen3-1.7B-Base all 500, Qwen3-4B-Base problems 0-99) from the completed math run, whose id is recorded in out/value/verify-runs.json before this amendment is scored. Each row's new generations use that row's model, dtype and pinned instruction set.",
+ "generation": {
+  "checkers": "Per problem, 8 sampled programs 'def check(answer):' (T=0.7, seeds 3000*index+j, up to 256 new tokens) from a 4-exemplar prompt that shows a problem and a check body testing the problem's stated conditions on answer and returning True or False. The prompt holds the problem only: no solution, trace or candidate answer of any kind. GSM8K exemplars use the first 4 GSM8K prompt problems of value.py; MATH exemplars use the 4 problems of value_math.py; every exemplar check is executed in the code and must accept the exemplar's answer and reject a wrong one before any run.",
+  "csv": "Code-based self-verification (Zhou et al. 2023): for each of the 8 CoT sample traces, one greedy program 'def verify():' (up to 256 new tokens) from a 4-exemplar prompt (2 that return True, 2 that return False) given the problem, that trace's solution text and its final answer.",
+  "execution": "Sandbox of VALUE_AMEND_9 (separate process, address-space and 5 s CPU limits, sympy importable). Each checker runs once on each distinct answer cluster of CoT-8 and PAL-8, with answer passed as a float (GSM8K) or as the sympy object math-verify parses from the cluster representative (MATH; the raw string when it does not parse). A result is True, False, or None (error, timeout, or not a bool). Each verify() runs once: True, False, or None (uncertain)."
+ },
+ "rules": {
+  "F7": "new floor member: CSV verification-weighted vote over CoT-8 with the published weights True 1.0, uncertain 0.5, False 0.2; ties by first appearance.",
+  "D16": "decoder, CodeT dual execution agreement (Chen et al. 2022) carried to math: score(cluster) = (number of CoT-8 and PAL-8 traces in the cluster) x (number of the problem's checkers that return True on it). D16 = the highest score; ties go to the frozen base's cluster when it is among them, else the earliest-appearing cluster. When every score is 0, D16 = the frozen base. No other parameter.",
+  "base": "frozen from earlier receipts, never from these rows: GSM8K per model from out/value/final/CERTIFY.json frozen_base (selected on the 400 original problems); MATH from MATH.json frozen decoder_base (selected on 1.7B DEV)."
+ },
+ "test": "GSM8K: all 400 unseen problems per model. MATH: 1.7B odd indices and all 4B problems. The floor on a row is the best of F0-F7 and F0-F5@16 chosen after the fact on that row's TEST problems.",
+ "claims": {
+  "V1_primary": "D16 is a McNemar WIN over the per-row best floor rule on the pooled TEST problems of all four rows, and a LOSS on no row",
+  "V2": "override precision (D16 differs from the base, and exactly one of them is right) > 1/2 by an exact one-sided binomial test at 0.05",
+  "V3": "F7 against F0 pooled (does the published method reproduce here): reported as WIN, TIE or LOSS",
+  "V4": "reported: share of checkers that error, that pass no cluster, that pass every cluster, and that pass exactly one"
+ },
+ "controls": "F0 on every row; the frozen base (D16 with no checker); a shuffled control in which each problem's checkers are run on the next problem's clusters within the same row (checkers that are not about the problem must not help); the rule picked on TEST reported as the ceiling, never the claim.",
+ "outcomes": "V1 false: NOT SUPPORTED; pooled LOSS: REFUTED. The CSV prompt and weights follow the paper as closely as a base model allows; any departure found later is logged as a correction."
+}

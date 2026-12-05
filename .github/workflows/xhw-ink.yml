@@ -4,10 +4,11 @@ name: xhw-ink
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
-      - .github/workflows/xhw-ink.yml
       - harness/xhw_ink.py
       - harness/xhw_llama.cpp
+      - .github/run/xhw-ink
 env:
   LLAMA_TAG: b12699
   XHW_LLAMA_TAG: b12699
