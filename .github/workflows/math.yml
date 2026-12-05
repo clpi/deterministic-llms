@@ -1,0 +1,84 @@
+name: math
+# Value amendment 15 (tasks/VALUE_AMEND_15.json): MATH-500 with chain of thought, programs and
+# trace confidences. Qwen3-1.7B-Base all 500 problems (float32); Qwen3-4B-Base problems 0-99
+# (bfloat16, pinned instruction set of VALUE_AMEND_7). Then the floor, the search and the
+# certified-override decoder, scored from the rows.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/math.yml
+      - harness/value_math.py
+permissions:
+  contents: read
+  actions: read
+env:
+  PINS: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors pyarrow sympy==1.14.0 math-verify==0.8.0
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        model: [Qwen/Qwen3-1.7B-Base, Qwen/Qwen3-4B-Base]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+                25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
+      - name: Sandbox and exemplar self-test
+        run: cd harness && python value_math.py selftest
+      - name: Run the shard (resumable; retried once if the download fails)
+        env:
+          MODEL: "${{ matrix.model }}"
+          SHARD: "${{ matrix.shard }}"
+          EXTRA: "${{ matrix.model == 'Qwen/Qwen3-4B-Base' && '--first 100 --bf16' || '' }}"
+          PIN: "${{ matrix.model == 'Qwen/Qwen3-4B-Base' && '1' || '' }}"
+        run: |
+          if [ -n "$PIN" ]; then export ATEN_CPU_CAPABILITY=avx2 ONEDNN_MAX_CPU_ISA=AVX2; fi
+          cd harness
+          python value_math.py run "$MODEL" ../math-out --shard "$SHARD" --nshards 50 $EXTRA \
+            || (sleep 60 && python value_math.py run "$MODEL" ../math-out --shard "$SHARD" --nshards 50 $EXTRA)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: math-${{ strategy.job-index }}
+          path: math-out/*.jsonl
+          if-no-files-found: ignore
+  summary:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 sympy==1.14.0 math-verify==0.8.0
+      - name: Download the rows, with retries and a count
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p mathres
+          for t in 1 2 3 4 5; do gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p "math-[0-9]*" -D mathres && break; sleep $((60 * t)); done
+          echo "artifacts: $(ls mathres | wc -l)"
+          [ "$(ls mathres | wc -l)" -eq 100 ]
+      - name: Checks, then every rule (printed in full)
+        run: |
+          cd harness
+          python test_value_math.py > /dev/null
+          python value_math.py check ../mathres
+          python value_math.py summary ../MATH.json ../mathres > /dev/null
+          python - <<'PY'
+          import json
+          r = json.load(open('../MATH.json'))
+          assert r["problems"] == {"Qwen/Qwen3-1.7B-Base": 500, "Qwen/Qwen3-4B-Base": 100}, r["problems"]
+          print("=== MATH", json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: math-summary, path: MATH.json}
