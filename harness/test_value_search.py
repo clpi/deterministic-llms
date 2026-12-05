@@ -18,6 +18,12 @@ def unit():
     assert S.aggregate(tr2, ("top", "mean", 0.1)) is None             # the top trace has no answer
     assert S.aggregate(tr2, ("maj",)) == 3.0
     assert S.aggregate(tr2, ("w", "mean", "x2")) == 3.0               # 3.0 in both formats: (1+1)*2 = 4 > 2
+    tr3 = [(1.0, C(5), "cot", 5), (2.0, C(6), "cot", 5), (1.0, C(4), "cot", 5)]
+    assert S.aggregate(tr3, ("w", "mean")) == 1.0                     # weighted: 9 against 6
+    assert S.aggregate(tr3, ("top", "mean", 0.1)) == 2.0              # the filter alone flips it: keeps only the 6
+    tr4 = [(1.0, C(3), "cot", 5), (2.0, C(5), "cot", 5), (1.0, C(1), "pal", 5)]
+    assert S.aggregate(tr4, ("w", "mean")) == 2.0                     # unboosted: 5 against 4
+    assert S.aggregate(tr4, ("w", "mean", "x2")) == 1.0               # the cross-format boost alone flips it: 8 against 5
     assert S.aggregate([(None, None, "cot", 0)], ("maj",)) is None
     for _ in range(2000):                                            # majority equals V.vote
         a = [random.choice([None, 1.0, 2.0, 3.0]) for _ in range(8)]
@@ -71,6 +77,19 @@ def run():
             assert row["test_problems"] == 30
         # with confidence planted on correct traces, a confidence rule must beat plain majority on DEV
         assert not r["selected"]["8"].endswith(":maj"), r["selected"]
+        # the selected rule has the highest DEV accuracy, recomputed here independently
+        conf = S.load(os.path.join(d, "conf"), lambda x: (x["repo"], x["index"]))
+        cot = S.load(os.path.join(d, "cot"), lambda x: (x["inputs"]["repo"], x["index"]))
+        pal = S.load(os.path.join(d, "pal"), lambda x: (x["inputs"]["repo"], x["index"]))
+        dev = [k for k in sorted(conf) if k[1] % 2 == 0]
+        def dev_correct(rule):
+            pool, a = rule
+            return sum(V.same(S.aggregate(S.traces(cot[k], pal[k], conf[k])[pool], a), cot[k]["gold"]) for k in dev)
+        for cls in (8, 16):
+            cands = [x for x in S.rule_space() if S.CLASS[x[0]] == cls]
+            best = max(dev_correct(x) for x in cands)
+            sel = next(x for x in cands if S.name(x) == r["selected"][str(cls)])
+            assert dev_correct(sel) == best, (cls, r["selected"][str(cls)], dev_correct(sel), best)
         for k in ("S1_primary", "S2", "S3"):
             assert isinstance(r[k], bool)
         A = r["amend11"]
