@@ -1,0 +1,122 @@
+name: verify
+# Value amendment 16 (tasks/VALUE_AMEND_16.json, record 5008): problem-only checker programs and
+# code-based self-verification on the stored rows of amendments 12 (GSM8K, unseen problems) and
+# 15 (MATH-500), then F7 joins the floor and D16 is scored. Sources: out/value/verify-runs.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']   # model runs start from work branches only, never from a merge to master
+    paths:
+      - harness/value_verify.py
+      - out/value/verify-runs.json
+      - .github/run/verify
+permissions:
+  contents: read
+  actions: read
+env:
+  PINS: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors pyarrow sympy==1.14.0 math-verify==0.8.0
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      any: ${{ steps.m.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          s = json.load(open("out/value/verify-runs.json"))
+          inc = []
+          if not s.get("verify_gsm"):
+              inc += [{"bench": "gsm8k", "model": "Qwen/Qwen3-0.6B-Base", "src": s["fresh"], "pat": "fresh-[0-9]*", "n": 20, "shard": k} for k in range(20)]
+              inc += [{"bench": "gsm8k", "model": "Qwen/Qwen3-1.7B-Base", "src": s["fresh"], "pat": "fresh-[0-9]*", "n": 40, "shard": k} for k in range(40)]
+          if s.get("math") and not s.get("verify_math"):
+              inc += [{"bench": "math", "model": "Qwen/Qwen3-1.7B-Base", "src": s["math"], "pat": "math-[0-9]*", "n": 50, "shard": k} for k in range(50)]
+              inc += [{"bench": "math", "model": "Qwen/Qwen3-4B-Base", "src": s["math"], "pat": "math-[0-9]*", "n": 50, "shard": k} for k in range(50)]
+          print("matrix=" + json.dumps({"include": inc or [{"bench": "none"}]}))
+          print("any=" + ("1" if inc else ""))
+          PY
+  run:
+    needs: plan
+    if: needs.plan.outputs.any == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
+      - name: Sandbox and exemplar self-test
+        run: cd harness && python value_verify.py selftest
+      - name: Download the stored rows, with retries
+        env: {GH_TOKEN: "${{ github.token }}", SRC: "${{ matrix.src }}", PAT: "${{ matrix.pat }}"}
+        run: |
+          mkdir -p rows
+          for t in 1 2 3 4 5; do gh run download "$SRC" -R "$GITHUB_REPOSITORY" -p "$PAT" -D rows && break; sleep $((60 * t)); done
+          echo "artifacts: $(ls rows | wc -l)"
+      - name: Run the shard (resumable; retried once if the download fails)
+        env:
+          BENCH: "${{ matrix.bench }}"
+          MODEL: "${{ matrix.model }}"
+          SHARD: "${{ matrix.shard }}"
+          NSH: "${{ matrix.n }}"
+          EXTRA: "${{ matrix.model == 'Qwen/Qwen3-4B-Base' && '--bf16' || '' }}"
+        run: |
+          if [ -n "$EXTRA" ]; then export ATEN_CPU_CAPABILITY=avx2 ONEDNN_MAX_CPU_ISA=AVX2; fi
+          cd harness
+          python value_verify.py run "$BENCH" "$MODEL" ../rows ../verify-out --shard "$SHARD" --nshards "$NSH" $EXTRA \
+            || (sleep 60 && python value_verify.py run "$BENCH" "$MODEL" ../rows ../verify-out --shard "$SHARD" --nshards "$NSH" $EXTRA)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-${{ strategy.job-index }}
+          path: verify-out/*.jsonl
+          if-no-files-found: ignore
+  summary:
+    needs: [plan, run]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 transformers==5.24.1 huggingface_hub pyarrow sympy==1.14.0 math-verify==0.8.0
+      - name: Download the stored rows and every verification row, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          eval "$(python3 -c "import json;s=json.load(open('out/value/verify-runs.json'));print(' '.join(f'{k.upper()}={v or \"\"}' for k,v in s.items() if k!='note'))")"
+          mkdir -p fresh mathrows ver
+          dl() { for t in 1 2 3 4 5; do gh run download "$1" -R "$GITHUB_REPOSITORY" -p "$2" -D "$3" && return 0; sleep $((60 * t)); done; return 1; }
+          dl "$FRESH" "fresh-[0-9]*" fresh
+          [ -n "$MATH" ] && dl "$MATH" "math-[0-9]*" mathrows || true
+          [ -n "$VERIFY_GSM" ] && dl "$VERIFY_GSM" "verify-[0-9]*" ver/gsm || true
+          [ -n "$VERIFY_MATH" ] && dl "$VERIFY_MATH" "verify-[0-9]*" ver/math || true
+          if [ "${{ needs.plan.outputs.any }}" = "1" ]; then dl "$GITHUB_RUN_ID" "verify-[0-9]*" ver/this; fi
+          echo "fresh: $(ls fresh | wc -l), math: $(ls mathrows | wc -l), verify files: $(find ver -name '*.jsonl' | wc -l)"
+          [ "$(ls fresh | wc -l)" -eq 60 ]
+      - name: Tests, then the summary (printed in full)
+        run: |
+          cd harness
+          python test_value_verify.py > /dev/null
+          python value_verify.py summary ../VERIFY.json ../ver ../fresh ../mathrows > /dev/null
+          python - <<'PY'
+          import json
+          r = json.load(open('../VERIFY.json'))
+          want = {"gsm8k:Qwen/Qwen3-0.6B-Base": 400, "gsm8k:Qwen/Qwen3-1.7B-Base": 400}
+          if r["math_included"]:
+              want.update({"math:Qwen/Qwen3-1.7B-Base": 250, "math:Qwen/Qwen3-4B-Base": 100})
+          assert {k: v["test_problems"] for k, v in r["rows"].items()} == want, r["rows"].keys()
+          print("=== VERIFY", json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: verify-summary, path: VERIFY.json}
