@@ -1,0 +1,56 @@
+name: rescore
+# Value amendment 13 (tasks/VALUE_AMEND_13.json): rescore amendments 10-12 from stored rows with
+# the corrected Borda ranking. No model is run: rows come from conf run 46150760236 and fresh
+# run 46159395792.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/rescore.yml
+      - harness/value_search.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rescore:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 transformers==5.24.1 huggingface_hub pyarrow
+      - name: Download the stored rows, with retries and counts
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          CONF=46150760236; FRESH=46159395792
+          mkdir -p old fresh
+          for t in 1 2 3 4 5; do gh run download "$CONF" -R "$GITHUB_REPOSITORY" -n conf-inputs -D old/in && break; sleep $((60 * t)); done
+          for t in 1 2 3 4 5; do gh run download "$CONF" -R "$GITHUB_REPOSITORY" -p "conf-[0-9]*" -D old/conf && break; sleep $((60 * t)); done
+          for t in 1 2 3 4 5; do gh run download "$FRESH" -R "$GITHUB_REPOSITORY" -p "fresh-[0-9]*" -D fresh && break; sleep $((60 * t)); done
+          echo "conf: $(ls old/conf | wc -l), fresh: $(ls fresh | wc -l), cot: $(ls old/in/cot | wc -l), pal: $(ls old/in/pal | wc -l)"
+          [ "$(ls old/conf | wc -l)" -eq 60 ]
+          [ "$(ls fresh | wc -l)" -eq 60 ]
+          [ "$(ls old/in/cot | wc -l)" -eq 75 ]
+          [ "$(ls old/in/pal | wc -l)" -eq 60 ]
+      - name: Tests, checks, then the corrected search and fresh summaries (printed in full)
+        run: |
+          cd harness
+          python test_value_search.py > /dev/null
+          python test_value_fresh.py > /dev/null
+          python value_conf.py check ../old/conf
+          python value_fresh.py check ../fresh
+          python value_search.py ../SEARCH13.json ../old/conf ../old/in/cot ../old/in/pal > /dev/null
+          python value_fresh.py summary ../FRESH13.json ../fresh ../old/conf ../old/in/cot ../old/in/pal > /dev/null
+          python - <<'PY'
+          import json
+          s, f = json.load(open('../SEARCH13.json')), json.load(open('../FRESH13.json'))
+          assert s["problems"] == 800 and all(r["test_problems"] == 199 for r in s["rows"].values()), "incomplete search rows"
+          assert all(r["problems"] == 400 for r in f["rows"].values()) and len(f["rows"]) == 2, "incomplete fresh rows"
+          assert all(v["old_problems"] == 400 for v in f["frozen"].values()), "incomplete frozen rows"
+          print("=== SEARCH13", json.dumps(s))
+          print("=== FRESH13", json.dumps(f))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: rescore-summary, path: "*13.json"}

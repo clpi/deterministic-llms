@@ -73,10 +73,11 @@ def aggregate(tr, agg):
         w = [(i, a, val(c), f) for i, a, c, f in items if i in kept]
         if not w:
             return None
-    elif kind == "borda":
-        ranked = sorted(items, key=lambda t: (-val(t[2]), t[0]))
+    elif kind == "borda":                               # Kang et al. Eq. 4: rank all N traces, answered ones vote (amendment 13)
         n = len(tr)
-        w = sorted((i, a, (n - r) ** agg[2], f) for r, (i, a, c, f) in enumerate(ranked))
+        allc = [(i, c if c is not None else LEAST) for i, (_, c, _, _) in enumerate(tr)]
+        rank = {i: r for r, (i, _) in enumerate(sorted(allc, key=lambda t: (-val(t[1]), t[0])))}
+        w = [(i, a, (n - rank[i]) ** agg[2], f) for i, a, c, f in items]
     score, first, fmts = {}, {}, {}
     for i, a, x, f in w:
         k = round(a, 6)
