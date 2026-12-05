@@ -21,6 +21,7 @@ import Prlm.Robust
 import Prlm.Portfolio
 import Prlm.Lazy
 import Prlm.Certify
+import Prlm.Select
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -90,6 +91,9 @@ open Prlm
 #print axioms Prlm.Certify.override_only_if
 #print axioms Prlm.Certify.gain_eq
 #print axioms Prlm.Certify.decode_gain
+#print axioms Prlm.Select.decode_mem
+#print axioms Prlm.Select.decode_agree
+#print axioms Prlm.Select.select_near_best
 X
 ax=$(lake env lean /tmp/prlm_axioms.lean 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
