@@ -1,0 +1,8 @@
+{
+ "written": "2026-12-05T11:50Z (read from the clock), after a reviewer of PR 9 pointed out the deviation below, before any rescoring",
+ "kind": "correction of the implementation of amendments 10-12, not a new test",
+ "deviation": "VALUE_AMEND_10 names Borda voting as in Kang et al. 2025 Eq. 4: rank all N outputs by the confidence, weight rank R by (N-R+1)^p, then sum the weights of each answer. value_search.aggregate ranked only the traces that produced a numeric answer, so a trace without an answer did not hold its rank and the answered traces below it moved up. This changes F5 and every Borda rule in the search, including the rule amendment 10 selected (CoT-4+PAL-4, Borda on mean confidence, x2) and possibly the per-model rules amendment 12 froze.",
+ "correction": "Rank all N traces (a trace without a confidence ranks last, ties to the earlier index); traces without an answer keep their rank and cast no vote. Nothing else changes: pools, aggregators, enumeration order, selection rule, floor, claims S1-S4, A1-A2, R1-R4 are as registered.",
+ "rescoring": "No model is run. The stored rows are re-read from conf run 46150760236 (conf-inputs, conf-*) and fresh run 46159395792 (fresh-*), and value_search.py and value_fresh.py summary are rerun with the corrected aggregate. Both the original and the corrected results are kept and reported; the corrected ones replace them in CLAIMS only where they differ, with the original numbers kept beside them.",
+ "not_changed": "V5 of amendment 8 (fallback to all answers applied per pool) follows the contract's text ('the family majority taken over its checked paths; all if none pass'); it was not selected and is left as is. The top-eta ceil rule stays as registered (CLAIMS S1-note)."
+}
