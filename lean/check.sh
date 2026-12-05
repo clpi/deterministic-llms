@@ -20,6 +20,7 @@ import Prlm.Struct
 import Prlm.Robust
 import Prlm.Portfolio
 import Prlm.Lazy
+import Prlm.Certify
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -84,6 +85,11 @@ open Prlm
 #print axioms Prlm.Lazy.firstPass_append_none
 #print axioms Prlm.Lazy.decided
 #print axioms Prlm.Lazy.decided_mode
+#print axioms Prlm.Certify.cert_base_eq_base
+#print axioms Prlm.Certify.no_cert_eq_base
+#print axioms Prlm.Certify.override_only_if
+#print axioms Prlm.Certify.gain_eq
+#print axioms Prlm.Certify.decode_gain
 X
 ax=$(lake env lean /tmp/prlm_axioms.lean 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }

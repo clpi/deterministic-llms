@@ -1,0 +1,43 @@
+name: certify
+# Value amendment 14 (tasks/VALUE_AMEND_14.json): the certified-override decoder, scored from
+# stored rows (conf run 46150760236, fresh run 46159395792). No model is run.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/certify.yml
+      - harness/value_certify.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 transformers==5.24.1 huggingface_hub pyarrow
+      - name: Download the stored rows, with retries and counts
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          CONF=46150760236; FRESH=46159395792
+          mkdir -p old fresh
+          for t in 1 2 3 4 5; do gh run download "$CONF" -R "$GITHUB_REPOSITORY" -n conf-inputs -D old/in && break; sleep $((60 * t)); done
+          for t in 1 2 3 4 5; do gh run download "$CONF" -R "$GITHUB_REPOSITORY" -p "conf-[0-9]*" -D old/conf && break; sleep $((60 * t)); done
+          for t in 1 2 3 4 5; do gh run download "$FRESH" -R "$GITHUB_REPOSITORY" -p "fresh-[0-9]*" -D fresh && break; sleep $((60 * t)); done
+          echo "conf: $(ls old/conf | wc -l), fresh: $(ls fresh | wc -l), cot: $(ls old/in/cot | wc -l), pal: $(ls old/in/pal | wc -l)"
+          [ "$(ls old/conf | wc -l)" -eq 60 ]
+          [ "$(ls fresh | wc -l)" -eq 60 ]
+          [ "$(ls old/in/cot | wc -l)" -eq 75 ]
+          [ "$(ls old/in/pal | wc -l)" -eq 60 ]
+      - name: Tests, then the decoder (printed in full)
+        run: |
+          cd harness
+          python test_value_certify.py > /dev/null
+          python value_certify.py ../CERTIFY.json ../fresh ../old/conf ../old/in/cot ../old/in/pal > /dev/null
+          python -c "import json;print('=== CERTIFY', json.dumps(json.load(open('../CERTIFY.json'))))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: certify-summary, path: CERTIFY.json}
