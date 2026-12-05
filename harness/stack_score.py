@@ -395,7 +395,10 @@ def main(outfile, stackdir, verifydir, freshdir, mathdir=None, extra_checks=True
                 pooled[a] += r.pop(b)
             out["rows"][f"{bench}:{repo}"] = r
     out["pooled"] = V.verdict(pooled["A"], pooled["B"])
-    out["S17_primary"] = out["pooled"]["verdict"] == "WIN" and not any(r["S17_vs_floor"]["verdict"] == "LOSS" for r in out["rows"].values())
+    want = {"gsm8k:Qwen/Qwen3-0.6B-Base": 400, "gsm8k:Qwen/Qwen3-1.7B-Base": 400, "math:Qwen/Qwen3-1.7B-Base": 500, "math:Qwen/Qwen3-4B-Base": 100}
+    out["complete"] = {k: r["problems"] for k, r in out["rows"].items()} == want
+    # the claims are over all four complete rows; a partial summary reports statistics but claims nothing
+    out["S17_primary"] = out["complete"] and out["pooled"]["verdict"] == "WIN" and not any(r["S17_vs_floor"]["verdict"] == "LOSS" for r in out["rows"].values())
     out["S17_compute"] = all(r["tokens"]["S17"] <= r["tokens"]["F0@24"] for r in out["rows"].values())
     out["PRM_pooled"] = {"F8_vs_F0": V.verdict(pooled["F8"], pooled["F0"]), "F9_vs_F0": V.verdict(pooled["F9"], pooled["F0"])}
     json.dump(out, open(outfile, "w"), indent=1)

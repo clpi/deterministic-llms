@@ -96,6 +96,10 @@ jobs:
           eval "$(python3 -c "import json;s=json.load(open('out/value/verify-runs.json'));print(' '.join(f'{k.upper()}={v or \"\"}' for k,v in s.items() if k!='note'))")"
           mkdir -p fresh mathrows ver
           dl() { for t in 1 2 3 4 5; do gh run download "$1" -R "$GITHUB_REPOSITORY" -p "$2" -D "$3" && return 0; sleep $((60 * t)); done; return 1; }
+          for r in $VERIFY_GSM $VERIFY_MATH; do
+            st=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r" --jq .status)
+            if [ "$st" != "completed" ]; then echo "verification run $r is $st: its rows are not ready, nothing to score yet"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
+          done
           dl "$FRESH" "fresh-[0-9]*" fresh
           [ -n "$MATH" ] && dl "$MATH" "math-[0-9]*" mathrows || true
           [ -n "$VERIFY_GSM" ] && dl "$VERIFY_GSM" "verify-[0-9]*" ver/gsm || true
@@ -104,6 +108,7 @@ jobs:
           echo "fresh: $(ls fresh | wc -l), math: $(ls mathrows | wc -l), verify files: $(find ver -name '*.jsonl' | wc -l)"
           [ "$(ls fresh | wc -l)" -eq 60 ]
       - name: Tests, then the summary (printed in full)
+        if: env.SKIP != '1'
         run: |
           cd harness
           python test_value_verify.py > /dev/null
@@ -118,5 +123,5 @@ jobs:
           print("=== VERIFY", json.dumps(r))
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && env.SKIP != '1'
         with: {name: verify-summary, path: VERIFY.json}

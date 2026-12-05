@@ -1,7 +1,7 @@
 {
  "fresh": 46159395792,
  "math": null,
- "verify_gsm": null,
+ "verify_gsm": 47520196231,
  "verify_math": null,
  "note": "Sources for amendment 16 (tasks/VALUE_AMEND_16.json). fresh/math: the runs whose stored rows are verified. verify_gsm/verify_math: once a verify run has produced a part's rows, its id goes here so a later run reuses them instead of regenerating. Changing this file on a claude/ branch runs .github/workflows/verify.yml."
 }

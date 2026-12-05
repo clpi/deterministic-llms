@@ -11,6 +11,9 @@ assert W.f7(tr, [True, False, False, True]) == 1.0          # 1.0 > 0.2 + 0.2
 assert W.f7(tr, [None, None, None, True]) == 2.0            # 0.5 < 1.0
 assert W.f7(tr, [False, None, False, True]) == 2.0          # 0.2 < 0.7
 assert W.f7([(None,)], [True]) is None
+# exact ties: four traces each, weights 1.0+0.2+0.2+0.2 = 0.2+0.2+0.2+1.0, so the first answer wins
+assert W.f7([(1.0,)] * 4 + [(2.0,)] * 4, [True, False, False, False, False, False, False, True]) == 1.0
+assert W.f7([(1.0000001,), (1.0000002,), (3.0,)], [True, True, None]) == 1.0   # one key per rounded answer
 # D16: support x passes, ties to the base, all-zero scores fall back to the base
 t16 = [(1.0,), (1.0,), (1.0,), (2.0,), (3.0,)]
 keys = [1.0, 2.0, 3.0]

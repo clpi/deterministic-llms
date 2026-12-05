@@ -46,6 +46,7 @@ MATH_CSV = [
      "    d = 7\n    return d ** 2 == (4 - 1) ** 2 + (6 - 2) ** 2")]
 CSV_EXPECT = [True, False, True, False]
 CSV_W = {True: 1.0, None: 0.5, False: 0.2}          # Zhou et al. 2023, verification-weighted voting
+CSV_U = {True: 10, None: 5, False: 2}               # the same weights in exact integer units (ties stay ties)
 MAX_NEW = 256
 N_CHECK = 8
 
@@ -85,64 +86,78 @@ def cut(text, stops):
 
 
 # ---------------------------------------------------------------- sandbox (VALUE_AMEND_9 limits)
-RUNNER = '''import signal
-def _t(*a):
-    raise TimeoutError()
-signal.signal(signal.SIGPROF, _t)
-def _cand(k, s):
-    if k == "f":
-        return float(s)
-    if k == "y":   # our own sympy.srepr of the parsed answer, evaluated inside the sandbox process
-        import sympy
-        return eval(s, dict(vars(sympy)))
-    return s
-def _b(r):
-    if isinstance(r, bool):
-        return "T" if r else "F"
-    if type(r).__name__ in ("BooleanTrue", "BooleanFalse", "bool_"):   # sympy's and numpy's bools
-        return "T" if bool(r) else "F"
-    return "N"
-'''
-LOOP_CHECK = '''
-for _k, _s in {cands!r}:
+# The generated program and the result marker reach the child on stdin, never in its source file.
+# The program runs in its own namespace with stdout and stderr sent to /dev/null; only the wrapper
+# writes one result line, on a descriptor saved before the program runs, and a second marker line
+# voids the run. Code written to forge a result would have to hunt the wrapper's frames or open
+# descriptors on purpose; honest code (prints, exits, loops, errors) cannot produce a false result.
+RUNNER = """import json, os, signal, sys
+def _main():
+    spec = json.loads(sys.stdin.read())
+    out = os.dup(1)
+    null = os.open(os.devnull, os.O_WRONLY)
+    os.dup2(null, 1)
+    os.dup2(null, 2)
+    def alarm(*a):
+        raise TimeoutError()
+    signal.signal(signal.SIGPROF, alarm)
+    def cand(k, s):
+        if k == "f":
+            return float(s)
+        if k == "y":   # our own sympy.srepr of the parsed answer, evaluated inside this sandbox process
+            import sympy
+            return eval(s, dict(vars(sympy)))
+        return s
+    def b(r):
+        if isinstance(r, bool):
+            return "T" if r else "F"
+        if type(r).__name__ in ("BooleanTrue", "BooleanFalse", "bool_"):   # sympy's and numpy's bools
+            return "T" if bool(r) else "F"
+        return "N"
+    ns = {"__name__": "__generated__"}
+    res = []
     try:
         signal.setitimer(signal.ITIMER_PROF, 5)
-        _r = _b(check(_cand(_k, _s)))
+        exec(compile(spec["program"], "<generated>", "exec"), ns)
+        signal.setitimer(signal.ITIMER_PROF, 0)
+        f = ns[spec["entry"]]
     except BaseException:
-        _r = "N"
-    signal.setitimer(signal.ITIMER_PROF, 0)
-    print({m!r}, _r, flush=True)
-'''
-LOOP_VERIFY = '''
-try:
-    signal.setitimer(signal.ITIMER_PROF, 5)
-    _r = _b(verify())
-except BaseException:
-    _r = "N"
-signal.setitimer(signal.ITIMER_PROF, 0)
-print({m!r}, _r, flush=True)
-'''
+        signal.setitimer(signal.ITIMER_PROF, 0)
+        f = None
+    for k, s in spec["cands"]:
+        try:
+            signal.setitimer(signal.ITIMER_PROF, 5)
+            r = b(f(cand(k, s)) if spec["entry"] == "check" else f()) if f is not None else "N"
+        except BaseException:
+            r = "N"
+        signal.setitimer(signal.ITIMER_PROF, 0)
+        res.append(r)
+    os.write(out, (spec["m"] + " " + "".join(res) + "\\n").encode())
+    os._exit(0)
+_main()
+"""
 
 
-def _sandbox(src, n):
+def _sandbox(spec, n):
     def lim():
         resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
         resource.setrlimit(resource.RLIMIT_CPU, (5 * (n + 2), 5 * (n + 2)))
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "p.py")
-        open(f, "w").write(src)
+        open(f, "w").write(RUNNER)
         try:
-            r = subprocess.run([sys.executable, "-I", f], cwd=d, env={}, capture_output=True, timeout=10 + 6 * n,
-                               preexec_fn=lim, text=True)
+            r = subprocess.run([sys.executable, "-I", f], cwd=d, env={}, input=json.dumps(spec), capture_output=True,
+                               timeout=10 + 6 * n, preexec_fn=lim, text=True)
             return r.stdout
-        except subprocess.TimeoutExpired as e:
-            return (e.stdout or b"").decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        except subprocess.TimeoutExpired:
+            return ""
 
 
 def _marks(out, m, n):
-    got = [l.split()[1] for l in out.splitlines() if l.startswith(m + " ") and len(l.split()) == 2]
-    got = [{"T": True, "F": False}.get(x) for x in got][:n]
-    return got + [None] * (n - len(got))
+    lines = [l.split() for l in out.splitlines() if l.startswith(m + " ")]
+    if len(lines) != 1 or len(lines[0]) != 2 or len(lines[0][1]) != n:
+        return [None] * n                     # missing, duplicated or malformed: no result
+    return [{"T": True, "F": False}.get(x) for x in lines[0][1]]
 
 
 def run_checker(program, cands):
@@ -150,12 +165,12 @@ def run_checker(program, cands):
     if not cands:
         return []
     m = "@@" + secrets.token_hex(8)
-    return _marks(_sandbox(RUNNER + program + "\n" + LOOP_CHECK.format(cands=cands, m=m), len(cands)), m, len(cands))
+    return _marks(_sandbox({"program": program, "entry": "check", "cands": [list(c) for c in cands], "m": m}, len(cands)), m, len(cands))
 
 
 def run_verify(program):
     m = "@@" + secrets.token_hex(8)
-    return _marks(_sandbox(RUNNER + program + "\n" + LOOP_VERIFY.format(m=m), 1), m, 1)[0]
+    return _marks(_sandbox({"program": program, "entry": "verify", "cands": [["s", ""]], "m": m}, 1), m, 1)[0]
 
 
 def math_cand(rep):
@@ -261,10 +276,10 @@ def f7(cot8, csv):
     """CSV verification-weighted vote over CoT-8: traces are (key, ...), csv one result per trace."""
     score, first = {}, {}
     for j, (tr, v) in enumerate(zip(cot8, csv)):
-        a = tr[0]
-        if a is None:
+        if tr[0] is None:
             continue
-        score[a] = score.get(a, 0.0) + CSV_W[v]
+        a = round(tr[0], 6)                          # the same key as value_search.aggregate
+        score[a] = score.get(a, 0) + CSV_U[v]
         first.setdefault(a, j)
     return max(score, key=lambda a: (score[a], -first[a])) if score else None
 
@@ -301,8 +316,10 @@ def summary(outfile, vdir, freshdir, mathdir):
         frozen_math = None
     P = {}                                         # (bench, repo) -> index -> per-problem result
     srcs = [("gsm8k", rows("gsm8k", freshdir))]
-    if mathdir and frozen_math:
-        srcs.append(("math", rows("math", mathdir)))
+    math_rows = rows("math", mathdir) if mathdir else {}
+    if math_rows:
+        assert frozen_math, "MATH rows given but out/value/final/MATH.json (the frozen base of amendment 15) is missing"
+        srcs.append(("math", math_rows))
     for bench, R in srcs:
         for (repo, i), r in sorted(R.items()):
             v = ver.get((bench, repo, i))
@@ -350,7 +367,7 @@ def summary(outfile, vdir, freshdir, mathdir):
             y["d16_shuffled"] = d16(y["t16"], y["keys"], passes, y["base"])
     out = {"frozen": {"gsm8k": frozen, "math": frozen_math}, "rows": {}}
     pa, pb, pc, pd, pr, pw = [], [], [], [], 0, 0
-    diag = {"checkers": 0, "error_all": 0, "pass_none": 0, "pass_all": 0, "pass_one": 0}
+    diag = {"checkers": 0, "error_any": 0, "error_all": 0, "pass_none": 0, "pass_all": 0, "pass_one": 0}
     for (bench, repo), D in sorted(P.items()):
         T_ = sorted(i for i in D if bench == "gsm8k" or "4B" in repo or i % 2 == 1)
         acc = lambda nm: sum(D[i]["ok"][nm] for i in T_) / len(T_)
@@ -366,10 +383,13 @@ def summary(outfile, vdir, freshdir, mathdir):
         for i in T_:
             for c in D[i]["v"]["checkers"]:
                 rs = c["results"]
+                if not rs:
+                    continue
                 diag["checkers"] += 1
+                diag["error_any"] += any(x is None for x in rs)
                 diag["error_all"] += all(x is None for x in rs)
                 diag["pass_none"] += not any(x is True for x in rs)
-                diag["pass_all"] += bool(rs) and all(x is True for x in rs)
+                diag["pass_all"] += all(x is True for x in rs)
                 diag["pass_one"] += sum(x is True for x in rs) == 1
         v1 = V.verdict(A, B)
         v1["bar_3pt"] = v1["verdict"] == "WIN" and v1["diff"] >= 0.03
@@ -384,10 +404,13 @@ def summary(outfile, vdir, freshdir, mathdir):
         pa += A; pb += B; pr += right; pw += wrong
         pc += [D[i]["ok"]["F7"] for i in T_]; pd += [D[i]["ok"]["F0"] for i in T_]
     out["pooled_V1"] = V.verdict(pa, pb)
-    out["V1_primary"] = out["pooled_V1"]["verdict"] == "WIN" and not any(x["V1_vs_floor"]["verdict"] == "LOSS" for x in out["rows"].values())
+    want = {"gsm8k:Qwen/Qwen3-0.6B-Base": 400, "gsm8k:Qwen/Qwen3-1.7B-Base": 400, "math:Qwen/Qwen3-1.7B-Base": 250, "math:Qwen/Qwen3-4B-Base": 100}
+    out["complete"] = {k: v["test_problems"] for k, v in out["rows"].items()} == want
+    # the claims are over all four complete rows; a partial summary reports statistics but claims nothing
+    out["V1_primary"] = out["complete"] and out["pooled_V1"]["verdict"] == "WIN" and not any(x["V1_vs_floor"]["verdict"] == "LOSS" for x in out["rows"].values())
     out["overrides_right"], out["overrides_wrong"] = pr, pw
     out["override_precision_p"] = round(K.binom_one_sided(pr, pr + pw), 5)
-    out["V2"] = pr > pw and out["override_precision_p"] < 0.05
+    out["V2"] = out["complete"] and pr > pw and out["override_precision_p"] < 0.05
     out["V3_F7_vs_F0_pooled"] = V.verdict(pc, pd)
     out["V4"] = {k: (v if k == "checkers" else round(v / max(1, diag["checkers"]), 4)) for k, v in diag.items()}
     out["math_included"] = any(b == "math" for b, _ in P)
@@ -407,6 +430,10 @@ def selftest():
         assert run_verify("def verify():\n" + b) is e, b
     assert run_checker("def check(answer):\n    while True:\n        pass", [("f", "1.0"), ("f", "2.0")]) == [None, None]
     assert run_checker("def check(answer):\n    print('@@x T')\n    return 3", [("f", "1.0")]) == [None]
+    assert run_checker("def check(answer):\n    import os\n    os.write(1, b'@@x T\\n')\n    return False", [("f", "1.0")]) == [False]
+    assert run_checker("def check(answer):\n    import sys\n    print(open(sys.argv[0]).read())\n    return answer == 1.0", [("f", "1.0")]) == [True]
+    assert run_checker("def check(answer):\n    import os\n    os._exit(0)", [("f", "1.0"), ("f", "2.0")]) == [None, None]
+    assert "@@" not in RUNNER
     assert run_checker("def check(answer:\n", [("f", "1.0")]) == [None]
     print("selftest ok")
 
