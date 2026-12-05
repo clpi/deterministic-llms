@@ -1,4 +1,7 @@
-Model-running workflows start on a push to a claude/ branch that changes their harness script
-or the file .github/run/<workflow name>. A merge to master never starts them, so merging a
-branch does not regenerate rows that are already recorded. To rerun one without a code change,
-create or edit its file here on a claude/ branch.
+Model-running workflows (conf, fresh, math, pal, replay, value, value2, value3, value3-debug,
+value5, verify, xhw, xhw-ink) start on a push to a claude/ branch that changes their harness
+script or the file .github/run/<workflow name>. A merge to master never starts them, so merging
+a branch does not regenerate rows that are already recorded, and editing a workflow file alone
+starts nothing. To rerun one without a code change, create or edit its file here on a claude/
+branch. Score-only workflows (check, certify, rescore, value-eos, value-lazy, value-portfolio,
+xhw-compare) run no model and keep their triggers on every branch.

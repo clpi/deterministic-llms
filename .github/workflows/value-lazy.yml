@@ -5,14 +5,13 @@ name: value-lazy
 on:
   workflow_dispatch:
   push:
-    branches: ['claude/**']   # model runs start from work branches only, never from a merge to master
     paths:
+      - .github/workflows/value-lazy.yml
       - harness/value_lazy.py
       - harness/value_vote.py
       - harness/value_portfolio.py
       - harness/value_eos.py
       - out/value/lazy-runs.json
-      - .github/run/value-lazy
 permissions:
   contents: read
   actions: read

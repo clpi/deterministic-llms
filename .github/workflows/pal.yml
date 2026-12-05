@@ -5,7 +5,7 @@ name: pal
 on:
   workflow_dispatch:
   push:
-    branches: ['claude/**']   # model runs start from work branches only, never from a merge to master
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
       - harness/value_pal.py
       - .github/run/pal
