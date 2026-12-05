@@ -1,0 +1,22 @@
+{
+ "written": "2026-11-28T15:30Z (read from the clock), after amendments 9-11 were scored and before any generation on the problems named here",
+ "ask": "Chris 2026-11-28T11:37Z: the floor is the state of the art, no ceiling; search adjacent vectors autonomously.",
+ "why_post_hoc": "Amendment 10's TEST result showed the gain depends on model size (program-aided pools win at 1.7B and lose at 0.6B). A rule chosen per model is suggested by that TEST result, so it cannot be confirmed on the same problems. It is confirmed here on problems no run has touched.",
+ "fresh_problems": "GSM8K test, the 400 problems at positions 400-799 of numpy default_rng(20261127).permutation(1319), the same permutation whose first 400 positions are value.py's TEST set; disjoint by construction.",
+ "rows": "Qwen3-0.6B-Base and Qwen3-1.7B-Base, float32 HF, the end-of-document stop of VALUE_AMEND_5.",
+ "generation": "Per problem: CoT greedy and 8 CoT samples (value.py prompt, seeds 1000*index+j); PAL greedy and 8 PAL samples (value_pal.py prompt, sandbox and seeds 2000*index+j). Then the teacher-forced confidences of amendments 10 and 11 (value_conf.py) for every path, in the same job.",
+ "selection_frozen": "Per model, among the rules on pools CoT-8, PAL-8 and CoT-4+PAL-4 with amendment 11's aggregators (majority; weighted, top-eta with eta in {0.1,0.5,0.9}, and Borda with p in {0.3,1.0} on each of mean, bottom-10 group, lowest group, tail, self-certainty, certified-step share and its lowest window; cross-format x2 on the mixed pool), the rule with the highest accuracy on all 400 of that model's original problems (stored rows of value5, pal and conf run 46150760236); ties to fewer mean tokens, then to the enumeration order of value_search.rule_space. Computed in CI from stored rows only, before any fresh row is read, and printed with the result.",
+ "floor": "On each row, the best of amendment 10's F0-F6 on that row's 400 fresh problems, chosen after the fact (favors the floor).",
+ "claims": {
+  "R1_primary": "the frozen per-model rule is a McNemar WIN over the per-row best floor rule on the 800 pooled fresh problems, and a LOSS on no row",
+  "R2": "R1 and the 3-point bar of VALUE_AMEND_2 on at least one row",
+  "R3": "replication of amendment 9's P2 on fresh problems: CoT-4+PAL-4 majority against sc-8 per row (verdicts reported, no claim)",
+  "R4_cost": "mean generated tokens of the frozen rule against the floor rule, per row (reported)"
+ },
+ "controls": {
+  "do_nothing": "F0 (plain self-consistency) on every fresh row",
+  "alignment": "teacher-forced argmax rate >= 0.99 on at least 99% of greedy paths, else the run fails",
+  "gamed": "the rule picked on the fresh problems themselves is reported as the ceiling, never the claim"
+ },
+ "outcomes": "R1 false: NOT SUPPORTED; a pooled LOSS: REFUTED."
+}

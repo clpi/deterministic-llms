@@ -1,0 +1,114 @@
+{
+ "frozen": {
+  "Qwen/Qwen3-0.6B-Base": {
+   "rule": "cot8:top/mean/0.5",
+   "old_problems": 400,
+   "old_correct": 269
+  },
+  "Qwen/Qwen3-1.7B-Base": {
+   "rule": "mix8:maj/x2",
+   "old_problems": 400,
+   "old_correct": 302
+  }
+ },
+ "rows": {
+  "Qwen/Qwen3-0.6B-Base": {
+   "problems": 400,
+   "frozen_rule": "cot8:top/mean/0.5",
+   "frozen_accuracy": 0.675,
+   "floor_rules": {
+    "F0": 0.685,
+    "F1": 0.6925,
+    "F2": 0.685,
+    "F3": 0.5925,
+    "F4": 0.69,
+    "F5": 0.6775,
+    "F6": 0.5075
+   },
+   "best_floor": "F1",
+   "R1_vs_floor": {
+    "diff": -0.0175,
+    "a_only": 7,
+    "b_only": 14,
+    "p": 0.18925,
+    "verdict": "TIE",
+    "bar_3pt": false
+   },
+   "R4_token_ratio": 1.0,
+   "R3_mix8_vs_sc8": {
+    "diff": -0.0425,
+    "a_only": 15,
+    "b_only": 32,
+    "p": 0.01862,
+    "verdict": "LOSS"
+   },
+   "greedy_accuracy": {
+    "cot": 0.595,
+    "pal": 0.4625
+   },
+   "gamed_fresh_pick": {
+    "rule": "cot8:borda/tail/1.0",
+    "accuracy": 0.7075
+   }
+  },
+  "Qwen/Qwen3-1.7B-Base": {
+   "problems": 400,
+   "frozen_rule": "mix8:maj/x2",
+   "frozen_accuracy": 0.7675,
+   "floor_rules": {
+    "F0": 0.7425,
+    "F1": 0.7525,
+    "F2": 0.735,
+    "F3": 0.555,
+    "F4": 0.7575,
+    "F5": 0.74,
+    "F6": 0.6925
+   },
+   "best_floor": "F4",
+   "R1_vs_floor": {
+    "diff": 0.01,
+    "a_only": 32,
+    "b_only": 28,
+    "p": 0.69888,
+    "verdict": "TIE",
+    "bar_3pt": false
+   },
+   "R4_token_ratio": 0.775,
+   "R3_mix8_vs_sc8": {
+    "diff": 0.0175,
+    "a_only": 30,
+    "b_only": 23,
+    "p": 0.4101,
+    "verdict": "TIE"
+   },
+   "greedy_accuracy": {
+    "cot": 0.6475,
+    "pal": 0.6025
+   },
+   "gamed_fresh_pick": {
+    "rule": "mix8:top/tail/0.5/x2",
+    "accuracy": 0.7775
+   }
+  }
+ },
+ "pooled": {
+  "diff": -0.0037,
+  "a_only": 39,
+  "b_only": 42,
+  "p": 0.82431,
+  "verdict": "TIE"
+ },
+ "R1_primary": false,
+ "R2": false,
+ "_source": {
+  "workflow": "fresh",
+  "run": 46159395792,
+  "amendment": "VALUE_AMEND_12",
+  "alignment_check": {
+   "greedy_paths": 1600,
+   "below_0.99": 0,
+   "min": 0.9925
+  },
+  "read": "2026-11-28 from the summary job log (=== FRESH line)"
+ }
+}
