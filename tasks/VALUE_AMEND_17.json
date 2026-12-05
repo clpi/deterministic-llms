@@ -1,0 +1,27 @@
+{
+ "written": "2026-12-05T12:40Z (clock read at 12:38Z just before writing), before any code for it existed and before any generation it needs",
+ "ask": "Chris 2026-12-05T12:36Z on amendment 16: 'Good direction but not strong enough'. Standing bar: the union of all state of the art is the floor by construction; losses should not be possible by construction.",
+ "rows": "The same rows as VALUE_AMEND_16: GSM8K 400 unseen problems for Qwen3-0.6B-Base and Qwen3-1.7B-Base; MATH-500 Qwen3-1.7B-Base all 500 and Qwen3-4B-Base problems 0-99. Checker programs and verification results come from the VALUE_AMEND_16 rows (run ids in out/value/verify-runs.json); everything new comes from the generation below, with run ids in out/value/stack-runs.json.",
+ "generation": {
+  "extra_cot": "Per problem, 8 more CoT samples with the row's original prompt, model, dtype and stops (T=0.7, seeds 4000*index+j), with the teacher-forced confidences of VALUE_AMEND_10/11. The pool CoT-16 is the original 8 followed by these 8.",
+  "prm": "Every CoT-16 trace scored by the open process reward model Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B at its pinned commit, float32, exactly as its reference inference: input = bos + problem + newline, then each newline-separated step of the trace followed by the newline token; step reward = sigmoid of the value head at each step's final token; trace score = mean step reward (the reference best-of-N weighting). The value head and Qwen2 body are loaded from the published weights without running the repository's custom code."
+ },
+ "floor": "F0-F6 and F0-F5@16 (amendments 10, 13), F7 (amendment 16), plus F8 PRM best-of-N over CoT-8 (highest trace score), F9 PRM-weighted vote over CoT-8 (sum of trace scores per answer, Math-Shepherd style), F10 adaptive consistency (Aggarwal et al. 2023: CoT samples in order, stop when the Beta-posterior probability that the leading answer is the majority exceeds 0.95, at most 8), and every one of F0-F5, F8, F9 recomputed on CoT-16 (suffix @24 when PAL-8 is added, i.e. CoT-16+PAL-8 for F0-F5). The floor on a row is the best of all of these on that row, chosen after the fact on the very problems scored.",
+ "decoder": {
+  "candidates": "S17 may answer only with an answer that at least one library member chose on that problem; the library is every floor member above plus D16. Hence where every library member agrees, S17 equals each of them.",
+  "features": "per candidate: CoT-16 and PAL-8 vote counts; sums and maxima of the confidences mean, bottom10, lowest, tail, selfcert, cert_share, cert_low over its traces; checker passes (amendment 16 checkers, run on every candidate, including candidates first seen in the extra samples); CSV weighted votes; PRM max, mean and sum over its traces; number of library members choosing it; whether it is the base of amendments 14/15.",
+  "model": "conditional logit (softmax over the problem's candidates) with L2 penalty, fitted by deterministic full-batch Newton iterations in numpy; penalty chosen from (0.01, 0.1, 1, 10) by inner 5-fold cross-validation.",
+  "selection": "discrete super learner: among the library members and the fitted model, the one with the highest inner-cross-validated accuracy is used on the held-out fold.",
+  "escalation": "S17 first decides on CoT-8+PAL-8 features; only when its selected candidate's softmax probability is below a threshold chosen in the inner folds from (0.5, 0.6, 0.7, 0.8, 0.9) does it use the 8 extra CoT samples and decide again on the CoT-16+PAL-8 features. Tokens are counted per problem as spent.",
+  "evaluation": "outer 5-fold cross-fitting per row, folds by index mod 5: every problem is decided by a decoder fitted and selected only on the other four folds. No gold of a scored problem enters its own decision."
+ },
+ "proof": "lean/Prlm/Select.lean, before the result: (a) the decoder's answer is always some library member's answer, so on the agreement set it equals every member; (b) selection: if every candidate's estimated accuracy is within e of its true accuracy, the selected candidate's true accuracy is at least the best candidate's minus 2e. The probability that the estimates are within e (Hoeffding with a union bound) is reported numerically for each row's sizes, not proved.",
+ "claims": {
+  "S17_primary": "S17 (out-of-fold) is a McNemar WIN over the per-row best floor rule chosen after the fact, on the pooled problems of all four rows, and a LOSS on no row",
+  "S17_compute": "S17's mean tokens per problem are at most those of the 24-generation floor members (reported for every row)",
+  "S17_agreement": "reported: share of problems where every library member agrees, and S17's accuracy on the disagreement set against the best floor rule's",
+  "PRM": "F8 and F9 against F0 pooled (does the published reward model help here): WIN, TIE or LOSS"
+ },
+ "controls": "F0; the best single floor rule chosen on the training folds only (the honest per-fold best member); S17 with all checker, CSV and PRM features shuffled across problems within a row; the after-the-fact best floor rule is the comparison, never the claim.",
+ "outcomes": "S17_primary false: NOT SUPPORTED; pooled LOSS: REFUTED."
+}
