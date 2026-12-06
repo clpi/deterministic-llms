@@ -1,0 +1,88 @@
+{
+ "problems": {
+  "Qwen/Qwen3-1.7B-Base": 500
+ },
+ "rows": {
+  "Qwen/Qwen3-1.7B-Base": {
+   "test_problems": 250,
+   "best_floor": "F1@16",
+   "best_floor16": "F1@16",
+   "accuracy": {
+    "decoder": 0.556,
+    "decoder_base": 0.576,
+    "floor": 0.592,
+    "search_16": 0.572,
+    "search_8": 0.54,
+    "cot_greedy": 0.436,
+    "pal_greedy": 0.32
+   },
+   "floor_rules": {
+    "F0": 0.496,
+    "F1": 0.496,
+    "F2": 0.5,
+    "F3": 0.44,
+    "F4": 0.492,
+    "F5": 0.492,
+    "F6": 0.456,
+    "F0@16": 0.58,
+    "F1@16": 0.592,
+    "F2@16": 0.58,
+    "F3@16": 0.444,
+    "F4@16": 0.576,
+    "F5@16": 0.592
+   },
+   "certified_problems": 172,
+   "overrides": 21,
+   "overrides_right": 3,
+   "overrides_wrong": 8,
+   "M1_vs_floor": {
+    "diff": -0.036,
+    "a_only": 3,
+    "b_only": 12,
+    "p": 0.03516,
+    "verdict": "LOSS",
+    "bar_3pt": false
+   },
+   "M2_search16_vs_floor16": {
+    "diff": -0.02,
+    "a_only": 4,
+    "b_only": 9,
+    "p": 0.26685,
+    "verdict": "TIE"
+   },
+   "decoder_vs_base": {
+    "diff": -0.02,
+    "a_only": 3,
+    "b_only": 8,
+    "p": 0.22656,
+    "verdict": "TIE"
+   },
+   "gamed_test_pick": "cot8+pal8:borda/selfcert/1.0"
+  }
+ },
+ "frozen": {
+  "decoder_base": "F4@16",
+  "search_16": "cot8+pal8:borda/tail/0.3/x2",
+  "search_8": "mix8:borda/tail/1.0"
+ },
+ "pooled_M1": {
+  "diff": -0.036,
+  "a_only": 3,
+  "b_only": 12,
+  "p": 0.03516,
+  "verdict": "LOSS"
+ },
+ "pooled_M2": {
+  "diff": -0.02,
+  "a_only": 4,
+  "b_only": 9,
+  "p": 0.26685,
+  "verdict": "TIE"
+ },
+ "override_precision_p": 0.96729,
+ "overrides_right": 3,
+ "overrides_wrong": 8,
+ "M1_primary": false,
+ "M2": false,
+ "M3": false
+}

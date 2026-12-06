@@ -1,0 +1,117 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "2.3.5",
+    "sympy": "1.14.0",
+    "math-verify": "0.8.0",
+    "latex2sympy2_extended": "1.10.2",
+    "antlr4-python3-runtime": "4.13.2"
+  },
+  "model_rows": 500,
+  "indices_exact": true,
+  "source_run": 47518672165,
+  "source_commit": "512514165fcee95ab5fe32b54f457f173850cd13",
+  "scorer_original_sha256": "c2b8e81788679ee75370b14687f86e3943dece29acb0f0444f3974e01d4d1fe7",
+  "check_receipt": {
+    "rows": 500,
+    "greedy_paths": 1000,
+    "below_0.99": 0,
+    "replay": [
+      300,
+      300
+    ]
+  },
+  "dataset_sha256": [
+    "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+  ],
+  "model_inputs": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "commit": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "weights_sha256": {
+      "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+    }
+  },
+  "machine_conditions": [
+    {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    },
+    {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    },
+    {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    },
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    },
+    {
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    },
+    {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    }
+  ],
+  "claim_scope": "Primary500 recovered; DEV even250, TEST odd250; secondary100 pending; no pooled amendment15 completion claimed",
+  "original_vs_memoized_summary_identical": true,
+  "corrected_original_fields_identical": true,
+  "corrected_scorer_sha256": "d076aefcb18b38ae4bf6e19f888563ad634c53ec75c014e33a2fe0378e2fde08",
+  "summaries": {
+    "MATH_PRIMARY_ONLY.json": "c5e01e81165f72ce71fb733470779efe8e302cc18a0aaa5d512ebe16ddfab5bb",
+    "MATH_PRIMARY_CORRECTED.json": "e9d41530e301626dcdffb21cecd3ed7abcd63a1b82f65c57a3afff33e3e5c37e",
+    "MATH_PRIMARY_MEMOIZED.json": "c5e01e81165f72ce71fb733470779efe8e302cc18a0aaa5d512ebe16ddfab5bb"
+  },
+  "integrated_corrected_summary_sha256": "4b8517481fc21047abba888b49658dba8656831042aa96186e1b964ea19f225c",
+  "integrated_source_hashes": {
+    "harness/evaluation_integrity.py": "5e6cbc38bad70f1b41bbd1bed24783afa8598097009a969216d03f482ba680b4",
+    "harness/program_limits.py": "c47a283638c33475145f2824d3e4773a58ea9996855aab74260fdc55aa5c823d",
+    "harness/reproduce_math_primary.py": "0eea86be456a22aaa4607c96bd13c24788ca89e938149c4bcee9a9aed86c30df",
+    "harness/value.py": "58d31664ccf173ddfa64c1c77196dbb08f83dafbac2e43f85eee8471a29e6bc4",
+    "harness/value_certify.py": "485d2bd177859c3e644f777149efc5d1dcca2873b589d73954bd05bb4142431e",
+    "harness/value_eos.py": "86c21236586daf522067eb04ebbc853c551ee24674d2b3e7e6504d767b15b704",
+    "harness/value_fresh.py": "0d5ed4209ddc7261a1e6b42d57228253d62e09fd73766615693b4dfae12684db",
+    "harness/value_lazy.py": "eae4c528dfa23b39159a29d4af537a5a03f9afd0f7954963e10f9462a060a17a",
+    "harness/value_math.py": "14d61e012d702817b53ba4844280e7697d7d13a00c586116f8b5f78416c51fc9",
+    "harness/value_pal.py": "6b681d4a7325eafdba866ba308d4967a2b93f374e0194993f3ed2c69e09a2cf6",
+    "harness/value_portfolio.py": "802ed35ecacf6dc2dee352c03375782faa36a72b3390dfe8ee7e68955646420e",
+    "harness/value_search.py": "04419ddf2ec499215c9b876abb4828bc38738a664a2f5f4c03690f66022e4695"
+  },
+  "integrated_original_fields_identical": true,
+  "final_reproduction": {
+    "exit_code": 0,
+    "receipt": {
+      "complete_for_full_contract": false,
+      "held_out_problems": 250,
+      "historical_fields_match": true,
+      "packages": {
+        "antlr4-python3-runtime": "4.13.2",
+        "latex2sympy2_extended": "1.10.2",
+        "math-verify": "0.8.0",
+        "mpmath": "1.3.0",
+        "numpy": "2.3.5",
+        "sympy": "1.14.0"
+      },
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "raw_verified": true,
+      "rows": 500,
+      "source_shards": 50,
+      "summary_matches": true,
+      "summary_sha256": "4b8517481fc21047abba888b49658dba8656831042aa96186e1b964ea19f225c"
+    },
+    "log_sha256": "aa91ca5d4ebce759a5b275d7cf02d484f3a4dcd840f9fb87afffe5cd05d89665",
+    "symbolic_comparison_timeout_messages": 4,
+    "tamper_control_log_sha256": "4095026271cb72e67fbb5735b3c74b98b564cb5e1550d715d7e322f842f22908"
+  }
+}
