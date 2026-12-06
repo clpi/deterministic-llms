@@ -170,9 +170,9 @@ Observed in the retained run (Python 3.12.16, seven samples per workload):
 
 | Workload | Median incremental | Median cold | Cold / incremental | Leaf callbacks, incremental / cold |
 |---|---:|---:|---:|---:|
-| sparse | 3.061 ms | 52.065 ms | 17.01× | 1 / 96 |
-| dense | 74.985 ms | 66.753 ms | 0.89× | 96 / 96 |
-| evidence only | 2.586 ms | 55.059 ms | 21.29× | 0 / 96 |
+| sparse | 3.298 ms | 51.762 ms | 15.70× | 1 / 96 |
+| dense | 56.653 ms | 54.686 ms | 0.97× | 96 / 96 |
+| evidence only | 2.856 ms | 62.903 ms | 22.02× | 0 / 96 |
 
 Raw samples, initial-build costs, callback times, and source hashes: [examples-results.json](examples-results.json).
 

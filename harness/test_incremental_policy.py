@@ -293,6 +293,38 @@ class CoupledPolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             P.verify_certificate(forged)
 
+    def test_canonicalization_rejects_type_aliases_before_hashing(self):
+        # json.dumps alone coerces tuples to arrays and integer object keys to
+        # strings. These values must never reach hashing/equality as JSON aliases.
+        invalid = [(1, 2), {1: 1}, {"nested": (1, 2)}, {"nested": {1: 1}}]
+        for value in invalid:
+            for operation in (P.canonical, P.clone, P.digest):
+                with self.assertRaisesRegex(ValueError, "exact finite JSON"):
+                    operation(value)
+
+    def test_certificate_rejects_tuple_and_integer_key_receipt_aliases(self):
+        registry = Registry().register("constant", "v1", lambda reader, params:
+            {"status": "eligible", "metrics": {"1": 1}, "reasons": []})
+        controller = P.Controller(Runtime({}, {}, registry))
+        controller.configure(P.Policy("typed", {"a": {}}, {"1": "min"}, "constant", "v1",
+                                      parameters={"sequence": [1, 2]}),
+                             preference={"mode": "weighted", "weights": {"1": 1}})
+        original = controller.solve()
+        self.assertTrue(controller.validate_current(original)["current"])
+        for kind in ("tuple", "integer_key"):
+            forged = deepcopy(original)
+            if kind == "tuple":
+                forged["source_receipts"]["policy"]["value"]["parameters"]["sequence"] = (1, 2)
+            else:
+                forged["source_receipts"]["preference"]["value"]["weights"] = {1: 1}
+            # The old permissive canonicalizer encoded these mutations to exactly
+            # the original bytes, so both checks accepted the unchanged hash.
+            # Rejection must now arise from the shared exact-JSON contract itself.
+            with self.assertRaisesRegex(ValueError, "exact finite JSON"):
+                P.verify_certificate(forged)
+            with self.assertRaisesRegex(ValueError, "exact finite JSON"):
+                controller.validate_current(forged)
+
     def test_reweight_and_configure_reject_concurrent_revision_change(self):
         for operation in ("configure", "reweight"):
             runtime, controller, policy, _ = configured()

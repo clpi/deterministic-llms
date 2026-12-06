@@ -323,6 +323,36 @@ class Journal:
             db.execute("INSERT INTO publications VALUES (?,?,?)", (event_id, body, digest(body)))
         return request
 
+    def _apply_event(self, runtime, prior, event):
+        """Admit replayed semantic payloads through the original validators."""
+        try:
+            request, kind = event["request"], event["kind"]
+            if request.get("kind") != kind or request.get("branch") != event["branch"]:
+                raise IntegrityError("event request/envelope disagreement")
+            if kind == "create":
+                if runtime is not None or event["parent"] is not None:
+                    raise IntegrityError("genesis appears inside a lineage")
+                return R.Runtime.restore(request["snapshot"], self.registry)
+            if kind == "update":
+                if (runtime is None or prior is None or prior["branch"] != event["branch"]
+                        or request["expected_head"] != prior["event_id"]):
+                    raise IntegrityError("update has inconsistent parent")
+                definitions = {key: R.Definition.from_record(value)
+                               for key, value in request["definitions"].items()}
+                runtime.update(updates=request["updates"], remove=request["remove"],
+                               definitions=definitions, remove_definitions=request["remove_definitions"])
+                return runtime
+            if kind == "fork":
+                if (runtime is None or prior is None or request["source"] != prior["branch"]
+                        or request["expected_head"] != prior["event_id"]):
+                    raise IntegrityError("fork has inconsistent parent")
+                return runtime.fork(scope=event["branch"])
+            raise IntegrityError("unknown event kind")
+        except IntegrityError:
+            raise
+        except (ValueError, TypeError, KeyError, AttributeError) as exc:
+            raise IntegrityError("malformed semantic event payload") from exc
+
     def replay(self, branch):
         """Reconstruct event deltas and compare every stored canonical snapshot."""
         with self._lock, self._db() as db:
@@ -338,27 +368,7 @@ class Journal:
             runtime = None
             prior = None
             for event in reversed(events):
-                request, kind = event["request"], event["kind"]
-                if request.get("kind") != kind or request.get("branch") != event["branch"]:
-                    raise IntegrityError("event request/envelope disagreement")
-                if kind == "create":
-                    if runtime is not None or event["parent"] is not None:
-                        raise IntegrityError("genesis appears inside a lineage")
-                    runtime = R.Runtime.restore(request["snapshot"], self.registry)
-                elif kind == "update":
-                    if (runtime is None or prior is None or prior["branch"] != event["branch"]
-                            or request["expected_head"] != prior["event_id"]):
-                        raise IntegrityError("update has inconsistent parent")
-                    definitions = {key: R.Definition(**value) for key, value in request["definitions"].items()}
-                    runtime.update(updates=request["updates"], remove=request["remove"],
-                                   definitions=definitions, remove_definitions=request["remove_definitions"])
-                elif kind == "fork":
-                    if (runtime is None or prior is None or request["source"] != prior["branch"]
-                            or request["expected_head"] != prior["event_id"]):
-                        raise IntegrityError("fork has inconsistent parent")
-                    runtime = runtime.fork(scope=event["branch"])
-                else:
-                    raise IntegrityError("unknown event kind")
+                runtime = self._apply_event(runtime, prior, event)
                 expected = self._state(db, event["state_id"])
                 if canonical(runtime.export()) != canonical(expected.export()):
                     raise IntegrityError("delta replay disagrees with stored snapshot")

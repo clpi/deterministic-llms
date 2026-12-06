@@ -169,6 +169,32 @@ class JournalTests(unittest.TestCase):
         with self.assertRaises(J.IntegrityError):
             self.journal.replay("main")
 
+    def test_definition_missing_defaulted_field_is_not_admitted_during_replay(self):
+        # Constructor default params=None must not forgive a malformed stored
+        # schema, even if applying the coerced definition would yield the exact
+        # previously stored state and pass its hash/snapshot comparison.
+        self.journal.commit("main", "definition", expected_head="genesis",
+                            definitions={"output": R.Definition("double", "1")})
+        with sqlite3.connect(self.path) as db:
+            event = json.loads(db.execute("SELECT body FROM events WHERE event_id='definition'").fetchone()[0])
+            del event["request"]["definitions"]["output"]["params"]
+            body = J.canonical(event)
+            db.execute("UPDATE events SET body=?,sha=? WHERE event_id='definition'",
+                       (body, hashlib.sha256(body.encode()).hexdigest()))
+        with self.assertRaises(J.IntegrityError):
+            self.journal.replay("main")
+
+    def test_malformed_nested_replay_payload_has_typed_integrity_error(self):
+        self.journal.commit("main", "updated", expected_head="genesis", updates={"x": 4})
+        with sqlite3.connect(self.path) as db:
+            event = json.loads(db.execute("SELECT body FROM events WHERE event_id='updated'").fetchone()[0])
+            event["request"]["definitions"] = []
+            body = J.canonical(event)
+            db.execute("UPDATE events SET body=?,sha=? WHERE event_id='updated'",
+                       (body, hashlib.sha256(body.encode()).hexdigest()))
+        with self.assertRaises(J.IntegrityError):
+            self.journal.replay("main")
+
 
 if __name__ == "__main__":
     unittest.main()

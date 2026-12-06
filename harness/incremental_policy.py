@@ -20,36 +20,12 @@ import itertools
 import json
 import math
 
-from incremental_runtime import Definition, RevisionConflict, RECEIPT_SCHEMA, SCHEMA as RUNTIME_SCHEMA
+from incremental_runtime import (Definition, RevisionConflict, RECEIPT_SCHEMA,
+                                 SCHEMA as RUNTIME_SCHEMA, canonical, clone)
 
 
 SCHEMA = "prlm.incremental-coupled-policy.v1"
 CLAIM = "Exact qualified nondominance and selection in the declared finite domain under its evaluator semantics."
-
-
-def canonical(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=True, allow_nan=False)
-
-
-def clone(value):
-    """Preserve the JSON data model, refusing silent type coercion."""
-    def check(item):
-        if item is None or type(item) in (str, bool, int):
-            return
-        if type(item) is float and math.isfinite(item):
-            return
-        if type(item) is list:
-            for child in item:
-                check(child)
-            return
-        if type(item) is dict and all(type(k) is str for k in item):
-            for child in item.values():
-                check(child)
-            return
-        raise ValueError("finite JSON data with string object keys required")
-    check(value)
-    return json.loads(canonical(value))
 
 
 def digest(value):

@@ -1,16 +1,16 @@
 # General incremental runtime: validation receipt
 
-Local validation against baseline `15daea1fad687416ad9db96ad1fc5af155d2dc80`. The source files were hashed before and after the combined run; none changed. Repository-wide GitHub CI is a separate gate from this retained local receipt.
+Local validation against baseline `15daea1fad687416ad9db96ad1fc5af155d2dc80`. All Python suites were rerun after review hardening, with stable source hashes; the unchanged Lean files retain their recorded successful cold gate. Repository-wide GitHub CI is a separate gate from this retained local receipt.
 
 ## Observed results
 
-**94 new tests and 39 existing tests passed: 133 focused Python tests in total. The Lean cold build, warnings-as-errors gate, hygiene scans and theorem axiom checks passed.**
+**98 new tests and 39 existing tests passed: 137 focused Python tests in total. The Lean cold build, warnings-as-errors gate, hygiene scans and theorem axiom checks passed.**
 
 | Suite | Tests | Result |
 |---|---:|---|
 | `test_incremental_runtime.py` | 31 | PASS |
-| `test_incremental_policy.py` | 20 | PASS |
-| `test_incremental_journal.py` | 14 | PASS |
+| `test_incremental_policy.py` | 22 | PASS |
+| `test_incremental_journal.py` | 16 | PASS |
 | `test_incremental_adapters.py` | 16 | PASS |
 | `test_incremental_system.py` | 13 | PASS |
 | `test_live_incremental.py` | 23 | PASS |
@@ -45,9 +45,9 @@ Three working scenarios cover retrieval/context assembly, artifact/release eligi
 
 | Workload | Incremental median | Cold median | Cold / incremental |
 |---|---:|---:|---:|
-| sparse | 3.061 ms | 52.065 ms | 17.01× |
-| dense | 74.985 ms | 66.753 ms | 0.89× |
-| evidence_only | 2.586 ms | 55.059 ms | 21.29× |
+| sparse | 3.298 ms | 51.762 ms | 15.70× |
+| dense | 56.653 ms | 54.686 ms | 0.97× |
+| evidence_only | 2.856 ms | 62.903 ms | 22.02× |
 
 Measurement scope: 96 synthetic deterministic integer-work leaves, 3,000 steps per leaf, seven samples per workload. Timing includes full local update/demand versus cold construction/demand. Every corresponding output matched. The dense penalty is retained. These measurements do not establish model inference speedup, database throughput, large-graph latency, or hardware-independent performance.
 
@@ -73,3 +73,7 @@ No paid inference, provider action, or external effect was needed. Local Python 
 - [Source-bound example and benchmark results](examples-results.json)
 - [Example interpretation and workload limitations](EXAMPLES.md)
 - [Runtime contract and formal-model scope](GENERAL-RUNTIME.md)
+
+## Repository-review hardening
+
+Replay now reconstructs definitions through exact schema validation and reports malformed nested event payloads as integrity failures. Policy encoding and cloning now share the runtime validator; concrete tuple/list and integer/string-key certificate aliases are refused before hash checking. Four focused regressions cover these paths. The set-duplicate warning was inapplicable because sets already hold unique IDs; the reviewer retracted the SQLite pragma-order warning after confirming the existing ordering.
