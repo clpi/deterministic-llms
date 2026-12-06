@@ -28,11 +28,13 @@ import sys
 import time
 import traceback
 import urllib.request
+import uuid
 
 WORK_ROOT = "/tmp/prlm-job"
 CHILD_TERM_GRACE_SECONDS = 10
 CHILD_KILL_WAIT_SECONDS = 5
 FINAL_EXPORT_SECONDS = 45
+SOURCE_PROFILE = "persistent-v2"
 
 
 class TerminationRequested(BaseException):
@@ -53,6 +55,109 @@ def save_receipt(out, receipt):
         stream.flush()
         os.fsync(stream.fileno())
     os.replace(temporary, path)
+
+
+def prepare_attempt(out, args):
+    """Preserve interrupted receipts before explicitly resuming the same source.
+
+    The caller must ensure that no earlier provider Job is still active. The
+    generator separately verifies every reused checkpoint's full recipe/hash.
+    Validation happens before replacing the previous attempt's receipt.
+    """
+    previous_path = out / "JOB_RECEIPT.json"
+    if not previous_path.exists():
+        if args.resume:
+            raise ValueError("--resume requires an existing JOB_RECEIPT.json")
+        if any(out.iterdir()):
+            raise ValueError("fresh output directory must be empty")
+        return []
+    if not args.resume:
+        raise ValueError("existing output requires explicit --resume after the prior Job is terminal")
+    if previous_path.is_symlink():
+        raise ValueError("unsafe prior receipt")
+    raw = previous_path.read_bytes()
+    previous = json.loads(raw)
+    old = previous.get("arguments", {})
+    if previous.get("source_sha") != args.source_sha or any(old.get(k) != getattr(args, k) for k in ("model", "bench", "batch", "limit")):
+        raise ValueError("resume cannot mix source, model, benchmark, batch, or smoke scope")
+    if previous.get("scope_complete") is True:
+        raise ValueError("previous generation scope is already complete")
+    history = previous.get("prior_attempts", [])
+    previous_id = previous.get("attempt_id")
+    if not isinstance(history, list) or len(history) >= 64 or not isinstance(previous_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", previous_id):
+        raise ValueError("invalid prior attempt chain")
+    for entry in history:
+        if not isinstance(entry, dict) or not isinstance(entry.get("attempt_id"), str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", entry["attempt_id"]):
+            raise ValueError("invalid archived attempt identity")
+        name = f"attempts/{entry['attempt_id']}.json"
+        path = out / name
+        if entry.get("receipt") != name or path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != entry.get("sha256"):
+            raise ValueError("archived attempt receipt is missing or changed")
+    history_ids = [entry["attempt_id"] for entry in history]
+    if len(set(history_ids)) != len(history_ids) or previous_id in history_ids:
+        raise ValueError("duplicate prior attempt identity")
+    if args.attempt_id in {previous_id} | {r.get("attempt_id") for r in history}:
+        raise ValueError("resume requires a fresh attempt ID")
+    directory = out / "attempts"
+    if directory.is_symlink():
+        raise ValueError("unsafe attempt archive directory")
+    directory.mkdir(exist_ok=True)
+    target = directory / f"{previous_id}.json"
+    if target.exists() and (target.is_symlink() or target.read_bytes() != raw):
+        raise ValueError("prior receipt archive conflicts")
+    if not target.exists():
+        with target.open("xb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+    return history + [{"attempt_id": previous_id, "receipt": target.relative_to(out).as_posix(),
+                       "sha256": hashlib.sha256(raw).hexdigest()}]
+
+
+def retained_files(out):
+    files = [path.name for path in sorted(out.iterdir())
+             if path.is_file() and not path.name.endswith(".tmp") and path.name != "ARTIFACT_MANIFEST.json"]
+    files += [path.relative_to(out).as_posix() for path in sorted((out / "attempts").glob("*.json"))]
+    return files
+
+
+def save_artifact_manifest(out, receipt):
+    """Bind retained bytes; offline collection must independently retrieve them."""
+    files = {}
+    for name in retained_files(out):
+        if name == "JOB_RECEIPT.json":          # final receipt changes after export
+            continue
+        path = out / name
+        if path.is_symlink():
+            raise ValueError("unsafe retained artifact")
+        with path.open("rb") as stream:
+            sha = hashlib.file_digest(stream, "sha256").hexdigest()
+        files[name] = {"sha256": sha, "bytes": path.stat().st_size}
+    manifest = {"schema": "prlm.hf.retained.v1", "source_sha": receipt["source_sha"],
+                "attempt_id": receipt["attempt_id"], "files": files}
+    manifest["manifest_sha256"] = hashlib.sha256(json.dumps(manifest, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+    temporary = out / "ARTIFACT_MANIFEST.json.tmp"
+    with temporary.open("w") as stream:
+        json.dump(manifest, stream, sort_keys=True, allow_nan=False)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temporary, out / "ARTIFACT_MANIFEST.json")
+    return manifest
+
+
+def save_checkpoint_identities(out):
+    checkpoints = {}
+    for path in sorted((out / "checkpoints").rglob("*.json")):
+        record = json.loads(path.read_text())
+        checkpoints[path.relative_to(out).as_posix()] = {
+            "input_sha256": record["input_sha256"], "row_sha256": record["row_sha256"],
+            "ids": [row["index"] for row in record["rows"]]}
+    temporary = out / "CHECKPOINT_IDENTITIES.json.tmp"
+    with temporary.open("w") as stream:
+        json.dump(checkpoints, stream, sort_keys=True, allow_nan=False)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temporary, out / "CHECKPOINT_IDENTITIES.json")
 
 
 def stop_process_group(process):
@@ -134,6 +239,10 @@ def main():
     ap.add_argument("--bench", choices=["math", "gsm8k"])
     ap.add_argument("--output-dir", help="Absolute output directory; use the mount root with --require-mounted-output")
     ap.add_argument("--require-mounted-output", action="store_true", help="Fail before model work unless os.path.ismount(output_dir) is true")
+    ap.add_argument("--attempt-id", default=uuid.uuid4().hex, help="Unique label for this bounded provider Job")
+    ap.add_argument("--resume", action="store_true", help="Reuse the exact prior source/recipe after its Job is terminal")
+    ap.add_argument("--export-mode", choices=("logs", "mounted", "checkpoints"), default="logs",
+                    help="checkpoints streams small bounded frames; mounted writes a digest manifest")
     args = ap.parse_args()
     if args.seconds <= 0 or args.batch <= 0 or (args.limit is not None and args.limit <= 0):
         ap.error("positive runtime, batch, and smoke limit required")
@@ -143,13 +252,23 @@ def main():
         ap.error("--output-dir must be an absolute path")
     if args.require_mounted_output and args.output_dir is None:
         ap.error("--require-mounted-output requires an explicit --output-dir")
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", args.attempt_id):
+        ap.error("invalid --attempt-id")
+    if args.export_mode == "mounted" and not args.require_mounted_output:
+        ap.error("mounted export requires --require-mounted-output")
     root = Path(WORK_ROOT)
     root.mkdir(parents=True, exist_ok=True)
     out = Path(args.output_dir) if args.output_dir is not None else root / "results"
     out.mkdir(parents=True, exist_ok=True)
     mounted = os.path.ismount(out)
+    try:
+        history = prepare_attempt(out, args)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        ap.error(str(exc))
     begun = time.time()
-    receipt = {"source_sha": args.source_sha, "started_unix": begun, "arguments": vars(args),
+    receipt = {"schema": "prlm.hf.job.v2", "source_profile": SOURCE_PROFILE,
+               "source_sha": args.source_sha, "started_unix": begun, "arguments": vars(args),
+               "attempt_id": args.attempt_id, "prior_attempts": history,
                "production": args.limit is None, "complete": False,
                "scope_complete": False, "campaign_complete": False,
                "status": "initializing", "exit_code": None, "python": sys.version,
@@ -159,6 +278,8 @@ def main():
                "durability_guaranteed": False,
                "persistence_scope": "Mount presence is checked with os.path.ismount; remote backend, synchronization and retention are not verified. Hard kills can prevent final export.",
                "artifact_export_complete": None, "artifact_export_status": "not_attempted",
+               "export_mode": args.export_mode, "retained_manifest_sha256": None,
+               "transport_mode": "checkpoint_frames" if args.export_mode == "checkpoints" else args.export_mode,
                "final_export_timeout_seconds": FINAL_EXPORT_SECONDS}
     code, process = 1, None
     termination = {"signal": None, "finalizing": False}
@@ -172,6 +293,9 @@ def main():
         save_receipt(out, receipt)
         if args.require_mounted_output and not mounted:
             raise RuntimeError("required mounted output is not an observed filesystem mount")
+        token_path = Path(os.environ.get("HF_TOKEN_PATH", str(Path(os.environ.get("HF_HOME", str(Path.home() / ".cache/huggingface"))) / "token")))
+        if any(os.environ.get(k) for k in ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HUGGINGFACE_HUB_TOKEN")) or token_path.exists():
+            raise RuntimeError("model workers must not receive a Hugging Face credential")
         receipt["packages"] = {p: importlib.metadata.version(p) for p in
                     ("torch", "transformers", "numpy", "huggingface_hub", "safetensors", "pyarrow", "sympy", "math-verify")}
         receipt["source_files"] = source_checkout(args.source_sha, root / "source")
@@ -190,6 +314,8 @@ def main():
             cmd += ["--limit", str(args.limit)]
         if args.bench:
             cmd += ["--bench", args.bench]
+        if args.export_mode == "checkpoints":
+            cmd += ["--checkpoint-stream"]
         receipt["status"] = "launching"
         save_receipt(out, receipt)
         process = subprocess.Popen(cmd, start_new_session=True)
@@ -235,18 +361,19 @@ def main():
             with bounded_export(FINAL_EXPORT_SECONDS):
                 save_receipt(out, receipt)
                 from hf_receipts import emit_artifact
-                checkpoints = {}
-                for path in sorted((out / "checkpoints").rglob("*.json")):
-                    record = json.loads(path.read_text())
-                    checkpoints[path.relative_to(out).as_posix()] = {
-                        "input_sha256": record["input_sha256"],
-                        "row_sha256": record["row_sha256"],
-                        "ids": [row["index"] for row in record["rows"]],
-                    }
-                (out / "CHECKPOINT_IDENTITIES.json").write_text(json.dumps(checkpoints, sort_keys=True))
-                files = [path.name for path in sorted(out.iterdir()) if path.is_file() and not path.name.endswith(".tmp")]
-                emit_artifact(out, files=files, chunk_bytes=9 * 1024)
-            receipt.update(artifact_export_complete=True, artifact_export_status="succeeded")
+                save_checkpoint_identities(out)
+                manifest = save_artifact_manifest(out, receipt)
+                receipt["retained_manifest_sha256"] = manifest["manifest_sha256"]
+                save_receipt(out, receipt)
+                if args.export_mode == "logs":
+                    emit_artifact(out, files=retained_files(out) + ["ARTIFACT_MANIFEST.json"], chunk_bytes=9 * 1024)
+                elif args.export_mode == "checkpoints":
+                    from hf_checkpoint_stream import emit_terminal
+                    emit_terminal(out)
+                else:
+                    print("PRLM_RETAINED_MANIFEST " + json.dumps(manifest, sort_keys=True), flush=True)
+            receipt.update(artifact_export_complete=args.export_mode != "mounted",
+                           artifact_export_status="succeeded" if args.export_mode != "mounted" else "not_requested_mounted_manifest")
         except Exception as exc:
             traceback.print_exc()
             code = code or 2                    # preserve signal/timeout failures

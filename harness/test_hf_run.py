@@ -17,7 +17,7 @@ import hf_run as H
 
 
 class ReceiptTests(unittest.TestCase):
-    def invoke(self, export_error, *, mounted=False, requested=False, required=False, child_code=0):
+    def invoke(self, export_error, *, mounted=False, requested=False, required=False, child_code=0, export_mode="logs"):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "work"
             out = Path(directory) / "volume" if requested else root / "results"
@@ -41,6 +41,7 @@ class ReceiptTests(unittest.TestCase):
                 self.lifecycle.append("launch")
                 return SimpleNamespace(wait=lambda **_: child_code)
             argv = ["hf_run", "a" * 40, "--model", "Qwen/Qwen3-1.7B-Base", "--bench", "math"]
+            argv += ["--export-mode", export_mode]
             if requested:
                 argv += ["--output-dir", str(out)]
             if required:
@@ -90,6 +91,13 @@ class ReceiptTests(unittest.TestCase):
             self.assertFalse(receipt["scope_complete"])
             self.assertIn("not an observed filesystem mount", receipt["error"])
 
+    def test_worker_credentials_are_refused_before_model_source_or_launch(self):
+        with patch.dict(os.environ, {"HF_TOKEN": "not-a-real-token"}):
+            code, terminal, _, _ = self.invoke(None)
+        self.assertEqual(code, 1)
+        self.assertEqual(self.lifecycle, [])
+        self.assertIn("must not receive", terminal["error"])
+
     def test_observed_mount_has_initial_receipt_without_durability_claim(self):
         code, terminal, saved, _ = self.invoke(None, requested=True, required=True, mounted=True)
         self.assertEqual(code, 0)
@@ -105,8 +113,62 @@ class ReceiptTests(unittest.TestCase):
             self.assertEqual(receipt["persistence_mode"], "ephemeral/final_logs_only")
             self.assertFalse(receipt["durability_guaranteed"])
 
+    def test_mounted_export_does_not_depend_on_stdout_archive_capacity(self):
+        code, terminal, saved, calls = self.invoke(ValueError("archive too large"),
+            requested=True, required=True, mounted=True, export_mode="mounted")
+        self.assertEqual((code, calls), (0, 0))
+        for receipt in (terminal, saved):
+            self.assertTrue(receipt["scope_complete"])
+            self.assertFalse(receipt["artifact_export_complete"])
+            self.assertEqual(receipt["artifact_export_status"], "not_requested_mounted_manifest")
+            self.assertEqual(len(receipt["retained_manifest_sha256"]), 64)
+            self.assertFalse(receipt["durability_guaranteed"])
+
+    def test_checkpoint_mode_emits_terminal_metadata_without_large_final_archive(self):
+        with patch("hf_checkpoint_stream.emit_terminal") as terminal:
+            code, end, saved, calls = self.invoke(ValueError("whole archive too large"), export_mode="checkpoints")
+        self.assertEqual((code, calls), (0, 0))
+        terminal.assert_called_once()
+        self.assertEqual(saved["transport_mode"], "checkpoint_frames")
+        self.assertTrue(saved["scope_complete"])
+        self.assertTrue(end["artifact_export_complete"])
+
+    def test_resume_preserves_exact_prior_receipt_and_refuses_changed_recipe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            old_args = dict(source_sha="a" * 40, model="repo", bench="math", batch=64, limit=None)
+            previous = dict(source_sha="a" * 40, arguments=old_args, attempt_id="first",
+                            prior_attempts=[], scope_complete=False, exit_code=124)
+            H.save_receipt(out, previous)
+            original = (out / "JOB_RECEIPT.json").read_bytes()
+            new = SimpleNamespace(**old_args, attempt_id="second", resume=True)
+            history = H.prepare_attempt(out, new)
+            self.assertEqual((out / history[0]["receipt"]).read_bytes(), original)
+            self.assertEqual((out / "JOB_RECEIPT.json").read_bytes(), original)
+            self.assertEqual(history[0]["sha256"], H.hashlib.sha256(original).hexdigest())
+            for mutation in (dict(resume=False), dict(source_sha="b" * 40), dict(batch=32), dict(attempt_id="first")):
+                args = SimpleNamespace(**dict(vars(new), **mutation))
+                with self.assertRaises(ValueError):
+                    H.prepare_attempt(out, args)
+                self.assertEqual((out / "JOB_RECEIPT.json").read_bytes(), original)
+
+    def test_resume_rejects_lost_attempt_history_and_completed_work(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            args = SimpleNamespace(source_sha="a" * 40, model="repo", bench="math", batch=64,
+                                   limit=None, attempt_id="third", resume=True)
+            previous = dict(source_sha=args.source_sha, arguments=vars(args), attempt_id="second", scope_complete=False,
+                            prior_attempts=[dict(attempt_id="first", receipt="attempts/first.json", sha256="b" * 64)])
+            H.save_receipt(out, previous)
+            with self.assertRaisesRegex(ValueError, "missing or changed"):
+                H.prepare_attempt(out, args)
+            previous.update(prior_attempts=[], scope_complete=True)
+            H.save_receipt(out, previous)
+            with self.assertRaisesRegex(ValueError, "already complete"):
+                H.prepare_attempt(out, args)
+
     def test_relative_output_and_mount_requirement_without_output_rejected(self):
-        for extra in (["--output-dir", "relative"], ["--require-mounted-output"]):
+        for extra in (["--output-dir", "relative"], ["--require-mounted-output"], ["--export-mode", "mounted"]):
             with (patch.object(sys, "argv", ["hf_run", "a" * 40] + extra),
                   patch.object(H, "source_checkout") as checkout,
                   contextlib.redirect_stderr(io.StringIO())):
