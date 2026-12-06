@@ -1,0 +1,47 @@
+{
+  "schema": "prlm.adaptive-recovery.v1",
+  "reason": "Unexpected workspace reset removed unpublished source and summaries; original decision gzip survived in persistent orchestration state.",
+  "declared_at_utc": "2026-12-06T04:05:00Z",
+  "original_predictions_byte_exact": true,
+  "original_gzip": {
+    "bytes": 17104486,
+    "sha256": "3f7b0f7f92d1874ab2f577a66da99da75fcddda63e8667ca06fea585dbafb783"
+  },
+  "preserved_payload": {
+    "bytes": 89835607,
+    "records": 12000,
+    "sha256": "0abb1b7c03a4ed14e51a35220caebc66507aa7b301605116e114bfd578dfec2e"
+  },
+  "restored_xz": {
+    "bytes": 3605768,
+    "sha256": "52beaa7204d766dab120ff99515eb36c484ce5fd9ee1b24322264e2a0106a9b3"
+  },
+  "historical_sources": {
+    "pre_migration_adaptive_math.py_sha256": "5e831d3a879d0dffae9593560e0e56bc7202731444dcee88b8b68a0438f906d2",
+    "post_migration_adaptive_math.py_sha256": "c928ffb9729547875f3bfa92082a83bd58e1f66b5c797e7d5bcf058b872bcf27",
+    "verify_adaptive_math.py_sha256": "2fa93d732e4fde062effd42682202bd3f8e3892f484c5c79c21e14f9f13e3e34"
+  },
+  "historical_source_bytes_recovered": false,
+  "archive_helper_bytes_recovered": true,
+  "historical_calibration_identity": "084d7914f655d32c6fc0bd60b9b56787c7caefb6ad6d20eab58eabd9250b0661",
+  "historical_report_file_sha256": "3abc70ae9be1b1f78b68c201471b0ef38e30e8d315ccc3d79ef766573ce0b189",
+  "historical_calibration_and_report_bytes_recovered": false,
+  "new_source_is_explicit_reconstruction": true,
+  "reconstruction_checks": {
+    "decision_transitions": 12000,
+    "events": 107476,
+    "certificates": 2688,
+    "vote_absolute_error_max": 8.881784197001252e-16,
+    "all_runtime_answers_costs_actions_and_stops_match": true
+  },
+  "new_model_generations": 0,
+  "paid_jobs_launched": 0,
+  "gold_based_policy_selection": null,
+  "reconstructed_source_sha256": {
+    "adaptive_math.py": "ed102007f200c4e67c214144d43afca986beda37a2e428951253d1ab40f633e8",
+    "verify_adaptive_math.py": "78ded720e0a45c644fb0243235f1e6da0c1adeec44dad0f8910eef2b2786099a",
+    "adaptive_archive.py": "222394f5815a6702420426eb364d8b71081bed6cf7de4974218ab272e8b1b151",
+    "test_adaptive_math.py": "025ef24988ce273b391d035a7af375603966c5ede606a30e43ae65a4ef24e3fd",
+    "test_verify_adaptive_math.py": "d3be527d5921e989a0f08c3f8d2e12ac823b9c0f7b7194a66dee8da2826c1d78"
+  }
+}

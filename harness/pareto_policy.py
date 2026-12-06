@@ -282,3 +282,30 @@ def choose(certificate, query):
 
 def _write(path, value):
     Path(path).write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    build = commands.add_parser("solve")
+    build.add_argument("domain"); build.add_argument("output")
+    build.add_argument("--previous"); build.add_argument("--max-expansions", type=int)
+    check = commands.add_parser("check")
+    check.add_argument("certificate"); check.add_argument("--domain")
+    select = commands.add_parser("choose")
+    select.add_argument("certificate"); select.add_argument("query")
+    args = parser.parse_args()
+    read = lambda path: json.loads(Path(path).read_text())
+    if args.command == "solve":
+        result = solve(read(args.domain), previous=read(args.previous) if args.previous else None, max_expansions=args.max_expansions)
+        _write(args.output, result)
+        print(canonical(verify_certificate(result)))
+        return 0 if result["complete"] else 2
+    result = (verify_certificate(read(args.certificate), read(args.domain) if args.domain else None)
+              if args.command == "check" else choose(read(args.certificate), read(args.query)))
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

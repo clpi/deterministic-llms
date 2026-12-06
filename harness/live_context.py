@@ -107,7 +107,7 @@ class Context:
                 "reusable": sorted(names - set(changed))}
 
 
-class IntegrityError(ValueError):
+class IntegrityError(S.ContractViolation):
     pass
 
 
@@ -196,7 +196,21 @@ class EvidenceStore:
 
 def validate_observation(observation, bound):
     S.validate_observation(observation, bound)
-    canonical(asdict(observation))
+    try:
+        encoded = json.loads(canonical(asdict(observation)))
+    except (TypeError, ValueError) as exc:
+        raise S.ContractViolation("cached observations require finite JSON values") from exc
+    def same(left, right):
+        if type(left) is not type(right):
+            return False
+        if isinstance(left, dict):
+            return left.keys() == right.keys() and all(same(k, next(x for x in right if x == k))
+                and same(v, right[k]) for k, v in left.items())
+        if isinstance(left, list):
+            return len(left) == len(right) and all(same(a, b) for a, b in zip(left, right))
+        return left == right
+    if any(not same(getattr(observation, field), encoded[field]) for field in S.Observation.__dataclass_fields__):
+        raise S.ContractViolation("cached observation fields must preserve exact JSON round-trip types")
 
 
 class Runtime:
@@ -206,7 +220,10 @@ class Runtime:
     a pure observation-producing operation. A cache hit reuses one past draw; it
     is never presented as a new independent model sample.
     """
-    def __init__(self, store, context, *, parent=None, receipts=None):
+    def __init__(self, store, context, *, parent=None, receipts=None, cost_unit="generated_tokens"):
+        if not isinstance(cost_unit, str) or not cost_unit:
+            raise ValueError("explicit nonempty cost unit required")
+        self.cost_unit = cost_unit
         self.store = store if isinstance(store, EvidenceStore) else EvidenceStore(store)
         self.context = context
         self.store.remember(context, parent)
@@ -223,7 +240,7 @@ class Runtime:
             raise ValueError("only bounded observation actions may be memoized")
         identity = {"schema": "prlm.live-action.v1", "node_sha256": self.context.fingerprint(node),
                     "action_id": action.action_id, "worst_case_cost": action.worst_case_cost,
-                    "invocation": clone(invocation)}
+                    "cost_unit": self.cost_unit, "invocation": clone(invocation)}
         key = digest(identity)
         def execute():
             start = time.monotonic()
@@ -247,8 +264,11 @@ class Runtime:
                 else:
                     if record.get("identity") != identity:
                         raise IntegrityError("cached invocation changed")
-                    fields = record["observation"]
-                    observation = S.Observation(**{k: fields[k] for k in S.Observation.__dataclass_fields__})
+                    try:
+                        fields = record["observation"]
+                        observation = S.Observation(**{k: fields[k] for k in S.Observation.__dataclass_fields__})
+                    except (KeyError, TypeError) as exc:
+                        raise IntegrityError("cached observation schema was changed") from exc
                     validate_observation(observation, action.worst_case_cost)
                 event = {"action_key": key, "action_id": action.action_id, "cache_hit": hit,
                          "status": observation.status, "evidence_id": observation.evidence_id,
@@ -268,6 +288,7 @@ class Runtime:
 
     def accounting(self):
         return {"schema": "prlm.live-accounting.v1", "context_sha256": self.context.sha256,
+                "cost_unit": self.cost_unit,
                 "calls": len(self.events), "hits": sum(e["cache_hit"] for e in self.events),
                 "logical_consumed_cost": sum(e["logical_consumed_cost"] for e in self.events),
                 "new_consumed_cost": sum(e["new_consumed_cost"] for e in self.events),

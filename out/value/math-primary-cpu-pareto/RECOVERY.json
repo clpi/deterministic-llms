@@ -1,0 +1,11 @@
+{
+  "adapter_source_sha256": "a122cc41ea5daa07e0782e351b70d2cead225d8629e3be52915b3ef123e61cfc",
+  "metadata_archive_sha256": "1581c73c412f8f1bd11a4e8489379af176d2fe7a9a00becfc0113207f8f762ae",
+  "new_model_generations": 0,
+  "new_paid_compute_usd": 0,
+  "optimizer_source_sha256": "cf75f3a567a1bdcf3381cb1bb82aaa1c0df6f124c6722dd5e1677a62fe68e4cb",
+  "original_source_byte_identity_claimed": false,
+  "source_contract_sha256": "22f98a30df74dea7b4925c578b0e8d41c533f2ecc0631a2d935d85237c5229cb",
+  "source_receipts_sha256": "51faf65a272be0903f393b67e1cd16e965a228624f13c9a0c1168f5645591e42",
+  "status": "REGENERATED_FROM_UNCHANGED_PUBLISHED_INPUTS_AFTER_WORKSPACE_RESET"
+}

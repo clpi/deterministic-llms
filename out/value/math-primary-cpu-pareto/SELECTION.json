@@ -1,0 +1,138 @@
+{
+  "aggregate_calibration_token_limit": 128000,
+  "choice_rule": "Minimize calibration abstentions, then errors, then tokens within aggregate token cap and empirical error/accepted<=1/10; require one acceptance.",
+  "evaluation_outcomes_read": false,
+  "global_choice": {
+    "certificate_sha256": "fdae037b0a72c56fb8fd9de74bbf36c2d73ba11ff1f1bba7ce81f432e35c4602",
+    "domain_sha256": "2c3f7b314e713d76e859da93941584f616344674acc8f518cf5d77071f6c038c",
+    "feasible": true,
+    "feasible_frontier_vectors": 4,
+    "finite_domain_optimum_established": true,
+    "query": {
+      "lexicographic_minimize": [
+        "abstentions",
+        "errors",
+        "generated_tokens"
+      ],
+      "upper_bounds": [
+        {
+          "coefficients": [
+            1,
+            0,
+            0
+          ],
+          "maximum": 128000
+        },
+        {
+          "coefficients": [
+            0,
+            10,
+            1
+          ],
+          "maximum": 125
+        },
+        {
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "maximum": 124
+        }
+      ]
+    },
+    "selected": {
+      "choices": [
+        "b1024-v3-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        65749,
+        3,
+        90
+      ]
+    },
+    "statistical_or_universal_optimality": false
+  },
+  "global_policy_id": "b1024-v3-s2_3",
+  "mean_calibration_token_limit": 1024,
+  "per_question_limits": {
+    "Algebra": 2048,
+    "Counting & Probability": 0,
+    "Geometry": 1024,
+    "Intermediate Algebra": 1024,
+    "Number Theory": 2048,
+    "Prealgebra": 1024,
+    "Precalculus": 1024
+  },
+  "risk_scope": "Empirical calibration ratio only. Original18-policy confidence correction does not apply to the compositional domain.",
+  "route": {
+    "Algebra": "b2048-v2-s2_3",
+    "Counting & Probability": "abstain",
+    "Geometry": "b1024-v3-s2_3",
+    "Intermediate Algebra": "b1024-v3-s1",
+    "Number Theory": "b2048-v3-s2_3",
+    "Prealgebra": "b1024-v2-s2_3",
+    "Precalculus": "b1024-v2-s2_3"
+  },
+  "route_choice": {
+    "certificate_sha256": "27bd2fdb4b4eac165371dda8c2863d1f83be6d0b8ceff804c475801ee99bf7fe",
+    "domain_sha256": "403e330384816346e4281863f81b2fab427a9a2f9deda6386dcb24e6dc5ebb7c",
+    "feasible": true,
+    "feasible_frontier_vectors": 57,
+    "finite_domain_optimum_established": true,
+    "query": {
+      "lexicographic_minimize": [
+        "abstentions",
+        "errors",
+        "generated_tokens"
+      ],
+      "upper_bounds": [
+        {
+          "coefficients": [
+            1,
+            0,
+            0
+          ],
+          "maximum": 128000
+        },
+        {
+          "coefficients": [
+            0,
+            10,
+            1
+          ],
+          "maximum": 125
+        },
+        {
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "maximum": 124
+        }
+      ]
+    },
+    "selected": {
+      "choices": [
+        "b2048-v2-s2_3",
+        "abstain",
+        "b1024-v3-s2_3",
+        "b1024-v3-s1",
+        "b2048-v3-s2_3",
+        "b1024-v2-s2_3",
+        "b1024-v2-s2_3"
+      ],
+      "equivalent_count": 2,
+      "values": [
+        81985,
+        4,
+        83
+      ]
+    },
+    "statistical_or_universal_optimality": false
+  },
+  "schema": "prlm.pareto-policy.v1",
+  "statistical_risk_certified": false
+}

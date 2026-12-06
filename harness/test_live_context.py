@@ -72,6 +72,14 @@ class ContextTests(unittest.TestCase):
                 rt.action("answer", S.Action("draw7", 100, callback), {"seed": seed}).execute()
         self.assertEqual(callback.call_count, 4)
 
+    def test_cost_units_are_part_of_the_cache_identity(self):
+        callback = Mock(return_value=S.Observation("e", "x", "x", 3))
+        with tempfile.TemporaryDirectory() as d:
+            for unit in ("generated_tokens", "microseconds"):
+                rt = C.Runtime(Path(d)/"cache.db", context(), cost_unit=unit)
+                rt.action("answer", S.Action("a", 100, callback), {}).execute()
+        self.assertEqual(callback.call_count, 2)
+
     def test_budget_refusal_never_queries_cache_or_callback(self):
         with tempfile.TemporaryDirectory() as d:
             rt = C.Runtime(Path(d)/"cache.db", context())
@@ -122,6 +130,30 @@ class ContextTests(unittest.TestCase):
                 S.decide([action], S.Policy("p", 100, min_votes=1))
             with sqlite3.connect(rt.store.path) as db:
                 self.assertEqual(db.execute("SELECT count(*) FROM observations").fetchone()[0], 0)
+
+    def test_corrupt_cache_aborts_shared_runtime_instead_of_claiming_a_cost_cap(self):
+        with tempfile.TemporaryDirectory() as d:
+            rt = C.Runtime(Path(d)/"cache.db", context())
+            action = rt.action("answer", S.Action("a", 100,
+                lambda: S.Observation("e", "x", "x", 3)), {})
+            action.execute()
+            with sqlite3.connect(rt.store.path) as db:
+                db.execute("UPDATE observations SET body=?", (b'{}',))
+            with self.assertRaises(S.ContractViolation):
+                S.decide([action], S.Policy("p", 100, min_votes=1))
+
+    def test_non_roundtripping_answers_cannot_change_between_cold_and_warm(self):
+        from dataclasses import dataclass
+        @dataclass
+        class Answer:
+            x: int
+        for answer in ((1, 2), {1: "value"}, Answer(1)):
+            with self.subTest(answer=answer), tempfile.TemporaryDirectory() as d:
+                rt = C.Runtime(Path(d)/"cache.db", context())
+                action = rt.action("answer", S.Action("a", 100,
+                    lambda: S.Observation("e", "x", answer, 3)), {})
+                with self.assertRaises(S.ContractViolation):
+                    S.decide([action], S.Policy("p", 100, min_votes=1))
 
     def test_concurrent_same_action_runs_once(self):
         from concurrent.futures import ThreadPoolExecutor
