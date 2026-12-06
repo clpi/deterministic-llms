@@ -1,5 +1,14 @@
 # Live incremental context and policy: integration and delivery scope
 
+**Latest integrated scope:** [REACTIVE-CONTEXT-POLICY.md](../../REACTIVE-CONTEXT-POLICY.md)
+now supplies source epochs/sequence admission, epistemic evidence and coverage,
+source-coupled deliveries, general graph subscriptions, exact algebraic repairs,
+contingent policies with finite belief lowering, and a local vector-resource
+reserve/claim/settle protocol. These strengthen LI-1 through LI-6. The work-package
+gates below remain production obligations, including authenticated connectors,
+distributed cuts, provider effects and formal implementation refinement. The
+new architecture's final section lists the remaining concrete acceptance gates.
+
 Status: proposed production integration plan, with an executable reference
 kernel supplied separately. This document does not claim that the production
 runtime, distributed service, formal refinement, or performance qualification

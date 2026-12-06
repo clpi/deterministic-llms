@@ -195,6 +195,102 @@ class JournalTests(unittest.TestCase):
         with self.assertRaises(J.IntegrityError):
             self.journal.replay("main")
 
+    def test_malformed_publication_receipt_is_rejected_even_with_valid_envelope_hash(self):
+        head, receipt = self.journal.evaluate("main", "output")
+        original = self.journal.publish("main", "publication", expected_head=head.event_id, receipt=receipt)
+        malformed = [
+            {"schema": R.RECEIPT_SCHEMA},
+            {**receipt.to_record(), "revision": True},
+            {**receipt.to_record(), "evidence_identity": "0" * 64},
+            {**receipt.to_record(), "dependencies": [{"kind": "read"}]},
+        ]
+        for nested in malformed:
+            changed = {**original, "receipt": nested}
+            body = J.canonical(changed)
+            with sqlite3.connect(self.path) as db:
+                db.execute("UPDATE publications SET body=?,sha=? WHERE event_id='publication'",
+                           (body, hashlib.sha256(body.encode()).hexdigest()))
+            for operation in (lambda: self.journal.publication("publication"),
+                              lambda: self.journal.publications("main"),
+                              lambda: self.journal.latest_publication("main", "output")):
+                with self.assertRaises(J.IntegrityError):
+                    operation()
+
+
+class ReceiptRecordTests(unittest.TestCase):
+    @staticmethod
+    def bind(record):
+        bound = {name: record[name] for name in
+                 ("node_id", "value", "definition", "definition_stamp", "dependencies")}
+        record["evidence_identity"] = hashlib.sha256(R.canonical(bound).encode()).hexdigest()
+        return record
+
+    def runtime(self):
+        def inspect(reader, params):
+            return {"value": reader.get("a"), "absent": reader.exists("missing", observe="evidence"),
+                    "keys": reader.keys("a"), "evidence": reader.get("a", observe="evidence")}
+        registry = R.Registry().register("inspect", "1", inspect)
+        return R.Runtime({"a": {"value": 3}}, {"n": R.Definition("inspect", "1")}, registry)
+
+    def test_roundtrip_covers_values_evidence_absence_membership_and_base_inputs(self):
+        runtime = self.runtime()
+        for name in ("a", "n"):
+            original = runtime.demand(name)
+            decoded = R.Receipt.from_record(original.to_record())
+            self.assertEqual(decoded, original)
+            self.assertTrue(runtime.validate(decoded))
+        runtime.update({"a": {"value": 4}})
+        self.assertFalse(runtime.validate(decoded))  # Decoding never establishes currentness.
+
+    def test_receipt_schema_definition_generation_and_duplicate_edges_are_exact(self):
+        original = self.runtime().demand("n").to_record()
+        changes = [
+            {"extra": 1}, {"revision": True}, {"revision": -1}, {"scope": ""},
+            {"snapshot_sha256": "bad"}, {"definition_stamp": None},
+            {"definition": {"op": "inspect", "version": "1", "params": None}},
+            {"definition": '{"version":"1","op":"inspect","params":null}'},
+            {"definition": '{"op":"inspect","version":"1"}'},
+            {"definition": None}, {"dependencies": original["dependencies"] * 2},
+        ]
+        for change in changes:
+            record = self.bind({**R.clone(original), **change})
+            with self.assertRaises(R.ContractError):
+                R.Receipt.from_record(record)
+        record = R.clone(original)
+        record["value"] = {"forged": True}
+        with self.assertRaises(R.ContractError):
+            R.Receipt.from_record(record)
+
+    def test_dependency_modes_and_observation_serialization_are_validated(self):
+        support = "a" * 64
+        base = {"kind": "read", "key": "a", "observe": "value",
+                "observed_identity": '{"present":true,"value":3}', "support_identity": support}
+        self.assertEqual(R.Dependency.from_record(base).to_record(), base)
+        malformed = [
+            {**base, "kind": "unknown"}, {**base, "observe": "unknown"},
+            {**base, "support_identity": 1}, {**base, "observed_identity": 3},
+            {**base, "observed_identity": '{"present":1,"value":3}'},
+            {**base, "observed_identity": '{"present":false,"value":3}'},
+            {**base, "observed_identity": '{ "present":true,"value":3}'},
+            {**base, "observed_identity": '{"present":true,"value":NaN}'},
+            {**base, "observe": "evidence", "observed_identity": "b" * 64},
+            {**base, "kind": "exists", "observed_identity": '1'},
+            {**base, "kind": "keys", "observed_identity": '["a2","a1"]'},
+            {**base, "kind": "keys", "observed_identity": '["a1","a1"]'},
+            {**base, "kind": "keys", "observed_identity": '["outside"]'},
+        ]
+        for record in malformed:
+            with self.assertRaises(R.ContractError):
+                R.Dependency.from_record(record)
+
+    def test_internal_consistency_does_not_claim_evaluator_truth(self):
+        runtime = self.runtime()
+        record = runtime.demand("n").to_record()
+        record["value"] = {"forged": True}
+        decoded = R.Receipt.from_record(self.bind(record))
+        # Recomputing a public integrity hash is not authentication or execution.
+        self.assertFalse(runtime.validate(decoded))
+
 
 if __name__ == "__main__":
     unittest.main()

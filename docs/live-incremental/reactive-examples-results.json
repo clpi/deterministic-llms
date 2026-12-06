@@ -1,0 +1,223 @@
+{
+  "algebra": {
+    "change": "insert one left row",
+    "cold": {
+      "by_node": {
+        "context": 1,
+        "selected": 1,
+        "selected/~arrangement": 1,
+        "summary": 1
+      },
+      "cache_hits": 0,
+      "early_cutoffs": 0,
+      "evaluator_calls": 4,
+      "input_reads": 3,
+      "membership_reads": 0,
+      "operator_work": {
+        "group_rows": 792,
+        "index_rows": 24,
+        "join_pairs": 792,
+        "join_probe_rows": 33,
+        "order_comparisons": 113,
+        "order_validation_comparisons": 32,
+        "take_rows": 3
+      },
+      "propagated": 0,
+      "repair_calls": 0,
+      "repair_checks": 0,
+      "repair_fallbacks": 0,
+      "repairs_by_node": {},
+      "validations": 0
+    },
+    "exact_current_receipts_equal_cold": true,
+    "incremental": {
+      "by_node": {
+        "selected": 1
+      },
+      "cache_hits": 2,
+      "early_cutoffs": 0,
+      "evaluator_calls": 1,
+      "input_reads": 5,
+      "membership_reads": 0,
+      "operator_work": {
+        "group_rows": 24,
+        "index_rows": 24,
+        "join_pairs": 24,
+        "join_probe_rows": 1,
+        "order_comparisons": 6,
+        "order_validation_comparisons": 32,
+        "take_rows": 3
+      },
+      "propagated": 5,
+      "repair_calls": 3,
+      "repair_checks": 0,
+      "repair_fallbacks": 0,
+      "repairs_by_node": {
+        "context": 1,
+        "selected/~arrangement": 1,
+        "summary": 1
+      },
+      "validations": 4
+    },
+    "repair_mode": "trusted versioned derivatives with this independent cold audit",
+    "schema": "prlm.relation-work-example.v1",
+    "scope": "operator work counts; parsing/copying/index/snapshot costs remain",
+    "selection": [
+      {
+        "row": {
+          "id": 30,
+          "project": 0,
+          "score": 30
+        },
+        "weight": 1
+      },
+      {
+        "row": {
+          "id": 31,
+          "project": 0,
+          "score": 31
+        },
+        "weight": 1
+      },
+      {
+        "row": {
+          "id": 99,
+          "project": 0,
+          "score": 100
+        },
+        "weight": 1
+      }
+    ],
+    "source_rows_before": [
+      32,
+      24
+    ],
+    "summary": [
+      {
+        "row": {
+          "count": 792,
+          "group": {},
+          "sums": {
+            "score": 14304
+          }
+        },
+        "weight": 1
+      }
+    ]
+  },
+  "information": {
+    "cases": {
+      "no_measurement": {
+        "beliefs": 2,
+        "current_equals_cold": true,
+        "metrics": {
+          "cost": 5
+        },
+        "selected": "respond-left",
+        "status": "exact"
+      },
+      "noisy_75_percent": {
+        "beliefs": 4,
+        "current_equals_cold": true,
+        "metrics": {
+          "cost": [
+            7,
+            2
+          ]
+        },
+        "selected": "inspect",
+        "status": "exact"
+      },
+      "perfect": {
+        "beliefs": 4,
+        "current_equals_cold": true,
+        "metrics": {
+          "cost": 1
+        },
+        "selected": "inspect",
+        "status": "exact"
+      },
+      "uninformative": {
+        "beliefs": 3,
+        "current_equals_cold": true,
+        "metrics": {
+          "cost": 5
+        },
+        "selected": "respond-left",
+        "status": "exact"
+      }
+    },
+    "schema": "prlm.information-example.v1",
+    "scope": "declared exact latent-state model; fixture costs and observation probabilities"
+  },
+  "integrated": {
+    "all_current_receipts_equal_cold": true,
+    "conflicted": {
+      "action": {
+        "operation": "inspect"
+      },
+      "knowledge": "both",
+      "policy_status": "exact",
+      "status": "unknown"
+    },
+    "dispatch_blocked": true,
+    "final_policy_claim": {
+      "external_model_truth": false,
+      "feasible": true,
+      "infeasible_in_declared_model": false,
+      "optimal_in_declared_model": true,
+      "unbounded_optimality": false
+    },
+    "final_refresh_count": 1,
+    "initial": {
+      "action": {
+        "operation": "inspect"
+      },
+      "knowledge": "true",
+      "policy_status": "exact",
+      "status": "allow"
+    },
+    "knowledge_deliveries": 4,
+    "next_action": "respond-left",
+    "projection_deliveries": 4,
+    "recovered": {
+      "action": {
+        "operation": "inspect"
+      },
+      "knowledge": "true",
+      "policy_status": "exact",
+      "status": "allow"
+    },
+    "remote_calls": 0,
+    "replay_equal": true,
+    "schema": "prlm.joint-reactive-example.v1",
+    "scope": "scenario fixture; source identity trusted; local claim and reconciliation only",
+    "settled": {
+      "calls": {
+        "available": 1,
+        "capacity": 2,
+        "held": 0,
+        "spent": 1
+      }
+    },
+    "unknown_completion_holds": {
+      "calls": {
+        "available": 1,
+        "capacity": 2,
+        "held": 1,
+        "spent": 0
+      }
+    }
+  },
+  "schema": "prlm.reactive-examples.v1",
+  "source_sha256": {
+    "contingent_policy.py": "f570ed5bdda4c7fff06c1b5bd7c9db92b86a1fced72950bf931af05d7b6d0273",
+    "incremental_journal.py": "471365145329271430b2f07f4261e5da593ee590c60b2a4dcfe25c3b27ab757f",
+    "incremental_relations.py": "2aa8e9f9b7cc3f541622754d9501a152e787d5f7323ed39a4b49a6fff558c2db",
+    "incremental_runtime.py": "8724ef255b0aece8d951cdfd40cfde3542f38aa2ec04ea37e1c6c36b8aec0ec5",
+    "live_knowledge.py": "68fb40d2e00e193eb25aadd5dfd9e169e9d3dddb09756f1f264a065b477dd2d9",
+    "reactive_examples.py": "7ec3818f079affbda2d6c75456fbae0863b80ae7a8a0fc3960db191c191b44c7",
+    "reactive_execution.py": "4e03407ac6249d2bfa2360368a2ffbf2b48661edddbe8f80e7dd9e795840a58a",
+    "reactive_watch.py": "177958c06e2f0ea91b6d6984b8cd859b2f6fb744d6c073e7a8ebe1939e93bec0"
+  }
+}

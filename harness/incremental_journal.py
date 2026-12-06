@@ -323,6 +323,68 @@ class Journal:
             db.execute("INSERT INTO publications VALUES (?,?,?)", (event_id, body, digest(body)))
         return request
 
+    @staticmethod
+    def _publication(row):
+        """Check a delivery record before exposing it to a replaying consumer."""
+        sequence, event_id, body, sha = row
+        try:
+            if type(sequence) is not int or sequence < 1:
+                raise ValueError("invalid publication delivery sequence")
+            label(event_id)
+            value = json.loads(body)
+            if (digest(body) != sha or canonical(value) != body
+                    or type(value) is not dict
+                    or set(value) != {"schema", "branch", "event_id", "head", "receipt"}
+                    or value["schema"] != "prlm.incremental-publication.v1"
+                    or value["event_id"] != event_id):
+                raise ValueError("invalid publication envelope")
+            label(value["branch"]); label(value["head"])
+            receipt = R.Receipt.from_record(value["receipt"])
+            if canonical(receipt.to_record()) != canonical(value["receipt"]):
+                raise ValueError("noncanonical publication receipt")
+        except (ValueError, TypeError, KeyError) as exc:
+            raise IntegrityError("changed publication bytes or identity") from exc
+        return {"sequence": sequence, "publication": value}
+
+    def publication(self, event_id):
+        """Read a historical publication by exact id; it need not be current now."""
+        with self._lock, self._db() as db:
+            row = db.execute("SELECT rowid,event_id,body,sha FROM publications WHERE event_id=?",
+                             (label(event_id),)).fetchone()
+            return None if row is None else self._publication(row)
+
+    def publications(self, branch, *, after=0, limit=100):
+        """Read durable publications in insertion order, without changing context.
+
+        Cursors are local operational delivery order, not causal world time.
+        Consumers may replay a page; acknowledgment belongs to the consumer.
+        The reference scans the table and filters branches after integrity checks.
+        """
+        label(branch)
+        if type(after) is not int or after < 0 or type(limit) is not int or limit < 1:
+            raise ValueError("nonnegative cursor and positive publication limit required")
+        with self._lock, self._db() as db:
+            result = []
+            for row in db.execute("SELECT rowid,event_id,body,sha FROM publications WHERE rowid>? ORDER BY rowid",
+                                  (after,)):
+                item = self._publication(row)
+                if item["publication"]["branch"] == branch:
+                    result.append(item)
+                    if len(result) == limit:
+                        break
+            return result
+
+    def latest_publication(self, branch, node_id):
+        """Return the latest historical delivery of one node, with integrity checks."""
+        label(branch); label(node_id)
+        with self._lock, self._db() as db:
+            for row in db.execute("SELECT rowid,event_id,body,sha FROM publications ORDER BY rowid DESC"):
+                item = self._publication(row)
+                if (item["publication"]["branch"] == branch
+                        and item["publication"]["receipt"]["node_id"] == node_id):
+                    return item
+            return None
+
     def _apply_event(self, runtime, prior, event):
         """Admit replayed semantic payloads through the original validators."""
         try:

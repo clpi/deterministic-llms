@@ -296,3 +296,40 @@ for a pure terminating program when current observations agree on its old reads.
 These are generic operational results; Python refinement, model-state equivalence
 and remote-effect atomicity remain separate obligations. The original positive
 Horn reference is also retained and reusable as a registered solver operation.
+
+## 14. Reactive information and policy programs
+
+[REACTIVE-CONTEXT-POLICY.md](REACTIVE-CONTEXT-POLICY.md) establishes the current
+integration: a context is an observer-relative interpretation of admitted evidence,
+and a policy is a program mapping information/resource state to an action and
+observation-dependent continuation. The behavior model, information available
+to each actor, authority premises, objective and change laws are explicit.
+
+Source support and refutation are independent. Source epochs, contiguous
+sequences, valid intervals, clock events and scoped coverage qualify an absence
+conclusion. Source changes and semantic knowledge deliveries commit together.
+General graph observers publish coherent current-cut bundles without changing
+their own semantic inputs.
+
+Registered computations may supply a derivative under an exact update law.
+The default mode checks its current value and full tracked trace against the
+ordinary evaluator; accepted trusted derivatives provide a faster specialized
+path. Signed-bag operators implement joins, groups, exclusions and retained
+top-k. `Prlm.Change` proves derivative composition, replacement and identity
+laws, product/filter deltas, and vector reservation/settlement invariants.
+
+Contingent policies compile finite information state, horizon and remaining
+resource combinations into the same computation graph. Exact rational chance
+and adversarial outcomes, hard path constraints and common additive weighted
+or lexicographic objectives support compositional evaluation. Bayesian lowering
+merges indistinguishable observations before subsequent choice. Unknown safety,
+omitted beliefs and unexpanded nodes cannot be promoted to exact results by a
+smaller computation budget or a declared horizon boundary.
+
+The local execution protocol atomically reserves named capacities, rechecks a
+derived decision at dispatch, fences a worker claim and records actual/unknown
+completion. A hypothetical fork cannot dispatch against the inherited
+branch/scope-bound resource configuration. Unknown completion holds the
+reservation. Remote drivers, authenticated
+source admission, distributed cuts, statistical qualification and formal
+implementation refinement retain their separately stated contracts.

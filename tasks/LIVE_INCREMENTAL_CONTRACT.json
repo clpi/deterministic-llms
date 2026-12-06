@@ -1,6 +1,6 @@
 {
   "schema": "prlm.live-incremental.design-contract.v1",
-  "status": "general-runtime-integrated; production-boundaries-explicit",
+  "status": "reactive-context-policy-integrated; domain-and-production-contracts-explicit",
   "date": "2026-12-05",
   "timezone": "America/Los_Angeles",
   "declaration_scope": "Implementation acceptance specification, authored with the reference prototype. Not a preregistered empirical experiment or production qualification.",
@@ -11,12 +11,14 @@
     "tree": "5fcaea797090f54a066d33cadaf98eee1daaf691"
   },
   "authority": {
-    "architecture": "LIVE-INCREMENTAL.md",
+    "architecture": "REACTIVE-CONTEXT-POLICY.md",
     "integration": "docs/live-incremental/INTEGRATION.md",
     "reference": "docs/live-incremental/REFERENCE.md",
     "validation": "docs/live-incremental/VALIDATION.md",
     "general_runtime": "docs/live-incremental/GENERAL-RUNTIME.md",
-    "general_validation": "docs/live-incremental/GENERAL-VALIDATION.md"
+    "general_validation": "docs/live-incremental/GENERAL-VALIDATION.md",
+    "previous_architecture": "LIVE-INCREMENTAL.md",
+    "reactive_validation": "docs/live-incremental/REACTIVE-VALIDATION.md"
   },
   "decisions": [
     "One versioned dependency runtime, with separately typed context and policy views.",
@@ -637,6 +639,219 @@
       "shared generalized resource enforcement",
       "automatic statistical policy promotion",
       "Python-to-Lean refinement"
+    ],
+    "scope_at_baseline": "Records the previous general-runtime implementation layer; current additional capabilities are in reactive_framework."
+  },
+  "reactive_framework": {
+    "baseline": "3ab53203ea88384f7694910b349ad298a598a052",
+    "semantic_object": "Evidence-bounded reactive decision program with explicit observer, actor, premise, information-state, objective and change-law parameters.",
+    "shared_substrate": [
+      "Registry",
+      "Definition",
+      "Runtime",
+      "Reader",
+      "Receipt",
+      "Journal"
+    ],
+    "implementation": [
+      "harness/live_knowledge.py",
+      "harness/incremental_relations.py",
+      "harness/contingent_policy.py",
+      "harness/reactive_execution.py",
+      "harness/reactive_watch.py"
+    ],
+    "tests": [
+      "harness/test_live_knowledge.py",
+      "harness/test_incremental_relations.py",
+      "harness/test_contingent_policy.py",
+      "harness/test_belief_oracle.py",
+      "harness/test_reactive_execution.py",
+      "harness/test_reactive_watch.py",
+      "harness/test_reactive_integration.py"
+    ],
+    "epistemic_states": [
+      "true",
+      "false",
+      "both",
+      "neither"
+    ],
+    "policy_result_states": [
+      "exact",
+      "partial",
+      "unknown",
+      "infeasible"
+    ],
+    "source_semantics": [
+      "explicit source epoch and contiguous sequence",
+      "exact immutable event identity",
+      "valid interval and recorded admission coordinates",
+      "correction/retraction predecessor check",
+      "explicit clock",
+      "scoped source coverage",
+      "admitted coverage invalidation",
+      "distinct-source quorums"
+    ],
+    "repair_modes": [
+      "observed-input early cutoff",
+      "checked derivative",
+      "explicit trusted versioned derivative",
+      "ordinary evaluator fallback"
+    ],
+    "relational_operators": [
+      "map",
+      "project",
+      "filter",
+      "union",
+      "join",
+      "group count and integer sums",
+      "distinct",
+      "anti-join",
+      "arrange",
+      "top-k take"
+    ],
+    "policy_semantics": [
+      "finite information-state/horizon/resource dynamic programming",
+      "exact rational chance outcomes",
+      "adversarial outcomes under common preference",
+      "weighted or lexicographic additive objectives",
+      "pathwise resource and safety constraints",
+      "observation-only Bayesian belief lowering",
+      "explicit unexpanded nodes and omitted beliefs"
+    ],
+    "execution_semantics": [
+      "current derived exact-action guard",
+      "atomic named vector reservation",
+      "prepared guard interpretation pinned",
+      "current dispatch revalidation",
+      "single worker and local fence",
+      "stable dispatch ID",
+      "unknown completion retains hold",
+      "observed overrun retained",
+      "hypothetical fork cannot dispatch inherited pool"
+    ],
+    "delivery_contracts": {
+      "knowledge": "Atomic semantic source/query delivery with source admission; replayable cursor.",
+      "general": "Coherent current-cut level-triggered reconciliation; may coalesce intermediate cuts; publication does not mutate semantic state."
+    },
+    "equivalence_observers": [
+      "canonical derived value",
+      "current full receipt for matched cold interpreter",
+      "epistemic source evidence projection",
+      "contingent result under declared finite model",
+      "local spent/held resource state"
+    ],
+    "formal_module": "lean/Prlm/Change.lean",
+    "formal_theorems": [
+      "compose_exact",
+      "replacement_exact",
+      "identity_exact",
+      "product_delta_exact",
+      "filter_delta_exact",
+      "reserve_vector",
+      "settle_vector"
+    ],
+    "formal_scope": "Abstract derivative and local resource laws; no Python refinement, probability truth or remote exactly-once theorem.",
+    "oracle_cases": {
+      "relation_histories": 400,
+      "relation_views_per_history": 6,
+      "contingent_models_and_repairs": 360,
+      "knowledge_history_transitions": 80,
+      "latent_models": 40,
+      "observation_only_policy_trees": 1280
+    },
+    "examples": "harness/reactive_examples.py",
+    "example_receipt": "docs/live-incremental/reactive-examples-results.json",
+    "validation_receipt": "docs/live-incremental/reactive-validation-results.json",
+    "performance_scope": "Executed primitive-work counts with matching cold receipts; no total O(delta), model accuracy, inference speedup or production throughput claim.",
+    "trust_boundary": "Registered pure versioned interpreters and trusted local writers; adapters authenticate sources and enforce namespace ownership. Canonical integrity is not authentication.",
+    "remaining": [
+      "authenticated production source connectors",
+      "distributed completeness and cut semantics",
+      "structural storage eliminating whole-state copies",
+      "general historical temporal queries",
+      "nonseparable risk/objective interpreters",
+      "unbounded-domain solver residual proofs",
+      "provider idempotency and revocation fences",
+      "permission-aware context packing and native model adapters",
+      "qualified statistical model/policy promotion",
+      "formal executable refinement"
+    ],
+    "acceptance": [
+      {
+        "id": "RW-01",
+        "contract": "Missing and contradictory evidence remain distinguishable; source replay does not manufacture quorum.",
+        "suite": "test_live_knowledge.py"
+      },
+      {
+        "id": "RW-02",
+        "contract": "Source gaps reject atomically; availability changes explicitly invalidate coverage until reattested.",
+        "suite": "test_live_knowledge.py"
+      },
+      {
+        "id": "RW-03",
+        "contract": "Correction, retraction, epoch restart and expiry refresh affected projection evidence.",
+        "suite": "test_live_knowledge.py"
+      },
+      {
+        "id": "RW-04",
+        "contract": "Source and semantic deliveries are one transaction; cursors survive restart.",
+        "suite": "test_live_knowledge.py"
+      },
+      {
+        "id": "RW-05",
+        "contract": "Checked repair must match registered reference value and complete current read trace; failure never publishes parent. Full cold audit is separate.",
+        "suite": "test_incremental_relations.py"
+      },
+      {
+        "id": "RW-06",
+        "contract": "Signed simultaneous join changes, support zero crossings and top-k exclusions match independent oracles.",
+        "suite": "test_incremental_relations.py"
+      },
+      {
+        "id": "RW-07",
+        "contract": "Contingent policy equals exhaustive complete policy-tree oracle in declared finite problem.",
+        "suite": "test_contingent_policy.py"
+      },
+      {
+        "id": "RW-08",
+        "contract": "Partial observations cannot reveal hidden state or hidden reward to policy choice.",
+        "suite": "test_belief_oracle.py"
+      },
+      {
+        "id": "RW-09",
+        "contract": "A smaller belief/compiler budget cannot conceal unsafe states or manufacture terminal value.",
+        "suite": "test_contingent_policy.py"
+      },
+      {
+        "id": "RW-10",
+        "contract": "Planner, Watcher and Actuator reject their accidental namespace overlap or prefix aliasing; authenticated ownership remains an admission-adapter responsibility.",
+        "suite": "test_reactive_execution.py, test_reactive_watch.py, test_contingent_policy.py"
+      },
+      {
+        "id": "RW-11",
+        "contract": "Revocation or changed guard interpretation after prepare blocks dispatch.",
+        "suite": "test_reactive_execution.py"
+      },
+      {
+        "id": "RW-12",
+        "contract": "Concurrent reservation has one winner; uncertain completion retains liability; overrun is reported.",
+        "suite": "test_reactive_execution.py"
+      },
+      {
+        "id": "RW-13",
+        "contract": "General watcher publishes one coherent cut and recovers source-commit/publication gap.",
+        "suite": "test_reactive_watch.py"
+      },
+      {
+        "id": "RW-14",
+        "contract": "Persisted delivery schema corruption is refused before consumption.",
+        "suite": "test_reactive_watch.py"
+      },
+      {
+        "id": "RW-15",
+        "contract": "One journal follows evidence conflict, policy, blocked claim, resolution, uncertainty, outcome and replanning.",
+        "suite": "test_reactive_integration.py"
+      }
     ]
   }
 }
