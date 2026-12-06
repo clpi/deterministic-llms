@@ -97,7 +97,7 @@ class LazySmallCoT:
                 start = time.monotonic()
                 tokens, _ = self.lm.generate([(prompt_ids, "sample", seed)], STOPS, BOUND, batch=1)[0]
                 if not isinstance(tokens, list) or len(tokens) > BOUND or any(type(t) is not int or t < 0 for t in tokens):
-                    raise ValueError("small backend violated its token contract")
+                    raise S.ContractViolation("small backend violated its token contract")
                 text = self.lm.decode(tokens)
                 answer = boxed(cut_text(text))
                 record = {"schema": "prlm.hybrid-live.observation.v1", "action_id": action_id,

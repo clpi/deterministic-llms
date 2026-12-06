@@ -34,6 +34,16 @@ columns. The primary paired analysis requires the declared seven-subject
 population. No strong answer, its realized length, or a correctness label is a
 runtime feature.
 
+There is a structural limitation in this deliberately small frozen family:
+each accepted `v3/s1` cheap policy stops at exactly three unanimous valid votes.
+Consequently valid-observation count, support, margin, and agreement share are
+constant within its accepted training population. Most question-level feature
+variation comes from consumed tokens and subject, including token changes caused
+by invalid earlier attempts. The paired targets still distinguish repair from
+regression, but this gate is not a rich semantic difficulty predictor. The
+implementation preserves the preregistered features and does not expand them
+after observing results.
+
 ## Shared execution and accounting
 
 `paired_escalation.decide(small_actions,strong_action,policy,fit,subject)` is a
