@@ -158,6 +158,36 @@ class Program:
         return cls(**record)
 
 
+def model_record(meta):
+    fields = {"schema", "states", "actions", "metrics", "capacities", "horizon", "boundary",
+              "total_nodes", "compiled_nodes", "interpreter"}
+    require(type(meta) is dict and set(meta) == fields and meta["schema"] == MODEL_SCHEMA
+              and meta["interpreter"] == {"op": VALUE_OP, "version": VERSION,
+                                          "source_sha256": SOURCE_SHA256},
+              "declared contingent model interpreter or source pin invalid")
+    for field in ("states", "actions"):
+        names = meta[field]
+        require(type(names) is list and all(type(name) is str and 0 < len(name) <= 1024 for name in names)
+                  and names == sorted(set(names)), "canonical declared model names required")
+    require(bool(meta["states"]), "declared model requires information states")
+    directions, capacities = meta["metrics"], meta["capacities"]
+    require(type(directions) is dict and bool(directions)
+              and all(type(k) is str and k and v in ("min", "max") for k, v in directions.items()),
+              "declared model requires named min/max metrics")
+    require(type(capacities) is dict and all(type(k) is str and k and type(v) is int and v >= 0
+                                               for k, v in capacities.items()),
+              "declared model requires nonnegative integer capacities")
+    require(type(meta["horizon"]) is int and meta["horizon"] >= 0, "invalid declared model horizon")
+    boundary = meta["boundary"]
+    require(boundary is None or canonical(metric_vector(boundary, directions)) == canonical(boundary),
+              "noncanonical declared model boundary")
+    total = len(meta["states"]) * (meta["horizon"] + 1) * math.prod(v + 1 for v in capacities.values())
+    require(type(meta["total_nodes"]) is int and meta["total_nodes"] == total
+              and type(meta["compiled_nodes"]) is int and 0 <= meta["compiled_nodes"] <= total,
+              "invalid declared model compilation counts")
+    return meta
+
+
 def _key(namespace, kind, name=None):
     return namespace + "/" + kind + ("/" + digest(name) if name is not None else "")
 
@@ -190,9 +220,7 @@ def _empty(state, steps, resources, status, reason, *, terminal=False):
 
 def _value(reader, params):
     namespace, state, steps, resources = (params[k] for k in ("namespace", "state", "steps", "resources"))
-    meta = reader.get(_key(namespace, "model"))
-    require(meta.get("interpreter") == {"op": VALUE_OP, "version": VERSION, "source_sha256": SOURCE_SHA256},
-            "contingent interpreter source pin changed; reconfigure and requalify")
+    meta = model_record(reader.get(_key(namespace, "model")))
     directions = meta["metrics"]
     preference = preference_record(reader.get(_key(namespace, "preference")), directions)
     raw = reader.get(_key(namespace, "state", state))
@@ -277,7 +305,7 @@ def _value(reader, params):
 
 def _root(reader, params):
     namespace = params["namespace"]
-    meta = reader.get(_key(namespace, "model"))
+    meta = model_record(reader.get(_key(namespace, "model")))
     query = reader.get(_key(namespace, "query"))
     _validate_query(query, meta)
     key = value_key(namespace, query["state"], query["steps"], query["resources"])
@@ -371,7 +399,7 @@ class Planner:
 
     def _meta(self):
         receipt = self.runtime.demand(_key(self.namespace, "model"))
-        require(receipt.value.get("schema") == MODEL_SCHEMA, "unconfigured contingent planner")
+        model_record(receipt.value)
         return receipt
 
     def update_action(self, action, record):

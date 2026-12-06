@@ -128,12 +128,14 @@ and `latest_publication` reads. Shared Receipt/Dependency decoders check exact
 schemas, embedded canonical observations and evidence-hash consistency. This
 does not authenticate sources or prove execution; current Runtime validation
 and cold reevaluation establish different properties. Historical receipts
-remain historical after a new source event. The reference scans publication rows for selection; an indexed
-delivery service is a later physical optimization, with identical semantics.
+remain historical after a new source event. The current Journal uses
+transaction-maintained branch/node routing indexes and cross-checks selected
+envelopes against their routes. Corrupt payloads in an unrelated branch no longer
+block a healthy branch's indexed read. A full `audit_storage()` validates every
+route, state, event and historical derived receipt. Altered routing that hides a
+record requires this full audit to detect; indexes do not authenticate storage.
+See [JOURNAL-STORAGE.md](JOURNAL-STORAGE.md) for migration and integrity scope.
 
-The current publication scan verifies encountered records before selecting a
-branch. Detected corruption can therefore block a reader of another branch in
-that journal. This is an explicit whole-journal integrity boundary. Independent
-availability under corruption requires isolated journals or a separately
-validated indexed publication catalog; filtering untrusted malformed envelopes
-first would silently weaken the present integrity contract.
+The [generation binding](GENERATION-BINDING.md) supplies a derived guard for a
+current exact context/policy request and a preparation helper that reserves its
+output-token ceiling. It retains this document's local-versus-provider boundary.

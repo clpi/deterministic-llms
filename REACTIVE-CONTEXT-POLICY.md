@@ -4,7 +4,11 @@ Status: architectural integration and executable reference. This document extend
 the architecture in [LIVE-INCREMENTAL.md](LIVE-INCREMENTAL.md). The implementation
 builds on the same Runtime, Registry, Definition, Receipt and Journal introduced
 in [GENERAL-RUNTIME.md](docs/live-incremental/GENERAL-RUNTIME.md). The implementation
-baseline is `3ab53203ea88384f7694910b349ad298a598a052`.
+baseline for the source/contingent layer is
+`3ab53203ea88384f7694910b349ad298a598a052`. The current compositional strengthening
+builds on merged `efcc65d6b46aabd9245d76c0d2d79d3761362b9b`: exact context compilation,
+preference-independent contingent frontiers, rational policy mixtures, bound
+generation requests, and checkpoint/delta persistence.
 
 ## 1. The architectural ruling
 
@@ -208,9 +212,26 @@ permissions, source support and epistemic limits of its inputs. Revoking an
 input invalidates downstream summaries and embeddings wherever their use
 depends on that permission.
 
-Relational operators now implement reusable query maintenance. A full
-tokenizer-aware prompt packer, permission-aware embedding store and native model
-KV adapter remain domain adapters with their own acceptance gates.
+The implemented [context compiler](docs/live-incremental/CONTEXT-COMPILER.md)
+accepts explicit ordered layouts over full, summarized or omitted artifacts.
+It enforces required obligations, item dependencies/exclusions, current guards,
+source-value bindings and inherited qualification. A summary retains the source
+bindings and guards admitted with it; refreshing its parent cannot silently
+refresh the old summary.
+
+Every complete rendered prompt is encoded by a versioned tokenizer. Fragment
+token counts are not added: tokenization can merge across fragment and framing
+boundaries. The selected packet binds exact text, IDs, renderer/frame, tokenizer,
+model and output reservation. Its ordinary selection node observes every
+declared alternative, so a newly qualified or improved loser can invalidate an
+old winner. The existing finite Controller and this node share one selection
+implementation; certificate verification retains an independent calculation.
+
+Separate qualification, render and tokenization nodes allow budget, preference
+and permission updates to reuse unchanged encoding. Explicit layout caps retain
+their omitted counts. The compiler establishes optimality only over the stated
+layout domain and its declared utility measurements. Learned summarization,
+embedding storage and native KV reuse still need separate semantic contracts.
 
 ## 4. Real incremental computation
 
@@ -262,9 +283,13 @@ derivative composition, a replacement fallback, identity forwarding, the
 product cross-term, filter linearity and vector reservation/settlement laws.
 
 There are separate measures for callback reuse, repaired operator contributions,
-indexing, copying and persistence. The current reference still serializes full
-JSON values and stores full journal snapshots. Less relational arithmetic is
-a real improvement; it does not establish O(changes) end-to-end update time.
+indexing, copying and persistence. The Runtime still serializes full JSON values.
+The Journal now stores changed-key state deltas with periodic canonical
+checkpoints, verifies their complete semantic state commitments, and validates
+every checkpoint/delta record used to reconstruct the requested state before
+warm reuse. Less relational arithmetic and
+fewer durable state bytes are separate improvements; neither establishes
+O(changes) total update time.
 
 ## 5. Live Incremental Policy framework
 
@@ -355,6 +380,71 @@ The policy under evaluation cannot create the authority needed for its own
 promotion. Counterfactual replay preserves the distinction between an alternate
 model and a changed external world.
 
+### 5.5 Preference-independent contingent frontiers
+
+The [frontier view](docs/live-incremental/CONTINGENT-FRONTIER.md) attaches a second
+interpretation to the existing Planner's state/action/query facts. Each value
+node retains nondominated deterministic observation-contingent policies with
+executable child-policy witnesses. Only the root selection reads preferences
+and monotone metric limits. A preference revision therefore reuses the complete
+continuation geometry rather than recomputing every state under a new scalar.
+
+For chance policies, branch frontiers combine by exact probability-weighted sums.
+Mixed chance/adversarial policies carry sets of attainable expected payoff
+vectors. An adversary's worst vector is selected from that set using the current
+objective. Coordinatewise worst values are useful bounds but are not presented
+as an attainable outcome.
+
+After orienting all coordinates to minimization, the robust order is
+`A <= B` when every vector in A is componentwise bounded by some vector in B.
+It licenses replacement for every nonnegative weighted or lexicographic
+worst-case objective and monotone upper limit. It may retain more policies than
+a convex-support reduction. The current representation retains a canonical
+representative for equal envelopes; preserving every equal-value behavior is a
+different observer contract.
+
+Policy-combination and environment-envelope caps bound construction explicitly.
+An incomplete adversarial envelope is discarded as an unresolved policy, because
+its omitted strategies could change feasibility or worst-case value. A feasible
+known incumbent can be partial; exactness requires complete policy coverage.
+
+The new [Lean envelope laws](lean/Prlm/Frontier.lean) prove the relation's
+preorder, translation, nonnegative integer scaling, union and Minkowski
+composition, weighted worst-case ordering, and monotone bound preservation.
+They cover signed integer vectors and negative scores. Rational normalization,
+lexicographic implementation and Python refinement remain separate obligations.
+
+### 5.6 Exact rational randomized policies
+
+The [mixture view](docs/live-incremental/CONTINGENT-MIXTURE.md) adds randomized
+selection among complete contingent policies. This matters under expected metric
+limits: with `(cost, loss)` values `(0,10)`, `(5,6)`, `(10,0)` and loss at most6,
+the best deterministic choice costs5. Choosing the first policy with probability
+3/5 and the last with2/5 yields `(4,6)`.
+
+The mixture's geometry node enumerates the rational vertices of the probability
+simplex intersected with the declared expected limits. With m limit inequalities,
+it enumerates supports of size at most m+1 and active constraint bases, solves
+them with exact rational elimination, and checks every inequality. Its cap counts
+actual bases, and incomplete coverage cannot produce an exact optimum claim.
+Preferences belong only to the mixture selection node, so a new preference can
+reuse both pure-policy composition and feasible mixture geometry.
+
+For adversarial programs the implemented information pattern is **revealed
+randomization**: the environment can observe the sampled pure policy. Each
+policy's worst current objective contributes to the mixture objective; each
+coordinate's worst value contributes to robust expected coordinate limits.
+These coordinate bounds are labeled separately from an attainable objective
+witness. Hidden randomization and strategic commitments require a different
+game interpretation.
+
+A draw is an explicit rational observation or uniform integer index. The view
+returns the corresponding checked pure-policy witness and never calls a hidden
+random generator or dispatches an effect. A deployment admits that draw and its
+resulting continuation before requesting execution. Hard path constraints remain
+those of every supported pure policy; an expected metric limit does not become
+a per-execution cap.
+
 ## 6. Choice, execution and feedback
 
 The implemented [local execution protocol](docs/live-incremental/REACTIVE-EXECUTION.md)
@@ -406,6 +496,27 @@ can make its own plan appear unaffordable. The integration example keeps those
 roles explicit; a production resource-aware planner must encode this credit in
 its ordinary tracked information state.
 
+### Bound PRLM generation
+
+The [generation binding](docs/live-incremental/GENERATION-BINDING.md) now connects
+the current context selection and current contingent selection to an exact
+PRLM invocation. A live route contract binds the action's model record to the
+actual model, tokenizer, mode/seed, output ceiling and stops. This is an explicit
+modeling premise, separately qualified from execution authority.
+
+The guard refuses a changed winner, revised prompt, incomplete selection, changed
+route contract or withdrawn authority. Actual LM encoding is checked against the
+compiled token IDs, with model identity checked before and after encoding. The
+preparation helper captures a coherent Journal head and reserves exactly the
+declared output ceiling in generated-token units. The returned invocation kwargs
+match the existing `gpu_gen.LM.generate` interface. The example executes that
+interface with an injected deterministic completion and makes no external call.
+
+Admitting a completion and the checked continuation's state/steps/resources in
+one event advances the live policy and blocks the completed request. Local
+reoptimization under an old global expected limit is not a replacement for
+following its selected continuation allocation.
+
 ## 7. PRLM integration
 
 | Existing PRLM mechanism | Role in the stronger architecture |
@@ -416,6 +527,8 @@ its ordinary tracked information state.
 | Selective evidence policy | A bounded sequential decision interpreter; its existing ordered-prefix and calibration semantics remain intact. |
 | Coupled finite candidate Controller | A one-stage complete-configuration optimization view, including Pareto archives and exact rational preferences. |
 | New contingent Planner | Multi-stage action/observation programs over shared state/resource value nodes. |
+| Contingent Frontier and Mixture views | Retained pure-policy payoff envelopes, reusable tradeoff selection, and exact finite-input rational randomization. |
+| Context compiler and generation binding | Required-content/layout constraints, exact model-input packets, live winning alternative and route contracts. |
 | New live Knowledge | Versioned evidence, source coverage, contradiction and temporal projections used by any interpreter. |
 | New change-algebra operators | Exact maintenance of candidate relations, context joins, aggregates, exclusions and rankings. |
 | Journal, watcher and actuator | Coherent persistence, observer publication, local effect intent, reservation and feedback. |
@@ -432,6 +545,18 @@ without relabeling historical experiments or claiming new model performance.
 Existing HF provider accounting remains authoritative for its real jobs; a new
 driver must reconcile with it rather than charge the same job in an independent
 money ledger.
+
+A separate committed continuation at
+`f99fd3f81fc0341332384d82dd677c4f4497c68b` contains an additive Pareto specialization,
+immutable policy revisions and selective-observation memoization. Those artifacts
+were reviewed read-only and are not merged by this change. Their useful contracts
+include completion bounds, tied-choice classes, retained evidence identities,
+and distinct logical versus newly executed costs. An adapter must preserve those
+contracts and canonical/verifier identities while admitting observations into
+this Journal. Its stricter selective runtime also has dependencies absent from
+this baseline, so copying its adapter alone is invalid. Arbitrary context layouts
+cannot use additive pruning until separability is established for their tokenizer,
+rendering and constraints.
 
 ## 8. Universal application through interpreters
 
@@ -458,7 +583,16 @@ ordinary interpretation → tracked dependencies → checked repair → trusted
 versioned derivatives → indexed/compiled operators → native representation →
 distributed execution under a stronger cut contract.
 
-The next scale boundary is structural storage. Persistent maps, shared immutable
+The Journal now implements changed-key state deltas, periodic checkpoints,
+validated warm reconstruction and indexed publication routing. Every checkpoint
+and delta record used to reconstruct the requested state is reread and checked
+before warm reuse; a full audit also verifies older event transitions and
+historical publications. Healthy branch publication reads no
+longer scan unrelated payloads. Routing indexes are derived operational metadata;
+tampering that hides a record is detected by full audit, not by an unrelated
+indexed read. See [storage contracts](docs/live-incremental/JOURNAL-STORAGE.md).
+
+The next scale boundary is structural Runtime storage. Persistent maps, shared immutable
 blobs, columnar batches and incremental snapshot commitments can eliminate the
 reference's whole-state serialization costs. An index must retain excluded
 matches and support history needed by its observer. A compacted history must
@@ -481,17 +615,19 @@ not a proof of a distributed deployment.
 ## 10. Acceptance and remaining work
 
 Implemented code, tests, measurements and source hashes are recorded in
-[REACTIVE-VALIDATION.md](docs/live-incremental/REACTIVE-VALIDATION.md) and its JSON
-receipt. The reference now exercises actual source admission, conflicting
-evidence, belief-conditioned policy choice, differential relational repair,
-generic subscriptions and local execution feedback.
+[COMPOSITIONAL-VALIDATION.md](docs/live-incremental/COMPOSITIONAL-VALIDATION.md)
+and its JSON receipt. The prior reactive-layer gate remains in
+[REACTIVE-VALIDATION.md](docs/live-incremental/REACTIVE-VALIDATION.md). The current
+reference additionally exercises exact context packing, retained contingent
+tradeoffs, rational mixtures, actual PRLM invocation arguments and a durable
+completion that advances the live continuation and disables the completed request.
 
 | Remaining work package | Concrete acceptance gate |
 | --- | --- |
 | Authenticated connectors and durable source buffering | Forged source/epoch refused; disconnect/gap recovery preserves coverage and ordering; ownership enforced at ingress. |
-| Structural storage and large graphs | Sparse updates avoid whole-state copies; benchmark 10³/10⁴/10⁵-node and skewed-fan-out histories, with p50/p95/p99, memory and restart costs. |
+| Structural Runtime storage and large graphs | Extend the measured 10³/10⁴-key delta persistence to sparse in-memory updates without whole-state copies, and qualify 10⁵-node/skewed graphs with repeated p50/p95/p99 and memory/recovery measurements. |
 | Advanced decision interpreters | Correct residual search bounds, richer risk constraints and cyclic infinite-horizon semantics, each checked against its declared model. |
-| Context packing and model adapters | Mandatory input fit, permission propagation, tokenizer identity, output reservation and incremental/cold model-equivalence controls. |
+| Learned context transforms and model-state reuse | Qualify summary semantics, embedding reuse, native KV equivalence and real model/provider behavior beyond the implemented exact packet and generation-argument boundary. |
 | Provider execution drivers | Real idempotency/fencing or explicit duplicate risk; cancellation/reconciliation after ambiguous completion; no duplicated provider accounting. |
 | Distributed cuts and scheduling | Fault-injected source partitions, lag, stale revocation, worker failure and recovery; no mixed-cut publication. |
 | Learned model/policy promotion | Frozen evaluation populations, selection-aware uncertainty, fresh qualification after drift, governed promotion and rollback. |

@@ -1,0 +1,292 @@
+{
+  "context": {
+    "budget_update_work": {
+      "by_node": {
+        "context/617373697374616e74/policy/evaluation/6c61796f75742d30": 1,
+        "context/617373697374616e74/policy/evaluation/6c61796f75742d31": 1,
+        "context/617373697374616e74/policy/evaluation/6c61796f75742d32": 1
+      },
+      "cache_hits": 11,
+      "early_cutoffs": 0,
+      "evaluator_calls": 3,
+      "input_reads": 14,
+      "membership_reads": 0,
+      "operator_work": {},
+      "propagated": 0,
+      "repair_calls": 0,
+      "repair_checks": 0,
+      "repair_fallbacks": 0,
+      "repairs_by_node": {},
+      "validations": 3
+    },
+    "current_equals_cold": true,
+    "initial_items": [
+      "question",
+      "full"
+    ],
+    "initial_tokens": 16,
+    "revocation_work": {
+      "by_node": {
+        "context/617373697374616e74/policy/evaluation/6c61796f75742d31": 1,
+        "context/617373697374616e74/policy/evaluation/6c61796f75742d32": 1,
+        "context/617373697374616e74/qualified/66756c6c": 1,
+        "context/617373697374616e74/qualified/73756d6d617279": 1
+      },
+      "cache_hits": 11,
+      "early_cutoffs": 0,
+      "evaluator_calls": 4,
+      "input_reads": 22,
+      "membership_reads": 0,
+      "operator_work": {},
+      "propagated": 0,
+      "repair_calls": 0,
+      "repair_checks": 0,
+      "repair_fallbacks": 0,
+      "repairs_by_node": {},
+      "validations": 4
+    },
+    "revoked_items": [
+      "question"
+    ],
+    "revoked_tokens": 2,
+    "smaller_window_items": [
+      "question",
+      "summary"
+    ],
+    "smaller_window_tokens": 4,
+    "whole_prompt_encoding": true
+  },
+  "frontier": {
+    "constrained_selection": "balanced",
+    "cost_selection": "fast",
+    "current_equals_cold": true,
+    "declared_metrics": {
+      "cost": "min",
+      "loss": "min"
+    },
+    "frontier": [
+      {
+        "action": "balanced",
+        "envelope": [
+          {
+            "id": "7bf471df7f57263680af56e5b77e197984fe7490ca875b1fe235fafc35ce9e25",
+            "metrics": {
+              "cost": 5,
+              "loss": 6
+            },
+            "witness": {
+              "branches": [
+                {
+                  "observation": "completion",
+                  "point": "2ed368f416e09debf743ca174e0f0a0057c0a76bc6544b5cd5ca2e3c64e73cad"
+                }
+              ],
+              "kind": "chance"
+            }
+          }
+        ]
+      },
+      {
+        "action": "careful",
+        "envelope": [
+          {
+            "id": "51b5be0f0af11a30862ba442d394eda1d69f8211c0e2aac5312db4871ac78b95",
+            "metrics": {
+              "cost": 10,
+              "loss": 0
+            },
+            "witness": {
+              "branches": [
+                {
+                  "observation": "completion",
+                  "point": "2ed368f416e09debf743ca174e0f0a0057c0a76bc6544b5cd5ca2e3c64e73cad"
+                }
+              ],
+              "kind": "chance"
+            }
+          }
+        ]
+      },
+      {
+        "action": "fast",
+        "envelope": [
+          {
+            "id": "16f7b220e075555b57e3c4283a5de3c781cd26a618e142fc2184da86522a4ec7",
+            "metrics": {
+              "cost": 0,
+              "loss": 10
+            },
+            "witness": {
+              "branches": [
+                {
+                  "observation": "completion",
+                  "point": "2ed368f416e09debf743ca174e0f0a0057c0a76bc6544b5cd5ca2e3c64e73cad"
+                }
+              ],
+              "kind": "chance"
+            }
+          }
+        ]
+      }
+    ],
+    "limit_update_work": {
+      "by_node": {
+        "generation-route/pareto/selection": 1
+      },
+      "cache_hits": 5,
+      "early_cutoffs": 0,
+      "evaluator_calls": 1,
+      "input_reads": 6,
+      "membership_reads": 0,
+      "operator_work": {},
+      "propagated": 0,
+      "repair_calls": 0,
+      "repair_checks": 0,
+      "repair_fallbacks": 0,
+      "repairs_by_node": {},
+      "validations": 1
+    },
+    "loss_selection": "careful",
+    "preference_update_work": {
+      "by_node": {
+        "generation-route/pareto/selection": 1
+      },
+      "cache_hits": 5,
+      "early_cutoffs": 0,
+      "evaluator_calls": 1,
+      "input_reads": 5,
+      "membership_reads": 0,
+      "operator_work": {},
+      "propagated": 0,
+      "repair_calls": 0,
+      "repair_checks": 0,
+      "repair_fallbacks": 0,
+      "repairs_by_node": {},
+      "validations": 1
+    },
+    "scope": "complete declared deterministic policies; costs/loss are fixture values, not measured model accuracy"
+  },
+  "integrated": {
+    "completed_request_blocked": true,
+    "continuation_action": null,
+    "current_equals_cold": true,
+    "final_prompt": "Q?",
+    "generated_fixture_tokens": [
+      42
+    ],
+    "live_policy_state": "done",
+    "real_LM_generate_interface_calls": 1,
+    "remote_calls": 0,
+    "replay_equal": true,
+    "resources": {
+      "generated_tokens": {
+        "available": 7,
+        "capacity": 8,
+        "held": 0,
+        "spent": 1
+      }
+    },
+    "revoked_dispatch_refused": true,
+    "route": "balanced",
+    "scope": "injected completion through actual PRLM batching interface; no model-quality claim",
+    "storage": {
+      "body_bytes": {
+        "events": 94803,
+        "publications": 0,
+        "states": 130841
+      },
+      "database_file_bytes": 294912,
+      "maximum_delta_depth": 7,
+      "records": {
+        "events": 10,
+        "publications": 0,
+        "states": 10
+      },
+      "schema": "prlm.journal-storage-stats.v1",
+      "sqlite_page_bytes": 294912,
+      "state_encodings": {
+        "checkpoints": 2,
+        "deltas": 8
+      }
+    },
+    "storage_audit": {
+      "events": 10,
+      "heads": 1,
+      "publications": 0,
+      "schema": "prlm.journal-storage-audit.v1",
+      "states": 10,
+      "verified": true
+    }
+  },
+  "mixture": {
+    "complete": true,
+    "current_equals_cold": true,
+    "deterministic_metrics": {
+      "cost": 5,
+      "loss": 6
+    },
+    "draw_action_counts": {
+      "careful": 2,
+      "fast": 3
+    },
+    "members": [
+      {
+        "action": "careful",
+        "weight": [
+          2,
+          5
+        ]
+      },
+      {
+        "action": "fast",
+        "weight": [
+          3,
+          5
+        ]
+      }
+    ],
+    "mixture_metrics": {
+      "cost": 4,
+      "loss": 6
+    },
+    "preference_update_work": {
+      "by_node": {
+        "generation-route/mixture/selection": 1
+      },
+      "cache_hits": 8,
+      "early_cutoffs": 0,
+      "evaluator_calls": 1,
+      "input_reads": 4,
+      "membership_reads": 0,
+      "operator_work": {
+        "mixture_vertex_objectives": 3
+      },
+      "propagated": 0,
+      "repair_calls": 0,
+      "repair_checks": 0,
+      "repair_fallbacks": 0,
+      "repairs_by_node": {},
+      "validations": 1
+    },
+    "processed_bases": 6,
+    "robust_limit_values": {
+      "loss": 6
+    },
+    "scope": "exact revealed randomization in the declared finite model; supplied draw distribution is a premise",
+    "uniform_index_bound": 5
+  },
+  "schema": "prlm.compositional-examples.v1",
+  "source_sha256": {
+    "compositional_examples.py": "92768d97e475466c246d576c55b118e42326add382c84f58373a4f57306a1102",
+    "context_compiler.py": "e997238e61ed1d88914b7e6df0af871bd520484b9e07edff5aa8308230c2246c",
+    "contingent_frontier.py": "997609df4e9919ddc0ba6d4d76d67f5b2010f7bf6b1f81f06d29ab5af24bc9bf",
+    "contingent_mixture.py": "2694fb0dab1068e7d754cdf2f79d2c40a2346cfe15a759bc3a2fcdeb80f9e6f0",
+    "contingent_policy.py": "a0862c4634a58b53e0da7fe74dbbde92d4e69b3db39af21a2676a95f98aad8e2",
+    "gpu_gen.py": "02e16289d26a3d031ea4d11e023bf59fe2ca312364ebe45660f4bdb0a1d8f9c7",
+    "incremental_journal.py": "b9f2de7215ad4204a4a7b2826cd47cb956fef740955d22ab38f8ea6d414346c4",
+    "incremental_policy.py": "895d7f95cceba83abc168d237e4dd67385edde25a2af6a14613a4319ee1ef07b",
+    "incremental_runtime.py": "8724ef255b0aece8d951cdfd40cfde3542f38aa2ec04ea37e1c6c36b8aec0ec5",
+    "live_generation.py": "db784df69818945f15a3ecac49a5eb50a6c1489a3d0d4168dfb1a5d4a48b855e",
+    "reactive_execution.py": "44569053bca7bcb6b72c7ae9228a51c3a341d8e48c92dbc6691746d9fed82f8b"
+  }
+}

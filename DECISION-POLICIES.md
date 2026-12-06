@@ -251,3 +251,26 @@ guards. `reactive_execution.Actuator` can reserve local capacities for an exact
 derived action, recheck its interpretation/current permission and record an
 outcome. A provider adapter still needs its own authenticated observations,
 remote idempotency/fence and reconciliation with the existing HF accounting.
+
+## Retained contingent policies and randomized selection
+
+[`contingent_frontier.Frontier`](docs/live-incremental/CONTINGENT-FRONTIER.md)
+retains policy tradeoffs before a preference is applied. Weighted/lexicographic
+minimax selection and monotone metric limits read one maintained frontier.
+Adversarial policies carry attainable payoff envelopes. A whole coordinatewise
+worst vector is never presented as an outcome unless it is actually attainable.
+The policy class and envelope order are explicit in every result.
+
+[`contingent_mixture.Mixture`](docs/live-incremental/CONTINGENT-MIXTURE.md) permits
+exact rational distributions over those policies under expected limits. Finite
+simplex-vertex enumeration has its own cap/completeness claim. An explicit
+rational or integer draw selects a checked pure continuation; neither actual
+randomness nor execution is manufactured by optimization. Expected limits must
+not be reused as hard limits on each sampled execution.
+
+The [context compiler](docs/live-incremental/CONTEXT-COMPILER.md) and
+[generation binding](docs/live-incremental/GENERATION-BINDING.md) connect current
+context/policy selection to exact PRLM invocation arguments. The selected route's
+model and action association is an admitted premise; statistical qualification
+remains independent. This extension preserves all existing selective-policy
+ordering, evidence, calibration and logical-cost semantics.

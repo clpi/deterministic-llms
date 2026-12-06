@@ -236,13 +236,35 @@ def _selection(frontier, rows, metrics, preference):
     return min(frontier, key=key) if frontier else None
 
 
+def select_qualified_rows(rows, metrics, preference):
+    """Shared pure finite selection for certificates and ordinary graph views.
+
+    Rows contain unique IDs and already constraint-filtered result records. This
+    function establishes dominance/preference arithmetic only; its caller owns
+    candidate coverage and the provenance of the supplied evaluations. The
+    certificate verifier intentionally retains its independent implementation.
+    """
+    require(type(metrics) is dict and bool(metrics)
+            and all(type(name) is str and name and direction in ("min", "max")
+                    for name, direction in metrics.items()), "declared objective directions required")
+    preference = preference_record(preference, metrics)
+    require(type(rows) is list and all(type(row) is dict and {"id", "result"} <= set(row)
+            and type(row["id"]) is str and row["id"] for row in rows), "named outcome rows required")
+    require(len({row["id"] for row in rows}) == len(rows), "duplicate selection row")
+    checked = [{"id": row["id"], "result": outcome_record(row["result"], metrics)} for row in rows]
+    frontier, cover = _frontier(checked, metrics)
+    return {"frontier": frontier, "domination_witnesses": cover,
+            "selected": _selection(frontier, checked, metrics, preference)}
+
+
 def _certificate(spec, namespace, state_identity, revision, preference, bounds, rows,
                  source_receipts, demanded_ids):
-    frontier, cover = _frontier(rows, spec["metrics"])
+    selection = select_qualified_rows(rows, spec["metrics"], preference)
+    frontier, cover = selection["frontier"], selection["domination_witnesses"]
     unresolved = sorted(set(spec["candidates"]) - set(demanded_ids)
                         | {row["id"] for row in rows if row["result"]["status"] == "unknown"})
     complete = not unresolved and spec["unresolved_count"] == 0
-    selected = _selection(frontier, rows, spec["metrics"], preference)
+    selected = selection["selected"]
     result = {"schema": SCHEMA, "namespace": namespace, "policy": clone(spec),
               "snapshot_identity": state_identity, "snapshot_sha256": hashlib.sha256(state_identity.encode()).hexdigest(),
               "revision": revision, "preference": clone(preference), "bounds": clone(bounds),

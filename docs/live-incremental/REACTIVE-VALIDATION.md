@@ -1,5 +1,10 @@
 # Reactive context and policy validation
 
+This is the retained gate for the source/contingent integration in PR #15.
+[COMPOSITIONAL-VALIDATION.md](COMPOSITIONAL-VALIDATION.md) records the subsequent
+context compiler, frontier/mixture, generation binding and storage strengthening.
+Historical measurements and source fingerprints below are retained as recorded.
+
 Baseline: `clpi/deterministic-llms@3ab53203ea88384f7694910b349ad298a598a052`.
 The current architecture is [REACTIVE-CONTEXT-POLICY.md](../../REACTIVE-CONTEXT-POLICY.md).
 The raw local gate is [reactive-validation-results.json](reactive-validation-results.json).
