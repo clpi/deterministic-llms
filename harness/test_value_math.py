@@ -43,6 +43,8 @@ if __name__ == "__main__":
         assert outs[0] == outs[1]
         r = json.loads(outs[0])
         assert r["problems"] == {"Qwen/Qwen3-1.7B-Base": 40, "Qwen/Qwen3-4B-Base": 10}
+        assert r["complete"] is False
+        assert not any(r[k] for k in ("M1_primary", "M2", "M3"))
         assert r["rows"]["Qwen/Qwen3-1.7B-Base"]["test_problems"] == 20 and r["rows"]["Qwen/Qwen3-4B-Base"]["test_problems"] == 10
         for x in r["rows"].values():
             a = x["accuracy"]

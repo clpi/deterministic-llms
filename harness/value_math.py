@@ -8,9 +8,10 @@ trace confidences; the floor, the search and the certified-override decoder.
 Answers are compared with math-verify; the answers of one problem are clustered by
 equivalence and votes are over clusters.
 """
-import json, os, re, resource, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 import numpy as np
 import value as V
+from program_limits import limited_source
 
 COT_EXEMPLARS = [
     ("What is the value of $\\frac{3}{4} + \\frac{1}{6}$?",
@@ -71,20 +72,15 @@ def cut_text(text):
     return text
 
 
-def _limits():
-    resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
-    resource.setrlimit(resource.RLIMIT_CPU, (5, 5))
-
-
 def execute(body):
     """str(solution()) of HEAD + body, or None. Sandbox as VALUE_AMEND_9 (sympy importable)."""
     src = HEAD + body + "\n\nprint(str(solution()))\n"
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "p.py")
-        open(f, "w").write(src)
+        with open(f, "w") as stream:
+            stream.write(limited_source(src, 5))
         try:
-            r = subprocess.run([sys.executable, "-I", f], cwd=d, env={}, capture_output=True, timeout=10,
-                               preexec_fn=_limits, text=True)
+            r = subprocess.run([sys.executable, "-I", f], cwd=d, env={}, capture_output=True, timeout=10, text=True)
         except subprocess.TimeoutExpired:
             return None
     if r.returncode != 0:
@@ -149,14 +145,9 @@ def run(model, outdir, shard, nshards, first=None, bf16=False, threads=4):
 
 # ---------------------------------------------------------------- scoring (no model)
 def rows_of(d):
-    import glob
-    out = {}
-    for p in sorted(glob.glob(os.path.join(d, "**", "math-*.jsonl"), recursive=True)):
-        for l in open(p):
-            if l.strip():
-                r = json.loads(l)
-                out[(r["repo"], r["index"])] = r
-    return out
+    from evaluation_integrity import load_unique
+    return load_unique(d, "math-*.jsonl", lambda r: (r["repo"], r["index"]),
+                       lambda r: r.get("amendment") == "VALUE_AMEND_15")
 
 
 def check(d):
@@ -179,6 +170,7 @@ class Clusters:
         self.parse = parse
         self.gold = self._p(gold)
         self.reps, self.parsed, self.cache = [], [], {}
+        self.correct_cache = {}
 
     def _p(self, s):
         try:
@@ -213,10 +205,16 @@ class Clusters:
         if cid is None:
             return False
         k = int(cid)
+        if k in self.correct_cache:
+            return self.correct_cache[k]
         try:
-            return bool(self.gold) and bool(self.parsed[k]) and bool(__import__("math_verify").verify(self.gold, self.parsed[k], timeout_seconds=3))
+            answer = bool(self.gold) and bool(self.parsed[k]) and bool(__import__("math_verify").verify(self.gold, self.parsed[k], timeout_seconds=3))
         except Exception:
-            return False
+            answer = False
+        # Every rule asks the same question of the same immutable gold and
+        # representative. Rechecking 258 times adds no independent evidence.
+        self.correct_cache[k] = answer
+        return answer
 
 
 def ntok(p):
@@ -227,7 +225,10 @@ def ntok(p):
 def summary(outfile, d):
     import value_search as S
     import value_certify as K
+    import evaluation_integrity as E
     R = rows_of(d)
+    if not R:
+        raise ValueError("no MATH observations to score")
     repos = sorted({k[0] for k in R})
     space = [x for x in S.rule_space(S.CONF11) if x[0] in ("cot8", "pal8", "mix8", "cot8+pal8")]
     rules = {S.name(x): x for x in space}
@@ -251,6 +252,8 @@ def summary(outfile, d):
                   "greedy": {s: cl.correct(cl.id(r["methods"][s + "-greedy"]["answers"][0])) for s in ("cot", "pal")}}
     sel_repo = "Qwen/Qwen3-1.7B-Base"
     dev = [k for k in res if k[0] == sel_repo and k[1] % 2 == 0]
+    if not dev:
+        raise ValueError("no declared 1.7B development observations; cannot fit the frozen rules")
     test = {repo: [k for k in res if k[0] == repo and (repo != sel_repo or k[1] % 2 == 1)] for repo in repos}
 
     def pick(cands, on):
@@ -275,7 +278,7 @@ def summary(outfile, d):
             dk = K.decode(b, x["cert"], x["tr"]["cot8"], x["tr"]["pal8"])
             ok_d, ok_b = x["cl"].correct(dk), x["cl"].correct(b)
             D.append(ok_d); B.append(ok_b)
-            if dk is not b:
+            if dk != b:
                 ov += 1
                 right += ok_d and not ok_b
                 wrong += ok_b and not ok_d
@@ -299,10 +302,26 @@ def summary(outfile, d):
     out["pooled_M2"] = V.verdict(pc, pd)
     out["override_precision_p"] = round(K.binom_one_sided(pr, pr + pw), 5)
     out["overrides_right"], out["overrides_wrong"] = pr, pw
+    expected = {repo: E.expected_indices("math", repo) for repo in E.MODELS[1:]}
+    observed = {repo: [i for r, i in R if r == repo] for repo in repos}
+    out["coverage"] = E.coverage(observed, expected)
+    out["phase_validation"] = {repo: E.validate_phase([r for (rp, _), r in R.items() if rp == repo],
+                                                       "math", repo, expected.get(repo, [])) for repo in repos}
+    replay = {repo: [v for (rp, _), r in R.items() if rp == repo
+                     for v in (r.get("replay_identical") or {}).values()] for repo in repos}
+    rates = [c["argmax_rate"] for r in R.values() for side in ("cot-greedy", "pal-greedy")
+             for c in r["conf"][side] if c]
+    out["replay_control"] = {repo: {"comparisons": len(v), "identical": sum(v)} for repo, v in replay.items()}
+    out["alignment_control"] = {"greedy_paths": len(rates), "below_0.99": sum(x < 0.99 for x in rates)}
+    out["complete"] = out["coverage"]["complete"] and all(v["complete"] for v in out["phase_validation"].values())
+    out["controls_pass"] = bool(replay) and all(len(v) >= 6 and all(v) for v in replay.values()) and bool(rates) and sum(x < 0.99 for x in rates) <= 0.01 * len(rates)
+    out["claim_scope"] = "Partial diagnostics are allowed; primary claims require exact declared coverage and the recorded replay/alignment controls."
+    out["agreement_is_proof_of_correctness"] = False
     rows = [x["M1_vs_floor"] for x in out["rows"].values()]
-    out["M1_primary"] = out["pooled_M1"]["verdict"] == "WIN" and not any(x["verdict"] == "LOSS" for x in rows)
-    out["M2"] = out["pooled_M2"]["verdict"] == "WIN"
-    out["M3"] = pr > pw and out["override_precision_p"] < 0.05
+    admissible = out["complete"] and out["controls_pass"]
+    out["M1_primary"] = admissible and out["pooled_M1"]["verdict"] == "WIN" and not any(x["verdict"] == "LOSS" for x in rows)
+    out["M2"] = admissible and out["pooled_M2"]["verdict"] == "WIN"
+    out["M3"] = admissible and pr > pw and out["override_precision_p"] < 0.05
     json.dump(out, open(outfile, "w"), indent=1)
     print(json.dumps(out))
 

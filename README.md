@@ -4,6 +4,41 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## MATH evidence and bounded policies — 2026-12-05
+
+The original primary MATH-500 corpus is recovered and independently reproduced:
+all 500 generated examples, the original 250-question holdout, exact source
+shards and an offline immutable scorer snapshot. The original override scored
+55.6% against the strongest observed comparison method's 59.2%; the loss is
+retained. The new selective-policy replay also declines to certify a policy
+at its declared 10% conditional-error target.
+
+- [Readable report and exportable figures](out/value/reports/prlm_math_report.html)
+- [Primary results and exact reproduction](out/value/math-primary-cpu/README.md)
+- [Full 18-policy selective replay](out/value/math-primary-cpu-selective/README.md)
+- [Reusable decision-policy interface](DECISION-POLICIES.md)
+- [Machine-checked resource bounds and scope](lean/BUDGET-CORRESPONDENCE.md)
+- [Hugging Face execution receipts and continuation](out/value/hf/README.md)
+
+The A100 smoke run completed all model/domain and generation/checker/reward
+paths. Four full GPU cohorts were subsequently reported as canceled with
+no reason exposed; no usable production archive was received. Full GPU
+evaluation remains incomplete. This is distinct from the completed primary
+CPU analysis and the tested policy implementation.
+
+```sh
+# Verify the historical data and exact archived source without model downloads.
+python harness/reproduce_math_snapshot.py --verify-only
+# Recompute the original result in the pinned scoring environment.
+python -m pip install -r out/value/math-primary-cpu/requirements-scoring.txt
+python harness/reproduce_math_snapshot.py
+# Audit all 4,500 selective decisions without running a model.
+python out/value/math-primary-cpu-selective/verify_receipts.py
+```
+
+The repository keeps mathematical proofs, empirical observations, statistical
+assumptions, and incomplete work explicit. See [CLAIMS.md](CLAIMS.md).
+
 - `SPEC.md`: the definitions, the hypergraph form, what is proved, the
   contract, the alternative constructions, the decompiling hypothesis.
 - `CLAIMS.md`: every claim with its verdict (VERIFIED, CORRECTED, REFUTED,

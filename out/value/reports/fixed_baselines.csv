@@ -1,0 +1,5 @@
+baseline,problems,accepted,correct,coverage,conditional_error,correct_overall,mean_generated_tokens,risk_calibrated
+cot-greedy,125,119,50,0.952,0.5798319327731093,0.4,161.344,False
+pal-greedy,125,87,41,0.696,0.5287356321839081,0.328,85.168,False
+cot8-plurality,125,125,67,1.0,0.464,0.536,1289.12,False
+interleaved16-plurality,125,125,74,1.0,0.408,0.592,1994.384,False

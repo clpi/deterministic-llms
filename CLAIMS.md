@@ -518,3 +518,27 @@ Contracts: tasks/VALUE_CONTRACT.json and amendments 1-5 (records 4989-4994), eac
 | K1 | certified-override decoder (leaves the frozen best published rule only where an executed program and an exactly checked chain of thought agree on another answer) beats the per-row best published rule on 800 unseen problems (VALUE_AMEND_14) | **NOT SUPPORTED** (CERTIFY.json, certify 47516988949). Frozen bases: 0.6B DeepConf bottom-10 at 16, 1.7B DeepConf mean at 16. 0.6B: 66.0% against 69.25% (TIE, -3.25). 1.7B: 78.0% against 79.25% (TIE, -1.25). Pooled TIE (-2.25, p=0.063). The Lean guarantee holds (lean/Prlm/Certify.lean): every loss against the base is an override. |
 | K2 | overrides are right more often than wrong | **REFUTED in direction**: 12 right, 25 wrong on unseen problems (8 against 21 on the original problems). When the confidence-weighted vote's answer has no program-plus-checked-reasoning agreement, a minority answer that has one is usually wrong. The certificate is informative only alongside the vote, not against it: certified answers are right 78% (0.6B) and 88% (1.7B) of the time when they are the only certified answer. |
 | M1, M2 | a math vote rule selected on DEV beats sc-8 on TEST (amendment 8) | **not supported**: the family vote V4 (8 samples plus one vote for the prlm-0 family's majority) was selected on the even problems (270 correct of 402 against sc-8's 259) and tied sc-8 on every TEST row; pooled +1.0 point (13 vs 7 discordant, p=0.26) at 1.5x sc-8's tokens. Across all nine rules no row clears the 3-point bar; out/value/final/VOTE.json, value-lazy 46138157171. |
+
+
+## Recovered MATH evidence and bounded evidence policies (2026-12-05)
+
+The following results distinguish completed primary CPU evidence, exploratory
+policy analysis, formal resource bounds, and an interrupted GPU campaign.
+Historical source and data are preserved; the immutable scorer snapshot is
+the preferred reproduction path.
+
+| Claim | Status | Retained evidence |
+|---|---|---|
+| Original primary MATH-500 capture and scoring are reproducible | **VERIFIED for the primary cohort** | All 500 IDs, 50 original shard hashes, 1,000 confidence-alignment paths and 300 recorded identical greedy replays; exact corrected JSON reproduced from archived source even with the current harness poisoned. `out/value/math-primary-cpu/` |
+| Original certified override improves the strongest observed MATH comparison | **REFUTED on the original primary holdout** | 139/250 = 55.6% against 148/250 = 59.2%; 21 overrides repair 3 and regress 8. Full amendment 15 remains incomplete because the secondary CPU cohort is not fully retained. |
+| Historical self-verification improves both GSM8K rows | **NOT SUPPORTED by retrieved CI summary** | D16 59.0% versus 69.25% for 0.6B; 70.25% versus 79.25% for 1.7B. `out/value/verify-cpu-historical/` is verified downloaded summary evidence, not an independent rescore. |
+| Nested MATH selection can use a globally chosen even-index base while cross-fitting all 500 rows | **CORRECTED** | Base selection is now repeated within each outer and inner training partition. Held-out label perturbation and partition controls are tested. Pooled significance is not promoted to independent generalization evidence. `tasks/VALUE_AMEND_19.json` |
+| An 18-policy selective family establishes conditional error ≤ 10% | **NOT ESTABLISHED** | 125 calibration examples, 125 separate evaluation examples; no qualifying policy at family delta=.05. Minimum calibration upper bound 27.56%. Evaluation-family tables are exploratory and cannot choose deployment. `out/value/math-primary-cpu-selective/` |
+| Selective replay respects its declared evidence prefix and token caps | **VERIFIED for4, 500 retained decisions** | Independent receipt audit recomputes actual source-token charges, reservation guards, acceptance thresholds and selection-event ordering. It does not independently recompute symbolic correctness. |
+| Reserving a worst-case action bound before execution bounds cumulative spend | **PROVED under local honest action bounds** | Ten Lean theorems in `Prlm/Budget.lean`, standard axioms only. Pure state/charge model; no formal Python refinement, accuracy guarantee or external-billing theorem. `lean/BUDGET-CORRESPONDENCE.md` |
+| The full HF MATH/GSM campaign completed | **INCOMPLETE** | The A100 smoke completed every phase; four production jobs subsequently reported CANCELED without a reason. No usable production archive was received. `out/value/hf/` |
+| The new system universally dominates prior decoders, proves all answers, or establishes global Pareto optimality | **NOT CLAIMED** | Exact finite empirical frontiers and scoped resource invariants do not establish these stronger statements. |
+
+Readable report: `out/value/reports/prlm_math_report.html`. Reusable interface:
+`DECISION-POLICIES.md`. Source, population and configuration identities are part
+of every new report; absent measurements remain absent.

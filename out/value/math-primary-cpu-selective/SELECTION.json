@@ -1,0 +1,393 @@
+{
+  "selected_policy_id": null,
+  "family_sha256": "0e6057d5daf661e04ea1bb02a1e9ef034d28133f7f25b0909daf715afc90de92",
+  "calibration_population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+  "evaluation_population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e",
+  "training_population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b",
+  "risk_limit": 0.1,
+  "family_failure_probability": 0.05,
+  "bound": "one-sided exact binomial inversion, Bonferroni over the complete finite family",
+  "assumptions": [
+    "Policies fixed independently of calibration labels",
+    "IID calibration examples",
+    "Task comparator and action cost bounds are faithful",
+    "No evaluation labels used for selection"
+  ],
+  "campaign_status": "exploratory",
+  "future_risk_guarantee_established": false,
+  "no_regression_claim": false,
+  "rows": {
+    "b1024-v2-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b1024-v2-s2_3",
+      "policy_sha256": "67f9a75c868946c263690fc4db718181648b3eaaec1efe39767e9543b8309a7d",
+      "problems": 125,
+      "accepted": 51,
+      "errors": 12,
+      "coverage": 0.408,
+      "conditional_risk": 0.23529411764705882,
+      "correct_overall": 0.312,
+      "total_cost": 58040,
+      "mean_cost": 464.32,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "threshold": 51,
+        "budget_guard": 74
+      },
+      "conditional_risk_upper": 0.4322428860402553,
+      "feasible": false
+    },
+    "b1024-v2-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b1024-v2-s1",
+      "policy_sha256": "211ed1c69d2a6a44c1c5d6263ae62e3be72f5b10e02cf02371521e348e339740",
+      "problems": 125,
+      "accepted": 31,
+      "errors": 5,
+      "coverage": 0.248,
+      "conditional_risk": 0.16129032258064516,
+      "correct_overall": 0.208,
+      "total_cost": 63640,
+      "mean_cost": 509.12,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 94,
+        "threshold": 31
+      },
+      "conditional_risk_upper": 0.4111467566882904,
+      "feasible": false
+    },
+    "b1024-v3-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b1024-v3-s2_3",
+      "policy_sha256": "b7edad3a32141fa4a1902eb7ca93137f358c9047409799f50f9780393b493d2e",
+      "problems": 125,
+      "accepted": 35,
+      "errors": 3,
+      "coverage": 0.28,
+      "conditional_risk": 0.08571428571428572,
+      "correct_overall": 0.256,
+      "total_cost": 65749,
+      "mean_cost": 525.992,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 90,
+        "threshold": 35
+      },
+      "conditional_risk_upper": 0.2963039958793637,
+      "feasible": false
+    },
+    "b1024-v3-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b1024-v3-s1",
+      "policy_sha256": "743ba79ad61451dc2143d447953410f3b5205df4d0e4803e5f772b9c8d8921b6",
+      "problems": 125,
+      "accepted": 19,
+      "errors": 1,
+      "coverage": 0.152,
+      "conditional_risk": 0.05263157894736842,
+      "correct_overall": 0.144,
+      "total_cost": 68833,
+      "mean_cost": 550.664,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 106,
+        "threshold": 19
+      },
+      "conditional_risk_upper": 0.3547307028191482,
+      "feasible": false
+    },
+    "b1024-v4-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b1024-v4-s2_3",
+      "policy_sha256": "ac93aac544c6d702a68800c3267b036c554f23e2697f4e6d9fd1183f60f248e1",
+      "problems": 125,
+      "accepted": 32,
+      "errors": 2,
+      "coverage": 0.256,
+      "conditional_risk": 0.0625,
+      "correct_overall": 0.24,
+      "total_cost": 68060,
+      "mean_cost": 544.48,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 93,
+        "threshold": 32
+      },
+      "conditional_risk_upper": 0.27592010606008976,
+      "feasible": false
+    },
+    "b1024-v4-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b1024-v4-s1",
+      "policy_sha256": "70ccbe0de0792b935eaaa1ca67e3271a5eebc2b5fac7fd38d4565826e0edf376",
+      "problems": 125,
+      "accepted": 17,
+      "errors": 0,
+      "coverage": 0.136,
+      "conditional_risk": 0.0,
+      "correct_overall": 0.136,
+      "total_cost": 70305,
+      "mean_cost": 562.44,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 108,
+        "threshold": 17
+      },
+      "conditional_risk_upper": 0.2926582954250232,
+      "feasible": false
+    },
+    "b2048-v2-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b2048-v2-s2_3",
+      "policy_sha256": "30fb07b56e800b1dfd63135acc259ee4f010adc7c2458dc65d9119bd4787e79e",
+      "problems": 125,
+      "accepted": 59,
+      "errors": 18,
+      "coverage": 0.472,
+      "conditional_risk": 0.3050847457627119,
+      "correct_overall": 0.328,
+      "total_cost": 121514,
+      "mean_cost": 972.112,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "threshold": 59,
+        "budget_guard": 42,
+        "action_limit": 24
+      },
+      "conditional_risk_upper": 0.4919993581897045,
+      "feasible": false
+    },
+    "b2048-v2-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b2048-v2-s1",
+      "policy_sha256": "6fe0e00a0174587d096e3158f1641446f7d4bbc3bfb21aac2a8fc00184d1d7ca",
+      "problems": 125,
+      "accepted": 32,
+      "errors": 5,
+      "coverage": 0.256,
+      "conditional_risk": 0.15625,
+      "correct_overall": 0.216,
+      "total_cost": 144227,
+      "mean_cost": 1153.816,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 54,
+        "threshold": 32,
+        "action_limit": 39
+      },
+      "conditional_risk_upper": 0.40036378391668453,
+      "feasible": false
+    },
+    "b2048-v3-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b2048-v3-s2_3",
+      "policy_sha256": "ddbfd3d12fb808e9ca7372c416935f06752e1199ab6f6c758f14f809ce8ac02d",
+      "problems": 125,
+      "accepted": 41,
+      "errors": 6,
+      "coverage": 0.328,
+      "conditional_risk": 0.14634146341463414,
+      "correct_overall": 0.28,
+      "total_cost": 144894,
+      "mean_cost": 1159.152,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 55,
+        "action_limit": 29,
+        "threshold": 41
+      },
+      "conditional_risk_upper": 0.35436384568925927,
+      "feasible": false
+    },
+    "b2048-v3-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b2048-v3-s1",
+      "policy_sha256": "08ecd18ac8de5ebd3490234a177f4d80c84421dedd7d7991efbb775dd7628e9e",
+      "problems": 125,
+      "accepted": 19,
+      "errors": 1,
+      "coverage": 0.152,
+      "conditional_risk": 0.05263157894736842,
+      "correct_overall": 0.144,
+      "total_cost": 158058,
+      "mean_cost": 1264.464,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 60,
+        "action_limit": 46,
+        "threshold": 19
+      },
+      "conditional_risk_upper": 0.3547307028191482,
+      "feasible": false
+    },
+    "b2048-v4-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b2048-v4-s2_3",
+      "policy_sha256": "0975275f974bcf5dbc9537514490272d482aaeb77e48865b270024f4fca5d9b8",
+      "problems": 125,
+      "accepted": 38,
+      "errors": 3,
+      "coverage": 0.304,
+      "conditional_risk": 0.07894736842105263,
+      "correct_overall": 0.28,
+      "total_cost": 149052,
+      "mean_cost": 1192.416,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 57,
+        "action_limit": 30,
+        "threshold": 38
+      },
+      "conditional_risk_upper": 0.27561397166931195,
+      "feasible": false
+    },
+    "b2048-v4-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b2048-v4-s1",
+      "policy_sha256": "eb0eb2d61c3c2086fd047da03c66cc3d13689763da47d0d98d4351cf4d4213b2",
+      "problems": 125,
+      "accepted": 17,
+      "errors": 0,
+      "coverage": 0.136,
+      "conditional_risk": 0.0,
+      "correct_overall": 0.136,
+      "total_cost": 160764,
+      "mean_cost": 1286.112,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "budget_guard": 61,
+        "action_limit": 47,
+        "threshold": 17
+      },
+      "conditional_risk_upper": 0.2926582954250232,
+      "feasible": false
+    },
+    "b4096-v2-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b4096-v2-s2_3",
+      "policy_sha256": "8a64cfcb5e32a6f675ac8191c98ec1f48c54a7a3774bae34f9a6a708152ece5c",
+      "problems": 125,
+      "accepted": 59,
+      "errors": 18,
+      "coverage": 0.472,
+      "conditional_risk": 0.3050847457627119,
+      "correct_overall": 0.328,
+      "total_cost": 160752,
+      "mean_cost": 1286.016,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "threshold": 59,
+        "action_limit": 58,
+        "budget_guard": 8
+      },
+      "conditional_risk_upper": 0.4919993581897045,
+      "feasible": false
+    },
+    "b4096-v2-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b4096-v2-s1",
+      "policy_sha256": "4a4a1646355087ba769136b2ebae0b280800533acde553148dc045dd6d62cd45",
+      "problems": 125,
+      "accepted": 32,
+      "errors": 5,
+      "coverage": 0.256,
+      "conditional_risk": 0.15625,
+      "correct_overall": 0.216,
+      "total_cost": 196701,
+      "mean_cost": 1573.608,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "action_limit": 84,
+        "threshold": 32,
+        "budget_guard": 9
+      },
+      "conditional_risk_upper": 0.40036378391668453,
+      "feasible": false
+    },
+    "b4096-v3-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b4096-v3-s2_3",
+      "policy_sha256": "1c487864a4e94381a1f92d6a46b68441a8ed438b991f04e3b06cc68a99f8cc57",
+      "problems": 125,
+      "accepted": 42,
+      "errors": 7,
+      "coverage": 0.336,
+      "conditional_risk": 0.16666666666666666,
+      "correct_overall": 0.28,
+      "total_cost": 197204,
+      "mean_cost": 1577.632,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "action_limit": 73,
+        "threshold": 42,
+        "budget_guard": 10
+      },
+      "conditional_risk_upper": 0.37606386591749036,
+      "feasible": false
+    },
+    "b4096-v3-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b4096-v3-s1",
+      "policy_sha256": "1ff38bc7eb0b79291affa3207d8698f3584358ed41574380cd9339e62642758c",
+      "problems": 125,
+      "accepted": 19,
+      "errors": 1,
+      "coverage": 0.152,
+      "conditional_risk": 0.05263157894736842,
+      "correct_overall": 0.144,
+      "total_cost": 214549,
+      "mean_cost": 1716.392,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "action_limit": 96,
+        "budget_guard": 10,
+        "threshold": 19
+      },
+      "conditional_risk_upper": 0.3547307028191482,
+      "feasible": false
+    },
+    "b4096-v4-s2_3": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b4096-v4-s2_3",
+      "policy_sha256": "019d465db639d423c54152f16d4bd763afbe648c3bdf29c8ca4d5843e17e198d",
+      "problems": 125,
+      "accepted": 39,
+      "errors": 4,
+      "coverage": 0.312,
+      "conditional_risk": 0.10256410256410256,
+      "correct_overall": 0.28,
+      "total_cost": 203702,
+      "mean_cost": 1629.616,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "action_limit": 76,
+        "threshold": 39,
+        "budget_guard": 10
+      },
+      "conditional_risk_upper": 0.3046429114120529,
+      "feasible": false
+    },
+    "b4096-v4-s1": {
+      "population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "policy_id": "b4096-v4-s1",
+      "policy_sha256": "399eb86930ab20ccf73db7cfd01d94e2e4064584e99bc4fc1f332add5a7691b4",
+      "problems": 125,
+      "accepted": 17,
+      "errors": 0,
+      "coverage": 0.136,
+      "conditional_risk": 0.0,
+      "correct_overall": 0.136,
+      "total_cost": 217276,
+      "mean_cost": 1738.208,
+      "cost_unit": "generated_tokens",
+      "reasons": {
+        "action_limit": 98,
+        "budget_guard": 10,
+        "threshold": 17
+      },
+      "conditional_risk_upper": 0.2926582954250232,
+      "feasible": false
+    }
+  }
+}

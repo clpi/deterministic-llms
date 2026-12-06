@@ -1,0 +1,8 @@
+method,correct,problems,accuracy,role
+CoT greedy,109,250,0.436,Fixed baseline
+PAL greedy,80,250,0.32,Fixed baseline
+CoT plurality · 8 samples,124,250,0.496,Fixed baseline · F0
+Frozen decoder base,144,250,0.576,DEV selected · F4@16
+Certified override,139,250,0.556,Amendment-15 decoder
+DEV-selected search · 16,143,250,0.572,Frozen before TEST
+Strongest floor on TEST,148,250,0.592,Comparison ceiling · F1@16

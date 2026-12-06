@@ -1,0 +1,210 @@
+{
+  "complete_for_contract": false,
+  "complete_for_model": false,
+  "dataset_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+  "expected_row_count": 100,
+  "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "model": "Qwen/Qwen3-4B-Base",
+  "model_inputs": {
+    "commit": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "dtype": "bfloat16",
+    "repo": "Qwen/Qwen3-4B-Base",
+    "weights_sha256": {
+      "model-00001-of-00003.safetensors": "4c807e2503d68ae373d508689d00a41f4b33f33c2536da97ab81a20caddc1241",
+      "model-00002-of-00003.safetensors": "f4707585548b2fc75a6b1d732e8465c62040a8699903c32850781beeb9b27826",
+      "model-00003-of-00003.safetensors": "c7b1aa8fb672de2e00423c99876926022e50b18d4f0d140670788510a27f9965"
+    }
+  },
+  "raw": {
+    "file": "math-Qwen_Qwen3-4B-Base.jsonl.gz",
+    "gzip_bytes": 58736,
+    "gzip_sha256": "01d7b210d2ac395503dcd5a277dbf71d1c856e10f2a5838906ce8c97236507c4",
+    "jsonl_bytes": 331128,
+    "jsonl_sha256": "16589db4a212401a03dda30018c7aea0b711659cef0e60dc605e0ca72d8dc6db"
+  },
+  "row_count": 22,
+  "schema": "prlm.recovered-math.v1",
+  "source_artifacts": [
+    {
+      "artifact": "math-50.zip",
+      "artifact_id": 15957088093,
+      "created_at": "2026-12-05T22:53:07Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard0.jsonl",
+      "file_sha256": "c79c7a74e45740ba1b7ee9d0e61e00e7c0d2426d2d50dcc8b73785ea01a4ae8b",
+      "github_digest": "sha256:05c7935de53cd48250179d3a4e797bc8df61534c86b3d992e3ba616b8ce74fb1",
+      "row_count": 2,
+      "row_indices": [
+        0,
+        50
+      ],
+      "zip_sha256": "05c7935de53cd48250179d3a4e797bc8df61534c86b3d992e3ba616b8ce74fb1"
+    },
+    {
+      "artifact": "math-51.zip",
+      "artifact_id": 15957447099,
+      "created_at": "2026-12-05T22:42:13Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard1.jsonl",
+      "file_sha256": "b1da31f05a5f7811eb9d17d9111fe6ac6543f766f34db2788c5d54ad79590378",
+      "github_digest": "sha256:213e9d142b4c1dcefc5601fddd2c065bdf825d89da9f33ca4cf75b0dd859af6e",
+      "row_count": 2,
+      "row_indices": [
+        1,
+        51
+      ],
+      "zip_sha256": "213e9d142b4c1dcefc5601fddd2c065bdf825d89da9f33ca4cf75b0dd859af6e"
+    },
+    {
+      "artifact": "math-52.zip",
+      "artifact_id": 15958689664,
+      "created_at": "2026-12-05T23:26:21Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard2.jsonl",
+      "file_sha256": "9240c2120928d48d19f317d7f8e10424cb71040bfc3ad527035318d45499a03d",
+      "github_digest": "sha256:9011139f6e93eeed270b36c369692d8506f7e799c0ad71942b6d19f701ee71cf",
+      "row_count": 2,
+      "row_indices": [
+        2,
+        52
+      ],
+      "zip_sha256": "9011139f6e93eeed270b36c369692d8506f7e799c0ad71942b6d19f701ee71cf"
+    },
+    {
+      "artifact": "math-53.zip",
+      "artifact_id": 15958592705,
+      "created_at": "2026-12-05T23:14:46Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard3.jsonl",
+      "file_sha256": "b5fae8c51237cbfd26e09df916d360dd290b329c6eb1c9dc87a05a228bb8ec03",
+      "github_digest": "sha256:be49347cb27e78d16ce69f450e5c7d86f6081fea0b16f1a2f79c385920a90c58",
+      "row_count": 2,
+      "row_indices": [
+        3,
+        53
+      ],
+      "zip_sha256": "be49347cb27e78d16ce69f450e5c7d86f6081fea0b16f1a2f79c385920a90c58"
+    },
+    {
+      "artifact": "math-54.zip",
+      "artifact_id": 15958699672,
+      "created_at": "2026-12-05T23:38:49Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard4.jsonl",
+      "file_sha256": "68e12b86d5e7571e7625ac90f368fba001044361db1f9e8c17e7eb878b16621f",
+      "github_digest": "sha256:d3e1c6c78d091b23216efedec96738dfb203de25e220ed2f96b1a6e9934ac74e",
+      "row_count": 2,
+      "row_indices": [
+        4,
+        54
+      ],
+      "zip_sha256": "d3e1c6c78d091b23216efedec96738dfb203de25e220ed2f96b1a6e9934ac74e"
+    },
+    {
+      "artifact": "math-55.zip",
+      "artifact_id": 15958529893,
+      "created_at": "2026-12-05T23:26:10Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard5.jsonl",
+      "file_sha256": "6521032771d942966def60df33aea1a659fba026e650894235b2e9f4f77d8394",
+      "github_digest": "sha256:ccc8f06fd4edd0ec7ad23fbbca46d331c5b7c4b7d9a5ff220af1804410ea7a12",
+      "row_count": 2,
+      "row_indices": [
+        5,
+        55
+      ],
+      "zip_sha256": "ccc8f06fd4edd0ec7ad23fbbca46d331c5b7c4b7d9a5ff220af1804410ea7a12"
+    },
+    {
+      "artifact": "math-56.zip",
+      "artifact_id": 15958007951,
+      "created_at": "2026-12-05T23:11:30Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard6.jsonl",
+      "file_sha256": "77c77bf855eacd71539d77b2c425dce69ed5db4672b2c7a0f202c2d524d9b21f",
+      "github_digest": "sha256:8f407d9b73327850204dc57b42be39630168b3c61fd4cbf47f65e31c781f3a34",
+      "row_count": 2,
+      "row_indices": [
+        6,
+        56
+      ],
+      "zip_sha256": "8f407d9b73327850204dc57b42be39630168b3c61fd4cbf47f65e31c781f3a34"
+    },
+    {
+      "artifact": "math-57.zip",
+      "artifact_id": 15959610633,
+      "created_at": "2026-12-05T23:31:56Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard7.jsonl",
+      "file_sha256": "d10b71130f9d57730c073e408ca676db3b08ddfadcf5c8cf91b8f7ab702ce72e",
+      "github_digest": "sha256:831cd8565a45a22790906a9f7de15a30e86b8a8d227fc739d7d61566aa0ea55f",
+      "row_count": 2,
+      "row_indices": [
+        7,
+        57
+      ],
+      "zip_sha256": "831cd8565a45a22790906a9f7de15a30e86b8a8d227fc739d7d61566aa0ea55f"
+    },
+    {
+      "artifact": "math-58.zip",
+      "artifact_id": 15958274569,
+      "created_at": "2026-12-05T23:21:27Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard8.jsonl",
+      "file_sha256": "e6d7d66c4e408445a6fb9825efc1dbb7335763086ec92cb8b1926ccc53e37212",
+      "github_digest": "sha256:459b3cb6f2ada96982a60daffae3e70b9327292a7e5c44f6962dd61b105ef6ee",
+      "row_count": 2,
+      "row_indices": [
+        8,
+        58
+      ],
+      "zip_sha256": "459b3cb6f2ada96982a60daffae3e70b9327292a7e5c44f6962dd61b105ef6ee"
+    },
+    {
+      "artifact": "math-59.zip",
+      "artifact_id": 15960932355,
+      "created_at": "2026-12-06T00:16:59Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard9.jsonl",
+      "file_sha256": "d58179926942c636e5a7581a980dae4efc838eec2f403e865429abf04f922781",
+      "github_digest": "sha256:d356d67b1da814eca25e204fdbedafece685745a2899728f671d62bffb32e783",
+      "row_count": 2,
+      "row_indices": [
+        9,
+        59
+      ],
+      "zip_sha256": "d356d67b1da814eca25e204fdbedafece685745a2899728f671d62bffb32e783"
+    },
+    {
+      "artifact": "math-60.zip",
+      "artifact_id": 15961835293,
+      "created_at": "2026-12-06T00:29:59Z",
+      "file": "math-Qwen_Qwen3-4B-Base-shard10.jsonl",
+      "file_sha256": "dc3510ddb48ff2179c9229800cd038d61f25499f60603f626a504f3d70a7ceb6",
+      "github_digest": "sha256:d33940f0750d9fe6f3c007091c66a5176df4b79bd6b74b6288231aae235700f9",
+      "row_count": 2,
+      "row_indices": [
+        10,
+        60
+      ],
+      "zip_sha256": "d33940f0750d9fe6f3c007091c66a5176df4b79bd6b74b6288231aae235700f9"
+    }
+  ],
+  "source_commit": "512514165fcee95ab5fe32b54f457f173850cd13",
+  "source_contract": "tasks/VALUE_AMEND_15.json",
+  "source_run_id": 47518672165,
+  "source_run_url": "https://github.com/clpi/deterministic-llms/actions/runs/47518672165"
+}

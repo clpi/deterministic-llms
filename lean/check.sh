@@ -22,6 +22,7 @@ import Prlm.Portfolio
 import Prlm.Lazy
 import Prlm.Certify
 import Prlm.Select
+import Prlm.Budget
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -94,6 +95,16 @@ open Prlm
 #print axioms Prlm.Select.decode_mem
 #print axioms Prlm.Select.decode_agree
 #print axioms Prlm.Select.select_near_best
+#print axioms Prlm.Budget.run_reservations_fit
+#print axioms Prlm.Budget.run_spent_le
+#print axioms Prlm.Budget.run_accounting
+#print axioms Prlm.Budget.run_length_le
+#print axioms Prlm.Budget.run_prefix
+#print axioms Prlm.Budget.run_blocked_head
+#print axioms Prlm.Budget.run_budget_reached
+#print axioms Prlm.Budget.run_accepted_head
+#print axioms Prlm.Budget.run_terminal_append
+#print axioms Prlm.Budget.run_charge_le_remaining
 X
 ax=$(lake env lean /tmp/prlm_axioms.lean 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }

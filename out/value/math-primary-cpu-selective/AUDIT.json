@@ -1,0 +1,13 @@
+{
+  "decisions_recounted": 4500,
+  "policy_split_rows_recounted": 36,
+  "exact_prefixes_verified": true,
+  "costs_recounted_from_raw_tokens": true,
+  "every_hard_token_cap_respected": true,
+  "acceptance_thresholds_checked": true,
+  "summary_counts_recounted": true,
+  "event_chain_verified": true,
+  "selection_frozen_before_evaluation": true,
+  "math_judgments_independently_recomputed": false,
+  "selected_policy_id": null
+}

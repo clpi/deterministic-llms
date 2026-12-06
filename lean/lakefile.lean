@@ -4,7 +4,7 @@ open Lake DSL
 package prlm
 
 lean_lib Prlm where
-  roots := #[`Prlm.Core, `Prlm.AlgoSearch, `Prlm.Skip, `Prlm.Sparse, `Prlm.Loop, `Prlm.Fix, `Prlm.Struct, `Prlm.Robust, `Prlm.Portfolio, `Prlm.Lazy, `Prlm.Certify, `Prlm.Select]
+  roots := #[`Prlm.Core, `Prlm.AlgoSearch, `Prlm.Skip, `Prlm.Sparse, `Prlm.Loop, `Prlm.Fix, `Prlm.Struct, `Prlm.Robust, `Prlm.Portfolio, `Prlm.Lazy, `Prlm.Certify, `Prlm.Select, `Prlm.Budget]
 
 @[default_target]
 lean_exe prlm where

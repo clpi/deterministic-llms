@@ -1,0 +1,235 @@
+{
+ "problems": {
+  "Qwen/Qwen3-1.7B-Base": 500
+ },
+ "rows": {
+  "Qwen/Qwen3-1.7B-Base": {
+   "test_problems": 250,
+   "best_floor": "F1@16",
+   "best_floor16": "F1@16",
+   "accuracy": {
+    "decoder": 0.556,
+    "decoder_base": 0.576,
+    "floor": 0.592,
+    "search_16": 0.572,
+    "search_8": 0.54,
+    "cot_greedy": 0.436,
+    "pal_greedy": 0.32
+   },
+   "floor_rules": {
+    "F0": 0.496,
+    "F1": 0.496,
+    "F2": 0.5,
+    "F3": 0.44,
+    "F4": 0.492,
+    "F5": 0.492,
+    "F6": 0.456,
+    "F0@16": 0.58,
+    "F1@16": 0.592,
+    "F2@16": 0.58,
+    "F3@16": 0.444,
+    "F4@16": 0.576,
+    "F5@16": 0.592
+   },
+   "certified_problems": 172,
+   "overrides": 21,
+   "overrides_right": 3,
+   "overrides_wrong": 8,
+   "M1_vs_floor": {
+    "diff": -0.036,
+    "a_only": 3,
+    "b_only": 12,
+    "p": 0.03516,
+    "verdict": "LOSS",
+    "bar_3pt": false
+   },
+   "M2_search16_vs_floor16": {
+    "diff": -0.02,
+    "a_only": 4,
+    "b_only": 9,
+    "p": 0.26685,
+    "verdict": "TIE"
+   },
+   "decoder_vs_base": {
+    "diff": -0.02,
+    "a_only": 3,
+    "b_only": 8,
+    "p": 0.22656,
+    "verdict": "TIE"
+   },
+   "gamed_test_pick": "cot8+pal8:borda/selfcert/1.0"
+  }
+ },
+ "frozen": {
+  "decoder_base": "F4@16",
+  "search_16": "cot8+pal8:borda/tail/0.3/x2",
+  "search_8": "mix8:borda/tail/1.0"
+ },
+ "pooled_M1": {
+  "diff": -0.036,
+  "a_only": 3,
+  "b_only": 12,
+  "p": 0.03516,
+  "verdict": "LOSS"
+ },
+ "pooled_M2": {
+  "diff": -0.02,
+  "a_only": 4,
+  "b_only": 9,
+  "p": 0.26685,
+  "verdict": "TIE"
+ },
+ "override_precision_p": 0.96729,
+ "overrides_right": 3,
+ "overrides_wrong": 8,
+ "coverage": {
+  "complete": false,
+  "groups": {
+   "Qwen/Qwen3-1.7B-Base": {
+    "observed": 500,
+    "expected": 500,
+    "missing_ids": [],
+    "unexpected_ids": []
+   },
+   "Qwen/Qwen3-4B-Base": {
+    "observed": 0,
+    "expected": 100,
+    "missing_ids": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99
+    ],
+    "unexpected_ids": []
+   }
+  }
+ },
+ "phase_validation": {
+  "Qwen/Qwen3-1.7B-Base": {
+   "complete": true,
+   "rows": 500,
+   "missing_ids": [],
+   "unexpected_ids": [],
+   "issues": [],
+   "model_identities": [
+    "{\"batched\":null,\"commit\":\"ea980cb0a6c2ae4b936e82123acc929f1cec04c1\",\"device\":null,\"dtype\":null,\"repo\":\"Qwen/Qwen3-1.7B-Base\"}"
+   ],
+   "dataset_identities": [
+    "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+   ]
+  }
+ },
+ "replay_control": {
+  "Qwen/Qwen3-1.7B-Base": {
+   "comparisons": 300,
+   "identical": 300
+  }
+ },
+ "alignment_control": {
+  "greedy_paths": 1000,
+  "below_0.99": 0
+ },
+ "complete": false,
+ "controls_pass": true,
+ "claim_scope": "Partial diagnostics are allowed; primary claims require exact declared coverage and the recorded replay/alignment controls.",
+ "agreement_is_proof_of_correctness": false,
+ "M1_primary": false,
+ "M2": false,
+ "M3": false
+}
