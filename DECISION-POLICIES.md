@@ -202,3 +202,20 @@ prediction, bounded actions, held-out selection and reproducible artifacts—int
 a coherent PRLM interface. The repository does not claim that these components
 are individually novel, that the finite measured frontier is globally optimal,
 or that adding more candidate methods guarantees improved accuracy.
+
+## Live context and policy integration
+
+[LIVE-INCREMENTAL.md](LIVE-INCREMENTAL.md) scopes snapshot-pinned context,
+incremental policy evaluation, current eligibility, shared reservations, and
+policy qualification around this interface. `decide(actions, policy)` remains
+the ordered affordable-prefix baseline. Adaptive scheduling has a separately
+identified contract and cannot silently change that baseline's lookahead,
+action order, stopping, or accounting behavior.
+
+The supplied [reference](docs/live-incremental/REFERENCE.md) reuses this
+module's `Decision` through `live_incremental.accept_selective`. It requires
+an accepted decision and current publication eligibility for a specific
+action, then returns the original decision unchanged. It does not establish
+that the observations were generated under the current context, guard
+callbacks that already executed, or authorize an external side effect.
+Those are explicit production-adapter and effect-transaction milestones.

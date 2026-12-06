@@ -262,3 +262,24 @@ The bound is a property of the engine: a 1.6-bit Inkling 2 Mini under
 llama.cpp moved scores by 1524 units between x86 and Arm, and B = 4 certified
 steps that then changed. A deployment has to measure B for its engine and
 quantization before trusting the certificate.
+
+## 13. Live incremental context and policy (design integration)
+
+[LIVE-INCREMENTAL.md](LIVE-INCREMENTAL.md) extends the architecture from fixed
+content and weights to versioned context, policy, authority, resource state,
+and qualification. Its target is equality between incremental repair and cold
+materialization for the same lawful event cut and declared observation
+contract. Context and policy are typed views over the same dependency system.
+
+For this extension, hard admissibility filters candidates before ranking.
+The large negative `ban` weight described in sections 2 and 5 remains the
+historical model-specific experiment; it is not a general prohibition under
+arbitrary base scores. Changed candidate domains, rule membership, authority,
+expiry, and interpretation versions are dependencies even when token bytes
+or previously cited facts stay unchanged.
+
+The accompanying finite positive-rule Python reference is tested against
+cold closure and an independent finite oracle. It does not extend the scope
+of the Lean theorems above, prove Python refinement, implement neural-state
+reuse, or provide atomic external effects. Production stages and their gates
+are specified in [the integration plan](docs/live-incremental/INTEGRATION.md).

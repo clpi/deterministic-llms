@@ -4,6 +4,28 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Live incremental context and policy
+
+[LIVE-INCREMENTAL.md](LIVE-INCREMENTAL.md) integrates the architecture for a
+Live Incremental Context Engine and Live Incremental Policy framework: two
+typed views over one versioned dependency runtime, with explicit retractions,
+policy validity, resource accounting, and effect boundaries.
+
+- [Implementation scope and migration](docs/live-incremental/INTEGRATION.md)
+- [Executable reference and limitations](docs/live-incremental/REFERENCE.md)
+- [Machine-readable acceptance contract](tasks/LIVE_INCREMENTAL_CONTRACT.json)
+- [Validation receipt](docs/live-incremental/VALIDATION.md)
+
+The reference checks finite positive-rule context repair, snapshot-bound
+eligibility, and publication eligibility for an existing selective decision.
+It is not a deployed context service, neural cache, or external authorization
+gateway. Existing inference policies and historical experiment contracts keep
+their original semantics.
+
+```sh
+python harness/test_live_incremental.py -v
+```
+
 ## MATH evidence and bounded policies — 2026-12-05
 
 The original primary MATH-500 corpus is recovered and independently reproduced:
