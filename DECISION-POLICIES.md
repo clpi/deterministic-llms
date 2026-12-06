@@ -233,3 +233,21 @@ checks finite coverage before claiming an optimum. Weight edits reuse candidate
 evaluations. Counterfactual context/policy changes run in isolated forks. The
 arithmetic checker, current-receipt validation and cold semantic audit have
 distinct scopes, documented in the general runtime guide.
+
+The [reactive policy architecture](REACTIVE-CONTEXT-POLICY.md) adds
+`contingent_policy.Planner` for programs that acquire observations and select
+different continuations. Each finite information-state/resource/horizon node is
+an ordinary shared Runtime computation. Exact supplied stochastic or adversarial
+semantics and weighted/lexicographic additive preferences determine the value;
+explicit unknown/partial statuses preserve omitted alternatives and safety facts.
+`lower_beliefs` combines indistinguishable observations before another action is
+chosen, preventing a latent-state simulation from giving the controller
+information it could not observe.
+
+This extends the family of supported decision interpreters. It does not change
+the legacy selective policy's ordering, stopping, calibration or recorded costs.
+`live_knowledge` can supply current evidence and source coverage to eligibility
+guards. `reactive_execution.Actuator` can reserve local capacities for an exact
+derived action, recheck its interpretation/current permission and record an
+outcome. A provider adapter still needs its own authenticated observations,
+remote idempotency/fence and reconciliation with the existing HF accounting.

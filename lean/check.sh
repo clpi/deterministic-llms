@@ -26,6 +26,7 @@ import Prlm.Certify
 import Prlm.Select
 import Prlm.Budget
 import Prlm.Incremental
+import Prlm.Change
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -114,6 +115,13 @@ open Prlm
 #print axioms Prlm.Incremental.checkTrace_sound
 #print axioms Prlm.Incremental.checkTrace_complete
 #print axioms Prlm.Incremental.repair_exact
+#print axioms Prlm.Change.compose_exact
+#print axioms Prlm.Change.replacement_exact
+#print axioms Prlm.Change.identity_exact
+#print axioms Prlm.Change.product_delta_exact
+#print axioms Prlm.Change.filter_delta_exact
+#print axioms Prlm.Change.reserve_vector
+#print axioms Prlm.Change.settle_vector
 X
 ax=$(lake env lean "$prlm_axioms_file" 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }

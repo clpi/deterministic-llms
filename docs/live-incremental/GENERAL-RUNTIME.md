@@ -1,5 +1,12 @@
 # General live computation and coupled policy runtime
 
+**Current extension:** [REACTIVE-CONTEXT-POLICY.md](../../REACTIVE-CONTEXT-POLICY.md)
+adds live source/evidence semantics, general subscriptions, algebraic repair,
+contingent information-state policies and local resource/effect feedback over
+this same runtime. This document records the underlying dynamic evaluator and
+finite coupled-policy layer; subsequent capabilities and boundaries are described
+in that integrated architecture.
+
 This document supersedes the **bounded-reference-only implementation status**
 of the initial live incremental design. The production architecture in
 [`LIVE-INCREMENTAL.md`](../../LIVE-INCREMENTAL.md) still supplies the wider

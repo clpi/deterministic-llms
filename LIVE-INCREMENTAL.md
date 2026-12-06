@@ -1,5 +1,11 @@
 # Live Incremental Context and Policy for PRLM
 
+**Current integrated architecture:** [REACTIVE-CONTEXT-POLICY.md](REACTIVE-CONTEXT-POLICY.md)
+extends this design into live evidence interpretation, algebraic change
+maintenance, contingent information-state decisions, subscriptions and local
+resource/effect feedback. The underlying event, qualification, model and
+distributed-production contracts below remain applicable within their scope.
+
 Architecture decision and implementation scope, 2026-12-05 (America/Los_Angeles).
 
 **Decision:** implement a **Live Incremental Context Engine** and a **Live

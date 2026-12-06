@@ -6,6 +6,12 @@ Changing a source dirties its recorded dependency cone. Demand repairs children
 before checking parent reuse; unchanged observed values cut off reevaluation,
 while transitive evidence is rebound even when the parent's code does not run.
 
+An operation can also register a derivative repair using its previous successful
+value and actual tracked observations. Checked repairs must match the reference
+evaluator's current value and complete read trace before publication; REBUILD
+declines an unsupported repair. Unchecked repairs explicitly trust the registered
+derivative law. Repair observations are retained only for repair-capable nodes.
+
 This is a capability protocol, not a Python sandbox or a termination proof.
 Callbacks must be deterministic and pure relative to their registered version,
 params and Reader observations. External observations enter as versioned JSON
@@ -45,6 +51,14 @@ class CycleError(ContractError):
 
 class RevisionConflict(ContractError):
     pass
+
+
+class RepairMismatch(ContractError):
+    """A checked repair disagreed with its registered reference evaluator."""
+
+
+# A repair may decline an unsupported change. This is deliberately not JSON.
+REBUILD = object()
 
 
 def _label(value, name="label"):
@@ -120,22 +134,30 @@ class Definition:
 
 
 class Registry:
-    """Version names are immutable declarations, not automatic purity proofs."""
+    """Pin reference/repair semantics; names are not automatic correctness proofs."""
     def __init__(self):
         self._functions = {}
+        self._repairs = {}
 
-    def register(self, op, version, pure_fn):
+    def register(self, op, version, pure_fn, *, repair=None, verify_repair=True):
         key = (_label(op, "operation"), _label(version, "version"))
         if key in self._functions:
             raise ContractError("operation/version already registered")
         if not callable(pure_fn):
             raise ContractError("callable evaluator required")
+        if repair is not None and not callable(repair):
+            raise ContractError("callable repair required")
+        if type(verify_repair) is not bool:
+            raise ContractError("verify_repair must be Boolean")
         self._functions[key] = pure_fn
+        if repair is not None:
+            self._repairs[key] = (repair, verify_repair)
         return self
 
     def _copy(self):
         result = Registry()
         result._functions = dict(self._functions)
+        result._repairs = dict(self._repairs)
         return result
 
 
@@ -151,6 +173,54 @@ class Dependency:
         return {"kind": self.kind, "key": self.key, "observe": self.observe,
                 "observed_identity": self.observed_identity,
                 "support_identity": self.support_identity}
+
+    @classmethod
+    def from_record(cls, record):
+        """Decode exact dependency syntax without asserting source authenticity."""
+        fields = {"kind", "key", "observe", "observed_identity", "support_identity"}
+        if type(record) is not dict or set(record) != fields:
+            raise ContractError("malformed dependency record")
+        value = clone(record)
+        kind, key, mode = value["kind"], value["key"], value["observe"]
+        if kind not in ("read", "exists", "keys") or mode not in ("value", "evidence"):
+            raise ContractError("unsupported dependency observation")
+        if kind == "keys":
+            if type(key) is not str:
+                raise ContractError("membership prefix must be a string")
+        else:
+            _label(key, "dependency id")
+        support = _stamp(value["support_identity"])
+        observed = value["observed_identity"]
+        if type(observed) is not str:
+            raise ContractError("serialized observation identity required")
+        if mode == "evidence":
+            if observed != support:
+                raise ContractError("evidence observation must equal its support identity")
+        else:
+            try:
+                item = json.loads(observed)
+            except (TypeError, ValueError) as exc:
+                raise ContractError("malformed observation identity") from exc
+            if canonical(item) != observed:
+                raise ContractError("noncanonical observation identity")
+            if kind == "read":
+                if (type(item) is not dict or set(item) != {"present", "value"}
+                        or type(item["present"]) is not bool
+                        or (not item["present"] and item["value"] is not None)):
+                    raise ContractError("read identity must preserve exact presence and value")
+            elif kind == "exists":
+                if type(item) is not bool:
+                    raise ContractError("existence identity must be Boolean")
+            else:
+                if type(item) is not list:
+                    raise ContractError("membership identity must be a list")
+                for member in item:
+                    _label(member, "member id")
+                    if not member.startswith(key):
+                        raise ContractError("membership identity escapes its prefix")
+                if item != sorted(set(item)):
+                    raise ContractError("membership identity must be sorted and unique")
+        return cls(**value)
 
 
 @dataclass(frozen=True)
@@ -181,12 +251,113 @@ class Receipt:
                 "dependencies": [d.to_record() for d in self.dependencies],
                 "evidence_identity": self.evidence_identity}
 
+    @classmethod
+    def from_record(cls, record):
+        """Validate serialized shape and evidence binding, not evaluator truth.
+
+        This decoder does not establish currentness, authorization, external
+        authenticity or that an evaluator produced the value. Runtime.validate
+        and Journal publication perform the corresponding current-cut check.
+        """
+        fields = {"schema", "node_id", "scope", "revision", "snapshot_sha256", "value",
+                  "definition", "definition_stamp", "dependencies", "evidence_identity"}
+        if type(record) is not dict or set(record) != fields:
+            raise ContractError("malformed receipt record")
+        value = clone(record)
+        if value["schema"] != RECEIPT_SCHEMA:
+            raise ContractError("unsupported receipt schema")
+        _label(value["node_id"], "receipt node id")
+        _label(value["scope"], "receipt scope")
+        if type(value["revision"]) is not int or value["revision"] < 0:
+            raise ContractError("receipt revision must be a nonnegative integer")
+        _stamp(value["snapshot_sha256"])
+        _stamp(value["definition_stamp"])
+        _stamp(value["evidence_identity"])
+        definition = value["definition"]
+        if definition is not None:
+            if type(definition) is not str:
+                raise ContractError("serialized definition identity required")
+            try:
+                parsed = Definition.from_record(json.loads(definition))
+            except (ValueError, TypeError, KeyError) as exc:
+                raise ContractError("malformed receipt definition") from exc
+            if parsed.identity != definition:
+                raise ContractError("noncanonical receipt definition")
+        if type(value["dependencies"]) is not list:
+            raise ContractError("receipt dependency list required")
+        dependencies = tuple(Dependency.from_record(d) for d in value["dependencies"])
+        identities = [(d.kind, d.key, d.observe) for d in dependencies]
+        if len(identities) != len(set(identities)):
+            raise ContractError("duplicate receipt dependency")
+        if definition is None and dependencies:
+            raise ContractError("base input receipt cannot have computed dependencies")
+        bound = _hash({"node_id": value["node_id"], "value": value["value"],
+                       "definition": definition, "definition_stamp": value["definition_stamp"],
+                       "dependencies": [d.to_record() for d in dependencies]})
+        if bound != value["evidence_identity"]:
+            raise ContractError("receipt evidence identity does not bind its contents")
+        return cls(value["node_id"], value["scope"], value["revision"], value["snapshot_sha256"],
+                   canonical(value["value"]), definition, value["definition_stamp"], dependencies, bound)
+
+
+@dataclass(frozen=True)
+class Observation:
+    """Immutable actual read data, including evidence-mode reads and absence."""
+    kind: str
+    key: str
+    observe: str
+    present: bool
+    _value: str
+
+    @property
+    def value(self):
+        return json.loads(self._value)
+
+
+@dataclass(frozen=True)
+class PreviousEvaluation:
+    """The previous successful evaluation, never an untracked current read.
+
+    A repair still has to read its complete current dependencies through Reader.
+    The default checked repair compares both its result and complete current
+    trace with a reference evaluator execution. Trusted repairs instead carry
+    an explicit correctness obligation on their registered implementation.
+    """
+    receipt: Receipt
+    observations: tuple[Observation, ...]
+
+    @property
+    def value(self):
+        return self.receipt.value
+
+    def _read(self, kind, key, observe):
+        for item in self.observations:
+            if (item.kind, item.key, item.observe) == (kind, key, observe):
+                return item.value, item.present
+        raise ContractError("repair requested an observation absent from the old trace")
+
+    def get(self, key, default=None, *, observe="value"):
+        value, present = self._read("read", key, observe)
+        return value if present else clone(default)
+
+    def exists(self, key, *, observe="value"):
+        return self._read("exists", key, observe)[0]
+
+    def keys(self, prefix="", *, observe="value"):
+        return self._read("keys", prefix, observe)[0]
+
+    def scan(self, prefix="", *, observe="value"):
+        return {key: self.get(key, observe=observe)
+                for key in self.keys(prefix, observe=observe)}
+
 
 class Reader:
     """An evaluation-scoped tracked interface. Retained readers become unusable."""
-    def __init__(self, runtime):
+    def __init__(self, runtime, *, capture_observations=False):
         self._runtime = runtime
+        self._capture_observations = capture_observations
         self._dependencies = {}
+        self._observations = {}
         self._open = True
         self._failed_read = False
 
@@ -209,6 +380,9 @@ class Reader:
             self._failed_read = True
             raise
         self._dependencies[(kind, key, observe)] = dep
+        if self._capture_observations:
+            self._observations[(kind, key, observe)] = Observation(
+                kind, key, observe, present, canonical(value))
         return value, present
 
     def get(self, key, default=None, *, observe="value"):
@@ -227,6 +401,16 @@ class Reader:
     def scan(self, prefix="", *, observe="value"):
         return {key: self.get(key, observe=observe)
                 for key in self.keys(prefix, observe=observe)}
+
+    def record_work(self, name, amount=1):
+        """Count declared operator work separately from evaluation/copying cost."""
+        if not self._open:
+            raise ContractError("reader used outside its evaluation")
+        _label(name, "work counter")
+        if type(amount) is not int or amount < 0:
+            raise ContractError("nonnegative integer work count required")
+        work = self._runtime._stats["operator_work"]
+        work[name] = work.get(name, 0) + amount
 
 
 def explain_change(previous, current):
@@ -297,6 +481,7 @@ class Runtime:
 
     def _initialize_ephemeral(self):
         self._cache = {}
+        self._observations = {}
         self._dirty = set()
         self._dependents = {}
         self._stack = []
@@ -341,7 +526,9 @@ class Runtime:
         with self._lock:
             self._stats = {"evaluator_calls": 0, "validations": 0, "cache_hits": 0,
                            "early_cutoffs": 0, "input_reads": 0, "membership_reads": 0,
-                           "propagated": 0, "by_node": {}}
+                           "propagated": 0, "by_node": {}, "repair_calls": 0,
+                           "repair_checks": 0, "repair_fallbacks": 0,
+                           "repairs_by_node": {}, "operator_work": {}}
 
     def export(self):
         with self._lock:
@@ -403,6 +590,7 @@ class Runtime:
             if scope is not None:
                 result._scope = _label(scope, "scope")
             result._cache = dict(self._cache)
+            result._observations = dict(self._observations)
             result._dirty = set(self._dirty)
             result._dependents = {k: set(v) for k, v in self._dependents.items()}
             return result
@@ -524,6 +712,7 @@ class Runtime:
 
     def _drop_cache(self, key):
         old = self._cache.pop(key, None)
+        self._observations.pop(key, None)
         self._dirty.discard(key)
         if old is not None:
             for watch in {self._watch(dep) for dep in old.dependencies}:
@@ -531,9 +720,10 @@ class Runtime:
                 if not self._dependents[watch]:
                     del self._dependents[watch]
 
-    def _install(self, key, receipt):
+    def _install(self, key, receipt, observations):
         self._drop_cache(key)
         self._cache[key] = receipt
+        self._observations[key] = tuple(observations)
         for dep in receipt.dependencies:
             self._dependents.setdefault(self._watch(dep), set()).add(key)
 
@@ -570,35 +760,69 @@ class Runtime:
         try:
             if cached is not None and cached.definition == definition.identity:
                 self._stats["validations"] += 1
-                rebound = []
+                rebound, observations = [], []
                 for dependency in cached.dependencies:
-                    _, _, current = self._observe(dependency.kind, dependency.key, dependency.observe)
+                    observed, present, current = self._observe(
+                        dependency.kind, dependency.key, dependency.observe)
                     rebound.append(current)
+                    if (definition.op, definition.version) in self._registry._repairs:
+                        observations.append(Observation(dependency.kind, dependency.key,
+                            dependency.observe, present, canonical(observed)))
                     if current.observed_identity != dependency.observed_identity:
                         break
                 else:
                     result = self._receipt(key, cached.value_identity, rebound,
                                            definition.identity, self._definition_stamps[key])
-                    self._install(key, result)
+                    self._install(key, result, observations)
                     self._stats["early_cutoffs"] += 1
                     return result
-            reader = Reader(self)
-            self._stats["evaluator_calls"] += 1
-            self._stats["by_node"][key] = self._stats["by_node"].get(key, 0) + 1
-            try:
-                fn = self._registry._functions[(definition.op, definition.version)]
-                evaluated = fn(reader, definition.params)
-                if reader._failed_read:
-                    raise ContractError("failed tracked read cannot be hidden by a cached fallback")
-                value = canonical(evaluated)
-            finally:
-                reader._open = False
+            op = (definition.op, definition.version)
+            fn = self._registry._functions[op]
+            repair = self._registry._repairs.get(op)
+            repaired = False
+            if (repair is not None and cached is not None
+                    and cached.definition == definition.identity):
+                self._stats["repair_calls"] += 1
+                counts = self._stats["repairs_by_node"]
+                counts[key] = counts.get(key, 0) + 1
+                previous = PreviousEvaluation(cached, self._observations[key])
+                value, reader = self._evaluate(key, repair[0], definition.params,
+                                               previous=previous)
+                if value is REBUILD:
+                    self._stats["repair_fallbacks"] += 1
+                else:
+                    repaired = True
+                    if repair[1]:
+                        self._stats["repair_checks"] += 1
+                        reference, reference_reader = self._evaluate(key, fn, definition.params)
+                        if (value != reference or tuple(reader._dependencies.values()) !=
+                                tuple(reference_reader._dependencies.values())):
+                            raise RepairMismatch("repair differs from reference value or complete read trace")
+            if not repaired:
+                value, reader = self._evaluate(key, fn, definition.params)
             result = self._receipt(key, value, tuple(reader._dependencies.values()),
                                    definition.identity, self._definition_stamps[key])
-            self._install(key, result)
+            self._install(key, result, reader._observations.values())
             return result
         finally:
             self._stack.pop()
+
+    def _evaluate(self, key, fn, params, *, previous=None):
+        definition = self._definitions[key]
+        reader = Reader(self, capture_observations=(definition.op, definition.version)
+                        in self._registry._repairs)
+        if previous is None:
+            self._stats["evaluator_calls"] += 1
+            self._stats["by_node"][key] = self._stats["by_node"].get(key, 0) + 1
+        try:
+            evaluated = fn(reader, params) if previous is None else fn(reader, params, previous)
+            if reader._failed_read:
+                raise ContractError("failed tracked read cannot be hidden by a cached fallback")
+            if previous is not None and evaluated is REBUILD:
+                return REBUILD, reader
+            return canonical(evaluated), reader
+        finally:
+            reader._open = False
 
     def validate(self, receipt):
         if type(receipt) is not Receipt:

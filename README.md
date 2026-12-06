@@ -6,6 +6,30 @@ certified best-first rule and rewritable incrementally.
 
 ## Live incremental context and policy
 
+[REACTIVE-CONTEXT-POLICY.md](REACTIVE-CONTEXT-POLICY.md) is the current architecture:
+PRLM maintains evidence about an evolving situation and a program for acting
+within it. Context, policy, source coverage, counterfactuals, resource reservations
+and outcome feedback share one versioned dependency runtime and journal.
+
+The implementation now includes four-valued source evidence and temporal
+coverage, atomic knowledge subscriptions, general graph publications, checked
+algebraic repairs, signed-bag joins and aggregates, exact contingent policies,
+finite Bayesian belief lowering, and a local reserve/claim/reconcile protocol.
+The executable example follows a decision from admitted evidence through a
+conflict, blocked dispatch, resolution, uncertain completion and observed feedback.
+
+- [Reactive architecture and comprehensive scope](REACTIVE-CONTEXT-POLICY.md)
+- [Live source, knowledge and delivery API](docs/live-incremental/LIVE-KNOWLEDGE.md)
+- [Contingent policy and information-state API](docs/live-incremental/CONTINGENT-POLICY.md)
+- [Change algebra and maintained relational operators](docs/live-incremental/CHANGE-ALGEBRA.md)
+- [Execution and general subscription protocol](docs/live-incremental/REACTIVE-EXECUTION.md)
+- [Integrated validation and scope](docs/live-incremental/REACTIVE-VALIDATION.md)
+
+```sh
+python harness/reactive_examples.py
+python harness/test_reactive_integration.py -v
+```
+
 [LIVE-INCREMENTAL.md](LIVE-INCREMENTAL.md) integrates the architecture for a
 Live Incremental Context Engine and Live Incremental Policy framework: two
 typed views over one versioned dependency runtime, with explicit retractions,
@@ -18,7 +42,7 @@ policy validity, resource accounting, and effect boundaries.
 - [Machine-readable acceptance contract](tasks/LIVE_INCREMENTAL_CONTRACT.json)
 - [General runtime validation](docs/live-incremental/GENERAL-VALIDATION.md)
 
-The shared runtime now records dynamic reads, absence and query membership;
+The underlying shared runtime records dynamic reads, absence and query membership;
 repairs demanded computations; distinguishes value reuse from evidence renewal;
 persists replayable branch histories; and synthesizes exact finite coupled
 policies. Its adapters reuse the existing positive-rule and selective-policy
