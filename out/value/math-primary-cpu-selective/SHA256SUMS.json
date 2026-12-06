@@ -1,0 +1,11 @@
+{
+  "AUDIT.json": "ef8c04d7fb33a18d929a3608285daffad1d65d9fdbbb3a82d4f068ad2a27d5ec",
+  "CONTRACT.json": "22f98a30df74dea7b4925c578b0e8d41c533f2ecc0631a2d935d85237c5229cb",
+  "EVENTS.json": "7dadc57e932d47e832b0c86d44c8300ea1d473035a084cadc28a454bd58b4237",
+  "README.md": "8e8e4f973be805ccedbc39876a416d1a03b4fe100d2db3f08ffb7bd24886d62c",
+  "REPORT.json": "892a67a56ba5cc694c088bc558c257bbe31ba8a3cddc660830043f88292a25b8",
+  "SELECTION.json": "76b528c123913df067aeb7c5849fe9f31d768381a26ef2f3ace74a0923e738e6",
+  "decisions.jsonl.gz": "51faf65a272be0903f393b67e1cd16e965a228624f13c9a0c1168f5645591e42",
+  "requirements-scoring.txt": "d1b0ef44b899601d62d5799d2dedd60ec9f6d09343ed0fc05177996f2718559f",
+  "verify_receipts.py": "919b7618d2728c8120d6bd2252f11959e9dbb9516277bbd183bc6b15bf1e4a93"
+}

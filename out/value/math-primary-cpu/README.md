@@ -78,24 +78,52 @@ primary row's measured loss remains a valid observed result.
 
 ## Reproduce without model inference
 
-From the repository root, using Python 3.12:
+From the repository root, using Python 3.12 in a virtual environment:
 
 ```sh
 python -m pip install -r out/value/math-primary-cpu/requirements-scoring.txt
-python harness/reproduce_math_primary.py --verify-only
-python harness/reproduce_math_primary.py
+python harness/reproduce_math_snapshot.py --verify-only
+python harness/reproduce_math_snapshot.py
 # Optional: retain the freshly recomputed JSON elsewhere.
-python harness/reproduce_math_primary.py --output /tmp/MATH_PRIMARY_RECOMPUTED.json
+python harness/reproduce_math_snapshot.py --output /tmp/MATH_PRIMARY_RECOMPUTED.json
 ```
 
-The script verifies exact scorer-source hashes before and after evaluation,
+The preferred command uses `scorer-sources.tar.gz`: the exact twelve source
+files named in the original manifest, retained from repository commit
+`c10c937aad1b0a494524304d509436ddfca179a7`. Its 32,740 compressed bytes are
+bound by `snapshot-receipt.json`, and every member must match the original
+manifest's individual source SHA-256. The original manifest, raw capture,
+summaries, and reproduction program are unchanged.
+
+The launcher builds a temporary repository layout and starts a fresh
+isolated Python process. It runs the original reproduction program with
+the archived scoring sources and verifies the imported module locations.
+Current harness changes, the caller's working directory, and `PYTHONPATH`
+cannot substitute newer scoring code. No Git lookup, model, dataset, or
+network request is required. Dependencies installed with `pip --target`
+can be supplied explicitly using `--packages-dir /path/to/dependencies`.
+The `--verify-only` command needs only Python's standard library.
+
+The original program verifies exact scorer-source hashes before and after evaluation,
 pinned scoring package versions, compressed and expanded data hashes, original shard hashes,
 unique indices, model inputs, dataset identity, and the persisted summary
 hashes. It reruns the corrected scorer and requires complete JSON equality
 with `CORRECTED.json`, plus equality of every original field with
 `HISTORICAL.json`. Default execution leaves the evidence bundle unchanged.
-The retained source hashes deliberately make a later scorer edit an
-explicit new evaluation, rather than silently calling it reproduction.
+`harness/reproduce_math_primary.py` remains available as the original
+command, with its strict checks against the current checkout. The snapshot
+command preserves those checks inside the archived layout so future
+development can proceed independently of historical reproduction.
+
+`SNAPSHOT_REPRODUCE.log` records a fresh full-500 replay while all twelve
+corresponding files in a separate current harness and its `PYTHONPATH`
+were replaced with programs that immediately fail if imported. The replay
+passed, verified all eleven imported scoring-module locations, and returned
+exactly the retained corrected JSON and every historical field. It retained
+the same four symbolic-comparison timeout diagnostics. Seven focused archive
+controls also passed, including altered source bytes with a recomputed outer
+archive hash, traversal paths, duplicated or missing members, archive
+corruption, and substitution of the current reproduction program.
 
 `HISTORICAL.json` was recomputed from the recovered rows using the original
 scorer, not copied from a completed GitHub summary job. `CORRECTED.json`

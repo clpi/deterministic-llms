@@ -1,0 +1,16 @@
+{
+  "archive": {
+    "compressed_bytes": 32740,
+    "file": "scorer-sources.tar.gz",
+    "sha256": "4f2f7528881fa9f80b1eaca203b5afd4435e2305641c4dc47656d792f11c10d6",
+    "source_bytes": 114322,
+    "tar_bytes": 133120
+  },
+  "authority": "Every archive member must match the original manifest.json scorer_sources SHA256. No scorer, summary, raw record, frozen rule, or metric is changed.",
+  "manifest_sha256": "d5fe3536e3aff9c5a2d65e63c1e4b824515c4dd9a81b002071cc37255635385c",
+  "requirements_sha256": "d1b0ef44b899601d62d5799d2dedd60ec9f6d09343ed0fc05177996f2718559f",
+  "schema": "prlm.math.primary.scorer.snapshot.v1",
+  "source_commit": "c10c937aad1b0a494524304d509436ddfca179a7",
+  "source_files": 12,
+  "source_repository": "https://github.com/clpi/deterministic-llms"
+}

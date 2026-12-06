@@ -73,7 +73,7 @@ def validate_phase(rows, bench, repo, expected_ids, phase="base", require_proven
     if phase not in ("base", "verify", "extra", "stack"):
         raise ValueError(f"unknown phase {phase}")
     want = set(expected_ids)
-    issues, seen, identities, datasets = [], {}, set(), set()
+    issues, seen, identities, datasets, reward_identities = [], {}, set(), set(), set()
     for row in rows:
         i = row.get("index")
         if not isinstance(i, int) or isinstance(i, bool):
@@ -82,6 +82,11 @@ def validate_phase(rows, bench, repo, expected_ids, phase="base", require_proven
         if i in seen:
             issues.append(f"duplicate index {i}")
         seen[i] = row
+        try:
+            canonical(row)
+        except (TypeError, ValueError):
+            issues.append(f"nonfinite or nonserializable observation at {i}")
+            continue
         if row.get("repo") != repo or row.get("bench", bench) != bench:
             issues.append(f"wrong row identity at {i}")
         inp = row.get("inputs", {})
@@ -114,14 +119,42 @@ def validate_phase(rows, bench, repo, expected_ids, phase="base", require_proven
                     raise ValueError("wrong extra sample count")
                 if phase == "extra" and len(row["texts16"]) != 16:
                     raise ValueError("wrong reward input count")
-                if phase == "stack" and (len(row["prm16"]) != 16 or len(row["prm16_steps"]) != 16):
-                    raise ValueError("wrong reward output count")
+                if phase == "stack":
+                    if len(row["prm16"]) != 16 or len(row["prm16_steps"]) != 16:
+                        raise ValueError("wrong reward output count")
+                    for score, steps in zip(row["prm16"], row["prm16_steps"]):
+                        finite_score = lambda x: type(x) in (int, float) and math.isfinite(x) and 0 <= x <= 1
+                        if not isinstance(steps, list) or not all(finite_score(s) for s in steps):
+                            raise ValueError("invalid reward steps")
+                        if (not steps and score is not None) or (steps and (
+                                not finite_score(score) or not math.isclose(score, sum(steps) / len(steps),
+                                                                            rel_tol=1e-12, abs_tol=1e-12))):
+                            raise ValueError("reward mean does not match its steps")
+                    reward = row.get("prm_inputs", {})
+                    if not isinstance(reward, dict):
+                        raise ValueError("invalid reward provenance")
+                    if require_provenance and any(not reward.get(k) for k in (
+                            "repo", "commit", "dtype", "device", "weights_sha256")):
+                        raise ValueError("missing reward provenance")
+                    if reward:
+                        reward_identities.add(canonical({k: reward.get(k) for k in (
+                            "repo", "commit", "dtype", "device", "weights_sha256", "batched")}))
+                    lengths = row.get("prm16_input_tokens")
+                    if lengths is not None or require_provenance:
+                        if not isinstance(lengths, list) or len(lengths) != 16 or any(type(n) is not int or n < 0 for n in lengths):
+                            raise ValueError("invalid reward input token counts")
+                    source = row.get("reward_source_sha256")
+                    if require_provenance and (not isinstance(source, str) or len(source) != 64 or
+                                               any(c not in "0123456789abcdef" for c in source)):
+                        raise ValueError("missing reward source identity")
         except (KeyError, TypeError, ValueError) as exc:
             issues.append(f"invalid {phase} row {i}: {exc}")
     if len(identities) > 1:
         issues.append("mixed model execution identities")
     if len(datasets) > 1:
         issues.append("mixed dataset identities")
+    if len(reward_identities) > 1:
+        issues.append("mixed reward execution identities")
     missing, extra = sorted(want - set(seen)), sorted(set(seen) - want)
     return {"complete": bool(want) and not missing and not extra and not issues,
             "rows": len(rows), "missing_ids": missing, "unexpected_ids": extra,

@@ -1,4 +1,5 @@
 """Negative controls for incomplete/conflicting evidence and cost frontiers."""
+import copy
 import json
 import os
 import tempfile
@@ -37,6 +38,28 @@ class IntegrityTests(unittest.TestCase):
         E.require_compatible_provenance({"inputs": {"commit": "a"}}, {"inputs": {"commit": "a"}})
         with self.assertRaisesRegex(ValueError, "incompatible phase provenance"):
             E.require_compatible_provenance({"inputs": {"commit": "a"}}, {"inputs": {"commit": "b"}})
+
+    def test_rewards_require_finite_consistent_evidence_and_identity(self):
+        row = {"index": 0, "repo": "model", "bench": "math",
+               "inputs": {"repo": "model", "commit": "a" * 40, "dtype": "float32"},
+               "extra": {"paths": [[]] * 8, "answers": [None] * 8}, "conf_extra": [None] * 8,
+               "prm16": [0.5] * 16, "prm16_steps": [[0.25, 0.75] for _ in range(16)],
+               "prm16_input_tokens": [10] * 16, "reward_source_sha256": "c" * 64,
+               "prm_inputs": {"repo": "reward-model", "commit": "b" * 40, "dtype": "float32",
+                              "device": "GPU", "weights_sha256": "d" * 64}}
+        check = lambda r: E.validate_phase([r], "math", "model", [0], "stack", True)["complete"]
+        self.assertTrue(check(row))
+        for field, bad in (("prm16", [float("nan")] * 16), ("prm_inputs", {}),
+                           ("prm16_steps", [[float("inf")]] * 16),
+                           ("prm16_input_tokens", [-1] * 16), ("reward_source_sha256", None),
+                           ("prm16", [0.75] * 16)):
+            changed = copy.deepcopy(row)
+            changed[field] = bad
+            self.assertFalse(check(changed), field)
+        other = copy.deepcopy(row)
+        other["index"] = 1
+        other["prm_inputs"]["commit"] = "e" * 40
+        self.assertFalse(E.validate_phase([row, other], "math", "model", [0, 1], "stack", True)["complete"])
 
     def test_frontier_and_budget_are_separate_operations(self):
         p = {"cheap": {"problems": 10, "correct": 7, "cost": 10},

@@ -1,0 +1,49 @@
+{
+  "account": "clpi",
+  "aggregate_cap_usd": "30.00",
+  "flavor": "a100-large",
+  "rate_usd_per_hour": "2.50",
+  "smoke_job": "6b14ad17dccc34da9455f6f2",
+  "cohorts": [
+    {
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "bench": "math",
+      "n": 500,
+      "timeout_minutes": 180,
+      "body_seconds": 10200
+    },
+    {
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "bench": "gsm8k",
+      "n": 400,
+      "timeout_minutes": 120,
+      "body_seconds": 6600
+    },
+    {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "bench": "gsm8k",
+      "n": 400,
+      "timeout_minutes": 90,
+      "body_seconds": 4500
+    },
+    {
+      "model": "Qwen/Qwen3-4B-Base",
+      "bench": "math",
+      "n": 100,
+      "timeout_minutes": 90,
+      "body_seconds": 4500
+    }
+  ],
+  "billing_reservations": "Reserve each provider timeout plus five startup minutes at the stated rate, rounded up to cents. Reserve the earlier smoke separately. Never exceed the aggregate cap. Exact invoice charges are not inferred from elapsed time.",
+  "cohort_identity": "Separate jobs use one pinned source commit and identical phase contracts. Each cohort includes generation, verification, extra sampling and reward scoring; cross-cohort evaluation follows digest-checked retrieval. Cohort completion is distinct from campaign completion.",
+  "artifacts": "Canonical aggregate rows are atomically rewritten after each completed checkpoint. Export aggregates, run manifests, receipts and checkpoint identities as a hash-verified compressed log archive. Redundant checkpoint row bodies are omitted to fit the provider log retention limit; imported rows retain their per-checkpoint digests.",
+  "source_sha": "4a2ac39143945ca4a4dcf874ae0d013a07d0af6d",
+  "jobs": {
+    "a100-smoke-01": "6b14ad17dccc34da9455f6f2",
+    "gsm-0p6b-400": "6b14b0c2dccc34da9456068f",
+    "gsm-1p7b-400": "6b14b0bddccc34da94560673",
+    "math-1p7b-500": "6b14b0b1dccc34da94560650",
+    "math-4b-100": "6b14b0c6dccc34da94560698"
+  },
+  "current_status": "All four production jobs reported CANCELED without a reason. No production artifact was received. No retry is authorized by inference from a possibly intentional cancellation."
+}

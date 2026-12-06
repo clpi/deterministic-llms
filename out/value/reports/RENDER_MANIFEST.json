@@ -1,0 +1,98 @@
+{
+  "mathematical_judgments_recomputed": false,
+  "model_computation_performed": false,
+  "output_files": {
+    "README.md": {
+      "bytes": 1425,
+      "sha256": "a06bbb4492b4eb30714808e749a097937806ba6ffc216fa53a4fb939cea00af0"
+    },
+    "fixed_baselines.csv": {
+      "bytes": 373,
+      "sha256": "3423d05a61accd61e9580c60cdee8f4b378dd6fc6ed6cccd58efc1b5518b8824"
+    },
+    "math_primary_accuracy.svg": {
+      "bytes": 7204,
+      "sha256": "af2f8a3fba24260112e03be79964c81aeacf6a0cd725f81340322b310f8c527d"
+    },
+    "primary_accuracy.csv": {
+      "bytes": 421,
+      "sha256": "bd635291441bbea9a61f2899606c14cd523337bcc65add0c0bee239c780e6a93"
+    },
+    "prlm_math_report.html": {
+      "bytes": 296197,
+      "sha256": "b9b550113c73cb07a1c6ad5fea079e73736fc6e43af8435fe53390278f570132"
+    },
+    "report_data.json": {
+      "bytes": 124029,
+      "sha256": "8007d2e394c9ee8299d957ba23dd0ebe5be916483e3d951bf7ffff1ad2b17090"
+    },
+    "selective_policies.csv": {
+      "bytes": 4043,
+      "sha256": "67e6e79ee6caa8f3bdcf64c7e1a25aed4808fe28ed67e114631cbf491bbb7cd5"
+    },
+    "selective_risk_coverage.svg": {
+      "bytes": 23016,
+      "sha256": "ed9cb40359aa8af18e97110dfa0f9c2dde2a30bb737f5150a7bf7900f72c0960"
+    }
+  },
+  "policy_selection_performed": false,
+  "schema": "prlm.math.render.manifest.v1",
+  "selected_policy_id": null,
+  "source_files": {
+    "cpu-primary-CORRECTED": {
+      "bytes": 3671,
+      "path": "out/value/math-primary-cpu/CORRECTED.json",
+      "sha256": "4b8517481fc21047abba888b49658dba8656831042aa96186e1b964ea19f225c"
+    },
+    "cpu-primary-manifest": {
+      "bytes": 39009,
+      "path": "out/value/math-primary-cpu/manifest.json",
+      "sha256": "d5fe3536e3aff9c5a2d65e63c1e4b824515c4dd9a81b002071cc37255635385c"
+    },
+    "hf-BUDGET": {
+      "bytes": 1039,
+      "path": "out/value/hf/BUDGET.json",
+      "sha256": "30250e9cd14f860cb744c39ffcad5df45a31b20c276c8ef942df9a10b7839f19"
+    },
+    "hf-CAMPAIGN_PLAN": {
+      "bytes": 2179,
+      "path": "out/value/hf/CAMPAIGN_PLAN.json",
+      "sha256": "409ee84cdae2f32660523ad59fd95ecdc053d819d51adb2f0d7f2138753a2d86"
+    },
+    "hf-PROVIDER_STATE": {
+      "bytes": 11721,
+      "path": "out/value/hf/PROVIDER_FINAL.json",
+      "sha256": "a7b8851eff0cf2b1c0d12257ca88bfded8fe7c2ace5f402e9be4326845c3f4b8"
+    },
+    "render_math_report": {
+      "bytes": 54733,
+      "path": "harness/render_math_report.py",
+      "sha256": "d57b627d6a0e3382c2fd0c751f6c7d055515d20dceb3e488f53774c57659ca78"
+    },
+    "selective-AUDIT": {
+      "bytes": 428,
+      "path": "out/value/math-primary-cpu-selective/AUDIT.json",
+      "sha256": "ef8c04d7fb33a18d929a3608285daffad1d65d9fdbbb3a82d4f068ad2a27d5ec"
+    },
+    "selective-CONTRACT": {
+      "bytes": 26212,
+      "path": "out/value/math-primary-cpu-selective/CONTRACT.json",
+      "sha256": "22f98a30df74dea7b4925c578b0e8d41c533f2ecc0631a2d935d85237c5229cb"
+    },
+    "selective-REPORT": {
+      "bytes": 25803,
+      "path": "out/value/math-primary-cpu-selective/REPORT.json",
+      "sha256": "892a67a56ba5cc694c088bc558c257bbe31ba8a3cddc660830043f88292a25b8"
+    },
+    "selective-SELECTION": {
+      "bytes": 13220,
+      "path": "out/value/math-primary-cpu-selective/SELECTION.json",
+      "sha256": "76b528c123913df067aeb7c5849fe9f31d768381a26ef2f3ace74a0923e738e6"
+    },
+    "selective-SHA256SUMS": {
+      "bytes": 797,
+      "path": "out/value/math-primary-cpu-selective/SHA256SUMS.json",
+      "sha256": "01a9502cc488dca45c088804824c947357bee03d7232440158c4c6f9e954be63"
+    }
+  }
+}

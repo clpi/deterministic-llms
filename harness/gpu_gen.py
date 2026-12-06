@@ -490,7 +490,11 @@ def run_prm(outdir, hub=None, batch=32):
         control = validate_phase(rows, bench, repo, manifest["ids"], "extra", require_provenance=True)
         if not control["complete"]:
             raise ValueError(f"invalid reward source: {control}")
-        Q = {p["index"]: p["question" if bench == "gsm8k" else "problem"] for p in questions(bench)}
+        all_questions = {p["index"]: p for p in questions(bench)}
+        reward_questions = [all_questions[i] for i in manifest["ids"]]
+        if digest(reward_questions) != manifest["problem_sha256"]:
+            raise ValueError("reward questions changed after base generation")
+        Q = {p["index"]: p["question" if bench == "gsm8k" else "problem"] for p in reward_questions}
 
         def build(block):
             work = [(k, j, *prm.prepare(Q[r["index"]], t)) for k, r in enumerate(block) for j, t in enumerate(r["texts16"])]
@@ -528,7 +532,8 @@ def run_prm(outdir, hub=None, batch=32):
             block = rows[start:start + CHUNK]
             ids = [r["index"] for r in block]
             portion = checkpointed(os.path.join(outdir, "checkpoints", tag, f"reward-{start}.json"),
-                          {"source": digest(block), "reward": reward_inputs, "code": V.sha256_file(__file__)}, ids,
+                          {"source": digest(block), "reward": reward_inputs, "code": V.sha256_file(__file__),
+                           "prepare_code": V.sha256_file(ST.__file__), "questions": manifest["problem_sha256"]}, ids,
                           lambda: build(block))
             control = validate_phase(portion, bench, repo, ids, "stack", require_provenance=True)
             if not control["complete"]:
