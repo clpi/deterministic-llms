@@ -1,0 +1,28 @@
+{
+  "protocol": "prlm.hybrid-cascade-analysis.v1",
+  "source_hashes": {
+    "harness/cascade_analysis.py": "63728e94840c6ad337bf85f9d74270f1e2451ca93c0da35fca27e307e2c4fc16",
+    "harness/hybrid_solver.py": "512a5cf0b319b8791cfb04dba7b77fdcfd28ac378c09f20ffa6a882019d564ae",
+    "harness/pareto_policy.py": "cf75f3a567a1bdcf3381cb1bb82aaa1c0df6f124c6722dd5e1677a62fe68e4cb",
+    "harness/selective_math.py": "80ffc25dd0bfa1178574ae12489a6a1416884eff399a132c909ca6260923435c",
+    "harness/selective_policy.py": "7b0cdecbcb6fbdaee39d97771898651876a1fa0566e132d574c7208c768cbe61",
+    "harness/adaptive_archive.py": "222394f5815a6702420426eb364d8b71081bed6cf7de4974218ab272e8b1b151"
+  },
+  "outputs": {
+    "CERTIFICATE.json": "8149e9d9b4cebf8f1be8c34707e80f30abd48bb107e982e9ea194aafb189e185",
+    "CONTRACT.json": "2881e348683291eab5acf6f1af1dc079233baac2622928d37a415bf1e8efecaf",
+    "DOMAIN.json": "64470d8e524d6bffae387faf5ce74a83742d9ae89d770890eaf1983edf328705",
+    "EVENTS.json": "1360b921c2e41f69cf66560b86adcddf5a03cb12b8cd38ecf2a6b9ccf30ccfe3",
+    "GLOBAL_CERTIFICATE.json": "5172a53cb59f031a87374a17e443ac2154f7fd56eb6e8144aa604672e24185c1",
+    "REPORT.json": "028a366a3d88f94632b23b67384cc2de9db50ae657feee21419f7788d1b7fd3a",
+    "SELECTION.json": "43168adc97f904c05ffa826b49bb1b1d99720d1a76be3ad07e3e0c28ebf22fbe",
+    "decisions.archive.json": "59da37c2a99e50284e7ab99ea9ec043a68611fe6c5d5acb104597790bb8992dd",
+    "decisions.jsonl.xz.part-0000": "57bfc847a09c2c2d585dfa3388156775d472b2113261ff546d505cb9c62e1106",
+    "decisions.jsonl.xz.part-0001": "17ea7688951ed6bb8dac139d8e8494c8dbbc912dafe3907bf0531187aa4b557c",
+    "judgments.jsonl": "72e4a3bc56f3eaed15f17212e7ba179613ab4417b862dcaa0226d728b25478be",
+    "AUDIT.json": "cb073318623e154d7fd94d4c6e6ff46f3e5a85de632609eac0c1565a69256f2f"
+  },
+  "offline_wall_seconds": 95.26433750000433,
+  "new_model_generations": 0,
+  "new_paid_compute_usd": 0
+}

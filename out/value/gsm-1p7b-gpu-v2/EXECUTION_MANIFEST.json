@@ -1,0 +1,127 @@
+{
+  "campaign_complete": false,
+  "claims": {
+    "SOTA_established": false,
+    "generalization_established": false,
+    "primary_claim_admissible": false,
+    "total_inference_cost_measured": false
+  },
+  "control_passed": true,
+  "generation_complete": true,
+  "generation_source": "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+  "inputs": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1062,
+      "gzip_bytes": 571,
+      "gzip_sha256": "83f0c4f7e3ff29338388fa35f9ab89b698829a5f2378eaaba5fd3142a4987b3f",
+      "sha256": "930d1d1a668f155ddc5776791f01880e384c98f9d11f5248160229f9c4da8d74"
+    },
+    "CHECKPOINT_IDENTITIES.json": {
+      "bytes": 20401,
+      "gzip_bytes": 5567,
+      "gzip_sha256": "2ba5b72e099317c45854923b1b07ba82ee32cc64e416e5e3be1fe6e98e0b50b0",
+      "sha256": "4a5524e77ff9d661c2111af6b6fc327533323c83fe522e9e6714bc7969edd6da"
+    },
+    "JOB_RECEIPT.json": {
+      "bytes": 16062,
+      "gzip_bytes": 7647,
+      "gzip_sha256": "eda2199f55724b9b323922670155bf35ce674a24361dbc1039dd9940e784296e",
+      "sha256": "9b4997792912831040c77720e9c8ffb86f7947f02aabdad0d99db9747fa33ebe"
+    },
+    "fresh-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+      "bytes": 5155395,
+      "gzip_bytes": 878498,
+      "gzip_sha256": "6917cf19ece48daccc11578e0013e832ab2e529668a4b1f6ae95d7c451df858f",
+      "sha256": "c3bdea9362a760aa26e31440bd7194c09760a052ca76d398a0320aa8279f3ed8"
+    },
+    "manifest-gsm8k-Qwen_Qwen3-1.7B-Base.json": {
+      "bytes": 11254,
+      "gzip_bytes": 5927,
+      "gzip_sha256": "f7731e768b48bf081f37eb67288ab806f071611b0547b3508869272e5d85a2bd",
+      "sha256": "deafbc6836a28dc418ffa6c015fe2c4133def287b1b9d4832a4487e1702ad67b"
+    },
+    "stack-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+      "bytes": 3299319,
+      "gzip_bytes": 635607,
+      "gzip_sha256": "8a53df55ce46820bed4e00b7f5302f7a27e299ee3194ba493884ee0030b4eda1",
+      "sha256": "057aa3bc2e84325002e8c1adbcd86f0c731193fecd56340a72e9470ad3a33b7c"
+    },
+    "stackgen-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+      "bytes": 4651128,
+      "gzip_bytes": 803877,
+      "gzip_sha256": "0a05547a803a8fa3c112fafaa7404802ff8d800bd2bf7d5a1db31b5adbb74fc7",
+      "sha256": "c25dc1b842c590c3de738e73985325ee21ce7706488dbf74730069a60c8dd771"
+    },
+    "verify-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+      "bytes": 1410564,
+      "gzip_bytes": 103999,
+      "gzip_sha256": "fbed5ab1ecbeeaa0617b5b9a2c06635a3364eceaf0c37c942547b83277939d69",
+      "sha256": "9638110eb5b43a60a52a6a779384f17fae019c85270c42854b85b32e9d5d5f9f"
+    }
+  },
+  "integrity_tests": "4/4 fixed GSM tests passed, including label separation, exact seeded identities, source tamper, unbound observations, incomplete validation, path escape and symlink rejection",
+  "local_scorer_runtime": {
+    "packages": {
+      "math-verify": "0.8.0",
+      "numpy": "2.5.3",
+      "pyarrow": "26.0.1",
+      "sympy": "1.14.0",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "output_sha256": {
+    "FIXED_BASELINES.json": "ac4265c4b552961c416edc33b3e5404e619c349ce1f7bacfe7443b571cf69a89",
+    "FIXED_BASELINES.log": "32694edff9b8f4d15ecf95a460706efc15aa8647adea3efa624a76a3d04e484f",
+    "HOLDOUT.json": "38aab49f615f72ffadb2c0f11354a4a719515ece82fec9abff37cb3fdf9d0575",
+    "HOLDOUT.log": "c98870167708c66d76cd6ad36e262609cc740eb812ee2d854bfdb94f61706f2b",
+    "README.md": "10ffb27a9d6605abe9664e9980f48e6042c5c62b161fe0d670bc269ede3e6986",
+    "RUNTIME.json": "35bbcafc60b6536432e52f24c1ab5bf4eebb5ebd019f79d4aa435d015386efb5",
+    "STACK.json": "753a9783d9c9952aa92d21e932b744c890b12c8e57955790687d3c59a3e13544",
+    "STACK.log": "6077bdbfdc32e634d3e7254c7fb64a87990095a27033e87a931af9d43cd9326f",
+    "VALIDATION.json": "de3cf018bf25e5af833026db17b00e93509508bfdfcb4a09f94e285552c3d40a",
+    "VERIFY.json": "9e5650516bf1c4e4ae44f310d6ae4d581e19e7c015492f16595c8e1063f4c654",
+    "VERIFY.log": "363cf4cc2b985fde7a0a6ee0bd66adf4a9b3af6676820dec408698b3370c48d1",
+    "reproduce.py": "35fcef62a9e063dfd914d8c6dab60f3f2e474616cfe108ef4b0f0485029b3bb7"
+  },
+  "provider_job_id": "6b14d806dccc34da9456d5f2",
+  "reproduction_dependencies": {
+    "numpy": "2.5.3"
+  },
+  "schema": "prlm.gsm-gpu-score-bundle.v1",
+  "scope": "complete 400-question GSM cohort; validation diagnostic covers both GSM cohorts",
+  "source_sha256": {
+    "harness/common.py": "cbcc0e9297501fc730bd87b56c4315ab6137bfb81de69103e58d5b8fce812323",
+    "harness/evaluation_integrity.py": "54da99f72bdf04becf5add282eef4cebeb562e6f2e476fc914c88b9a47071437",
+    "harness/fixed_gsm_baselines.py": "b85ec4e7d078299b9176e4e6e4acdc8d4e1c2abe1d213d9bbe6a33e29e06f3b0",
+    "harness/fixed_math_baselines.py": "548415f7068761d33360e0f9953ef770d32debdcaacc91309d1f0de3c4f60a30",
+    "harness/frozen_holdout.py": "c0bcdb7f80e752834e797d43d9769787126891efec3521413f539287417ed58a",
+    "harness/hf_campaign.py": "a2cee2c9689f81c7cf0f2d3c638156716624cb2020266b167ddc1f67e2c9e93d",
+    "harness/program_limits.py": "c47a283638c33475145f2824d3e4773a58ea9996855aab74260fdc55aa5c823d",
+    "harness/stack_score.py": "a4a3f3d4102487659d2ce78609d168975a2e3dcdbc5a1b978fb9017be17b7621",
+    "harness/test_fixed_gsm_baselines.py": "69c822cdac9732344ce836e15bae4f8fbc3e3369ff2f0a8d5aa93868f0eb5cca",
+    "harness/value.py": "58d31664ccf173ddfa64c1c77196dbb08f83dafbac2e43f85eee8471a29e6bc4",
+    "harness/value_certify.py": "485d2bd177859c3e644f777149efc5d1dcca2873b589d73954bd05bb4142431e",
+    "harness/value_code.py": "89a4835c652a28dc7d6de4296f29dfb1c5c79618d7fd288da050b470ac9244a3",
+    "harness/value_conf.py": "59543b53467353a706c21ad93deb8c16981fc130788076ec98f713a38991e871",
+    "harness/value_eos.py": "86c21236586daf522067eb04ebbc853c551ee24674d2b3e7e6504d767b15b704",
+    "harness/value_eos_run.py": "d2682716d45b838c903e38db360a630d86c3d24e29598dbdd9fd77ae29cfe96a",
+    "harness/value_fresh.py": "0d5ed4209ddc7261a1e6b42d57228253d62e09fd73766615693b4dfae12684db",
+    "harness/value_lazy.py": "eae4c528dfa23b39159a29d4af537a5a03f9afd0f7954963e10f9462a060a17a",
+    "harness/value_llama.py": "61007282aa4bf7d9d08a46668f1c91585e7c465e698e222c1c351ef74c23ef69",
+    "harness/value_math.py": "14d61e012d702817b53ba4844280e7697d7d13a00c586116f8b5f78416c51fc9",
+    "harness/value_pal.py": "6b681d4a7325eafdba866ba308d4967a2b93f374e0194993f3ed2c69e09a2cf6",
+    "harness/value_portfolio.py": "802ed35ecacf6dc2dee352c03375782faa36a72b3390dfe8ee7e68955646420e",
+    "harness/value_search.py": "04419ddf2ec499215c9b876abb4828bc38738a664a2f5f4c03690f66022e4695",
+    "harness/value_verify.py": "847de3342b33e49b1eb3a49cab6c186498584d386ed630e283858d51c6855488",
+    "out/value/final/CERTIFY.json": "107ca61a54729f8738dcad3d3cbe435ecbadf33b474ee695b1e5a7cdcd261136"
+  },
+  "source_snapshot": {
+    "bytes": 75281,
+    "file": "SOURCE_SNAPSHOT.tar.gz",
+    "sha256": "e53c3a88d1451c51fef2cbf4e911b2e43e794fd6c957aaf2fc40a43f9c5b14d0"
+  }
+}

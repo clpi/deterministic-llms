@@ -1,0 +1,40 @@
+{
+  "files": {
+    "BATCH_REPLAY_DIAGNOSTIC.json": {
+      "bytes": 2690,
+      "sha256": "4467d50093904fb78321499863a60a8cb2d54dd2f404240738d1f3662a1ea671"
+    },
+    "BUNDLE.json": {
+      "bytes": 3888,
+      "sha256": "f2a2c4958487738c81941294ceb786623dd9ec3766cd563dcd8ad161997f585e"
+    },
+    "GRADER_LOG.json": {
+      "bytes": 54,
+      "sha256": "83395cbaf5cbebe654f352914cdd7b569643698a8b687ae84b6ea7e5b6f4dd9e"
+    },
+    "PROVENANCE.json": {
+      "bytes": 2450,
+      "sha256": "3799d17e85929d5cddfe5479bdbe1e1b356aa785d6b411621b8832164f2776e8"
+    },
+    "PROVIDER.json": {
+      "bytes": 2246,
+      "sha256": "2ebf3ef5f98313523774ded50119b1eb7927de06438093c65250e64bf86d7cc3"
+    },
+    "REPORT.json": {
+      "bytes": 5020,
+      "sha256": "2969ca298b124250bb27a620d65dcabd400ba32cf9afac910d328d7af1dc5fe6"
+    },
+    "SCORE.json": {
+      "bytes": 125267,
+      "sha256": "980b024c1c3538e4a70d03f9c491e50e7f7ae6b50f2925d92d13ae352c657428"
+    },
+    "worker-and-grader.tar.xz.part-0000": {
+      "bytes": 1013316,
+      "sha256": "47e8de0a48eb15a59b8c83aa2bcd06c5ca98b15c67323fbe03028db12b750181"
+    },
+    "REPRODUCTION.json": {
+      "bytes": 366,
+      "sha256": "4fa62fb8e7277d9e0315d880820865c6799d297d3df28f4375cd9d46240f6230"
+    }
+  }
+}

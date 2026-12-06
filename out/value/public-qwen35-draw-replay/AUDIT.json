@@ -1,0 +1,16 @@
+{
+  "decisions": 18500,
+  "finite_options": 37,
+  "proof": {
+    "complete": true,
+    "domain_configurations": 37,
+    "equivalent_frontier_configurations": 19,
+    "expanded_pairs": 37,
+    "frontier_vectors": 18,
+    "groups_checked": 1,
+    "verified": true
+  },
+  "raw_prefix_extraction_and_keys_checked": true,
+  "scope": "Saved draw-prefix/threshold receipts, metrics, full finite-domain certificate and frozen-query replay. When raw input is supplied, each consumed answer/key is independently rebuilt from its pinned response prefix. Mathematical judgment observations are not formal proofs; event order is not external attestation.",
+  "verified": true
+}

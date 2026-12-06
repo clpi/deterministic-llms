@@ -1,0 +1,108 @@
+{
+  "schema": "prlm.gpu-secondary-score-bundle.v1",
+  "scope": "complete math Qwen3-4B100 secondary cohort; incomplete four-cohort campaign",
+  "generation_source": "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+  "generation_complete": true,
+  "campaign_complete": false,
+  "control_passed": false,
+  "local_scorer_runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "math-verify": "0.8.0",
+      "sympy": "1.14.0",
+      "pyarrow": "26.0.1"
+    }
+  },
+  "inputs": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1043,
+      "sha256": "67704e0c7e6bee681e23e5a71e746008a034fc72b625667669c1a4f67a67cd67",
+      "gzip_bytes": 559,
+      "gzip_sha256": "b1e9e82184c700b771d52a149e6b196c80fb14f4656b82274c649154badf59d4"
+    },
+    "CHECKPOINT_IDENTITIES.json": {
+      "bytes": 5240,
+      "sha256": "b76bd487d9113e60291d4104f1710888324ffd0899bcb0b59aa139143d1ff5c5",
+      "gzip_bytes": 1677,
+      "gzip_sha256": "9914c919ec1c2ec57f361a75ca4a72bb2bc941aa7771edea41f5e83289505afc"
+    },
+    "JOB_RECEIPT.json": {
+      "bytes": 16059,
+      "sha256": "e9bdf3efd9013da8302629277eebc3c7fd5625b8fa44b5bfbfafd9c3465e6728",
+      "gzip_bytes": 7644,
+      "gzip_sha256": "f324c5f98934764978f2bd6d068cf697fd3e9777c9cfd4e6019332f3e18a1955"
+    },
+    "manifest-math-Qwen_Qwen3-4B-Base.json": {
+      "bytes": 9805,
+      "sha256": "fd4536b7f23120f4e339912e6f66071c7ba6b66f48d49782fc795375b947df4f",
+      "gzip_bytes": 5265,
+      "gzip_sha256": "74e582d0d1649a40322ce2a515bb81fac11fcdc8e70e6494d92d0ec6f1880fbb"
+    },
+    "math-Qwen_Qwen3-4B-Base-gpu.jsonl": {
+      "bytes": 1550352,
+      "sha256": "9ebab6582e6c9f2f35a589c8339142b13fb13101a57a18fdc02d847491a52020",
+      "gzip_bytes": 267998,
+      "gzip_sha256": "f4d466f2dd18f394da23d51ca3d130d50ad8df167a0118a512b32631579871f9"
+    },
+    "stack-math-Qwen_Qwen3-4B-Base-gpu.jsonl": {
+      "bytes": 1010589,
+      "sha256": "1570d92fcb5e6e4ed0cbd53c41812b026854d1e59c83c1cd9d75c5e723871079",
+      "gzip_bytes": 193064,
+      "gzip_sha256": "24c98a6d3dba7dd0c15f83b53d65e521e987df18177d68358f71883f2b92fb76"
+    },
+    "stackgen-math-Qwen_Qwen3-4B-Base-gpu.jsonl": {
+      "bytes": 1339721,
+      "sha256": "fffc44e6833bc0378ea6a30b56d9effee6feb8ba101c57182ed7f3f2b60aeacb",
+      "gzip_bytes": 243804,
+      "gzip_sha256": "5a311619bfd9959b24f048422b40b3d3ababbc6511d3c7b06822401edf18b202"
+    },
+    "verify-math-Qwen_Qwen3-4B-Base-gpu.jsonl": {
+      "bytes": 438897,
+      "sha256": "0c02ba3cd8e308fc8e2729fbd38e2a438855016138d5be3cdd8a2a3e6bcd4bb7",
+      "gzip_bytes": 41533,
+      "gzip_sha256": "1755277e5ccc106de0f725724d228f6b2b23a27b6e7bbdb965a9f904876785a2"
+    }
+  },
+  "source_sha256": {
+    "harness/fixed_math_baselines.py": "548415f7068761d33360e0f9953ef770d32debdcaacc91309d1f0de3c4f60a30",
+    "harness/test_fixed_math_baselines.py": "349a750e1ec30808b305bc9c464bf4147cd0ba0d7d757d0b6ea45deee9d8395f",
+    "harness/stack_score.py": "a4a3f3d4102487659d2ce78609d168975a2e3dcdbc5a1b978fb9017be17b7621",
+    "harness/frozen_holdout.py": "c0bcdb7f80e752834e797d43d9769787126891efec3521413f539287417ed58a",
+    "harness/evaluation_integrity.py": "54da99f72bdf04becf5add282eef4cebeb562e6f2e476fc914c88b9a47071437",
+    "harness/program_limits.py": "c47a283638c33475145f2824d3e4773a58ea9996855aab74260fdc55aa5c823d",
+    "harness/value.py": "58d31664ccf173ddfa64c1c77196dbb08f83dafbac2e43f85eee8471a29e6bc4",
+    "harness/value_certify.py": "485d2bd177859c3e644f777149efc5d1dcca2873b589d73954bd05bb4142431e",
+    "harness/value_code.py": "89a4835c652a28dc7d6de4296f29dfb1c5c79618d7fd288da050b470ac9244a3",
+    "harness/value_conf.py": "59543b53467353a706c21ad93deb8c16981fc130788076ec98f713a38991e871",
+    "harness/value_eos.py": "86c21236586daf522067eb04ebbc853c551ee24674d2b3e7e6504d767b15b704",
+    "harness/value_eos_compare.py": "cf94cb4dd6ba0451f9c1d2366d10e86ee4b720ac496ed73f3a2f294982dcc192",
+    "harness/value_eos_run.py": "d2682716d45b838c903e38db360a630d86c3d24e29598dbdd9fd77ae29cfe96a",
+    "harness/value_fresh.py": "0d5ed4209ddc7261a1e6b42d57228253d62e09fd73766615693b4dfae12684db",
+    "harness/value_interim.py": "371d0c3bfbf6050c818286ad41939918c2c39df386548d42303f16a703005722",
+    "harness/value_lazy.py": "eae4c528dfa23b39159a29d4af537a5a03f9afd0f7954963e10f9462a060a17a",
+    "harness/value_llama.py": "61007282aa4bf7d9d08a46668f1c91585e7c465e698e222c1c351ef74c23ef69",
+    "harness/value_llama_debug.py": "48926140ecd2e3430dcbb64a36bb9d4541464a92d6d31e2308fea2fc3a2e2853",
+    "harness/value_math.py": "14d61e012d702817b53ba4844280e7697d7d13a00c586116f8b5f78416c51fc9",
+    "harness/value_pal.py": "6b681d4a7325eafdba866ba308d4967a2b93f374e0194993f3ed2c69e09a2cf6",
+    "harness/value_portfolio.py": "802ed35ecacf6dc2dee352c03375782faa36a72b3390dfe8ee7e68955646420e",
+    "harness/value_search.py": "04419ddf2ec499215c9b876abb4828bc38738a664a2f5f4c03690f66022e4695",
+    "harness/value_stack.py": "b7049812e6c4d834f328c09914c0abc0d90c6c9289eb4b42084d162ee7a068c9",
+    "harness/value_verify.py": "847de3342b33e49b1eb3a49cab6c186498584d386ed630e283858d51c6855488",
+    "harness/value_vote.py": "7cd311d658b19e259a36168a621b3657eb544eac98bab7259d79bd931e51c458"
+  },
+  "output_sha256": {
+    "FIXED_BASELINES.json": "f9c0077dbf8827c73770c629441b73e4aba5fb0977932adac7d1e0ccbcecbe37",
+    "FIXED_BASELINES.log": "680ac30d172292df9c8c38ae4a60955ff98d5369d80380c9cb8a943174603d82",
+    "HOLDOUT.json": "bc5d81cc5ac496b4dc06b7e7314177ad91e4c4ebec5398ff9fb7c431b5aebfec",
+    "HOLDOUT.log": "a8e80f1373128a133ec5086ac4879bf5b334b6768a5275af8eed899cb09a5c73",
+    "README.md": "1ffa9ff6d545e4db9d35afe5fa25186da73f9d323812f32ed1846d590ef07951",
+    "STACK.json": "c37f166497a06313ec678e9f5b499ed776f49123d2b303b4afa207b6fab2ba51",
+    "STACK.log": "9bca0370d314ea6454bd30d0303c69f2d15ad593cd7d4e65dac2ca182e403942",
+    "VALIDATION.json": "6a38b07af8df1bc04c1467ec06b59bf93d1c9f98e842968ef62be9084f7bb1b6",
+    "reproduce.py": "c3f9a4cf49af2835bb331c6e92e57b1ad2bc20d382b375cf1ea6ace0bb0c2307"
+  },
+  "provenance_scope": "Generation was validated by the96f snapshot. Current corrected scorers are separately source-hashed; local NumPy2.3.5 is distinct from generator NumPy2.5.3.",
+  "test_result": "Four fixed-baseline integrity tests passed. Actual complete100-row stack and holdout scorers exited0; both retain negative/comparator results."
+}

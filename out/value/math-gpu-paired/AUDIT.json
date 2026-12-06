@@ -1,0 +1,14 @@
+{
+  "protocol": "prlm.paired-escalation.v1",
+  "verified": true,
+  "gate_decisions": 10500,
+  "baseline_decisions": 2000,
+  "observations": 115802,
+  "OOF_fits_recomputed": 15,
+  "full_DEV_fits_recomputed": 3,
+  "all_fit_and_prediction_dependencies_rechecked": true,
+  "stored_judgments_independently_regraded": false,
+  "external_timestamp_attestation": false,
+  "probability_calibration_established": false,
+  "fresh_generalization_established": false
+}

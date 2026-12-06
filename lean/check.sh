@@ -27,6 +27,7 @@ import Prlm.Select
 import Prlm.Budget
 import Prlm.Incremental
 import Prlm.Change
+import Prlm.ParetoPolicy
 import Prlm.Frontier
 open Prlm
 #print axioms best_perm
@@ -123,6 +124,41 @@ open Prlm
 #print axioms Prlm.Change.filter_delta_exact
 #print axioms Prlm.Change.reserve_vector
 #print axioms Prlm.Change.settle_vector
+#print axioms Prlm.ParetoPolicy.below_refl
+#print axioms Prlm.ParetoPolicy.below_trans
+#print axioms Prlm.ParetoPolicy.below_antisymm
+#print axioms Prlm.ParetoPolicy.below_add_same
+#print axioms Prlm.ParetoPolicy.subset_refl
+#print axioms Prlm.ParetoPolicy.subset_trans
+#print axioms Prlm.ParetoPolicy.covers_refl
+#print axioms Prlm.ParetoPolicy.covers_trans
+#print axioms Prlm.ParetoPolicy.mem_expand
+#print axioms Prlm.ParetoPolicy.expand_subset
+#print axioms Prlm.ParetoPolicy.expand_covers
+#print axioms Prlm.ParetoPolicy.checkStep_iff
+#print axioms Prlm.ParetoPolicy.local_frontier_exact
+#print axioms Prlm.ParetoPolicy.fullFrom_subset
+#print axioms Prlm.ParetoPolicy.fullFrom_covers
+#print axioms Prlm.ParetoPolicy.fullFrom_append
+#print axioms Prlm.ParetoPolicy.trace_subset
+#print axioms Prlm.ParetoPolicy.trace_covers
+#print axioms Prlm.ParetoPolicy.trace_antichain
+#print axioms Prlm.ParetoPolicy.singleton_antichain
+#print axioms Prlm.ParetoPolicy.checked_frontier_exact
+#print axioms Prlm.ParetoPolicy.checked_prefix_safe
+#print axioms Prlm.ParetoPolicy.checked_append
+#print axioms Prlm.ParetoPolicy.linear_mono
+#print axioms Prlm.ParetoPolicy.feasible_mono
+#print axioms Prlm.ParetoPolicy.coverage_preserves_feasibility
+#print axioms Prlm.ParetoPolicy.checked_constrained_minimum
+#print axioms Prlm.ParetoPolicy.lex_of_below
+#print axioms Prlm.ParetoPolicy.lex_trans
+#print axioms Prlm.ParetoPolicy.checked_lexicographic_minimum
+#print axioms Prlm.ParetoPolicy.checker_rejects_missing_tradeoff
+#print axioms Prlm.ParetoPolicy.checker_rejects_foreign_candidate
+#print axioms Prlm.ParetoPolicy.checker_rejects_retained_domination
+#print axioms Prlm.ParetoPolicy.two_group_checked
+#print axioms Prlm.ParetoPolicy.two_group_frontier_exact
 #print axioms Prlm.Frontier.covers_refl
 #print axioms Prlm.Frontier.covers_trans
 #print axioms Prlm.Frontier.covers_translate

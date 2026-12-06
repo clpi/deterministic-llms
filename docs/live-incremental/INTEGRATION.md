@@ -42,9 +42,14 @@ in this plan are interface targets, not assertions that those files exist.
 
 The original integration baseline was the observed merged `master` commit
 [`6cc08eb44b39116824559bd9d9eb68f36744e8af`](https://github.com/clpi/deterministic-llms/commit/6cc08eb44b39116824559bd9d9eb68f36744e8af),
-the merge of PR #12. Repository inspection also found a separate evolving
-continuation. Its artifacts must not be represented as already merged or
-silently copied into this change.
+the merge of PR #12. The table below preserves the historical inspection of a
+then-separate evolving continuation. The continuation through
+`f99fd3f81fc0341332384d82dd677c4f4497c68b` is now integrated, including the
+additive Pareto solver, immutable policy revisions and inference memoization.
+Its specialized `live_context` evidence store and `live_policy` controller still
+operate separately from the general Runtime and Journal; their shared-graph
+adapter remains a convergence obligation, as described in
+[the current integration boundary](../../REACTIVE-CONTEXT-POLICY.md#7-prlm-integration).
 
 | Evidence class | Exact pin or observation | Treatment in this design |
 | --- | --- | --- |
@@ -75,7 +80,8 @@ introduce new versioned contracts for changed behavior.
 | [`hf_receipts.BudgetLedger`](https://github.com/clpi/deterministic-llms/blob/6cc08eb44b39116824559bd9d9eb68f36744e8af/harness/hf_receipts.py) | Existing atomic, lock-protected USD reservations for one authorized campaign, with `reserve`, `bind`, `settle`, `status`, persisted state and a maximum USD 30 cap. Reuse its semantics and receipts; the missing generalization is cross-resource and cross-runner accounting and distributed fencing, not the absence of reservation machinery. |
 | [`structure.py`](https://github.com/clpi/deterministic-llms/blob/6cc08eb44b39116824559bd9d9eb68f36744e8af/harness/structure.py) and [`Prlm.Struct`](https://github.com/clpi/deterministic-llms/blob/6cc08eb44b39116824559bd9d9eb68f36744e8af/lean/Prlm/Struct.lean) | Reuse structured rendering and segment identities where independence is established; track cross-segment dependencies when it is not. |
 
-The following continuation mechanisms are useful but optional:
+The following continuation mechanisms are now included; their use by the
+general runtime remains optional and subject to the stated adapter contracts:
 
 * [`adaptive_math.decide` and `choose_channel` at `b739759`](https://github.com/clpi/deterministic-llms/blob/b73975921ab6f165a24d288ba7516cf1fcd4e308/harness/adaptive_math.py)
   supply an observed-evidence acquisition example. Its duplicated observation,
@@ -397,9 +403,9 @@ authorized; the claimed empirical or formal property is qualified.
 **Proposed code:** `harness/live_qualification.py` with `QualificationScope`,
 `QualificationReceipt`, `PolicyCandidate`, `QualificationInvalidation`,
 `qualify_candidate`, `check_receipt`, `promote_policy`, `select_frontier`.
-Integrate `evaluation_integrity` directly. Add a versioned adapter for the
-identified `pareto_policy` continuation after it is available at the chosen
-integration revision.
+Integrate `evaluation_integrity` directly. Add a versioned shared-graph adapter
+for the now-integrated `pareto_policy` specialization while preserving its
+separability premises and certificate identities.
 
 **Gate:** a change to any qualification premise invalidates or narrows only the
 affected qualification; unchanged premises permit checkable carryover. Frozen

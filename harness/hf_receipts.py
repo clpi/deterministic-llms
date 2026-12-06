@@ -10,8 +10,9 @@ an ephemeral job filesystem or on a token having repository-write permission.
     python harness/hf_receipts.py budget ledger.json bind smoke RETURNED_JOB_ID
     python harness/hf_receipts.py budget ledger.json settle smoke --actual 0.42
 
-Only measured charges should settle a reservation. A job's ceiling remains
-reserved while queued/running or when its actual charge is unknown. The cap is
+Only measured charges should settle a reservation. A terminal provider receipt
+may tighten a hardware-only upper bound without pretending it is an actual bill.
+A job's ceiling remains reserved while queued/running. The cap is
 USD 30 across all reservations, not USD 30 per job. Rates are explicit inputs:
 the caller must verify the current provider price before reserving/submitting.
 """
@@ -21,6 +22,7 @@ import argparse
 import base64
 import contextlib
 from decimal import Decimal, InvalidOperation, ROUND_CEILING
+from datetime import datetime
 import fcntl
 import gzip
 import hashlib
@@ -507,6 +509,57 @@ class BudgetLedger:
                 raise ValueError("settled actual cannot be silently rewritten")
             record["actual_usd"] = str(actual)
             self._save(data)
+            return dict(record)
+
+    def tighten_terminal_bound(self, reservation_id, provider, *, hardware_only=False):
+        """Retain an upper bound from a terminal lifetime, never an actual charge.
+
+        Starting/Running time is at most creation-to-finish elapsed time. Round
+        that entire interval up and add two extra minutes to cover separate
+        state rounding. This deliberately includes nonbillable scheduling time.
+        The caller must verify the provider rate and that no ports or other
+        separately metered resources were requested. Provider bytes are retained
+        by the caller; their digest is bound here. A live job cannot release funds.
+        """
+        if hardware_only is not True or not isinstance(provider, dict):
+            raise ValueError("explicit hardware-only billing scope required")
+        stage = provider.get("status", {}).get("stage")
+        if stage not in ("COMPLETED", "ERROR", "CANCELED", "CANCELLED"):
+            raise ValueError("terminal provider status required")
+        times = []
+        for key in ("created_at", "finished_at"):
+            value = provider.get(key)
+            if not isinstance(value, str):
+                raise ValueError("complete provider timestamps required")
+            timestamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if timestamp.utcoffset() is None:
+                raise ValueError("timezone-aware provider timestamps required")
+            times.append(timestamp)
+        elapsed = (times[1] - times[0]).total_seconds()
+        if not math.isfinite(elapsed) or elapsed < 0:
+            raise ValueError("invalid provider lifetime")
+        seconds = math.ceil(elapsed) + 120
+        evidence = {"method": "terminal-total-lifetime-plus-two-minute-rounding-allowance",
+                    "provider_sha256": hashlib.sha256(json.dumps(provider, sort_keys=True,
+                        separators=(",", ":"), allow_nan=False).encode()).hexdigest(),
+                    "created_at": provider["created_at"], "finished_at": provider["finished_at"],
+                    "terminal_stage": stage, "elapsed_seconds": elapsed,
+                    "billing_upper_seconds": seconds, "hardware_only": True,
+                    "pricing_source": "https://huggingface.co/docs/hub/jobs-pricing",
+                    "is_actual_billed_charge": False}
+        with self._locked() as data:
+            record = data["reservations"][reservation_id]
+            if not provider.get("id") or provider["id"] != record["job_id"]:
+                raise ValueError("terminal receipt belongs to a different reservation")
+            if record["actual_usd"] is not None:
+                raise ValueError("measured charges must not be replaced with a bound")
+            bound = cost_ceiling(record["hourly_rate_usd"], seconds)
+            old = _decimal(record["ceiling_usd"])
+            if bound < old:
+                record.setdefault("initial_ceiling_usd", str(old))
+                record["ceiling_usd"] = str(bound)
+                record["terminal_upper_bound_evidence"] = evidence
+                self._save(data)
             return dict(record)
 
     def status(self):

@@ -1,0 +1,278 @@
+{
+  "authorized_total_usd": "30.00",
+  "cash_and_metered_usage_added_together": false,
+  "cash_credit_purchase_usd": "25.00",
+  "cash_purchase_already_completed_in_prior_session": true,
+  "continuation_cpu_recovery_job_count": 1,
+  "continuation_credit_cap_headroom_usd": "8.09",
+  "continuation_credit_cap_usd": "24.71",
+  "continuation_hardware_upper_bound_usd": "16.62",
+  "continuation_original_job_count": 13,
+  "cost_scope": "Hardware only, using recorded provider rates and full provider created-to-finished lifetime plus120seconds rounding allowance, capped by prior reservations. No claim of current invoice/balance.",
+  "new_actual_provider_hardware_usage_usd": null,
+  "new_credit_purchases_usd": "0.00",
+  "observed_at_utc": "2026-12-06T22:35:18.517348+00:00",
+  "pricing_source": "https://huggingface.co/docs/hub/jobs-pricing",
+  "prior_five_job_charges_individually_known": false,
+  "prior_observed_provider_hardware_usage_usd": "2.29",
+  "prior_plus_continuation_hardware_upper_bound_usd": "18.91",
+  "prior_provider_usage_observed_at_utc": "2026-12-06T03:00:00Z",
+  "rounding_rule": "Decimal arithmetic, per-job upper bound rounded up to the next cent.",
+  "rows": [
+    {
+      "actual_charge_usd": null,
+      "attempt": "checkpoint-stream-v2",
+      "bounded_or_settled_usd": "0.01",
+      "evidence": {
+        "created_at": "2026-12-06T03:30:15.910Z",
+        "finished_at": "2026-12-06T03:32:06.530Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "110.62"
+      },
+      "hourly_rate_usd": "0.01",
+      "job_id": "6b14d6c7dccc34da9456cfe3",
+      "prior_ceiling_usd": "0.01"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "gsm-0p6b-400-v2",
+      "bounded_or_settled_usd": "0.00",
+      "evidence": null,
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14d80adccc34da9456d609",
+      "prior_ceiling_usd": "3.96",
+      "provider_invoice_verified": false,
+      "zero_hardware_bound_reason": "Provider scheduling error: no machine became available; prior ledger released compute reservation."
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "gsm-0p6b-400-v2q",
+      "bounded_or_settled_usd": "2.45",
+      "evidence": {
+        "created_at": "2026-12-06T03:44:23.683Z",
+        "finished_at": "2026-12-06T04:41:05.502Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "3401.819"
+      },
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14da17dccc34da9456dd9b",
+      "prior_ceiling_usd": "2.46"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "gsm-1p7b-400-v2",
+      "bounded_or_settled_usd": "3.58",
+      "evidence": {
+        "created_at": "2026-12-06T03:35:34.811Z",
+        "finished_at": "2026-12-06T04:59:27.069Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "5032.258"
+      },
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14d806dccc34da9456d5f2",
+      "prior_ceiling_usd": "5.21"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "hybrid-live-smoke-v1",
+      "bounded_or_settled_usd": "0.20",
+      "evidence": {
+        "created_at": "2026-12-06T04:40:13.279Z",
+        "finished_at": "2026-12-06T04:44:52.124Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "278.845"
+      },
+      "hourly_rate_usd": "1.80",
+      "job_id": "6b14e72d5f905d98005ec28f",
+      "prior_ceiling_usd": "0.21"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "log-transport-v2",
+      "bounded_or_settled_usd": "0.01",
+      "evidence": {
+        "created_at": "2026-12-06T03:19:15.177Z",
+        "finished_at": "2026-12-06T03:19:19.884Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "4.707"
+      },
+      "hourly_rate_usd": "0.01",
+      "job_id": "6b14d4335f905d98005e697d",
+      "prior_ceiling_usd": "0.01"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "math-1p7b-500-v2",
+      "bounded_or_settled_usd": "6.96",
+      "evidence": {
+        "created_at": "2026-12-06T03:35:17.620Z",
+        "finished_at": "2026-12-06T06:20:06.966Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "9889.346"
+      },
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14d7f55f905d98005e8226",
+      "prior_ceiling_usd": "7.71"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "math-4b-100-v2",
+      "bounded_or_settled_usd": "1.34",
+      "evidence": {
+        "created_at": "2026-12-06T03:35:43.265Z",
+        "finished_at": "2026-12-06T04:05:52.583Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "1809.318"
+      },
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14d80f5f905d98005e82a9",
+      "prior_ceiling_usd": "1.38"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "nemotron-primary-v1",
+      "bounded_or_settled_usd": "1.04",
+      "evidence": {
+        "created_at": "2026-12-06T04:34:11.774Z",
+        "finished_at": "2026-12-06T05:06:50.413Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "1958.639"
+      },
+      "hourly_rate_usd": "1.80",
+      "job_id": "6b14e5c35f905d98005ebd61",
+      "prior_ceiling_usd": "2.40"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "nemotron-secondary-v1",
+      "bounded_or_settled_usd": "0.36",
+      "evidence": {
+        "created_at": "2026-12-06T04:45:48.538Z",
+        "finished_at": "2026-12-06T04:55:36.271Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "587.733"
+      },
+      "hourly_rate_usd": "1.80",
+      "job_id": "6b14e87cdccc34da94571bc6",
+      "prior_ceiling_usd": "1.05"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "nemotron-smoke-v1",
+      "bounded_or_settled_usd": "0.23",
+      "evidence": {
+        "created_at": "2026-12-06T03:53:35.955Z",
+        "finished_at": "2026-12-06T03:59:10.228Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "ERROR",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "334.273"
+      },
+      "hourly_rate_usd": "1.80",
+      "job_id": "6b14dc3f5f905d98005e91e0",
+      "prior_ceiling_usd": "0.24"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "nemotron-smoke-v2",
+      "bounded_or_settled_usd": "0.14",
+      "evidence": {
+        "created_at": "2026-12-06T04:00:11.232Z",
+        "finished_at": "2026-12-06T04:02:37.807Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "ERROR",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "146.575"
+      },
+      "hourly_rate_usd": "1.80",
+      "job_id": "6b14ddcbdccc34da9456eb29",
+      "prior_ceiling_usd": "0.15"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "nemotron-smoke-v3",
+      "bounded_or_settled_usd": "0.29",
+      "evidence": {
+        "created_at": "2026-12-06T04:18:04.112Z",
+        "finished_at": "2026-12-06T04:25:40.117Z",
+        "is_actual_billed_charge": false,
+        "method": "minimum of prior reserved ceiling and rounded full created-to-finished lifetime plus120seconds at recorded verified rate",
+        "provider_stage": "COMPLETED",
+        "rate_source": "https://huggingface.co/docs/hub/jobs-pricing",
+        "rounding_allowance_seconds": 120,
+        "total_lifetime_seconds": "456.005"
+      },
+      "hourly_rate_usd": "1.80",
+      "job_id": "6b14e1fc5f905d98005eacf0",
+      "prior_ceiling_usd": "0.30"
+    },
+    {
+      "actual_charge_usd": null,
+      "attempt": "original-math-log-recovery",
+      "bounded_or_settled_usd": ".01",
+      "evidence": {
+        "created_at": "2026-12-06T22:34:09.734Z",
+        "finished_at": "2026-12-06T22:34:26.052Z",
+        "is_actual_billed_charge": false,
+        "provider_stage": "COMPLETED",
+        "timeout_seconds": 300
+      },
+      "hourly_rate_usd": ".01",
+      "job_id": "6b15e2e1dccc34da945b7c57",
+      "prior_ceiling_usd": ".01"
+    }
+  ],
+  "schema": "prlm.hf.completion-budget.v1",
+  "unused_unlaunched_reservations_excluded": [
+    {
+      "attempt": "persistence-read-v2",
+      "reason": "No provider job ID; never launched.",
+      "reserved_usd": "0.01"
+    },
+    {
+      "attempt": "persistence-write-v2",
+      "reason": "No provider job ID; never launched.",
+      "reserved_usd": "0.01"
+    }
+  ]
+}

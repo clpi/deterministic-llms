@@ -1,4 +1,10 @@
-# Hugging Face campaign: retained evidence and remaining work
+# Initial Hugging Face attempt: historical receipts
+
+**Historical snapshot.** This document describes the first attempt before the
+credit reconciliation and successful continuation. For current completion,
+results, budget and original-output recovery, see
+[the completed campaign](../hf-completion/README.md). The statements below
+about missing archives and unresolved billing describe that earlier snapshot.
 
 **The smoke run completed; the four full production jobs were canceled before
 a usable production archive was received. Full GPU evaluation is incomplete.**

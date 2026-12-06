@@ -1,0 +1,460 @@
+{
+  "protocol": "prlm.public-qwen35-draw-replay.v1",
+  "declared_at_utc": "2026-12-06T04:34:45.229040+00:00",
+  "status": "FROZEN_BEFORE_MATH_PARQUET_RECORD_ACCESS",
+  "designation": "EXPLORATORY_EXTERNAL_TRACE_REPLAY_ON_REUSED_MATH500",
+  "metadata_inspection": {
+    "repository_card_and_aggregate_published_metrics_seen": true,
+    "parquet_footer_schema_only": true,
+    "math_records_accessed": false,
+    "math_predictions_or_labels_accessed": false,
+    "other_benchmark_preview_may_be_visible_on_dataset_card": true
+  },
+  "dataset": {
+    "repo": "ChuGyouk/Qwen3.5-4B-nothink-benchmarks",
+    "revision": "67f877409d2b2ebbf5ac63d78d41f03457791462",
+    "path": "data/math500-000.parquet",
+    "bytes": 21354154,
+    "sha256": "fae7515c235f5d600b1bb47e2109f0b9a37be8e1e4f1600e062b050b8ffb9082",
+    "last_changed_revision": "33d12c3bbc8b92500631e048973e474feb7b1fee",
+    "license_declared": "apache-2.0"
+  },
+  "population": {
+    "expected_questions": 500,
+    "samples_per_question": 32,
+    "question_identity": "Exact problem match after removing the fixed publisher prompt suffix, against pinned HuggingFaceH4/MATH-500 test.jsonl; fail on duplicates, omissions or extra questions.",
+    "reference_dataset_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+    "split": "Mapped reference dataset index even=calibration250, odd=evaluation250.",
+    "routing_features": "None: one global policy chosen from the explicit37-policy domain.",
+    "trace_identity": "dataset revision, source problem id, sample ordinal0..31; this is a stored trace identity, not a recovered RNG seed."
+  },
+  "publisher_generation": {
+    "model": "Qwen/Qwen3.5-4B",
+    "enable_thinking": false,
+    "max_output_tokens": 32768,
+    "samples": 32,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0,
+    "replica_seeds": [
+      42,
+      43,
+      44,
+      45
+    ],
+    "dtype": "bfloat16",
+    "hardware": "4 B200 replicas, TP1, MTP speculative decoding k2",
+    "runtime": "vLLM0.29",
+    "declared_reconstruction_model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "original_weights_revision_proven": false,
+    "original_execution_code_available": false
+  },
+  "family": [
+    {
+      "id": "majority-1",
+      "kind": "fixed_majority",
+      "budget": 1,
+      "max_actions": 1
+    },
+    {
+      "id": "majority-2",
+      "kind": "fixed_majority",
+      "budget": 2,
+      "max_actions": 2
+    },
+    {
+      "id": "majority-4",
+      "kind": "fixed_majority",
+      "budget": 4,
+      "max_actions": 4
+    },
+    {
+      "id": "majority-8",
+      "kind": "fixed_majority",
+      "budget": 8,
+      "max_actions": 8
+    },
+    {
+      "id": "majority-16",
+      "kind": "fixed_majority",
+      "budget": 16,
+      "max_actions": 16
+    },
+    {
+      "id": "majority-32",
+      "kind": "fixed_majority",
+      "budget": 32,
+      "max_actions": 32
+    },
+    {
+      "id": "selective-b2-v2-s2_3",
+      "kind": "selective",
+      "budget": 2,
+      "max_actions": 2,
+      "min_votes": 2,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b2-v2-s1",
+      "kind": "selective",
+      "budget": 2,
+      "max_actions": 2,
+      "min_votes": 2,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b2-v3-s2_3",
+      "kind": "selective",
+      "budget": 2,
+      "max_actions": 2,
+      "min_votes": 3,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b2-v3-s1",
+      "kind": "selective",
+      "budget": 2,
+      "max_actions": 2,
+      "min_votes": 3,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b2-v4-s2_3",
+      "kind": "selective",
+      "budget": 2,
+      "max_actions": 2,
+      "min_votes": 4,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b2-v4-s1",
+      "kind": "selective",
+      "budget": 2,
+      "max_actions": 2,
+      "min_votes": 4,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b4-v2-s2_3",
+      "kind": "selective",
+      "budget": 4,
+      "max_actions": 4,
+      "min_votes": 2,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b4-v2-s1",
+      "kind": "selective",
+      "budget": 4,
+      "max_actions": 4,
+      "min_votes": 2,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b4-v3-s2_3",
+      "kind": "selective",
+      "budget": 4,
+      "max_actions": 4,
+      "min_votes": 3,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b4-v3-s1",
+      "kind": "selective",
+      "budget": 4,
+      "max_actions": 4,
+      "min_votes": 3,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b4-v4-s2_3",
+      "kind": "selective",
+      "budget": 4,
+      "max_actions": 4,
+      "min_votes": 4,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b4-v4-s1",
+      "kind": "selective",
+      "budget": 4,
+      "max_actions": 4,
+      "min_votes": 4,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b8-v2-s2_3",
+      "kind": "selective",
+      "budget": 8,
+      "max_actions": 8,
+      "min_votes": 2,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b8-v2-s1",
+      "kind": "selective",
+      "budget": 8,
+      "max_actions": 8,
+      "min_votes": 2,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b8-v3-s2_3",
+      "kind": "selective",
+      "budget": 8,
+      "max_actions": 8,
+      "min_votes": 3,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b8-v3-s1",
+      "kind": "selective",
+      "budget": 8,
+      "max_actions": 8,
+      "min_votes": 3,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b8-v4-s2_3",
+      "kind": "selective",
+      "budget": 8,
+      "max_actions": 8,
+      "min_votes": 4,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b8-v4-s1",
+      "kind": "selective",
+      "budget": 8,
+      "max_actions": 8,
+      "min_votes": 4,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b16-v2-s2_3",
+      "kind": "selective",
+      "budget": 16,
+      "max_actions": 16,
+      "min_votes": 2,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b16-v2-s1",
+      "kind": "selective",
+      "budget": 16,
+      "max_actions": 16,
+      "min_votes": 2,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b16-v3-s2_3",
+      "kind": "selective",
+      "budget": 16,
+      "max_actions": 16,
+      "min_votes": 3,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b16-v3-s1",
+      "kind": "selective",
+      "budget": 16,
+      "max_actions": 16,
+      "min_votes": 3,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b16-v4-s2_3",
+      "kind": "selective",
+      "budget": 16,
+      "max_actions": 16,
+      "min_votes": 4,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b16-v4-s1",
+      "kind": "selective",
+      "budget": 16,
+      "max_actions": 16,
+      "min_votes": 4,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b32-v2-s2_3",
+      "kind": "selective",
+      "budget": 32,
+      "max_actions": 32,
+      "min_votes": 2,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b32-v2-s1",
+      "kind": "selective",
+      "budget": 32,
+      "max_actions": 32,
+      "min_votes": 2,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b32-v3-s2_3",
+      "kind": "selective",
+      "budget": 32,
+      "max_actions": 32,
+      "min_votes": 3,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b32-v3-s1",
+      "kind": "selective",
+      "budget": 32,
+      "max_actions": 32,
+      "min_votes": 3,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b32-v4-s2_3",
+      "kind": "selective",
+      "budget": 32,
+      "max_actions": 32,
+      "min_votes": 4,
+      "min_share": "2/3",
+      "min_margin": 1
+    },
+    {
+      "id": "selective-b32-v4-s1",
+      "kind": "selective",
+      "budget": 32,
+      "max_actions": 32,
+      "min_votes": 4,
+      "min_share": "1",
+      "min_margin": 1
+    },
+    {
+      "id": "abstain",
+      "kind": "abstain",
+      "budget": 0,
+      "max_actions": 0
+    }
+  ],
+  "family_size": 37,
+  "prediction": {
+    "order": "Original response-list order only; never sort by labels, length or confidence.",
+    "action": "Lazy shared selective_policy.Action/Observation/decide, worst_case_cost=1 and consumed_cost=1 per completed draw.",
+    "answer": "Last brace-matched boxed expression; empty or finish_reason=length is invalid and cannot vote.",
+    "equivalence": "Incremental comparison of generated answers only, using the existing Math-Verify0.8.0 comparator; no gold reference in prediction.",
+    "tie": "First observed answer cluster.",
+    "fixed_majority": "Consume exactly the declared prefix through shared budget guard with acceptance disabled, then choose plurality among valid observed clusters; abstain if none.",
+    "selective": "Unchanged shared threshold semantics; abstain when threshold never accepts.",
+    "abstain": "No action is executed.",
+    "hidden_future": "Response parsing and equivalence keys are computed only inside the executed action callback."
+  },
+  "cost": {
+    "primary_unit": "completed_draws",
+    "per_action_bound": 1,
+    "per_action_cost": 1,
+    "exact_per_response_generated_tokens_available": false,
+    "conditional_generated_token_upper_bound": "32768 multiplied by completed draws, conditional on the publisher-declared generation cap.",
+    "full32_token_total": "Retained solely as an aggregate metadata check after decisions; never used to select or stop a prefix.",
+    "not_established": [
+      "Actual generated tokens of an early-stopped prefix",
+      "GPU time saved",
+      "Dollars saved",
+      "Original historical model or dependency byte identity"
+    ]
+  },
+  "grading": {
+    "primary": "Independent Math-Verify0.8.0 answer equivalence, consistent with the owned campaign scorer; no published labels supplied to policy.",
+    "publisher_labels": "Retained only for post-decision validation/diagnostic comparison; publisher used Math-Verify0.9.0.",
+    "no_test_selection": true,
+    "all_predictions_saved_before_any_gold_grading": true,
+    "calibration_selection_saved_before_evaluation_grading": true
+  },
+  "finite_optimizer": {
+    "engine": "pareto_policy exact independently checked Cartesian solver with one global group of37 options",
+    "minimize": [
+      "completed_draws",
+      "errors",
+      "abstentions"
+    ],
+    "queries": [
+      {
+        "id": "match-first-draw",
+        "constraints": "errors<=majority-1 calibration errors; abstentions<=majority-1 calibration abstentions",
+        "lexicographic": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "draw-cap-2",
+        "constraints": "completed_draws<=2*calibration_count; abstentions<=majority-1 calibration abstentions",
+        "lexicographic": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "id": "draw-cap-4",
+        "constraints": "completed_draws<=4*calibration_count; abstentions<=majority-1 calibration abstentions",
+        "lexicographic": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "id": "draw-cap-8",
+        "constraints": "completed_draws<=8*calibration_count; abstentions<=majority-1 calibration abstentions",
+        "lexicographic": [
+          1,
+          0,
+          2
+        ]
+      }
+    ],
+    "ties": "Retain all equal-metric witnesses; deterministic first witness chosen.",
+    "partial_search": "Unresolved; no optimality claim or test-selected fallback."
+  },
+  "evaluation": {
+    "report": "All37 policies, each frozen calibration choice, fixed majority-1 and majority-32 comparators; paired repairs/regressions/ties on odd250.",
+    "all500": "Fixed-policy descriptive table only; does not select a winner.",
+    "published_pass_at_k": "Oracle availability, not a deployed answer selection accuracy.",
+    "risk_guarantee": false,
+    "SOTA_established": false,
+    "universal_optimality": false,
+    "fresh_benchmark": false,
+    "additional_paid_generation": false
+  }
+}

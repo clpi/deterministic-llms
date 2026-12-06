@@ -1,0 +1,45 @@
+{
+  "run_id": "1f395b33d39140e59c0cb3cafe5332ef",
+  "source": {
+    "repo": "clpi/deterministic-llms",
+    "source_sha": "7b0649f6335c6134854c318f7598ef89f8cbadaf",
+    "files": {
+      "harness/nemotron_eval.py": "92bc43003379277d15a71e6cd97b3687849989018cf242968ec7606ac14599c0",
+      "harness/nemotron_run.py": "75759cab1eaf38c1419c07a248fd5ec4d296dd5413247bb06bdeb08b1ffd0436",
+      "harness/selective_policy.py": "7b0cdecbcb6fbdaee39d97771898651876a1fa0566e132d574c7208c768cbe61",
+      "harness/hf_receipts.py": "9597c4f298408e3ea6aa4694dbf1b4eeede87ddd56df958b550f2da58c1133ec",
+      "harness/hf_checkpoint_stream.py": "fa631f4ce8bbab632c6119e546e440e560ecded1956a1d2a85d17e124535d6e2",
+      "harness/hf_run.py": "db21b67652f4103c6f7b5688bcc53ebd5371f9777d83aa53cb173a312463af8d",
+      "tasks/NEMOTRON_MATH_CONTRACT.json": "ef4e697a8cfadac7244081b88ed9bef4cfb3bbd743eaffca696d26ce2d945693",
+      "tasks/NEMOTRON_MATH_RUNTIME_AMENDMENT.json": "084e62227f737efb875aa94a1290cec607141ee9f1e98db36cef14d7f02789a0",
+      "tasks/NEMOTRON_IMAGE_RECEIPT.json": "de0a3a3747a58fbcb3418a2c5cd660708f353a422accd984f0baf694b192902e",
+      "tasks/NEMOTRON_CUSTOM_CONTRACT.json": "7b8d97c1c9a3fab9ea1f6ff3cb2f68153f94999f0032df886b6b48593b3f9ef7"
+    }
+  },
+  "model": {
+    "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "revision": "dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f",
+    "dtype": "bfloat16",
+    "trust_remote_code": true,
+    "download_token": false
+  },
+  "scope": {
+    "kind": "math500",
+    "dataset": {
+      "repo": "HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "filename": "test.jsonl",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "population": "indices 0..499 exactly once; already reused benchmark",
+      "generation_input": "index, unique_id and problem only; gold and solutions never passed to backend"
+    },
+    "phase": "primary",
+    "ordered_question_sha256": "021fa3e7bf6dabe3a9b54610a9307511a9672d9390589035a3fd1a02c9085456",
+    "records": 500,
+    "benchmark_scoring_allowed": true
+  },
+  "effective_contract_sha256": "bbf2dbc495933ba945749a1084c283819c1f6b9413e9fdca05fb74aee91bdb55",
+  "runtime_sha256": "491b847f14ba2a4e8b549f0d853a7b4efc7fb8cff9cc307181aba2711c13c816",
+  "model_files_sha256": "c0d6395a59cf5fe4f752e5f2c8659efe8a51cd82f2e38963c59d4a3efa23ff5f",
+  "model_loading_wall_seconds": 65.12438095300001
+}
