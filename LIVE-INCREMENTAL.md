@@ -8,14 +8,18 @@ runtime. Changes to evidence, intent, authority, policy, models, or resources
 must update the affected decisions and their qualifications. Unaffected work
 may be reused only under an explicit validity contract.
 
-**Status:** this change integrates the design, migration plan, acceptance
-contract, and a small executable reference into PRLM. It does not turn on a
-production service. The reference implements finite positive fact derivation,
-incremental repair, snapshot-bound hard eligibility, and a publication guard
-for an existing selective decision. Source subscriptions, general negative
-queries, neural cache repair, distributed transactions, online policy learning,
-and the full protocol below remain scoped implementation work. Tests of the
-reference are not a formal refinement proof or a performance result.
+**Current implementation:** the [general runtime](docs/live-incremental/GENERAL-RUNTIME.md)
+now implements arbitrary registered deterministic computations with dynamic
+read tracking, absence and prefix-membership dependencies, value/evidence-aware
+repair, coupled finite policy synthesis, counterfactual forks, a transactional
+event journal, replay, and current local publication. Existing positive-rule and
+selective-policy semantics are available through adapters. A generic Lean
+operational trace theorem and [measured cross-domain examples](docs/live-incremental/EXAMPLES.md)
+support the implementation's declared scope. The original bounded reference is
+retained. Source authentication/subscriptions, native neural-state repair,
+distributed effects, statistical policy promotion, and full Python refinement
+remain separate obligations; the entire production protocol below is not claimed
+complete merely because the shared runtime exists.
 
 Read this document with [the integration plan](docs/live-incremental/INTEGRATION.md),
 [the acceptance contract](tasks/LIVE_INCREMENTAL_CONTRACT.json), and

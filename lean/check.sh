@@ -9,7 +9,9 @@ rm -rf .lake/build
 lake build -R -KwarningAsError=true Prlm prlm 2>&1 | tail -3
 bad=$(grep -nE '\b(sorry|admit|native_decide|implemented_by|extern|unsafe)\b|^axiom ' Prlm/*.lean Main.lean | grep -v -- '--' || true)
 if [ -n "$bad" ]; then echo "HYGIENE FAIL"; echo "$bad"; exit 1; fi
-cat > /tmp/prlm_axioms.lean <<'X'
+prlm_axioms_file=$(mktemp "${TMPDIR:-/tmp}/prlm_axioms.XXXXXX.lean")
+trap 'rm -f "$prlm_axioms_file"' EXIT
+cat > "$prlm_axioms_file" <<'X'
 import Prlm.Core
 import Prlm.AlgoSearch
 import Prlm.Skip
@@ -23,6 +25,7 @@ import Prlm.Lazy
 import Prlm.Certify
 import Prlm.Select
 import Prlm.Budget
+import Prlm.Incremental
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -105,8 +108,14 @@ open Prlm
 #print axioms Prlm.Budget.run_accepted_head
 #print axioms Prlm.Budget.run_terminal_append
 #print axioms Prlm.Budget.run_charge_le_remaining
+#print axioms Prlm.Incremental.run_trace_valid
+#print axioms Prlm.Incremental.trace_replay_exact
+#print axioms Prlm.Incremental.result_reuse_exact
+#print axioms Prlm.Incremental.checkTrace_sound
+#print axioms Prlm.Incremental.checkTrace_complete
+#print axioms Prlm.Incremental.repair_exact
 X
-ax=$(lake env lean /tmp/prlm_axioms.lean 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
+ax=$(lake env lean "$prlm_axioms_file" 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -v "^'AlgoSearch"
 echo "$ax" | grep -E "sorryAx|depends on axioms: \[.*[^]]*" | grep -vE "\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]" && { echo "NONSTANDARD AXIOM"; exit 1; } || true
