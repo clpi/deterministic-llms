@@ -287,8 +287,10 @@ updates, idempotency, replay and local current-receipt publication.
 
 The policy view evaluates complete finite configurations with arbitrary coupled
 metrics, checks exact rational Pareto/selection certificates, and refuses a
-full-domain claim while alternatives remain unknown or unenumerated. It preserves
-the additive optimizer as a conditional specialization, not a general assumption.
+full-domain claim while alternatives remain unknown or unenumerated. The additive
+optimizer remains a conditional adapter target under a separability law; the
+separate companion implementation is not merged here (see
+[the convergence boundary](REACTIVE-CONTEXT-POLICY.md#7-prlm-integration)).
 
 `Prlm.Incremental.trace_replay_exact` proves equality of result and adaptive trace
 for a pure terminating program when current observations agree on its old reads.
@@ -333,3 +335,34 @@ branch/scope-bound resource configuration. Unknown completion holds the
 reservation. Remote drivers, authenticated
 source admission, distributed cuts, statistical qualification and formal
 implementation refinement retain their separately stated contracts.
+
+### 14.1 Retained tradeoffs and compiled invocations
+
+`contingent_frontier.Frontier` interprets the same Planner facts into retained
+deterministic contingent policies. Chance outcomes compose expected metric
+vectors; adversarial outcomes retain attainable payoff envelopes. Preference and
+monotone limit edits are root observations and do not recompose continuations.
+Construction caps expose unresolved policy/environment combinations. The robust
+envelope order and its composition/observer laws are formalized in
+`Prlm.Frontier`, separately from concrete implementation refinement.
+
+`contingent_mixture.Mixture` solves exact rational distributions over that policy
+frontier under robust expected limits. Its geometry is independent of preference
+and enumerates finite simplex/limit bases with explicit work caps. Its adversary
+observes the sampled pure policy; a supplied recorded draw selects the actual
+continuation. The distribution's expected bound is separate from per-path hard
+resource and safety constraints.
+
+`context_compiler.Compiler` evaluates complete layouts with coupled feasibility,
+declared additive item metrics, required obligations, inherited source/permission
+qualification, and whole-prompt tokenization. Its live selection and existing
+Controller share one selection implementation. A packet identifies exact model inputs and output
+reservation. `live_generation` binds that packet, a current policy and an explicit
+route-to-invocation premise into a derived action guard, validates the actual
+LM encoder, and offers preparation with an exact generated-token reservation.
+
+The Journal stores checked state deltas between periodic canonical checkpoints.
+Semantic state IDs remain independent of that storage encoding. Every checkpoint
+and delta record used to reconstruct the requested state is verified before warm
+reuse; full audits cover older transitions, routes and
+historical receipts. Runtime copying/hashing still includes complete state.

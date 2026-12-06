@@ -1,0 +1,417 @@
+{
+  "examples": [
+    {
+      "arms": {
+        "delta": {
+          "checkpoint_interval": 32,
+          "cold_restore_seconds": 0.05462560200248845,
+          "commit_seconds_median": 0.05259082300472073,
+          "commit_seconds_p95": 0.09471734300313983,
+          "commit_seconds_total": 1.9279048630123725,
+          "final_receipt": {
+            "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
+            "definition_stamp": "a64582bfc097cec2d30f2c71b6463c99764b0476fd7d3546597b6d3b4fd31d09",
+            "dependencies": [
+              {
+                "key": "key/0",
+                "kind": "read",
+                "observe": "value",
+                "observed_identity": "{\"present\":true,\"value\":{\"payload\":\"stable context stable context stable context stable context \",\"value\":1000}}",
+                "support_identity": "9e4ca6112846b2010b7056a715feb966cf1d8123dde521059ed3e774c1f2fc12"
+              }
+            ],
+            "evidence_identity": "020e2d4603291b7bd6b51c860c5408edd070869d63df6accc463457ffd9125be",
+            "node_id": "selected",
+            "revision": 32,
+            "schema": "prlm.incremental-receipt.v1",
+            "scope": "main",
+            "snapshot_sha256": "4fc75756d1a99cd59adb32eaee5135dfe602967b8010d729a4a3657c421dd5a3",
+            "value": {
+              "payload": "stable context stable context stable context stable context ",
+              "value": 1000
+            }
+          },
+          "genesis_seconds": 0.03755777700280305,
+          "independent_final_facts_equal": true,
+          "keys": 1000,
+          "peak_rss_kib": 39364,
+          "replay_equal": true,
+          "replay_seconds": 1.154835566994734,
+          "state_ids": [
+            "051f734caabb3f71ba6293bd76546aa98ff8ca2517e4f50bc1af929f988ee287",
+            "87efdf6bd6c5583e1a3b1c0a3b4f9d9776ac15c401de64ce01aa5f024436ac5b",
+            "1bdb622e66ce5a5b8bfa146ad9251e9ff770838e88f773708f3f7a1be0464daa",
+            "a83fdd56de404693a84c90e118094a503af6e06accceb40a49ea361bae7d88ca",
+            "f88b9e1101f0e077cc8708baa88abc2753733c8f8d17974ee4456a32e79e57dd",
+            "8d6d2eaf209d1ed3bb94d259a05303155ee1c76692e5efef97671ac9db709e87",
+            "ff6ef7ef825b32459583fe88b53cce7e6255f8ecf80d735b1e0dd954f8d1a948",
+            "67278335b9adecd3178750813c89e5a7ea70632b032d22f70f4d1a992f0c9957",
+            "f8bac0de053eba60fe663a511a04a256ed0d09471d619e4b1813afa5f341f19e",
+            "6f15373c72d83d8515695e9ef323f3ff08ca174d76f1e43906174f9b2ac8c202",
+            "8446ddb2ede4dc8adb026ffc85674f54d7e632b19bc0f31b89bfc09a8352f8ff",
+            "fee7f9f3faba966c30934a468a3d8b894394828858fc987acae4b9ed201efff0",
+            "b9c6e491706fd939fd01a94b0d72984ad05601a1f974034d34945bd6919bdd82",
+            "bb2521e7ed235974b31098c3da4dd4a5ddece836e71fd129aed97acb53d55bdc",
+            "0f0e5e9f5a3da1190c40be14309a474feac092c2805e51e277d1f1a64c769f99",
+            "6885725c5ab9ddff8f99ed37c707ea3f1624c167d360512a7399f8d46a5317b9",
+            "15a6018261ce2f07ebcfe0d2ae5ea4b90bbaa7d8e9a5e7a007c8fc68ceb27465",
+            "0158ff8f47c67cfd66ab9c87416168b6fd20de74e67f1285f2ecd101f586a636",
+            "62ba012225e4a54158a0ee1f004b070454e6d83c38ee4a0821b2e35f39a58f39",
+            "7b335e8f1980c49779a6827c9d96b43eba5f0c5c0ec2a5fedb0119a5481f630f",
+            "48196e96ac69e8dd1ac5acb5432669d64d9ef64d1c2bd918b482e1f5c60e7bce",
+            "6af31f6533374cfe782d4447be16c7ebd6abea7e108d7c73a17643c6f6abcb18",
+            "d57151388224fe5123eb068bef7b23fb8dd8261d5267e9fe80899585bfbe0547",
+            "c03da3f9dc83521e452f7ceda1184cc16467c553968f618f4171b4e7ee867eed",
+            "577dff473ec6580a771d299337561f4ced14a79b5cfbff1eb3969273acbe6207",
+            "7022cfd0cd0605f62e5a556dfd6a5ba35e115e8f671841dd9e8b05eed7944715",
+            "0f7b5f8484c4a844755410e196ef33b3e440fa5a580b5642373cb0cf78cec8a8",
+            "673c0748c7415c66b2080ca4f3250aa35a02aa6a4fdd925c8e49600102ab8149",
+            "a182735d4f2f0b33ed2d796bc076d3ff8973a232cc88d4ea96fb815a1c664ef5",
+            "553d772a91d5507d9a1e8498f6c7ea8bdbc320dc3c992e3f3c830e8de875816e",
+            "bb9851182161dc13a1a2426e4696df9a4732618342ec279ccb939f84f3dee725",
+            "2cc4df8a712853b6e63499f0479a11cafa2404627c1b507982ccf033281aee0b",
+            "4fc75756d1a99cd59adb32eaee5135dfe602967b8010d729a4a3657c421dd5a3"
+          ],
+          "steps": 32,
+          "storage": {
+            "body_bytes": {
+              "events": 187669,
+              "publications": 0,
+              "states": 361983
+            },
+            "database_file_bytes": 606208,
+            "maximum_delta_depth": 31,
+            "records": {
+              "events": 33,
+              "publications": 0,
+              "states": 33
+            },
+            "schema": "prlm.journal-storage-stats.v1",
+            "sqlite_page_bytes": 606208,
+            "state_encodings": {
+              "checkpoints": 2,
+              "deltas": 31
+            }
+          },
+          "warm_cold_receipts_equal": true
+        },
+        "full": {
+          "checkpoint_interval": 1,
+          "cold_restore_seconds": 0.09782876499230042,
+          "commit_seconds_median": 0.07930596699588932,
+          "commit_seconds_p95": 0.11699644899636041,
+          "commit_seconds_total": 2.7145793729723664,
+          "final_receipt": {
+            "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
+            "definition_stamp": "a64582bfc097cec2d30f2c71b6463c99764b0476fd7d3546597b6d3b4fd31d09",
+            "dependencies": [
+              {
+                "key": "key/0",
+                "kind": "read",
+                "observe": "value",
+                "observed_identity": "{\"present\":true,\"value\":{\"payload\":\"stable context stable context stable context stable context \",\"value\":1000}}",
+                "support_identity": "9e4ca6112846b2010b7056a715feb966cf1d8123dde521059ed3e774c1f2fc12"
+              }
+            ],
+            "evidence_identity": "020e2d4603291b7bd6b51c860c5408edd070869d63df6accc463457ffd9125be",
+            "node_id": "selected",
+            "revision": 32,
+            "schema": "prlm.incremental-receipt.v1",
+            "scope": "main",
+            "snapshot_sha256": "4fc75756d1a99cd59adb32eaee5135dfe602967b8010d729a4a3657c421dd5a3",
+            "value": {
+              "payload": "stable context stable context stable context stable context ",
+              "value": 1000
+            }
+          },
+          "genesis_seconds": 0.021959468998829834,
+          "independent_final_facts_equal": true,
+          "keys": 1000,
+          "peak_rss_kib": 39696,
+          "replay_equal": true,
+          "replay_seconds": 1.7497108969982946,
+          "state_ids": [
+            "051f734caabb3f71ba6293bd76546aa98ff8ca2517e4f50bc1af929f988ee287",
+            "87efdf6bd6c5583e1a3b1c0a3b4f9d9776ac15c401de64ce01aa5f024436ac5b",
+            "1bdb622e66ce5a5b8bfa146ad9251e9ff770838e88f773708f3f7a1be0464daa",
+            "a83fdd56de404693a84c90e118094a503af6e06accceb40a49ea361bae7d88ca",
+            "f88b9e1101f0e077cc8708baa88abc2753733c8f8d17974ee4456a32e79e57dd",
+            "8d6d2eaf209d1ed3bb94d259a05303155ee1c76692e5efef97671ac9db709e87",
+            "ff6ef7ef825b32459583fe88b53cce7e6255f8ecf80d735b1e0dd954f8d1a948",
+            "67278335b9adecd3178750813c89e5a7ea70632b032d22f70f4d1a992f0c9957",
+            "f8bac0de053eba60fe663a511a04a256ed0d09471d619e4b1813afa5f341f19e",
+            "6f15373c72d83d8515695e9ef323f3ff08ca174d76f1e43906174f9b2ac8c202",
+            "8446ddb2ede4dc8adb026ffc85674f54d7e632b19bc0f31b89bfc09a8352f8ff",
+            "fee7f9f3faba966c30934a468a3d8b894394828858fc987acae4b9ed201efff0",
+            "b9c6e491706fd939fd01a94b0d72984ad05601a1f974034d34945bd6919bdd82",
+            "bb2521e7ed235974b31098c3da4dd4a5ddece836e71fd129aed97acb53d55bdc",
+            "0f0e5e9f5a3da1190c40be14309a474feac092c2805e51e277d1f1a64c769f99",
+            "6885725c5ab9ddff8f99ed37c707ea3f1624c167d360512a7399f8d46a5317b9",
+            "15a6018261ce2f07ebcfe0d2ae5ea4b90bbaa7d8e9a5e7a007c8fc68ceb27465",
+            "0158ff8f47c67cfd66ab9c87416168b6fd20de74e67f1285f2ecd101f586a636",
+            "62ba012225e4a54158a0ee1f004b070454e6d83c38ee4a0821b2e35f39a58f39",
+            "7b335e8f1980c49779a6827c9d96b43eba5f0c5c0ec2a5fedb0119a5481f630f",
+            "48196e96ac69e8dd1ac5acb5432669d64d9ef64d1c2bd918b482e1f5c60e7bce",
+            "6af31f6533374cfe782d4447be16c7ebd6abea7e108d7c73a17643c6f6abcb18",
+            "d57151388224fe5123eb068bef7b23fb8dd8261d5267e9fe80899585bfbe0547",
+            "c03da3f9dc83521e452f7ceda1184cc16467c553968f618f4171b4e7ee867eed",
+            "577dff473ec6580a771d299337561f4ced14a79b5cfbff1eb3969273acbe6207",
+            "7022cfd0cd0605f62e5a556dfd6a5ba35e115e8f671841dd9e8b05eed7944715",
+            "0f7b5f8484c4a844755410e196ef33b3e440fa5a580b5642373cb0cf78cec8a8",
+            "673c0748c7415c66b2080ca4f3250aa35a02aa6a4fdd925c8e49600102ab8149",
+            "a182735d4f2f0b33ed2d796bc076d3ff8973a232cc88d4ea96fb815a1c664ef5",
+            "553d772a91d5507d9a1e8498f6c7ea8bdbc320dc3c992e3f3c830e8de875816e",
+            "bb9851182161dc13a1a2426e4696df9a4732618342ec279ccb939f84f3dee725",
+            "2cc4df8a712853b6e63499f0479a11cafa2404627c1b507982ccf033281aee0b",
+            "4fc75756d1a99cd59adb32eaee5135dfe602967b8010d729a4a3657c421dd5a3"
+          ],
+          "steps": 32,
+          "storage": {
+            "body_bytes": {
+              "events": 187669,
+              "publications": 0,
+              "states": 5741242
+            },
+            "database_file_bytes": 6049792,
+            "maximum_delta_depth": 0,
+            "records": {
+              "events": 33,
+              "publications": 0,
+              "states": 33
+            },
+            "schema": "prlm.journal-storage-stats.v1",
+            "sqlite_page_bytes": 6049792,
+            "state_encodings": {
+              "checkpoints": 33,
+              "deltas": 0
+            }
+          },
+          "warm_cold_receipts_equal": true
+        }
+      },
+      "keys": 1000,
+      "same_final_receipt": true,
+      "same_history_state_ids": true
+    },
+    {
+      "arms": {
+        "delta": {
+          "checkpoint_interval": 32,
+          "cold_restore_seconds": 0.570872882992262,
+          "commit_seconds_median": 0.6067110064977896,
+          "commit_seconds_p95": 0.8227013160067145,
+          "commit_seconds_total": 20.29782430603518,
+          "final_receipt": {
+            "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
+            "definition_stamp": "8e2f2ec55a57ca23502cca49d1a7e2103b511c81d171589d4524eb76f76333db",
+            "dependencies": [
+              {
+                "key": "key/0",
+                "kind": "read",
+                "observe": "value",
+                "observed_identity": "{\"present\":true,\"value\":{\"payload\":\"stable context stable context stable context stable context \",\"value\":10000}}",
+                "support_identity": "f4a450276c0175b443947df42b824018cfb9fc310fa9d3764cbfb9fdc166a1e9"
+              }
+            ],
+            "evidence_identity": "191099e14d4861f15c956f599a477f06a077a8ff5e09ba235ca616d26ad80e84",
+            "node_id": "selected",
+            "revision": 32,
+            "schema": "prlm.incremental-receipt.v1",
+            "scope": "main",
+            "snapshot_sha256": "eb75a501de75121ad23b44cff2e750dee2eb5bbbb7a4b298e2bd62856e998324",
+            "value": {
+              "payload": "stable context stable context stable context stable context ",
+              "value": 10000
+            }
+          },
+          "genesis_seconds": 0.22191192299942486,
+          "independent_final_facts_equal": true,
+          "keys": 10000,
+          "peak_rss_kib": 240400,
+          "replay_equal": true,
+          "replay_seconds": 13.326807132994873,
+          "state_ids": [
+            "ae0b16b91f9acee63fe8b68269f771e2b7f46eb60d762f4a4f1f0a48ca8da784",
+            "5a085aa30d68006a0701004d010547953c0fb23544131b6e72b10a80a35d68d6",
+            "bc79b119faf31f4bb5395f03ac4c80e559490e9f174b1e4cbcc5625a86ad5b08",
+            "229930ab03c133d1d9a0eba29e39e2894157a5c152c659330a843fbddcb5d1f7",
+            "32d6d9ce0a775cc90a96a926298a6de1ab2a4d0b7568f958498365d20926f708",
+            "9878e517b1110989178f5359e96b17f43219c4befd3d5e34712b889f4981c7d3",
+            "ee37d5afa8c731ea636e3998e3303e1e6579ffaf1256985bcd051f72cfd0546c",
+            "63af1324e0e254f8d5e1a1523705ef5476f07369ab0b15eebcf3a539449cacc7",
+            "efab5fb245920802f6dc721f7344687da0dee1a99d77b982839736079f0b2871",
+            "30edeae1625edce9b53d4bf8df7b1a03b6c8cdce36922855c2253c10b80b7e5c",
+            "a23b081f338ac94b9ccd589b4eaa9fbb174779ec2439061c49fd8153e41e9678",
+            "816628bdf8c7eecd01958777f0587a55bbcbc3d673ccef412e85157d406a4bed",
+            "d7ef6894adba90838770d32256656fd6e7a3e2d4f345d030341dd132577efb79",
+            "61a5a4e3c46b17decde8f6c4134df2435e61aace05bb7e94e0818f39ed28d199",
+            "cd12e865a47d7f8c0c46d21b5b4f6655d7dcb5978342e763067021093a400134",
+            "5f72376c4d7c3baf5ac23a4679d1fcb2a1b08fafb12d0de8defbaaf99139bbd2",
+            "dc3bfc34a808ec86a27756ba3e07370cc139ad2c0d6be44e92fa28f8020eec1b",
+            "be03e1bdd211ca50f16e64dd2e865264176b776e2a7923ee9a43e0a859407c24",
+            "11cbf4181ba70115bcd4ac410d6ff32f120c0d00739e2b9f9ac24b5faacc98f5",
+            "90ebdfc7925cb60468263d2781a3df6490332c7806908352963575dff0aafbfc",
+            "d97480f2525cfb1c214e7a821a5b072b515e4d4ec7fd645f1e0766548079abe2",
+            "283fa6c7921724e2956c1ffb3ef45e7412fe6e9253d2e7cc0541619a5ce2b63c",
+            "e4909f9d62e2c3b0705d217a5c4de818dcc24d4a679cca79d55b0f8c37ceda7b",
+            "d329d82cff6c99ed7cfbcb48b4e4c2526be4bd6b5fdafd5b632fb4ccc185ceed",
+            "a9f5b0c8ba6259d8c003b6622c0e648c2ed2e488b9571b5394d55f6c6d512673",
+            "9c8716f68f9ba232df005d0f0d0223e6d4ea802e5f21c18fc5eb47e5454f2b84",
+            "5cdb8990d64759705406560f9a3063d663c77e74ca0b3d7994fc7ec2953e35e4",
+            "c7042d761a5b7bb13d6f8cc0e8ac854dffbfd4335aa8013cfc7203898c3189cc",
+            "26f14c960a53f258a3b4ef42abc0ef1bc55ca047d009e9616c176625d63c2905",
+            "ac1f2844a6fd8d1b373b49b3b322e5009a748e0e63b7bbde2e53d8d68938de67",
+            "1a1005bbf4e9907df3d8572374727e58bad3f0cfdb16aad7280f0909f9bb946e",
+            "9a81ebe36d45d0611b026cf29ea6887e23790b60b82ef74146cc9c573bd64877",
+            "eb75a501de75121ad23b44cff2e750dee2eb5bbbb7a4b298e2bd62856e998324"
+          ],
+          "steps": 32,
+          "storage": {
+            "body_bytes": {
+              "events": 1780701,
+              "publications": 0,
+              "states": 3548046
+            },
+            "database_file_bytes": 5390336,
+            "maximum_delta_depth": 31,
+            "records": {
+              "events": 33,
+              "publications": 0,
+              "states": 33
+            },
+            "schema": "prlm.journal-storage-stats.v1",
+            "sqlite_page_bytes": 5390336,
+            "state_encodings": {
+              "checkpoints": 2,
+              "deltas": 31
+            }
+          },
+          "warm_cold_receipts_equal": true
+        },
+        "full": {
+          "checkpoint_interval": 1,
+          "cold_restore_seconds": 0.5766527020023204,
+          "commit_seconds_median": 0.8182031989999814,
+          "commit_seconds_p95": 0.9752642360108439,
+          "commit_seconds_total": 26.688685552988318,
+          "final_receipt": {
+            "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
+            "definition_stamp": "8e2f2ec55a57ca23502cca49d1a7e2103b511c81d171589d4524eb76f76333db",
+            "dependencies": [
+              {
+                "key": "key/0",
+                "kind": "read",
+                "observe": "value",
+                "observed_identity": "{\"present\":true,\"value\":{\"payload\":\"stable context stable context stable context stable context \",\"value\":10000}}",
+                "support_identity": "f4a450276c0175b443947df42b824018cfb9fc310fa9d3764cbfb9fdc166a1e9"
+              }
+            ],
+            "evidence_identity": "191099e14d4861f15c956f599a477f06a077a8ff5e09ba235ca616d26ad80e84",
+            "node_id": "selected",
+            "revision": 32,
+            "schema": "prlm.incremental-receipt.v1",
+            "scope": "main",
+            "snapshot_sha256": "eb75a501de75121ad23b44cff2e750dee2eb5bbbb7a4b298e2bd62856e998324",
+            "value": {
+              "payload": "stable context stable context stable context stable context ",
+              "value": 10000
+            }
+          },
+          "genesis_seconds": 0.23758679200545885,
+          "independent_final_facts_equal": true,
+          "keys": 10000,
+          "peak_rss_kib": 245444,
+          "replay_equal": true,
+          "replay_seconds": 19.944910636986606,
+          "state_ids": [
+            "ae0b16b91f9acee63fe8b68269f771e2b7f46eb60d762f4a4f1f0a48ca8da784",
+            "5a085aa30d68006a0701004d010547953c0fb23544131b6e72b10a80a35d68d6",
+            "bc79b119faf31f4bb5395f03ac4c80e559490e9f174b1e4cbcc5625a86ad5b08",
+            "229930ab03c133d1d9a0eba29e39e2894157a5c152c659330a843fbddcb5d1f7",
+            "32d6d9ce0a775cc90a96a926298a6de1ab2a4d0b7568f958498365d20926f708",
+            "9878e517b1110989178f5359e96b17f43219c4befd3d5e34712b889f4981c7d3",
+            "ee37d5afa8c731ea636e3998e3303e1e6579ffaf1256985bcd051f72cfd0546c",
+            "63af1324e0e254f8d5e1a1523705ef5476f07369ab0b15eebcf3a539449cacc7",
+            "efab5fb245920802f6dc721f7344687da0dee1a99d77b982839736079f0b2871",
+            "30edeae1625edce9b53d4bf8df7b1a03b6c8cdce36922855c2253c10b80b7e5c",
+            "a23b081f338ac94b9ccd589b4eaa9fbb174779ec2439061c49fd8153e41e9678",
+            "816628bdf8c7eecd01958777f0587a55bbcbc3d673ccef412e85157d406a4bed",
+            "d7ef6894adba90838770d32256656fd6e7a3e2d4f345d030341dd132577efb79",
+            "61a5a4e3c46b17decde8f6c4134df2435e61aace05bb7e94e0818f39ed28d199",
+            "cd12e865a47d7f8c0c46d21b5b4f6655d7dcb5978342e763067021093a400134",
+            "5f72376c4d7c3baf5ac23a4679d1fcb2a1b08fafb12d0de8defbaaf99139bbd2",
+            "dc3bfc34a808ec86a27756ba3e07370cc139ad2c0d6be44e92fa28f8020eec1b",
+            "be03e1bdd211ca50f16e64dd2e865264176b776e2a7923ee9a43e0a859407c24",
+            "11cbf4181ba70115bcd4ac410d6ff32f120c0d00739e2b9f9ac24b5faacc98f5",
+            "90ebdfc7925cb60468263d2781a3df6490332c7806908352963575dff0aafbfc",
+            "d97480f2525cfb1c214e7a821a5b072b515e4d4ec7fd645f1e0766548079abe2",
+            "283fa6c7921724e2956c1ffb3ef45e7412fe6e9253d2e7cc0541619a5ce2b63c",
+            "e4909f9d62e2c3b0705d217a5c4de818dcc24d4a679cca79d55b0f8c37ceda7b",
+            "d329d82cff6c99ed7cfbcb48b4e4c2526be4bd6b5fdafd5b632fb4ccc185ceed",
+            "a9f5b0c8ba6259d8c003b6622c0e648c2ed2e488b9571b5394d55f6c6d512673",
+            "9c8716f68f9ba232df005d0f0d0223e6d4ea802e5f21c18fc5eb47e5454f2b84",
+            "5cdb8990d64759705406560f9a3063d663c77e74ca0b3d7994fc7ec2953e35e4",
+            "c7042d761a5b7bb13d6f8cc0e8ac854dffbfd4335aa8013cfc7203898c3189cc",
+            "26f14c960a53f258a3b4ef42abc0ef1bc55ca047d009e9616c176625d63c2905",
+            "ac1f2844a6fd8d1b373b49b3b322e5009a748e0e63b7bbde2e53d8d68938de67",
+            "1a1005bbf4e9907df3d8572374727e58bad3f0cfdb16aad7280f0909f9bb946e",
+            "9a81ebe36d45d0611b026cf29ea6887e23790b60b82ef74146cc9c573bd64877",
+            "eb75a501de75121ad23b44cff2e750dee2eb5bbbb7a4b298e2bd62856e998324"
+          ],
+          "steps": 32,
+          "storage": {
+            "body_bytes": {
+              "events": 1780701,
+              "publications": 0,
+              "states": 58310770
+            },
+            "database_file_bytes": 60223488,
+            "maximum_delta_depth": 0,
+            "records": {
+              "events": 33,
+              "publications": 0,
+              "states": 33
+            },
+            "schema": "prlm.journal-storage-stats.v1",
+            "sqlite_page_bytes": 60223488,
+            "state_encodings": {
+              "checkpoints": 33,
+              "deltas": 0
+            }
+          },
+          "warm_cold_receipts_equal": true
+        }
+      },
+      "keys": 10000,
+      "same_final_receipt": true,
+      "same_history_state_ids": true
+    }
+  ],
+  "method": {
+    "boundaries": [
+      "Single machine, single sample per arm; timing is observational.",
+      "Logical persisted body bytes are not physical write amplification.",
+      "Full runtime copying/hashing remains; delta recovery checks ancestry.",
+      "No O(delta) end-to-end update claim."
+    ],
+    "fresh_subprocess_per_arm": true,
+    "peak_memory": "Linux ru_maxrss KiB for whole worker including replay",
+    "repetitions": 1,
+    "timed_commit_includes": [
+      "validation",
+      "runtime copying",
+      "snapshot hashing",
+      "delta encoding",
+      "SQLite transaction",
+      "fsync"
+    ]
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "schema": "prlm.journal-storage-benchmark.v1",
+  "source_sha256": {
+    "incremental_journal.py": "b63a91388169cf3ab5feae5d4ebaecd1e1707053eedbd871867e8e050e8c6666",
+    "incremental_runtime.py": "8724ef255b0aece8d951cdfd40cfde3542f38aa2ec04ea37e1c6c36b8aec0ec5",
+    "journal_storage_benchmark.py": "e184bc14e369c4a70f9f9ad68588e8d94ea8ab134ca359d41e116a49c7e7f28a"
+  }
+}

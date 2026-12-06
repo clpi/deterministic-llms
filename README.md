@@ -18,6 +18,24 @@ finite Bayesian belief lowering, and a local reserve/claim/reconcile protocol.
 The executable example follows a decision from admitted evidence through a
 conflict, blocked dispatch, resolution, uncertain completion and observed feedback.
 
+The current strengthening compiles permission-aware context layouts with exact
+whole-prompt tokenization, maintains contingent Pareto/envelope frontiers
+independently of preferences, solves exact rational policy mixtures under
+expected limits, and binds the chosen context/policy to PRLM generation arguments.
+Journal persistence now uses checked state deltas and periodic checkpoints.
+
+- [Compiled context, obligations and live selection](docs/live-incremental/CONTEXT-COMPILER.md)
+- [Contingent frontiers and objective-independent reuse](docs/live-incremental/CONTINGENT-FRONTIER.md)
+- [Rational randomized policies and recorded draws](docs/live-incremental/CONTINGENT-MIXTURE.md)
+- [Bound model requests and output-token reservation](docs/live-incremental/GENERATION-BINDING.md)
+- [Delta persistence, recovery and measured storage costs](docs/live-incremental/JOURNAL-STORAGE.md)
+- [Current composed validation](docs/live-incremental/COMPOSITIONAL-VALIDATION.md)
+
+```sh
+python harness/compositional_examples.py
+python harness/test_live_generation.py -v
+```
+
 - [Reactive architecture and comprehensive scope](REACTIVE-CONTEXT-POLICY.md)
 - [Live source, knowledge and delivery API](docs/live-incremental/LIVE-KNOWLEDGE.md)
 - [Contingent policy and information-state API](docs/live-incremental/CONTINGENT-POLICY.md)

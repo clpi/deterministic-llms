@@ -27,6 +27,7 @@ import Prlm.Select
 import Prlm.Budget
 import Prlm.Incremental
 import Prlm.Change
+import Prlm.Frontier
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -122,6 +123,22 @@ open Prlm
 #print axioms Prlm.Change.filter_delta_exact
 #print axioms Prlm.Change.reserve_vector
 #print axioms Prlm.Change.settle_vector
+#print axioms Prlm.Frontier.covers_refl
+#print axioms Prlm.Frontier.covers_trans
+#print axioms Prlm.Frontier.covers_translate
+#print axioms Prlm.Frontier.covers_scale
+#print axioms Prlm.Frontier.covers_combine
+#print axioms Prlm.Frontier.covers_union
+#print axioms Prlm.Frontier.score_monotone
+#print axioms Prlm.Frontier.member_le_upper
+#print axioms Prlm.Frontier.floor_le_upper
+#print axioms Prlm.Frontier.upper_le
+#print axioms Prlm.Frontier.covers_upper
+#print axioms Prlm.Frontier.covers_weighted
+#print axioms Prlm.Frontier.member_le_worst
+#print axioms Prlm.Frontier.covers_worst
+#print axioms Prlm.Frontier.covers_limits
+#print axioms Prlm.Frontier.replacement_preserves_observers
 X
 ax=$(lake env lean "$prlm_axioms_file" 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }

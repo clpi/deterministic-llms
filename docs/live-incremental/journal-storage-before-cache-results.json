@@ -1,0 +1,421 @@
+{
+  "examples": [
+    {
+      "arms": {
+        "delta": {
+          "checkpoint_interval": 32,
+          "cold_restore_seconds": 0.06680993500049226,
+          "commit_seconds_median": 0.12219090850703651,
+          "commit_seconds_p95": 0.16479233501013368,
+          "commit_seconds_total": 3.8111341680341866,
+          "final_receipt": {
+            "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
+            "definition_stamp": "a64582bfc097cec2d30f2c71b6463c99764b0476fd7d3546597b6d3b4fd31d09",
+            "dependencies": [
+              {
+                "key": "key/0",
+                "kind": "read",
+                "observe": "value",
+                "observed_identity": "{\"present\":true,\"value\":{\"payload\":\"stable context stable context stable context stable context \",\"value\":1000}}",
+                "support_identity": "9e4ca6112846b2010b7056a715feb966cf1d8123dde521059ed3e774c1f2fc12"
+              }
+            ],
+            "evidence_identity": "020e2d4603291b7bd6b51c860c5408edd070869d63df6accc463457ffd9125be",
+            "node_id": "selected",
+            "revision": 32,
+            "schema": "prlm.incremental-receipt.v1",
+            "scope": "main",
+            "snapshot_sha256": "4fc75756d1a99cd59adb32eaee5135dfe602967b8010d729a4a3657c421dd5a3",
+            "value": {
+              "payload": "stable context stable context stable context stable context ",
+              "value": 1000
+            }
+          },
+          "genesis_seconds": 0.021639142010826617,
+          "independent_final_facts_equal": true,
+          "keys": 1000,
+          "peak_rss_kib": 36164,
+          "replay_equal": true,
+          "replay_seconds": 1.2555049049988156,
+          "state_ids": [
+            "051f734caabb3f71ba6293bd76546aa98ff8ca2517e4f50bc1af929f988ee287",
+            "87efdf6bd6c5583e1a3b1c0a3b4f9d9776ac15c401de64ce01aa5f024436ac5b",
+            "1bdb622e66ce5a5b8bfa146ad9251e9ff770838e88f773708f3f7a1be0464daa",
+            "a83fdd56de404693a84c90e118094a503af6e06accceb40a49ea361bae7d88ca",
+            "f88b9e1101f0e077cc8708baa88abc2753733c8f8d17974ee4456a32e79e57dd",
+            "8d6d2eaf209d1ed3bb94d259a05303155ee1c76692e5efef97671ac9db709e87",
+            "ff6ef7ef825b32459583fe88b53cce7e6255f8ecf80d735b1e0dd954f8d1a948",
+            "67278335b9adecd3178750813c89e5a7ea70632b032d22f70f4d1a992f0c9957",
+            "f8bac0de053eba60fe663a511a04a256ed0d09471d619e4b1813afa5f341f19e",
+            "6f15373c72d83d8515695e9ef323f3ff08ca174d76f1e43906174f9b2ac8c202",
+            "8446ddb2ede4dc8adb026ffc85674f54d7e632b19bc0f31b89bfc09a8352f8ff",
+            "fee7f9f3faba966c30934a468a3d8b894394828858fc987acae4b9ed201efff0",
+            "b9c6e491706fd939fd01a94b0d72984ad05601a1f974034d34945bd6919bdd82",
+            "bb2521e7ed235974b31098c3da4dd4a5ddece836e71fd129aed97acb53d55bdc",
+            "0f0e5e9f5a3da1190c40be14309a474feac092c2805e51e277d1f1a64c769f99",
+            "6885725c5ab9ddff8f99ed37c707ea3f1624c167d360512a7399f8d46a5317b9",
+            "15a6018261ce2f07ebcfe0d2ae5ea4b90bbaa7d8e9a5e7a007c8fc68ceb27465",
+            "0158ff8f47c67cfd66ab9c87416168b6fd20de74e67f1285f2ecd101f586a636",
+            "62ba012225e4a54158a0ee1f004b070454e6d83c38ee4a0821b2e35f39a58f39",
+            "7b335e8f1980c49779a6827c9d96b43eba5f0c5c0ec2a5fedb0119a5481f630f",
+            "48196e96ac69e8dd1ac5acb5432669d64d9ef64d1c2bd918b482e1f5c60e7bce",
+            "6af31f6533374cfe782d4447be16c7ebd6abea7e108d7c73a17643c6f6abcb18",
+            "d57151388224fe5123eb068bef7b23fb8dd8261d5267e9fe80899585bfbe0547",
+            "c03da3f9dc83521e452f7ceda1184cc16467c553968f618f4171b4e7ee867eed",
+            "577dff473ec6580a771d299337561f4ced14a79b5cfbff1eb3969273acbe6207",
+            "7022cfd0cd0605f62e5a556dfd6a5ba35e115e8f671841dd9e8b05eed7944715",
+            "0f7b5f8484c4a844755410e196ef33b3e440fa5a580b5642373cb0cf78cec8a8",
+            "673c0748c7415c66b2080ca4f3250aa35a02aa6a4fdd925c8e49600102ab8149",
+            "a182735d4f2f0b33ed2d796bc076d3ff8973a232cc88d4ea96fb815a1c664ef5",
+            "553d772a91d5507d9a1e8498f6c7ea8bdbc320dc3c992e3f3c830e8de875816e",
+            "bb9851182161dc13a1a2426e4696df9a4732618342ec279ccb939f84f3dee725",
+            "2cc4df8a712853b6e63499f0479a11cafa2404627c1b507982ccf033281aee0b",
+            "4fc75756d1a99cd59adb32eaee5135dfe602967b8010d729a4a3657c421dd5a3"
+          ],
+          "steps": 32,
+          "storage": {
+            "body_bytes": {
+              "events": 187669,
+              "publications": 0,
+              "states": 361983
+            },
+            "database_file_bytes": 606208,
+            "maximum_delta_depth": 31,
+            "records": {
+              "events": 33,
+              "publications": 0,
+              "states": 33
+            },
+            "schema": "prlm.journal-storage-stats.v1",
+            "sqlite_page_bytes": 606208,
+            "state_encodings": {
+              "checkpoints": 2,
+              "deltas": 31
+            }
+          },
+          "warm_cold_receipts_equal": true
+        },
+        "full": {
+          "checkpoint_interval": 1,
+          "cold_restore_seconds": 0.052538745003403164,
+          "commit_seconds_median": 0.08611874299822375,
+          "commit_seconds_p95": 0.1336453419935424,
+          "commit_seconds_total": 3.060095082881162,
+          "final_receipt": {
+            "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
+            "definition_stamp": "a64582bfc097cec2d30f2c71b6463c99764b0476fd7d3546597b6d3b4fd31d09",
+            "dependencies": [
+              {
+                "key": "key/0",
+                "kind": "read",
+                "observe": "value",
+                "observed_identity": "{\"present\":true,\"value\":{\"payload\":\"stable context stable context stable context stable context \",\"value\":1000}}",
+                "support_identity": "9e4ca6112846b2010b7056a715feb966cf1d8123dde521059ed3e774c1f2fc12"
+              }
+            ],
+            "evidence_identity": "020e2d4603291b7bd6b51c860c5408edd070869d63df6accc463457ffd9125be",
+            "node_id": "selected",
+            "revision": 32,
+            "schema": "prlm.incremental-receipt.v1",
+            "scope": "main",
+            "snapshot_sha256": "4fc75756d1a99cd59adb32eaee5135dfe602967b8010d729a4a3657c421dd5a3",
+            "value": {
+              "payload": "stable context stable context stable context stable context ",
+              "value": 1000
+            }
+          },
+          "genesis_seconds": 0.021230842001386918,
+          "independent_final_facts_equal": true,
+          "keys": 1000,
+          "peak_rss_kib": 38756,
+          "replay_equal": true,
+          "replay_seconds": 1.625105055005406,
+          "state_ids": [
+            "051f734caabb3f71ba6293bd76546aa98ff8ca2517e4f50bc1af929f988ee287",
+            "87efdf6bd6c5583e1a3b1c0a3b4f9d9776ac15c401de64ce01aa5f024436ac5b",
+            "1bdb622e66ce5a5b8bfa146ad9251e9ff770838e88f773708f3f7a1be0464daa",
+            "a83fdd56de404693a84c90e118094a503af6e06accceb40a49ea361bae7d88ca",
+            "f88b9e1101f0e077cc8708baa88abc2753733c8f8d17974ee4456a32e79e57dd",
+            "8d6d2eaf209d1ed3bb94d259a05303155ee1c76692e5efef97671ac9db709e87",
+            "ff6ef7ef825b32459583fe88b53cce7e6255f8ecf80d735b1e0dd954f8d1a948",
+            "67278335b9adecd3178750813c89e5a7ea70632b032d22f70f4d1a992f0c9957",
+            "f8bac0de053eba60fe663a511a04a256ed0d09471d619e4b1813afa5f341f19e",
+            "6f15373c72d83d8515695e9ef323f3ff08ca174d76f1e43906174f9b2ac8c202",
+            "8446ddb2ede4dc8adb026ffc85674f54d7e632b19bc0f31b89bfc09a8352f8ff",
+            "fee7f9f3faba966c30934a468a3d8b894394828858fc987acae4b9ed201efff0",
+            "b9c6e491706fd939fd01a94b0d72984ad05601a1f974034d34945bd6919bdd82",
+            "bb2521e7ed235974b31098c3da4dd4a5ddece836e71fd129aed97acb53d55bdc",
+            "0f0e5e9f5a3da1190c40be14309a474feac092c2805e51e277d1f1a64c769f99",
+            "6885725c5ab9ddff8f99ed37c707ea3f1624c167d360512a7399f8d46a5317b9",
+            "15a6018261ce2f07ebcfe0d2ae5ea4b90bbaa7d8e9a5e7a007c8fc68ceb27465",
+            "0158ff8f47c67cfd66ab9c87416168b6fd20de74e67f1285f2ecd101f586a636",
+            "62ba012225e4a54158a0ee1f004b070454e6d83c38ee4a0821b2e35f39a58f39",
+            "7b335e8f1980c49779a6827c9d96b43eba5f0c5c0ec2a5fedb0119a5481f630f",
+            "48196e96ac69e8dd1ac5acb5432669d64d9ef64d1c2bd918b482e1f5c60e7bce",
+            "6af31f6533374cfe782d4447be16c7ebd6abea7e108d7c73a17643c6f6abcb18",
+            "d57151388224fe5123eb068bef7b23fb8dd8261d5267e9fe80899585bfbe0547",
+            "c03da3f9dc83521e452f7ceda1184cc16467c553968f618f4171b4e7ee867eed",
+            "577dff473ec6580a771d299337561f4ced14a79b5cfbff1eb3969273acbe6207",
+            "7022cfd0cd0605f62e5a556dfd6a5ba35e115e8f671841dd9e8b05eed7944715",
+            "0f7b5f8484c4a844755410e196ef33b3e440fa5a580b5642373cb0cf78cec8a8",
+            "673c0748c7415c66b2080ca4f3250aa35a02aa6a4fdd925c8e49600102ab8149",
+            "a182735d4f2f0b33ed2d796bc076d3ff8973a232cc88d4ea96fb815a1c664ef5",
+            "553d772a91d5507d9a1e8498f6c7ea8bdbc320dc3c992e3f3c830e8de875816e",
+            "bb9851182161dc13a1a2426e4696df9a4732618342ec279ccb939f84f3dee725",
+            "2cc4df8a712853b6e63499f0479a11cafa2404627c1b507982ccf033281aee0b",
+            "4fc75756d1a99cd59adb32eaee5135dfe602967b8010d729a4a3657c421dd5a3"
+          ],
+          "steps": 32,
+          "storage": {
+            "body_bytes": {
+              "events": 187669,
+              "publications": 0,
+              "states": 5741242
+            },
+            "database_file_bytes": 6049792,
+            "maximum_delta_depth": 0,
+            "records": {
+              "events": 33,
+              "publications": 0,
+              "states": 33
+            },
+            "schema": "prlm.journal-storage-stats.v1",
+            "sqlite_page_bytes": 6049792,
+            "state_encodings": {
+              "checkpoints": 33,
+              "deltas": 0
+            }
+          },
+          "warm_cold_receipts_equal": true
+        }
+      },
+      "keys": 1000,
+      "same_final_receipt": true,
+      "same_history_state_ids": true
+    },
+    {
+      "arms": {
+        "delta": {
+          "checkpoint_interval": 32,
+          "cold_restore_seconds": 0.6626821040117647,
+          "commit_seconds_median": 1.274835559001076,
+          "commit_seconds_p95": 1.6828377600031672,
+          "commit_seconds_total": 40.86446084201452,
+          "final_receipt": {
+            "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
+            "definition_stamp": "8e2f2ec55a57ca23502cca49d1a7e2103b511c81d171589d4524eb76f76333db",
+            "dependencies": [
+              {
+                "key": "key/0",
+                "kind": "read",
+                "observe": "value",
+                "observed_identity": "{\"present\":true,\"value\":{\"payload\":\"stable context stable context stable context stable context \",\"value\":10000}}",
+                "support_identity": "f4a450276c0175b443947df42b824018cfb9fc310fa9d3764cbfb9fdc166a1e9"
+              }
+            ],
+            "evidence_identity": "191099e14d4861f15c956f599a477f06a077a8ff5e09ba235ca616d26ad80e84",
+            "node_id": "selected",
+            "revision": 32,
+            "schema": "prlm.incremental-receipt.v1",
+            "scope": "main",
+            "snapshot_sha256": "eb75a501de75121ad23b44cff2e750dee2eb5bbbb7a4b298e2bd62856e998324",
+            "value": {
+              "payload": "stable context stable context stable context stable context ",
+              "value": 10000
+            }
+          },
+          "genesis_seconds": 0.23708360799355432,
+          "independent_final_facts_equal": true,
+          "keys": 10000,
+          "peak_rss_kib": 208596,
+          "replay_equal": true,
+          "replay_seconds": 15.096429242999875,
+          "state_ids": [
+            "ae0b16b91f9acee63fe8b68269f771e2b7f46eb60d762f4a4f1f0a48ca8da784",
+            "5a085aa30d68006a0701004d010547953c0fb23544131b6e72b10a80a35d68d6",
+            "bc79b119faf31f4bb5395f03ac4c80e559490e9f174b1e4cbcc5625a86ad5b08",
+            "229930ab03c133d1d9a0eba29e39e2894157a5c152c659330a843fbddcb5d1f7",
+            "32d6d9ce0a775cc90a96a926298a6de1ab2a4d0b7568f958498365d20926f708",
+            "9878e517b1110989178f5359e96b17f43219c4befd3d5e34712b889f4981c7d3",
+            "ee37d5afa8c731ea636e3998e3303e1e6579ffaf1256985bcd051f72cfd0546c",
+            "63af1324e0e254f8d5e1a1523705ef5476f07369ab0b15eebcf3a539449cacc7",
+            "efab5fb245920802f6dc721f7344687da0dee1a99d77b982839736079f0b2871",
+            "30edeae1625edce9b53d4bf8df7b1a03b6c8cdce36922855c2253c10b80b7e5c",
+            "a23b081f338ac94b9ccd589b4eaa9fbb174779ec2439061c49fd8153e41e9678",
+            "816628bdf8c7eecd01958777f0587a55bbcbc3d673ccef412e85157d406a4bed",
+            "d7ef6894adba90838770d32256656fd6e7a3e2d4f345d030341dd132577efb79",
+            "61a5a4e3c46b17decde8f6c4134df2435e61aace05bb7e94e0818f39ed28d199",
+            "cd12e865a47d7f8c0c46d21b5b4f6655d7dcb5978342e763067021093a400134",
+            "5f72376c4d7c3baf5ac23a4679d1fcb2a1b08fafb12d0de8defbaaf99139bbd2",
+            "dc3bfc34a808ec86a27756ba3e07370cc139ad2c0d6be44e92fa28f8020eec1b",
+            "be03e1bdd211ca50f16e64dd2e865264176b776e2a7923ee9a43e0a859407c24",
+            "11cbf4181ba70115bcd4ac410d6ff32f120c0d00739e2b9f9ac24b5faacc98f5",
+            "90ebdfc7925cb60468263d2781a3df6490332c7806908352963575dff0aafbfc",
+            "d97480f2525cfb1c214e7a821a5b072b515e4d4ec7fd645f1e0766548079abe2",
+            "283fa6c7921724e2956c1ffb3ef45e7412fe6e9253d2e7cc0541619a5ce2b63c",
+            "e4909f9d62e2c3b0705d217a5c4de818dcc24d4a679cca79d55b0f8c37ceda7b",
+            "d329d82cff6c99ed7cfbcb48b4e4c2526be4bd6b5fdafd5b632fb4ccc185ceed",
+            "a9f5b0c8ba6259d8c003b6622c0e648c2ed2e488b9571b5394d55f6c6d512673",
+            "9c8716f68f9ba232df005d0f0d0223e6d4ea802e5f21c18fc5eb47e5454f2b84",
+            "5cdb8990d64759705406560f9a3063d663c77e74ca0b3d7994fc7ec2953e35e4",
+            "c7042d761a5b7bb13d6f8cc0e8ac854dffbfd4335aa8013cfc7203898c3189cc",
+            "26f14c960a53f258a3b4ef42abc0ef1bc55ca047d009e9616c176625d63c2905",
+            "ac1f2844a6fd8d1b373b49b3b322e5009a748e0e63b7bbde2e53d8d68938de67",
+            "1a1005bbf4e9907df3d8572374727e58bad3f0cfdb16aad7280f0909f9bb946e",
+            "9a81ebe36d45d0611b026cf29ea6887e23790b60b82ef74146cc9c573bd64877",
+            "eb75a501de75121ad23b44cff2e750dee2eb5bbbb7a4b298e2bd62856e998324"
+          ],
+          "steps": 32,
+          "storage": {
+            "body_bytes": {
+              "events": 1780701,
+              "publications": 0,
+              "states": 3548046
+            },
+            "database_file_bytes": 5390336,
+            "maximum_delta_depth": 31,
+            "records": {
+              "events": 33,
+              "publications": 0,
+              "states": 33
+            },
+            "schema": "prlm.journal-storage-stats.v1",
+            "sqlite_page_bytes": 5390336,
+            "state_encodings": {
+              "checkpoints": 2,
+              "deltas": 31
+            }
+          },
+          "warm_cold_receipts_equal": true
+        },
+        "full": {
+          "checkpoint_interval": 1,
+          "cold_restore_seconds": 0.6575166809925577,
+          "commit_seconds_median": 0.8696137824954349,
+          "commit_seconds_p95": 1.1772097359935287,
+          "commit_seconds_total": 29.00993786996696,
+          "final_receipt": {
+            "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
+            "definition_stamp": "8e2f2ec55a57ca23502cca49d1a7e2103b511c81d171589d4524eb76f76333db",
+            "dependencies": [
+              {
+                "key": "key/0",
+                "kind": "read",
+                "observe": "value",
+                "observed_identity": "{\"present\":true,\"value\":{\"payload\":\"stable context stable context stable context stable context \",\"value\":10000}}",
+                "support_identity": "f4a450276c0175b443947df42b824018cfb9fc310fa9d3764cbfb9fdc166a1e9"
+              }
+            ],
+            "evidence_identity": "191099e14d4861f15c956f599a477f06a077a8ff5e09ba235ca616d26ad80e84",
+            "node_id": "selected",
+            "revision": 32,
+            "schema": "prlm.incremental-receipt.v1",
+            "scope": "main",
+            "snapshot_sha256": "eb75a501de75121ad23b44cff2e750dee2eb5bbbb7a4b298e2bd62856e998324",
+            "value": {
+              "payload": "stable context stable context stable context stable context ",
+              "value": 10000
+            }
+          },
+          "genesis_seconds": 0.2700171030010097,
+          "independent_final_facts_equal": true,
+          "keys": 10000,
+          "peak_rss_kib": 216860,
+          "replay_equal": true,
+          "replay_seconds": 20.794875225998112,
+          "state_ids": [
+            "ae0b16b91f9acee63fe8b68269f771e2b7f46eb60d762f4a4f1f0a48ca8da784",
+            "5a085aa30d68006a0701004d010547953c0fb23544131b6e72b10a80a35d68d6",
+            "bc79b119faf31f4bb5395f03ac4c80e559490e9f174b1e4cbcc5625a86ad5b08",
+            "229930ab03c133d1d9a0eba29e39e2894157a5c152c659330a843fbddcb5d1f7",
+            "32d6d9ce0a775cc90a96a926298a6de1ab2a4d0b7568f958498365d20926f708",
+            "9878e517b1110989178f5359e96b17f43219c4befd3d5e34712b889f4981c7d3",
+            "ee37d5afa8c731ea636e3998e3303e1e6579ffaf1256985bcd051f72cfd0546c",
+            "63af1324e0e254f8d5e1a1523705ef5476f07369ab0b15eebcf3a539449cacc7",
+            "efab5fb245920802f6dc721f7344687da0dee1a99d77b982839736079f0b2871",
+            "30edeae1625edce9b53d4bf8df7b1a03b6c8cdce36922855c2253c10b80b7e5c",
+            "a23b081f338ac94b9ccd589b4eaa9fbb174779ec2439061c49fd8153e41e9678",
+            "816628bdf8c7eecd01958777f0587a55bbcbc3d673ccef412e85157d406a4bed",
+            "d7ef6894adba90838770d32256656fd6e7a3e2d4f345d030341dd132577efb79",
+            "61a5a4e3c46b17decde8f6c4134df2435e61aace05bb7e94e0818f39ed28d199",
+            "cd12e865a47d7f8c0c46d21b5b4f6655d7dcb5978342e763067021093a400134",
+            "5f72376c4d7c3baf5ac23a4679d1fcb2a1b08fafb12d0de8defbaaf99139bbd2",
+            "dc3bfc34a808ec86a27756ba3e07370cc139ad2c0d6be44e92fa28f8020eec1b",
+            "be03e1bdd211ca50f16e64dd2e865264176b776e2a7923ee9a43e0a859407c24",
+            "11cbf4181ba70115bcd4ac410d6ff32f120c0d00739e2b9f9ac24b5faacc98f5",
+            "90ebdfc7925cb60468263d2781a3df6490332c7806908352963575dff0aafbfc",
+            "d97480f2525cfb1c214e7a821a5b072b515e4d4ec7fd645f1e0766548079abe2",
+            "283fa6c7921724e2956c1ffb3ef45e7412fe6e9253d2e7cc0541619a5ce2b63c",
+            "e4909f9d62e2c3b0705d217a5c4de818dcc24d4a679cca79d55b0f8c37ceda7b",
+            "d329d82cff6c99ed7cfbcb48b4e4c2526be4bd6b5fdafd5b632fb4ccc185ceed",
+            "a9f5b0c8ba6259d8c003b6622c0e648c2ed2e488b9571b5394d55f6c6d512673",
+            "9c8716f68f9ba232df005d0f0d0223e6d4ea802e5f21c18fc5eb47e5454f2b84",
+            "5cdb8990d64759705406560f9a3063d663c77e74ca0b3d7994fc7ec2953e35e4",
+            "c7042d761a5b7bb13d6f8cc0e8ac854dffbfd4335aa8013cfc7203898c3189cc",
+            "26f14c960a53f258a3b4ef42abc0ef1bc55ca047d009e9616c176625d63c2905",
+            "ac1f2844a6fd8d1b373b49b3b322e5009a748e0e63b7bbde2e53d8d68938de67",
+            "1a1005bbf4e9907df3d8572374727e58bad3f0cfdb16aad7280f0909f9bb946e",
+            "9a81ebe36d45d0611b026cf29ea6887e23790b60b82ef74146cc9c573bd64877",
+            "eb75a501de75121ad23b44cff2e750dee2eb5bbbb7a4b298e2bd62856e998324"
+          ],
+          "steps": 32,
+          "storage": {
+            "body_bytes": {
+              "events": 1780701,
+              "publications": 0,
+              "states": 58310770
+            },
+            "database_file_bytes": 60223488,
+            "maximum_delta_depth": 0,
+            "records": {
+              "events": 33,
+              "publications": 0,
+              "states": 33
+            },
+            "schema": "prlm.journal-storage-stats.v1",
+            "sqlite_page_bytes": 60223488,
+            "state_encodings": {
+              "checkpoints": 33,
+              "deltas": 0
+            }
+          },
+          "warm_cold_receipts_equal": true
+        }
+      },
+      "keys": 10000,
+      "same_final_receipt": true,
+      "same_history_state_ids": true
+    }
+  ],
+  "method": {
+    "boundaries": [
+      "Single machine, single sample per arm; timing is observational.",
+      "Logical persisted body bytes are not physical write amplification.",
+      "Full runtime copying/hashing remains; delta recovery checks ancestry.",
+      "No O(delta) end-to-end update claim."
+    ],
+    "fresh_subprocess_per_arm": true,
+    "peak_memory": "Linux ru_maxrss KiB for whole worker including replay",
+    "repetitions": 1,
+    "timed_commit_includes": [
+      "validation",
+      "runtime copying",
+      "snapshot hashing",
+      "delta encoding",
+      "SQLite transaction",
+      "fsync"
+    ]
+  },
+  "phase": "checkpoint/delta format before verified cross-transaction warm reconstruction",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "schema": "prlm.journal-storage-benchmark.v1",
+  "source_sha256": {
+    "incremental_journal.py": "1007fb46eeb8a121d07bf67167ca5c80ee121200b5378b59892cf05d95e065ab",
+    "incremental_runtime.py": "8724ef255b0aece8d951cdfd40cfde3542f38aa2ec04ea37e1c6c36b8aec0ec5",
+    "journal_storage_benchmark.py": "e184bc14e369c4a70f9f9ad68588e8d94ea8ab134ca359d41e116a49c7e7f28a"
+  },
+  "source_snapshot": {
+    "incremental_journal.py": "\"\"\"Durable event admission and replay for the shared incremental runtime.\n\nSQLite transactions atomically advance a branch after a compare-and-swap check.\nImmutable events retain exact requests and state commitments; replay applies each delta\nthrough ordinary Runtime validation. Cached evaluators are reused within this\nprocess. Restart intentionally reconstructs computation caches cold, rather than\ntrusting serialized Python or previously computed values as authenticated proof.\n\nPublication here means an atomic LOCAL record of a current derived result. It\ndoes not execute an external effect, grant authority, reserve money, or promise\nexactly-once behavior from a remote service. Canonical checkpoints and changed-key\nstate deltas share the ordinary Runtime snapshot identity. This reduces durable\nstate bytes; Runtime validation, copying and full snapshot hashing remain.\n\"\"\"\nfrom __future__ import annotations\n\nfrom contextlib import contextmanager\nfrom collections import OrderedDict\nfrom dataclasses import dataclass\nimport hashlib\nimport json\nfrom pathlib import Path\nimport sqlite3\nimport threading\n\nimport incremental_runtime as R\n\nDELTA_SCHEMA = \"prlm.incremental-state-delta.v1\"\n\n\ndef canonical(value):\n    # Use the runtime's exact JSON data model before idempotency lookup too:\n    # a tuple must not alias an already-admitted list on a duplicate request.\n    return R.canonical(value)\n\n\ndef digest(text):\n    return hashlib.sha256(text.encode()).hexdigest()\n\n\ndef label(value):\n    if type(value) is not str or not value or len(value) > 1024:\n        raise ValueError(\"nonempty journal identifier of at most 1024 characters required\")\n    return value\n\n\nclass Conflict(ValueError):\n    \"\"\"The branch advanced or an idempotency key was used for different bytes.\"\"\"\n\n\nclass IntegrityError(ValueError):\n    \"\"\"Persisted state does not match its canonical content or event lineage.\"\"\"\n\n\nclass StaleEvidence(ValueError):\n    \"\"\"A historical computation cannot be recertified as the same current result.\"\"\"\n\n\n@dataclass(frozen=True)\nclass Head:\n    branch: str\n    event_id: str\n    state_id: str\n    revision: int\n\n\nclass Journal:\n    def __init__(self, path, registry, cache_limit=16, *, checkpoint_interval=32):\n        if type(cache_limit) is not int or cache_limit < 1:\n            raise ValueError(\"positive process-cache limit required\")\n        if type(checkpoint_interval) is not int or checkpoint_interval < 1:\n            raise ValueError(\"positive checkpoint interval required\")\n        self.path = Path(path)\n        self.path.parent.mkdir(parents=True, exist_ok=True)\n        if type(registry) is not R.Registry:\n            raise ValueError(\"Registry required\")\n        # Cache hits and cold restoration must use the same implementation set.\n        self.registry = registry._copy()\n        self._cache = OrderedDict()\n        self._cache_limit = cache_limit\n        self._transaction_states = {}\n        self.checkpoint_interval = checkpoint_interval\n        self._lock = threading.RLock()\n        with self._db(write=True) as db:\n            db.executescript(\"\"\"\n                CREATE TABLE IF NOT EXISTS states (\n                    state_id TEXT PRIMARY KEY, body TEXT NOT NULL);\n                CREATE TABLE IF NOT EXISTS events (\n                    event_id TEXT PRIMARY KEY, body TEXT NOT NULL, sha TEXT NOT NULL);\n                CREATE TABLE IF NOT EXISTS heads (\n                    branch TEXT PRIMARY KEY, event_id TEXT NOT NULL, state_id TEXT NOT NULL);\n                CREATE TABLE IF NOT EXISTS publications (\n                    event_id TEXT PRIMARY KEY, body TEXT NOT NULL, sha TEXT NOT NULL);\n            \"\"\")\n            if not db.in_transaction:\n                db.execute(\"BEGIN IMMEDIATE\")\n            self._migrate_publications(db)\n\n    def _migrate_publications(self, db):\n        \"\"\"Build transactional routing metadata from verified legacy envelopes.\n\n        Selected reads later cross-check these columns against their envelopes.\n        A full audit detects tampering that hides a row from its proper index.\n        \"\"\"\n        columns = {row[1] for row in db.execute(\"PRAGMA table_info(publications)\")}\n        for field in (\"branch\", \"node_id\"):\n            if field not in columns:\n                db.execute(\"ALTER TABLE publications ADD COLUMN \" + field + \" TEXT\")\n        pending = db.execute(\"SELECT rowid,event_id,body,sha FROM publications \"\n                             \"WHERE branch IS NULL OR node_id IS NULL\").fetchall()\n        for row in pending:\n            item = self._publication(row)[\"publication\"]\n            db.execute(\"UPDATE publications SET branch=?,node_id=? WHERE event_id=?\",\n                       (item[\"branch\"], item[\"receipt\"][\"node_id\"], item[\"event_id\"]))\n        # SQLite index entries also include rowid, so these support branch-local\n        # cursor and newest-node reads without scanning unrelated envelopes.\n        db.execute(\"CREATE INDEX IF NOT EXISTS publication_branch ON publications(branch)\")\n        db.execute(\"CREATE INDEX IF NOT EXISTS publication_node ON publications(branch,node_id)\")\n\n    @contextmanager\n    def _db(self, write=False):\n        db = sqlite3.connect(self.path, timeout=30, isolation_level=None)\n        try:\n            db.execute(\"PRAGMA journal_mode=WAL\")\n            db.execute(\"PRAGMA synchronous=FULL\")\n            db.execute(\"BEGIN IMMEDIATE\" if write else \"BEGIN\")\n            self._transaction_states[db] = OrderedDict()\n            yield db\n            if db.in_transaction:\n                db.execute(\"COMMIT\")\n        except BaseException:\n            if db.in_transaction:\n                db.execute(\"ROLLBACK\")\n            raise\n        finally:\n            self._transaction_states.pop(db, None)\n            db.close()\n\n    def _state_record(self, db, state_id):\n        row = db.execute(\"SELECT body FROM states WHERE state_id=?\", (state_id,)).fetchone()\n        if row is None:\n            raise IntegrityError(\"missing state or delta base\")\n        try:\n            value = json.loads(row[0])\n            if type(value) is not dict or canonical(value) != row[0]:\n                raise ValueError(\"noncanonical state record\")\n            if value.get(\"schema\") == DELTA_SCHEMA:\n                self._validate_delta(value)\n            elif digest(row[0]) != state_id:\n                raise ValueError(\"changed canonical snapshot\")\n        except (ValueError, TypeError, KeyError) as exc:\n            raise IntegrityError(\"invalid persisted state record\") from exc\n        return value\n\n    def _validate_delta(self, value):\n        fields = {\"schema\", \"base\", \"depth\", \"kind\", \"scope\", \"revision\",\n                  \"facts\", \"definitions\", \"input_stamps\", \"definition_stamps\"}\n        if (set(value) != fields or value[\"schema\"] != DELTA_SCHEMA\n                or type(value[\"depth\"]) is not int or value[\"depth\"] < 1\n                or type(value[\"revision\"]) is not int or value[\"revision\"] < 0\n                or value[\"kind\"] not in (\"update\", \"fork\")):\n            raise ValueError(\"invalid state delta envelope\")\n        R._stamp(value[\"base\"])\n        R._label(value[\"scope\"], \"scope\")\n        for field in (\"facts\", \"definitions\"):\n            patch = value[field]\n            if (type(patch) is not dict or set(patch) != {\"set\", \"remove\"}\n                    or type(patch[\"set\"]) is not dict or type(patch[\"remove\"]) is not list\n                    or any(type(k) is not str for k in patch[\"remove\"])\n                    or patch[\"remove\"] != sorted(set(patch[\"remove\"]))\n                    or set(patch[\"set\"]) & set(patch[\"remove\"])):\n                raise ValueError(\"invalid state delta patch\")\n            for key in set(patch[\"set\"]) | set(patch[\"remove\"]):\n                R._label(key, field + \" key\")\n            if field == \"definitions\":\n                for record in patch[\"set\"].values():\n                    definition = R.Definition.from_record(record)\n                    if (definition.op, definition.version) not in self.registry._functions:\n                        raise ValueError(\"unregistered stored definition\")\n        for field, patch_field in ((\"input_stamps\", \"facts\"),\n                                   (\"definition_stamps\", \"definitions\")):\n            stamps = value[field]\n            patch = value[patch_field]\n            if type(stamps) is not dict or set(stamps) != set(patch[\"set\"]) | set(patch[\"remove\"]):\n                raise ValueError(\"delta generation stamps do not match changed keys\")\n            for key, stamp in stamps.items():\n                R._label(key, \"stamp id\"); R._stamp(stamp)\n        if value[\"kind\"] == \"fork\" and any(\n                value[field][\"set\"] or value[field][\"remove\"] for field in (\"facts\", \"definitions\")):\n            raise ValueError(\"fork state delta changed inputs\")\n\n    def _state_value(self, db, state_id):\n        \"\"\"Reconstruct a bounded checkpoint chain and check every commitment.\"\"\"\n        pending, seen, cursor = [], set(), state_id\n        verified = self._transaction_states.get(db, {})\n        while True:\n            if cursor in seen:\n                raise IntegrityError(\"state delta lineage cycle\")\n            seen.add(cursor)\n            if cursor in verified:\n                text, depth = verified[cursor]\n                value = json.loads(text)\n                break\n            record = self._state_record(db, cursor)\n            if record.get(\"schema\") != DELTA_SCHEMA:\n                try:\n                    value = R.Runtime.restore(record, self.registry).export()\n                    if canonical(value) != canonical(record):\n                        raise ValueError(\"noncanonical checkpoint\")\n                except (ValueError, TypeError, KeyError) as exc:\n                    raise IntegrityError(\"invalid persisted checkpoint\") from exc\n                depth = 0\n                self._verified_state(db, cursor, canonical(value), depth)\n                break\n            pending.append((cursor, record))\n            cursor = record[\"base\"]\n        for current_id, delta in reversed(pending):\n            try:\n                if delta[\"depth\"] != depth + 1:\n                    raise ValueError(\"incorrect state delta depth\")\n                if delta[\"kind\"] == \"update\":\n                    if delta[\"scope\"] != value[\"scope\"] or delta[\"revision\"] != value[\"revision\"] + 1:\n                        raise ValueError(\"update changed scope or skipped revision\")\n                elif delta[\"revision\"] != value[\"revision\"]:\n                    raise ValueError(\"fork changed revision\")\n                for field in (\"facts\", \"definitions\"):\n                    patch = delta[field]\n                    if not set(patch[\"remove\"]) <= set(value[field]):\n                        raise ValueError(\"delta removes absent key\")\n                    for key in patch[\"remove\"]:\n                        del value[field][key]\n                    value[field].update(patch[\"set\"])\n                if set(value[\"facts\"]) & set(value[\"definitions\"]):\n                    raise ValueError(\"delta overlaps input and computation IDs\")\n                for field in (\"input_stamps\", \"definition_stamps\"):\n                    value[field].update(delta[field])\n                value[\"scope\"], value[\"revision\"] = delta[\"scope\"], delta[\"revision\"]\n                encoded = canonical(value)\n                if digest(encoded) != current_id:\n                    raise ValueError(\"state delta disagrees with snapshot commitment\")\n                depth = delta[\"depth\"]\n                self._verified_state(db, current_id, encoded, depth)\n            except (ValueError, TypeError, KeyError) as exc:\n                raise IntegrityError(\"invalid state delta reconstruction\") from exc\n        return value\n\n    def _verified_state(self, db, state_id, body, depth):\n        # Reuse checked bytes only inside one SQLite snapshot/transaction. Every\n        # later transaction rereads its persistent ancestry, including warm hits.\n        verified = self._transaction_states.get(db)\n        if verified is not None:\n            verified[state_id] = (body, depth)\n            verified.move_to_end(state_id)\n            while len(verified) > self._cache_limit:\n                verified.popitem(last=False)\n\n    def _state(self, db, state_id):\n        try:\n            return R.Runtime.restore(self._state_value(db, state_id), self.registry)\n        except IntegrityError:\n            raise\n        except (ValueError, TypeError, KeyError) as exc:\n            raise IntegrityError(\"invalid persisted snapshot\") from exc\n\n    def _event(self, db, event_id):\n        row = db.execute(\"SELECT body,sha FROM events WHERE event_id=?\", (event_id,)).fetchone()\n        if row is None:\n            raise IntegrityError(\"missing event\")\n        try:\n            event = json.loads(row[0])\n            if (digest(row[0]) != row[1] or canonical(event) != row[0]\n                    or set(event) != {\"schema\", \"event_id\", \"branch\", \"kind\", \"parent\",\n                                     \"state_id\", \"request\"}\n                    or event[\"schema\"] != \"prlm.incremental-event.v1\"\n                    or event[\"event_id\"] != event_id):\n                raise ValueError(\"invalid event envelope\")\n            label(event[\"branch\"])\n            if event[\"parent\"] is not None:\n                label(event[\"parent\"])\n            shapes = {\n                \"create\": {\"kind\", \"branch\", \"snapshot\"},\n                \"update\": {\"kind\", \"branch\", \"expected_head\", \"updates\", \"remove\", \"definitions\", \"remove_definitions\"},\n                \"fork\": {\"kind\", \"source\", \"branch\", \"expected_head\"},\n            }\n            if (event[\"kind\"] not in shapes or type(event[\"request\"]) is not dict\n                    or set(event[\"request\"]) != shapes[event[\"kind\"]]\n                    or event[\"request\"][\"kind\"] != event[\"kind\"]\n                    or event[\"request\"][\"branch\"] != event[\"branch\"]):\n                raise ValueError(\"invalid event request\")\n        except (ValueError, TypeError, KeyError) as exc:\n            raise IntegrityError(\"changed event bytes or identity\") from exc\n        return event\n\n    def _head(self, db, branch):\n        row = db.execute(\"SELECT event_id,state_id FROM heads WHERE branch=?\", (branch,)).fetchone()\n        if row is None:\n            raise KeyError(branch)\n        event = self._event(db, row[0])\n        if event[\"branch\"] != branch or event[\"state_id\"] != row[1]:\n            raise IntegrityError(\"branch head is inconsistent with its event\")\n        runtime = self._state(db, row[1])\n        return Head(branch, row[0], row[1], runtime.revision)\n\n    def _runtime(self, db, head):\n        # Inspect stored bytes even on a cache hit. Cache equality never conceals\n        # accidental on-disk corruption, and registry validation runs on restore.\n        restored = self._state(db, head.state_id)\n        cached = self._cache.get(head.state_id)\n        if cached is not None:\n            self._cache.move_to_end(head.state_id)\n        return cached if cached is not None else restored\n\n    def _remember(self, state_id, runtime):\n        with self._lock:\n            self._cache[state_id] = runtime\n            self._cache.move_to_end(state_id)\n            while len(self._cache) > self._cache_limit:\n                self._cache.popitem(last=False)\n\n    def _retry(self, db, event_id, request):\n        row = db.execute(\"SELECT event_id FROM events WHERE event_id=?\", (event_id,)).fetchone()\n        if row is None:\n            if db.execute(\"SELECT event_id FROM publications WHERE event_id=?\", (event_id,)).fetchone():\n                raise Conflict(\"idempotency key was used for publication\")\n            return None\n        event = self._event(db, event_id)\n        if canonical(event[\"request\"]) != canonical(request):\n            raise Conflict(\"idempotency key was used for different request bytes\")\n        state = self._state(db, event[\"state_id\"])\n        return Head(event[\"branch\"], event_id, event[\"state_id\"], state.revision)\n\n    def _insert(self, db, branch, event_id, kind, parent, request, runtime):\n        snapshot = runtime.export()\n        body = canonical(snapshot)\n        state_id = digest(body)\n        prior = db.execute(\"SELECT body FROM states WHERE state_id=?\", (state_id,)).fetchone()\n        if prior is not None:\n            if canonical(self._state(db, state_id).export()) != body:\n                raise IntegrityError(\"snapshot digest collision\")\n        else:\n            stored = body\n            if parent is not None and self.checkpoint_interval > 1:\n                base_id = self._event(db, parent)[\"state_id\"]\n                base_record = self._state_record(db, base_id)\n                depth = base_record[\"depth\"] if base_record.get(\"schema\") == DELTA_SCHEMA else 0\n                if depth + 1 < self.checkpoint_interval:\n                    fact_sets = request[\"updates\"] if kind == \"update\" else {}\n                    fact_removes = request[\"remove\"] if kind == \"update\" else []\n                    definition_sets = request[\"definitions\"] if kind == \"update\" else {}\n                    definition_removes = request[\"remove_definitions\"] if kind == \"update\" else []\n                    delta = {\n                        \"schema\": DELTA_SCHEMA, \"base\": base_id, \"depth\": depth + 1,\n                        \"kind\": kind, \"scope\": snapshot[\"scope\"], \"revision\": snapshot[\"revision\"],\n                        \"facts\": {\"set\": fact_sets, \"remove\": fact_removes},\n                        \"definitions\": {\"set\": definition_sets, \"remove\": definition_removes},\n                        \"input_stamps\": {k: snapshot[\"input_stamps\"][k]\n                                         for k in set(fact_sets) | set(fact_removes)},\n                        \"definition_stamps\": {k: snapshot[\"definition_stamps\"][k]\n                                              for k in set(definition_sets) | set(definition_removes)},\n                    }\n                    encoded_delta = canonical(delta)\n                    if len(encoded_delta.encode()) < len(body.encode()):\n                        stored = encoded_delta\n            db.execute(\"INSERT INTO states VALUES (?,?)\", (state_id, stored))\n        event = {\"schema\": \"prlm.incremental-event.v1\", \"event_id\": event_id,\n                 \"branch\": branch, \"kind\": kind, \"parent\": parent,\n                 \"state_id\": state_id, \"request\": request}\n        encoded = canonical(event)\n        db.execute(\"INSERT INTO events VALUES (?,?,?)\", (event_id, encoded, digest(encoded)))\n        db.execute(\"INSERT INTO heads VALUES (?,?,?) ON CONFLICT(branch) DO UPDATE SET \"\n                   \"event_id=excluded.event_id,state_id=excluded.state_id\",\n                   (branch, event_id, state_id))\n        return Head(branch, event_id, state_id, runtime.revision)\n\n    def create(self, branch, event_id, runtime):\n        label(branch); label(event_id)\n        # Normal validation separates the caller's mutable Runtime from storage.\n        source = R.Runtime.restore(runtime.export(), self.registry)\n        request = {\"kind\": \"create\", \"branch\": branch, \"snapshot\": source.export()}\n        with self._lock, self._db(write=True) as db:\n            previous = self._retry(db, event_id, request)\n            if previous is not None:\n                return previous\n            if db.execute(\"SELECT branch FROM heads WHERE branch=?\", (branch,)).fetchone():\n                raise Conflict(\"branch already exists\")\n            result = self._insert(db, branch, event_id, \"create\", None, request, source)\n        self._remember(result.state_id, source)\n        return result\n\n    def head(self, branch):\n        with self._lock, self._db() as db:\n            return self._head(db, label(branch))\n\n    def checkout(self, branch):\n        with self._lock, self._db() as db:\n            head = self._head(db, label(branch))\n            return self._runtime(db, head).fork()\n\n    def commit(self, branch, event_id, *, expected_head, updates=None, remove=(),\n               definitions=None, remove_definitions=()):\n        label(branch); label(event_id); label(expected_head)\n        updates = {} if updates is None else updates\n        definitions = {} if definitions is None else definitions\n        if type(updates) is not dict or type(definitions) is not dict:\n            raise ValueError(\"updates and definitions must be mappings\")\n        updates = R.clone(updates)\n        records = {key: value.to_record() for key, value in definitions.items()}\n        records = R.clone(records)\n        definitions = {key: R.Definition.from_record(value) for key, value in records.items()}\n        def removals(values):\n            if type(values) not in (tuple, list, set, frozenset):\n                raise ValueError(\"finite removal collection required\")\n            copied = tuple(values)\n            if (any(type(key) is not str or not key or len(key) > 4096 for key in copied)\n                    or len(copied) != len(set(copied))):\n                raise ValueError(\"distinct nonempty removal identifiers required\")\n            return tuple(sorted(copied))\n        remove, remove_definitions = removals(remove), removals(remove_definitions)\n        request = {\"kind\": \"update\", \"branch\": branch, \"expected_head\": expected_head,\n                   \"updates\": updates, \"remove\": list(remove),\n                   \"definitions\": records, \"remove_definitions\": list(remove_definitions)}\n        # Canonicalize before entering the write transaction. Runtime validates\n        # exact JSON types and names before any mutation is committed.\n        request = json.loads(canonical(request))\n        with self._lock, self._db(write=True) as db:\n            previous = self._retry(db, event_id, request)\n            if previous is not None:\n                return previous\n            head = self._head(db, branch)\n            if head.event_id != expected_head:\n                raise Conflict(\"branch head advanced\")\n            candidate = self._runtime(db, head).fork()\n            candidate.update(updates=updates, remove=remove,\n                             definitions=definitions, remove_definitions=remove_definitions)\n            result = self._insert(db, branch, event_id, \"update\", head.event_id, request, candidate)\n        self._remember(result.state_id, candidate)\n        return result\n\n    def fork(self, source, branch, event_id, *, expected_head):\n        label(source); label(branch); label(event_id); label(expected_head)\n        request = {\"kind\": \"fork\", \"source\": source, \"branch\": branch, \"expected_head\": expected_head}\n        with self._lock, self._db(write=True) as db:\n            previous = self._retry(db, event_id, request)\n            if previous is not None:\n                return previous\n            head = self._head(db, source)\n            if head.event_id != expected_head:\n                raise Conflict(\"source branch advanced\")\n            if db.execute(\"SELECT branch FROM heads WHERE branch=?\", (branch,)).fetchone():\n                raise Conflict(\"target branch already exists\")\n            candidate = self._runtime(db, head).fork(scope=branch)\n            result = self._insert(db, branch, event_id, \"fork\", head.event_id, request, candidate)\n        self._remember(result.state_id, candidate)\n        return result\n\n    def evaluate(self, branch, node_id):\n        with self._lock, self._db() as db:\n            head = self._head(db, label(branch))\n            runtime = self._runtime(db, head)\n            receipt = runtime.demand(node_id)\n            self._remember(head.state_id, runtime)\n            return head, receipt\n\n    def recertify(self, branch, receipt):\n        head, current = self.evaluate(branch, receipt.node_id)\n        old, new = receipt.to_record(), current.to_record()\n        fields = (\"scope\", \"node_id\", \"value\", \"definition\", \"evidence_identity\")\n        if any(canonical(old.get(key)) != canonical(new.get(key)) for key in fields):\n            raise StaleEvidence(\"value, scope, implementation, or supporting evidence changed\")\n        return head, current\n\n    def publish(self, branch, event_id, *, expected_head, receipt):\n        \"\"\"Atomically record a CURRENT result; this performs no remote action.\"\"\"\n        label(branch); label(event_id); label(expected_head)\n        supplied = receipt.to_record()\n        request = {\"schema\": \"prlm.incremental-publication.v1\", \"branch\": branch,\n                   \"event_id\": event_id, \"head\": expected_head, \"receipt\": supplied}\n        body = canonical(request)\n        with self._lock, self._db(write=True) as db:\n            old = db.execute(\"SELECT rowid,event_id,body,sha,branch,node_id FROM publications WHERE event_id=?\",\n                             (event_id,)).fetchone()\n            if old is not None:\n                previous = self._publication(old)[\"publication\"]\n                if old[2] != body:\n                    raise Conflict(\"publication idempotency key has different bytes\")\n                return previous\n            if db.execute(\"SELECT event_id FROM events WHERE event_id=?\", (event_id,)).fetchone():\n                raise Conflict(\"idempotency key was used for an input event\")\n            head = self._head(db, branch)\n            if head.event_id != expected_head:\n                raise Conflict(\"branch advanced before publication\")\n            current = self._runtime(db, head).demand(receipt.node_id)\n            if canonical(current.to_record()) != canonical(supplied):\n                raise StaleEvidence(\"publication receipt is not the current derived result\")\n            db.execute(\"INSERT INTO publications(event_id,body,sha,branch,node_id) VALUES (?,?,?,?,?)\",\n                       (event_id, body, digest(body), branch, receipt.node_id))\n        return request\n\n    @staticmethod\n    def _publication(row):\n        \"\"\"Check a delivery record before exposing it to a replaying consumer.\"\"\"\n        try:\n            if len(row) not in (4, 6):\n                raise ValueError(\"invalid publication storage row\")\n            sequence, event_id, body, sha = row[:4]\n            if type(sequence) is not int or sequence < 1:\n                raise ValueError(\"invalid publication delivery sequence\")\n            label(event_id)\n            value = json.loads(body)\n            if (digest(body) != sha or canonical(value) != body\n                    or type(value) is not dict\n                    or set(value) != {\"schema\", \"branch\", \"event_id\", \"head\", \"receipt\"}\n                    or value[\"schema\"] != \"prlm.incremental-publication.v1\"\n                    or value[\"event_id\"] != event_id):\n                raise ValueError(\"invalid publication envelope\")\n            label(value[\"branch\"]); label(value[\"head\"])\n            receipt = R.Receipt.from_record(value[\"receipt\"])\n            if canonical(receipt.to_record()) != canonical(value[\"receipt\"]):\n                raise ValueError(\"noncanonical publication receipt\")\n            if len(row) == 6 and (row[4] != value[\"branch\"] or row[5] != receipt.node_id):\n                raise ValueError(\"publication routing metadata disagrees with envelope\")\n        except (ValueError, TypeError, KeyError) as exc:\n            raise IntegrityError(\"changed publication bytes or identity\") from exc\n        return {\"sequence\": sequence, \"publication\": value}\n\n    def publication(self, event_id):\n        \"\"\"Read a historical publication by exact id; it need not be current now.\"\"\"\n        with self._lock, self._db() as db:\n            row = db.execute(\"SELECT rowid,event_id,body,sha,branch,node_id FROM publications WHERE event_id=?\",\n                             (label(event_id),)).fetchone()\n            return None if row is None else self._publication(row)\n\n    def publications(self, branch, *, after=0, limit=100):\n        \"\"\"Read durable publications in insertion order, without changing context.\n\n        Cursors are local operational delivery order, not causal world time.\n        Consumers may replay a page; acknowledgment belongs to the consumer.\n        Routing indexes isolate branches; selected envelopes are still verified.\n        audit_storage checks all routes, including rows hidden by index tampering.\n        \"\"\"\n        label(branch)\n        if type(after) is not int or after < 0 or type(limit) is not int or limit < 1:\n            raise ValueError(\"nonnegative cursor and positive publication limit required\")\n        with self._lock, self._db() as db:\n            result = []\n            for row in db.execute(\"SELECT rowid,event_id,body,sha,branch,node_id FROM publications \"\n                                  \"WHERE branch=? AND rowid>? ORDER BY rowid LIMIT ?\",\n                                  (branch, after, limit)):\n                item = self._publication(row)\n                result.append(item)\n            return result\n\n    def latest_publication(self, branch, node_id):\n        \"\"\"Return the latest historical delivery of one node, with integrity checks.\"\"\"\n        label(branch); label(node_id)\n        with self._lock, self._db() as db:\n            for row in db.execute(\"SELECT rowid,event_id,body,sha,branch,node_id FROM publications \"\n                                  \"WHERE branch=? AND node_id=? ORDER BY rowid DESC LIMIT 1\",\n                                  (branch, node_id)):\n                item = self._publication(row)\n                return item\n            return None\n\n    def storage_stats(self):\n        \"\"\"Report physical/logical storage, without treating bytes as runtime work.\"\"\"\n        with self._lock, self._db() as db:\n            kinds, maximum_depth = {\"checkpoints\": 0, \"deltas\": 0}, 0\n            for state_id, in db.execute(\"SELECT state_id FROM states\"):\n                record = self._state_record(db, state_id)\n                if record.get(\"schema\") == DELTA_SCHEMA:\n                    kinds[\"deltas\"] += 1\n                    maximum_depth = max(maximum_depth, record[\"depth\"])\n                else:\n                    kinds[\"checkpoints\"] += 1\n            counts, body_bytes = {}, {}\n            for table in (\"states\", \"events\", \"publications\"):\n                count, size = db.execute(\"SELECT COUNT(*),COALESCE(SUM(length(CAST(body AS BLOB))),0) FROM \" + table).fetchone()\n                counts[table], body_bytes[table] = count, size\n            pages = db.execute(\"PRAGMA page_count\").fetchone()[0]\n            page_size = db.execute(\"PRAGMA page_size\").fetchone()[0]\n        return {\"schema\": \"prlm.journal-storage-stats.v1\", \"records\": counts,\n                \"body_bytes\": body_bytes, \"state_encodings\": kinds,\n                \"maximum_delta_depth\": maximum_depth, \"sqlite_page_bytes\": pages * page_size,\n                \"database_file_bytes\": self.path.stat().st_size}\n\n    def audit_storage(self):\n        \"\"\"Verify every state, semantic event, head, and publication independently.\n\n        This is an explicit whole-journal audit, including routing indexes that\n        can otherwise hide a record from a branch-local query after disk damage.\n        Public hashes are integrity commitments, not authentication of a writer.\n        \"\"\"\n        with self._lock, self._db() as db:\n            states = [row[0] for row in db.execute(\"SELECT state_id FROM states\")]\n            events = {row[0]: self._event(db, row[0])\n                      for row in db.execute(\"SELECT event_id FROM events\")}\n            for state_id in states:\n                self._state(db, state_id)\n            completed = set()\n            for event_id in events:\n                local, cursor = set(), event_id\n                while cursor is not None and cursor not in completed:\n                    if cursor in local or cursor not in events:\n                        raise IntegrityError(\"missing or cyclic event lineage\")\n                    local.add(cursor)\n                    cursor = events[cursor][\"parent\"]\n                completed.update(local)\n            for event in events.values():\n                prior = None if event[\"parent\"] is None else events[event[\"parent\"]]\n                parent_runtime = None if prior is None else self._state(db, prior[\"state_id\"])\n                replayed = self._apply_event(parent_runtime, prior, event)\n                if replayed.snapshot_sha256 != event[\"state_id\"]:\n                    raise IntegrityError(\"event delta disagrees with stored state commitment\")\n            heads = [row[0] for row in db.execute(\"SELECT branch FROM heads\")]\n            for branch in heads:\n                self._head(db, branch)\n            publications = 0\n            for row in db.execute(\"SELECT rowid,event_id,body,sha,branch,node_id FROM publications\"):\n                value = self._publication(row)[\"publication\"]\n                if value[\"event_id\"] in events:\n                    raise IntegrityError(\"publication and input event share an identity\")\n                event = events.get(value[\"head\"])\n                if event is None or event[\"branch\"] != value[\"branch\"]:\n                    raise IntegrityError(\"publication references an invalid branch head\")\n                runtime = self._state(db, event[\"state_id\"])\n                try:\n                    receipt = runtime.demand(value[\"receipt\"][\"node_id\"])\n                    if canonical(receipt.to_record()) != canonical(value[\"receipt\"]):\n                        raise ValueError(\"historical publication disagrees with interpreter\")\n                except (ValueError, TypeError, KeyError) as exc:\n                    raise IntegrityError(\"invalid historical publication\") from exc\n                publications += 1\n            return {\"schema\": \"prlm.journal-storage-audit.v1\", \"states\": len(states),\n                    \"events\": len(events), \"heads\": len(heads), \"publications\": publications,\n                    \"verified\": True}\n\n    def _apply_event(self, runtime, prior, event):\n        \"\"\"Admit replayed semantic payloads through the original validators.\"\"\"\n        try:\n            request, kind = event[\"request\"], event[\"kind\"]\n            if request.get(\"kind\") != kind or request.get(\"branch\") != event[\"branch\"]:\n                raise IntegrityError(\"event request/envelope disagreement\")\n            if kind == \"create\":\n                if runtime is not None or event[\"parent\"] is not None:\n                    raise IntegrityError(\"genesis appears inside a lineage\")\n                return R.Runtime.restore(request[\"snapshot\"], self.registry)\n            if kind == \"update\":\n                if (runtime is None or prior is None or prior[\"branch\"] != event[\"branch\"]\n                        or request[\"expected_head\"] != prior[\"event_id\"]):\n                    raise IntegrityError(\"update has inconsistent parent\")\n                definitions = {key: R.Definition.from_record(value)\n                               for key, value in request[\"definitions\"].items()}\n                runtime.update(updates=request[\"updates\"], remove=request[\"remove\"],\n                               definitions=definitions, remove_definitions=request[\"remove_definitions\"])\n                return runtime\n            if kind == \"fork\":\n                if (runtime is None or prior is None or request[\"source\"] != prior[\"branch\"]\n                        or request[\"expected_head\"] != prior[\"event_id\"]):\n                    raise IntegrityError(\"fork has inconsistent parent\")\n                return runtime.fork(scope=event[\"branch\"])\n            raise IntegrityError(\"unknown event kind\")\n        except IntegrityError:\n            raise\n        except (ValueError, TypeError, KeyError, AttributeError) as exc:\n            raise IntegrityError(\"malformed semantic event payload\") from exc\n\n    def replay(self, branch):\n        \"\"\"Reconstruct event deltas and compare every reconstructed state.\"\"\"\n        with self._lock, self._db() as db:\n            head = self._head(db, label(branch))\n            events, seen, cursor = [], set(), head.event_id\n            while cursor is not None:\n                if cursor in seen:\n                    raise IntegrityError(\"event lineage cycle\")\n                seen.add(cursor)\n                event = self._event(db, cursor)\n                events.append(event)\n                cursor = event[\"parent\"]\n            runtime = None\n            prior = None\n            for event in reversed(events):\n                runtime = self._apply_event(runtime, prior, event)\n                expected = self._state(db, event[\"state_id\"])\n                if canonical(runtime.export()) != canonical(expected.export()):\n                    raise IntegrityError(\"delta replay disagrees with stored snapshot\")\n                prior = event\n            if runtime is None:\n                raise IntegrityError(\"missing genesis\")\n            return runtime\n"
+  }
+}

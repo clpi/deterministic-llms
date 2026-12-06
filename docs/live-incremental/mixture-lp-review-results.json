@@ -1,0 +1,2236 @@
+{
+  "absolute_objective_tolerance": 1e-07,
+  "all_agree": true,
+  "cases": 160,
+  "claim": "independent floating numerical cross-check, not an exact theorem or exhaustive model proof",
+  "controls": {
+    "basis_caps_checked": 7,
+    "forged_frontier_refused": true,
+    "invalid_indices_and_draws_refused": 12,
+    "malformed_current_model_direction_refused": true,
+    "uniform_indices": 5
+  },
+  "results": [
+    {
+      "case": 0,
+      "dimensions": 2,
+      "exact_objective": [
+        2,
+        1
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        2.0,
+        1.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 1,
+      "dimensions": 1,
+      "exact_objective": [
+        -1
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -1.0
+      ],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 2,
+      "dimensions": 1,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 3,
+      "dimensions": 2,
+      "exact_objective": [
+        -12
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -12.0
+      ],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 4,
+      "dimensions": 2,
+      "exact_objective": [
+        -6,
+        5
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -6.0,
+        5.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 5,
+      "dimensions": 1,
+      "exact_objective": [
+        -8
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -8.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 6,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 7,
+      "dimensions": 2,
+      "exact_objective": [
+        -10
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -10.0
+      ],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 8,
+      "dimensions": 2,
+      "exact_objective": [
+        1,
+        -5
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        1.0,
+        -5.0
+      ],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 9,
+      "dimensions": 3,
+      "exact_objective": [
+        [
+          -8,
+          9
+        ]
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 1.554312234475219e-14,
+      "numerical_objective": [
+        -0.8888888888888733
+      ],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 10,
+      "dimensions": 3,
+      "exact_objective": [
+        -1,
+        4,
+        1
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -1.0,
+        4.0,
+        1.0
+      ],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 11,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 4,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 12,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 13,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 4,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 14,
+      "dimensions": 3,
+      "exact_objective": [
+        -1,
+        -6,
+        -2
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -1.0,
+        -6.0,
+        -2.0
+      ],
+      "original_policies": 4,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 15,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 16,
+      "dimensions": 1,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 17,
+      "dimensions": 1,
+      "exact_objective": [
+        16
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        16.0
+      ],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 18,
+      "dimensions": 3,
+      "exact_objective": [
+        [
+          -1399,
+          201
+        ],
+        5,
+        3
+      ],
+      "infeasible": false,
+      "limits": 3,
+      "maximum_absolute_objective_error": 7.105427357601002e-14,
+      "numerical_objective": [
+        -6.960199004975124,
+        4.999999999999929,
+        3.0000000000000018
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 19,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 20,
+      "dimensions": 1,
+      "exact_objective": [
+        -2
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -2.0
+      ],
+      "original_policies": 4,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 21,
+      "dimensions": 2,
+      "exact_objective": [
+        8
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        8.0
+      ],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 22,
+      "dimensions": 2,
+      "exact_objective": [
+        -4,
+        3
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -4.0,
+        3.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 23,
+      "dimensions": 3,
+      "exact_objective": [
+        -7
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -7.0
+      ],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 24,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 25,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 26,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 27,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 28,
+      "dimensions": 2,
+      "exact_objective": [
+        3,
+        -6
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        3.0,
+        -6.0
+      ],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 29,
+      "dimensions": 1,
+      "exact_objective": [
+        28
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        28.0
+      ],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 30,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 31,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 32,
+      "dimensions": 3,
+      "exact_objective": [
+        1,
+        -2,
+        8
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        1.0,
+        -2.0,
+        8.0
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 33,
+      "dimensions": 1,
+      "exact_objective": [
+        -12
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -12.0
+      ],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 34,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 35,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 36,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 37,
+      "dimensions": 2,
+      "exact_objective": [
+        10
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        10.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 38,
+      "dimensions": 1,
+      "exact_objective": [
+        -1
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -1.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 39,
+      "dimensions": 1,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 40,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 41,
+      "dimensions": 1,
+      "exact_objective": [
+        0
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0
+      ],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 42,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 43,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 44,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 45,
+      "dimensions": 4,
+      "exact_objective": [
+        0
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0
+      ],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 46,
+      "dimensions": 1,
+      "exact_objective": [
+        2
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        2.0
+      ],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 47,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 48,
+      "dimensions": 2,
+      "exact_objective": [
+        [
+          -2,
+          3
+        ],
+        [
+          -2,
+          3
+        ]
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 3.3306690738754696e-16,
+      "numerical_objective": [
+        -0.6666666666666669,
+        -0.666666666666667
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 49,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 50,
+      "dimensions": 1,
+      "exact_objective": [
+        0
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 51,
+      "dimensions": 1,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 52,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 53,
+      "dimensions": 1,
+      "exact_objective": [
+        -16
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -16.0
+      ],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 54,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 55,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 56,
+      "dimensions": 4,
+      "exact_objective": [
+        -8,
+        -1,
+        0,
+        3
+      ],
+      "infeasible": false,
+      "limits": 4,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -8.0,
+        -1.0,
+        0.0,
+        3.0
+      ],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 57,
+      "dimensions": 3,
+      "exact_objective": [
+        1
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        1.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 58,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 59,
+      "dimensions": 2,
+      "exact_objective": [
+        -18
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -18.0
+      ],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 60,
+      "dimensions": 1,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 61,
+      "dimensions": 2,
+      "exact_objective": [
+        -11
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -11.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 62,
+      "dimensions": 3,
+      "exact_objective": [
+        [
+          -40,
+          7
+        ],
+        0,
+        [
+          11,
+          7
+        ]
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 2.886579864025407e-15,
+      "numerical_objective": [
+        -5.7142857142857135,
+        0.0,
+        1.5714285714285685
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 63,
+      "dimensions": 3,
+      "exact_objective": [
+        -22
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -22.0
+      ],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 64,
+      "dimensions": 1,
+      "exact_objective": [
+        -1
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -1.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 65,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 66,
+      "dimensions": 1,
+      "exact_objective": [
+        -8
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -8.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 67,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 68,
+      "dimensions": 2,
+      "exact_objective": [
+        5,
+        0
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        5.0,
+        0.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 69,
+      "dimensions": 3,
+      "exact_objective": [
+        [
+          -12,
+          13
+        ]
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 2.220446049250313e-16,
+      "numerical_objective": [
+        -0.9230769230769229
+      ],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 70,
+      "dimensions": 1,
+      "exact_objective": [
+        -3
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -3.0
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 71,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 72,
+      "dimensions": 3,
+      "exact_objective": [
+        5,
+        2,
+        -5
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        5.0,
+        2.0,
+        -5.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 73,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 4,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 74,
+      "dimensions": 1,
+      "exact_objective": [
+        -7
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -7.0
+      ],
+      "original_policies": 4,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 75,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 76,
+      "dimensions": 1,
+      "exact_objective": [
+        6
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        6.0
+      ],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 77,
+      "dimensions": 1,
+      "exact_objective": [
+        0
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0
+      ],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 78,
+      "dimensions": 2,
+      "exact_objective": [
+        -7,
+        -5
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -7.0,
+        -5.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 79,
+      "dimensions": 3,
+      "exact_objective": [
+        [
+          -73,
+          6
+        ]
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 1.7763568394002505e-15,
+      "numerical_objective": [
+        -12.166666666666668
+      ],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 80,
+      "dimensions": 1,
+      "exact_objective": [
+        -5
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -5.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 81,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 82,
+      "dimensions": 2,
+      "exact_objective": [
+        2,
+        6
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        2.0,
+        6.0
+      ],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 83,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 84,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 85,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 86,
+      "dimensions": 1,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 87,
+      "dimensions": 1,
+      "exact_objective": [
+        -4
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -4.0
+      ],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 88,
+      "dimensions": 2,
+      "exact_objective": [
+        -5,
+        -4
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -5.0,
+        -4.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 89,
+      "dimensions": 2,
+      "exact_objective": [
+        -20
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -20.0
+      ],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 90,
+      "dimensions": 3,
+      "exact_objective": [
+        0,
+        -4,
+        -4
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0,
+        -4.0,
+        -4.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 91,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 92,
+      "dimensions": 1,
+      "exact_objective": [
+        -4
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -4.0
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 93,
+      "dimensions": 3,
+      "exact_objective": [
+        -21
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -21.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 94,
+      "dimensions": 2,
+      "exact_objective": [
+        -3,
+        -7
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -3.0,
+        -7.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 95,
+      "dimensions": 3,
+      "exact_objective": [
+        6
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        6.0
+      ],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 96,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 97,
+      "dimensions": 1,
+      "exact_objective": [
+        -7
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -7.0
+      ],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 98,
+      "dimensions": 2,
+      "exact_objective": [
+        [
+          11,
+          3
+        ],
+        [
+          -4,
+          3
+        ]
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 2.220446049250313e-16,
+      "numerical_objective": [
+        3.6666666666666665,
+        -1.3333333333333335
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 99,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 100,
+      "dimensions": 3,
+      "exact_objective": [
+        0,
+        -1,
+        -4
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0,
+        -1.0,
+        -4.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 101,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 102,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 103,
+      "dimensions": 2,
+      "exact_objective": [
+        -18
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -18.0
+      ],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 104,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 105,
+      "dimensions": 3,
+      "exact_objective": [
+        5
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        5.0
+      ],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 106,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 107,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 108,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 4,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 109,
+      "dimensions": 4,
+      "exact_objective": [
+        0
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 110,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 111,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 112,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 113,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 114,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 115,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 4,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 116,
+      "dimensions": 2,
+      "exact_objective": [
+        4,
+        0
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        4.0,
+        0.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 117,
+      "dimensions": 2,
+      "exact_objective": [
+        -32
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -32.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 118,
+      "dimensions": 1,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 119,
+      "dimensions": 2,
+      "exact_objective": [
+        -5
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -5.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 120,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 121,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 122,
+      "dimensions": 1,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 123,
+      "dimensions": 2,
+      "exact_objective": [
+        -32
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -32.0
+      ],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 124,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 125,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "weighted"
+    },
+    {
+      "case": 126,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 127,
+      "dimensions": 4,
+      "exact_objective": [
+        31
+      ],
+      "infeasible": false,
+      "limits": 3,
+      "maximum_absolute_objective_error": 3.552713678800501e-15,
+      "numerical_objective": [
+        31.000000000000004
+      ],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 128,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 129,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 4,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 130,
+      "dimensions": 3,
+      "exact_objective": [
+        -4,
+        -1,
+        8
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -4.0,
+        -1.0,
+        8.0
+      ],
+      "original_policies": 4,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 131,
+      "dimensions": 1,
+      "exact_objective": [
+        0
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0
+      ],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 132,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 133,
+      "dimensions": 1,
+      "exact_objective": [
+        0
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        0.0
+      ],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 134,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 135,
+      "dimensions": 4,
+      "exact_objective": [
+        -7
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -7.0
+      ],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 136,
+      "dimensions": 1,
+      "exact_objective": [
+        -3
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -3.0
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 137,
+      "dimensions": 2,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 138,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 139,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 140,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 141,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 4,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "weighted"
+    },
+    {
+      "case": 142,
+      "dimensions": 2,
+      "exact_objective": [
+        6,
+        -7
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        6.0,
+        -7.0
+      ],
+      "original_policies": 6,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 143,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "weighted"
+    },
+    {
+      "case": 144,
+      "dimensions": 4,
+      "exact_objective": [
+        -2,
+        -3,
+        -8,
+        -7
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -2.0,
+        -3.0,
+        -8.0,
+        -7.0
+      ],
+      "original_policies": 4,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 145,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 146,
+      "dimensions": 4,
+      "exact_objective": [
+        5,
+        3,
+        -1,
+        5
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        5.0,
+        3.0,
+        -1.0,
+        5.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 147,
+      "dimensions": 1,
+      "exact_objective": [
+        -12
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -12.0
+      ],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 148,
+      "dimensions": 2,
+      "exact_objective": [
+        -4,
+        5
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -4.0,
+        5.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 149,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 150,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 4,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 151,
+      "dimensions": 1,
+      "exact_objective": [
+        -6
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -6.0
+      ],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 152,
+      "dimensions": 1,
+      "exact_objective": [
+        1
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        1.0
+      ],
+      "original_policies": 3,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 153,
+      "dimensions": 4,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 2,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 3,
+      "preference": "weighted"
+    },
+    {
+      "case": 154,
+      "dimensions": 2,
+      "exact_objective": [
+        7,
+        -2
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        7.0,
+        -2.0
+      ],
+      "original_policies": 2,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 155,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 3,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 2,
+      "preference": "weighted"
+    },
+    {
+      "case": 156,
+      "dimensions": 1,
+      "exact_objective": [
+        -2
+      ],
+      "infeasible": false,
+      "limits": 1,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -2.0
+      ],
+      "original_policies": 5,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 157,
+      "dimensions": 3,
+      "exact_objective": [
+        5
+      ],
+      "infeasible": false,
+      "limits": 2,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        5.0
+      ],
+      "original_policies": 6,
+      "preference": "weighted"
+    },
+    {
+      "case": 158,
+      "dimensions": 3,
+      "exact_objective": null,
+      "infeasible": true,
+      "limits": 1,
+      "maximum_absolute_objective_error": null,
+      "numerical_objective": [],
+      "original_policies": 1,
+      "preference": "lexicographic"
+    },
+    {
+      "case": 159,
+      "dimensions": 1,
+      "exact_objective": [
+        -20
+      ],
+      "infeasible": false,
+      "limits": 0,
+      "maximum_absolute_objective_error": 0.0,
+      "numerical_objective": [
+        -20.0
+      ],
+      "original_policies": 4,
+      "preference": "weighted"
+    }
+  ],
+  "schema": "prlm.mixture-lp-review.v1",
+  "scope": "one-stage revealed mixtures over finite adversarial payoff sets; original unpruned policies; weighted and sequential lexicographic objectives",
+  "seed": 6221,
+  "source_sha256": {
+    "check_mixture_lp.py": "814bb453fe4dbc84ececaa38b4e1f76731547f2e6465a2d64b7b1838d035c7e9",
+    "contingent_frontier.py": "997609df4e9919ddc0ba6d4d76d67f5b2010f7bf6b1f81f06d29ab5af24bc9bf",
+    "contingent_mixture.py": "2694fb0dab1068e7d754cdf2f79d2c40a2346cfe15a759bc3a2fcdeb80f9e6f0",
+    "contingent_policy.py": "a0862c4634a58b53e0da7fe74dbbde92d4e69b3db39af21a2676a95f98aad8e2",
+    "incremental_policy.py": "895d7f95cceba83abc168d237e4dd67385edde25a2af6a14613a4319ee1ef07b",
+    "incremental_runtime.py": "8724ef255b0aece8d951cdfd40cfde3542f38aa2ec04ea37e1c6c36b8aec0ec5"
+  },
+  "versions": {
+    "highs": "1.8.0",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "solver": "HiGHS via scipy.optimize.linprog"
+  }
+}

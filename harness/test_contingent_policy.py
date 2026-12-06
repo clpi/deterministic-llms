@@ -73,6 +73,27 @@ class ContingentSemantics(unittest.TestCase):
         self.assertTrue(planner.audit_cold(plan)["verified"])
         self.assertTrue(runtime.validate(runtime.demand(planner.root_key)))
 
+    def test_live_metadata_changes_cannot_bypass_model_schema(self):
+        changes = [lambda m: m["metrics"].update(cost="sideways"),
+                   lambda m: m.update(horizon=True),
+                   lambda m: m.update(compiled_nodes=-1),
+                   lambda m: m.update(total_nodes=0),
+                   lambda m: m.update(states=m["states"] * 2),
+                   lambda m: m.update(capacities={"work": -1})]
+        for change in changes:
+            runtime, planner = make(self.simple())
+            plan = planner.solve()
+            source = plan["sources"]["model"]
+            meta = source["value"]
+            change(meta)
+            runtime.update({source["node_id"]: meta})
+            with self.assertRaises(ValueError):
+                planner.solve()
+            before = runtime.snapshot_sha256
+            with self.assertRaises(ValueError):
+                planner.reweight({"mode": "weighted", "weights": {"cost": 1}})
+            self.assertEqual(runtime.snapshot_sha256, before)
+
     def test_all_alternatives_survive_and_revoked_winner_is_replaced(self):
         _, planner = make(self.simple())
         first = planner.solve()

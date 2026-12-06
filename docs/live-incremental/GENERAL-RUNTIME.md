@@ -7,6 +7,12 @@ this same runtime. This document records the underlying dynamic evaluator and
 finite coupled-policy layer; subsequent capabilities and boundaries are described
 in that integrated architecture.
 
+The subsequent [compositional gate](COMPOSITIONAL-VALIDATION.md) adds maintained
+context selection, contingent frontiers/mixtures and bound generation over these
+same primitives. [JOURNAL-STORAGE.md](JOURNAL-STORAGE.md) supersedes this baseline's
+full-snapshot physical persistence with checked deltas/checkpoints; public state
+identities and replay semantics remain unchanged.
+
 This document supersedes the **bounded-reference-only implementation status**
 of the initial live incremental design. The production architecture in
 [`LIVE-INCREMENTAL.md`](../../LIVE-INCREMENTAL.md) still supplies the wider

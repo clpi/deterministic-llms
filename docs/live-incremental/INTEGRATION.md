@@ -8,6 +8,11 @@ reserve/claim/settle protocol. These strengthen LI-1 through LI-6. The work-pack
 gates below remain production obligations, including authenticated connectors,
 distributed cuts, provider effects and formal implementation refinement. The
 new architecture's final section lists the remaining concrete acceptance gates.
+Its current strengthening additionally implements exact context compilation,
+retained contingent frontiers, rational policy mixtures, bound PRLM generation
+requests and output-token preparation, checkpoint/delta persistence and indexed
+publication routing. [COMPOSITIONAL-VALIDATION.md](COMPOSITIONAL-VALIDATION.md)
+records the current executable gate and measured scope.
 
 Status: proposed production integration plan, with an executable reference
 kernel supplied separately. This document does not claim that the production
@@ -23,7 +28,8 @@ requirements; their entire production scope is not marked complete. In particula
 authentic source/authority admission, external effects/resources and distributed
 operations still require their original gates.
 
-The architecture authority is [LIVE-INCREMENTAL.md](../../LIVE-INCREMENTAL.md).
+The current architecture authority is [REACTIVE-CONTEXT-POLICY.md](../../REACTIVE-CONTEXT-POLICY.md);
+[LIVE-INCREMENTAL.md](../../LIVE-INCREMENTAL.md) retains the original design scope.
 The machine-readable scope and acceptance contract is
 [LIVE_INCREMENTAL_CONTRACT.json](../../tasks/LIVE_INCREMENTAL_CONTRACT.json).
 The reference implementation and its tests are
@@ -34,7 +40,7 @@ in this plan are interface targets, not assertions that those files exist.
 
 ## 1. Integration baseline and ownership
 
-The implementation baseline is the observed merged `master` commit
+The original integration baseline was the observed merged `master` commit
 [`6cc08eb44b39116824559bd9d9eb68f36744e8af`](https://github.com/clpi/deterministic-llms/commit/6cc08eb44b39116824559bd9d9eb68f36744e8af),
 the merge of PR #12. Repository inspection also found a separate evolving
 continuation. Its artifacts must not be represented as already merged or
