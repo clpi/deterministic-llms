@@ -11,19 +11,24 @@ Live Incremental Context Engine and Live Incremental Policy framework: two
 typed views over one versioned dependency runtime, with explicit retractions,
 policy validity, resource accounting, and effect boundaries.
 
+- [General runtime and coupled policy API](docs/live-incremental/GENERAL-RUNTIME.md)
+- [Cross-domain examples and measured repair](docs/live-incremental/EXAMPLES.md)
 - [Implementation scope and migration](docs/live-incremental/INTEGRATION.md)
-- [Executable reference and limitations](docs/live-incremental/REFERENCE.md)
+- [Original positive-rule reference](docs/live-incremental/REFERENCE.md)
 - [Machine-readable acceptance contract](tasks/LIVE_INCREMENTAL_CONTRACT.json)
-- [Validation receipt](docs/live-incremental/VALIDATION.md)
+- [General runtime validation](docs/live-incremental/GENERAL-VALIDATION.md)
 
-The reference checks finite positive-rule context repair, snapshot-bound
-eligibility, and publication eligibility for an existing selective decision.
-It is not a deployed context service, neural cache, or external authorization
-gateway. Existing inference policies and historical experiment contracts keep
-their original semantics.
+The shared runtime now records dynamic reads, absence and query membership;
+repairs demanded computations; distinguishes value reuse from evidence renewal;
+persists replayable branch histories; and synthesizes exact finite coupled
+policies. Its adapters reuse the existing positive-rule and selective-policy
+engines. A generic Lean trace theorem establishes checked reuse for pure adaptive
+programs. Python refinement, external authority and remote effects remain scoped
+separately. Existing inference experiments retain their original semantics.
 
 ```sh
-python harness/test_live_incremental.py -v
+python harness/incremental_examples.py
+python harness/test_incremental_system.py -v
 ```
 
 ## MATH evidence and bounded policies — 2026-12-05

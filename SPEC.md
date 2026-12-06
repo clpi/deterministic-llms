@@ -263,7 +263,7 @@ llama.cpp moved scores by 1524 units between x86 and Arm, and B = 4 certified
 steps that then changed. A deployment has to measure B for its engine and
 quantization before trusting the certificate.
 
-## 13. Live incremental context and policy (design integration)
+## 13. Live incremental context and policy
 
 [LIVE-INCREMENTAL.md](LIVE-INCREMENTAL.md) extends the architecture from fixed
 content and weights to versioned context, policy, authority, resource state,
@@ -278,8 +278,21 @@ arbitrary base scores. Changed candidate domains, rule membership, authority,
 expiry, and interpretation versions are dependencies even when token bytes
 or previously cited facts stay unchanged.
 
-The accompanying finite positive-rule Python reference is tested against
-cold closure and an independent finite oracle. It does not extend the scope
-of the Lean theorems above, prove Python refinement, implement neural-state
-reuse, or provide atomic external effects. Production stages and their gates
-are specified in [the integration plan](docs/live-incremental/INTEGRATION.md).
+The [general runtime](docs/live-incremental/GENERAL-RUNTIME.md) admits arbitrary
+versioned deterministic computations whose changing reads pass through a tracked
+Reader. Dynamic dependencies include values, absence, query membership and
+evidence. Value-based early cutoff refreshes transitive provenance; evidence-aware
+consumers react to support changes. A durable journal supplies atomic branch
+updates, idempotency, replay and local current-receipt publication.
+
+The policy view evaluates complete finite configurations with arbitrary coupled
+metrics, checks exact rational Pareto/selection certificates, and refuses a
+full-domain claim while alternatives remain unknown or unenumerated. It preserves
+the additive optimizer as a conditional specialization, not a general assumption.
+
+`Prlm.Incremental.trace_replay_exact` proves equality of result and adaptive trace
+for a pure terminating program when current observations agree on its old reads.
+`repair_exact` proves checked reuse with fallback equals current execution.
+These are generic operational results; Python refinement, model-state equivalence
+and remote-effect atomicity remain separate obligations. The original positive
+Horn reference is also retained and reusable as a registered solver operation.

@@ -5,6 +5,15 @@ kernel supplied separately. This document does not claim that the production
 runtime, distributed service, formal refinement, or performance qualification
 has already been delivered.
 
+**Implemented strengthening:** [GENERAL-RUNTIME.md](GENERAL-RUNTIME.md) records
+the now-working domain-independent dynamic evaluator, coupled policy synthesis,
+durable journal, branches, current local publication, PRLM adapters and generic
+Lean trace model. These implement substantial portions of LI-0, LI-1, LI-2,
+LI-3 and LI-5. The original work packages below retain the broader acceptance
+requirements; their entire production scope is not marked complete. In particular,
+authentic source/authority admission, external effects/resources and distributed
+operations still require their original gates.
+
 The architecture authority is [LIVE-INCREMENTAL.md](../../LIVE-INCREMENTAL.md).
 The machine-readable scope and acceptance contract is
 [LIVE_INCREMENTAL_CONTRACT.json](../../tasks/LIVE_INCREMENTAL_CONTRACT.json).

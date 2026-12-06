@@ -219,3 +219,17 @@ action, then returns the original decision unchanged. It does not establish
 that the observations were generated under the current context, guard
 callbacks that already executed, or authorize an external side effect.
 Those are explicit production-adapter and effect-transaction milestones.
+
+The [general incremental runtime](docs/live-incremental/GENERAL-RUNTIME.md) adds
+`prlm.selective-replay@1`: it runs this same `decide` implementation over declared
+action metadata and lazily read completed observations. Unconsumed future
+observations are not dependencies. Reused observations retain their evidence IDs
+and logical cost; no new independent vote or financial refund is inferred.
+
+`incremental_policy.Controller` is a separate policy-synthesis view over the same
+runtime. It evaluates complete coupled configurations, supports exact rational
+objectives and constraints, retains dominated candidates for later revival, and
+checks finite coverage before claiming an optimum. Weight edits reuse candidate
+evaluations. Counterfactual context/policy changes run in isolated forks. The
+arithmetic checker, current-receipt validation and cold semantic audit have
+distinct scopes, documented in the general runtime guide.

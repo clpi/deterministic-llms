@@ -1,0 +1,437 @@
+{
+  "benchmark": {
+    "cases": [
+      {
+        "initial_build_ns": 52719521,
+        "kind": "sparse",
+        "median_cold_ns": 52065424,
+        "median_incremental_ns": 3060586,
+        "ratio_cold_to_incremental": 17.01158667000372,
+        "samples": [
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 45998111,
+            "cold_ns": 52054724,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 1
+            },
+            "incremental_leaf_callback_ns": 498272,
+            "incremental_ns": 2909610,
+            "iteration": 0
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 44920491,
+            "cold_ns": 51240435,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 1
+            },
+            "incremental_leaf_callback_ns": 476892,
+            "incremental_ns": 3011634,
+            "iteration": 1
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 45650103,
+            "cold_ns": 52349822,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 1
+            },
+            "incremental_leaf_callback_ns": 444099,
+            "incremental_ns": 3026201,
+            "iteration": 2
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 46140835,
+            "cold_ns": 52065424,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 1
+            },
+            "incremental_leaf_callback_ns": 527146,
+            "incremental_ns": 3295862,
+            "iteration": 3
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 46461396,
+            "cold_ns": 52743416,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 1
+            },
+            "incremental_leaf_callback_ns": 517769,
+            "incremental_ns": 3062821,
+            "iteration": 4
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 45414891,
+            "cold_ns": 51202243,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 1
+            },
+            "incremental_leaf_callback_ns": 508852,
+            "incremental_ns": 3060586,
+            "iteration": 5
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 76599105,
+            "cold_ns": 88526199,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 1
+            },
+            "incremental_leaf_callback_ns": 441755,
+            "incremental_ns": 3423472,
+            "iteration": 6
+          }
+        ]
+      },
+      {
+        "initial_build_ns": 79177882,
+        "kind": "dense",
+        "median_cold_ns": 66753153,
+        "median_incremental_ns": 74984984,
+        "ratio_cold_to_incremental": 0.8902202739684522,
+        "samples": [
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 48362369,
+            "cold_ns": 56301283,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "incremental_leaf_callback_ns": 76905684,
+            "incremental_ns": 93044627,
+            "iteration": 0
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 59396835,
+            "cold_ns": 68576665,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "incremental_leaf_callback_ns": 58615694,
+            "incremental_ns": 71308282,
+            "iteration": 1
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 73602750,
+            "cold_ns": 85191693,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "incremental_leaf_callback_ns": 79346144,
+            "incremental_ns": 96060261,
+            "iteration": 2
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 57092171,
+            "cold_ns": 66753153,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "incremental_leaf_callback_ns": 78980241,
+            "incremental_ns": 96566207,
+            "iteration": 3
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 46454770,
+            "cold_ns": 53088469,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "incremental_leaf_callback_ns": 51075475,
+            "incremental_ns": 61719887,
+            "iteration": 4
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 65355729,
+            "cold_ns": 75217612,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "incremental_leaf_callback_ns": 52724187,
+            "incremental_ns": 63566899,
+            "iteration": 5
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 44721028,
+            "cold_ns": 50901795,
+            "incremental_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "incremental_leaf_callback_ns": 61045642,
+            "incremental_ns": 74984984,
+            "iteration": 6
+          }
+        ]
+      },
+      {
+        "initial_build_ns": 54598964,
+        "kind": "evidence_only",
+        "median_cold_ns": 55059043,
+        "median_incremental_ns": 2585568,
+        "ratio_cold_to_incremental": 21.294757283505984,
+        "samples": [
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 48412751,
+            "cold_ns": 57203408,
+            "incremental_callbacks": {
+              "aggregate": 0,
+              "leaf": 0
+            },
+            "incremental_leaf_callback_ns": 0,
+            "incremental_ns": 2938425,
+            "iteration": 0
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 47147269,
+            "cold_ns": 53868163,
+            "incremental_callbacks": {
+              "aggregate": 0,
+              "leaf": 0
+            },
+            "incremental_leaf_callback_ns": 0,
+            "incremental_ns": 2693091,
+            "iteration": 1
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 47499162,
+            "cold_ns": 55059043,
+            "incremental_callbacks": {
+              "aggregate": 0,
+              "leaf": 0
+            },
+            "incremental_leaf_callback_ns": 0,
+            "incremental_ns": 2492282,
+            "iteration": 2
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 47593516,
+            "cold_ns": 54358730,
+            "incremental_callbacks": {
+              "aggregate": 0,
+              "leaf": 0
+            },
+            "incremental_leaf_callback_ns": 0,
+            "incremental_ns": 2585568,
+            "iteration": 3
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 51610860,
+            "cold_ns": 67926332,
+            "incremental_callbacks": {
+              "aggregate": 0,
+              "leaf": 0
+            },
+            "incremental_leaf_callback_ns": 0,
+            "incremental_ns": 2366153,
+            "iteration": 4
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 50035579,
+            "cold_ns": 57729954,
+            "incremental_callbacks": {
+              "aggregate": 0,
+              "leaf": 0
+            },
+            "incremental_leaf_callback_ns": 0,
+            "incremental_ns": 2874033,
+            "iteration": 5
+          },
+          {
+            "cold_callbacks": {
+              "aggregate": 1,
+              "leaf": 96
+            },
+            "cold_leaf_callback_ns": 47432201,
+            "cold_ns": 54746553,
+            "incremental_callbacks": {
+              "aggregate": 0,
+              "leaf": 0
+            },
+            "incremental_leaf_callback_ns": 0,
+            "incremental_ns": 2546824,
+            "iteration": 6
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Synthetic integer arithmetic, not inference or production workload",
+      "Wall time is environment-dependent; no fixed CI timing threshold",
+      "Includes full snapshot construction and metadata work in measured operations",
+      "Source admission truth and callback purity are external assumptions"
+    ],
+    "nodes": 96,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "repeats": 7,
+    "rounds_per_leaf": 3000,
+    "schema": "prlm.incremental.synthetic-benchmark.v1",
+    "timing_scope": "update+demand versus cold construction+demand; same pure synthetic callbacks"
+  },
+  "scenarios": {
+    "coupled_policy": {
+      "after_dominator_denied_frontier": [
+        "large+checked",
+        "large+none",
+        "small+none"
+      ],
+      "after_dominator_denied_selected": "large+none",
+      "claim": "Exact finite four-candidate policy over supplied risk numbers, not measured model accuracy.",
+      "cold_audit": {
+        "candidates_checked": 4,
+        "full_domain": true,
+        "semantic_evaluator_reexecuted": true,
+        "verified": true
+      },
+      "cold_audit_callbacks": {
+        "large+checked": 1,
+        "large+none": 1,
+        "small+checked": 1,
+        "small+none": 1
+      },
+      "domain": "joint model/checker routing with observed non-additive risk",
+      "initial_frontier": [
+        "small+checked",
+        "small+none"
+      ],
+      "initial_selected": "small+checked",
+      "interaction": "checker reduces small-model risk by 5 and large-model risk by 1",
+      "live_callbacks": {
+        "large+checked": 1,
+        "large+none": 1,
+        "small+checked": 2,
+        "small+none": 1
+      },
+      "weight_only_new_candidate_callbacks": 0,
+      "weight_only_selected": "small+none"
+    },
+    "release": {
+      "callbacks": {
+        "artifact": 3,
+        "label": 1,
+        "release": 5
+      },
+      "changed_artifact_stale_test_eligible": false,
+      "claim": "Local eligibility over admitted observations; no compiler, test runner, or external effect executed.",
+      "domain": "artifact and release eligibility",
+      "initial_eligible": true,
+      "new_revocation_eligible": false,
+      "same_artifact_new_origin_requalified": true,
+      "value_only_label_callback_retained": true,
+      "withdrawn_revocation_eligible": true
+    },
+    "retrieval": {
+      "after_new_query_member": "Safety correction Z\nSafety rule A",
+      "after_withdrawal": "Safety rule A\nSafety rule B",
+      "callbacks": {
+        "render": 3,
+        "retrieve": 3
+      },
+      "claim": "Exact declared lexical query and rendering; no semantic-search or answer-quality claim.",
+      "domain": "retrieval and context assembly",
+      "initial": "Safety rule A\nSafety rule B",
+      "recovered_original_evidence_identity": false,
+      "selected_after_insertion": [
+        "document/z",
+        "document/a"
+      ],
+      "unrelated_edit_callback_reuse": true
+    }
+  },
+  "schema": "prlm.incremental.examples.v1",
+  "source_sha256": {
+    "incremental_examples.py": "1afbf2e095c025beafa7e9dd6c75b136c01f70f9ac0d91c8d8ab1f1a0a3dd4a6",
+    "incremental_policy.py": "6945df9a4bfec8c80f95ae7029626f3ee0dc3261e6315e346ce0d4c62c627ed5",
+    "incremental_runtime.py": "f9b0e3622ce1d234bb1b8fecd3eeb95d5d7e2cb4a24fdbbbaa441a456d7f1985"
+  }
+}

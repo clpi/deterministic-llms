@@ -1,6 +1,6 @@
 {
   "schema": "prlm.live-incremental.design-contract.v1",
-  "status": "design-integrated; bounded-reference-only",
+  "status": "general-runtime-integrated; production-boundaries-explicit",
   "date": "2026-12-05",
   "timezone": "America/Los_Angeles",
   "declaration_scope": "Implementation acceptance specification, authored with the reference prototype. Not a preregistered empirical experiment or production qualification.",
@@ -14,7 +14,9 @@
     "architecture": "LIVE-INCREMENTAL.md",
     "integration": "docs/live-incremental/INTEGRATION.md",
     "reference": "docs/live-incremental/REFERENCE.md",
-    "validation": "docs/live-incremental/VALIDATION.md"
+    "validation": "docs/live-incremental/VALIDATION.md",
+    "general_runtime": "docs/live-incremental/GENERAL-RUNTIME.md",
+    "general_validation": "docs/live-incremental/GENERAL-VALIDATION.md"
   },
   "decisions": [
     "One versioned dependency runtime, with separately typed context and policy views.",
@@ -563,5 +565,78 @@
     "arbitrary external effects exactly once",
     "automatic revocation of already delivered outputs",
     "unchanged calibration after unrestricted adaptation"
-  ]
+  ],
+  "general_runtime": {
+    "baseline": "15daea1fad687416ad9db96ad1fc5af155d2dc80",
+    "implementation": [
+      "harness/incremental_runtime.py",
+      "harness/incremental_policy.py",
+      "harness/incremental_journal.py",
+      "harness/incremental_adapters.py"
+    ],
+    "supported_semantics": "Arbitrary registered deterministic terminating callbacks over complete tracked JSON observations; dynamic dependency DAG; explicit solver nodes for fixed-point semantics.",
+    "observation_modes": [
+      "exact canonical JSON value",
+      "transitive evidence identity"
+    ],
+    "read_kinds": [
+      "positive or absent base/computed value",
+      "existence",
+      "complete prefix membership including empty query",
+      "prefix scan"
+    ],
+    "implemented": [
+      "demand-driven repair",
+      "dynamic dependency replacement",
+      "value early cutoff with evidence rebinding",
+      "source generations and tombstones",
+      "immutable revision-bound receipts",
+      "counterfactual forks",
+      "coupled complete finite configurations",
+      "exact rational Pareto and preference checking",
+      "explicit unresolved domain counts",
+      "cold semantic audit",
+      "transactional SQLite branch CAS",
+      "strict canonical idempotency",
+      "delta replay checked against every snapshot",
+      "local current-receipt publication",
+      "bounded process snapshot cache",
+      "original Horn adapter",
+      "original selective replay adapter"
+    ],
+    "purity_boundary": "Trusted callbacks must obtain every changing observation through Reader; immutable version declarations are not automatic code-purity proofs.",
+    "persistent_cache_boundary": "Semantic snapshots and event lineage persist; evaluator caches reconstruct cold after process restart.",
+    "publication_boundary": "A local atomic audit record at the checked branch head; no remote effect, authority grant or money reservation.",
+    "complexity_boundary": "Candidate evaluators are incremental; frontier synthesis and verification are quadratic in the evaluated candidate count. Runtime update/export and durable snapshots include whole-state metadata work.",
+    "formal_module": "lean/Prlm/Incremental.lean",
+    "formal_theorems": [
+      "run_trace_valid",
+      "trace_replay_exact",
+      "result_reuse_exact",
+      "checkTrace_sound",
+      "checkTrace_complete",
+      "repair_exact"
+    ],
+    "formal_boundary": "Pure terminating adaptive query programs; the Python implementation has independent differential tests but no formal refinement proof.",
+    "tests": [
+      "harness/test_incremental_runtime.py",
+      "harness/test_incremental_policy.py",
+      "harness/test_incremental_journal.py",
+      "harness/test_incremental_adapters.py",
+      "harness/test_incremental_system.py"
+    ],
+    "examples": "harness/incremental_examples.py",
+    "measured_results": "docs/live-incremental/examples-results.json",
+    "measurements_scope": "Synthetic exact integer work; sparse, dense and evidence-only update+demand versus matched cold construction+demand; no inference or production speedup claim.",
+    "not_implemented": [
+      "source authentication",
+      "source subscription service",
+      "distributed event completeness",
+      "native KV repair",
+      "remote effect fencing",
+      "shared generalized resource enforcement",
+      "automatic statistical policy promotion",
+      "Python-to-Lean refinement"
+    ]
+  }
 }
