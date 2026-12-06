@@ -66,6 +66,32 @@ class LiveTests(unittest.TestCase):
                 L.solve("A problem", "p", out)
             self.assertEqual((Path(out) / "important.txt").read_text(), "retain")
 
+    def test_incremental_warm_run_skips_both_model_loaders(self):
+        lm = FakeLM([r"\boxed{42}"] * 3)
+        loader = Mock(return_value=(lm, {"fake": True}))
+        factory = Mock(side_effect=AssertionError("strong should remain lazy"))
+        with tempfile.TemporaryDirectory() as d:
+            cold = L.solve("What is 6 times 7?", "p", Path(d)/"cold", small_loader=loader,
+                strong_factory=factory, cache_path=Path(d)/"cache.db", cache_namespace="cpu-control-v1")
+            warm = L.solve("What is 6 times 7?", "p", Path(d)/"warm", small_loader=loader,
+                strong_factory=factory, cache_path=Path(d)/"cache.db", cache_namespace="cpu-control-v1")
+            self.assertEqual(cold["decision"], warm["decision"])
+            self.assertEqual(cold["incremental_reuse"]["new_consumed_cost"], 300)
+            self.assertEqual(warm["incremental_reuse"]["new_consumed_cost"], 0)
+            self.assertEqual(warm["incremental_reuse"]["hits"], 3)
+            retained = json.loads(next((Path(d)/"warm/cache").glob("*.json")).read_text())
+            self.assertIn("output_tokens", retained["retained_observation"]["observation"]["raw"])
+        loader.assert_called_once(); factory.assert_not_called()
+
+    def test_prompt_overflow_never_reaches_model_generation(self):
+        lm = FakeLM([])
+        with tempfile.TemporaryDirectory() as d:
+            cheap = L.LazySmallCoT("a long problem", "p", d,
+                    loader=lambda: (lm, {"max_context_tokens": 512}))
+            with self.assertRaisesRegex(ValueError, "context window"):
+                next(cheap.actions()).execute()
+        self.assertEqual(lm.calls, [])
+
 
 if __name__ == "__main__":
     unittest.main()

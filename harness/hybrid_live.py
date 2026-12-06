@@ -9,7 +9,7 @@ it is explicitly separate from the retained CoT/PAL benchmark replay.
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 import gc
 import hashlib
 import json
@@ -24,6 +24,12 @@ SMALL_REPO = "Qwen/Qwen3-1.7B-Base"
 SMALL_REVISION = "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
 SMALL_WEIGHTS_SHA256 = "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
 BOUND = 512
+SMALL_CONTEXT_LIMIT = 32768
+
+
+@dataclass(frozen=True)
+class SmallObservation(S.Observation):
+    raw: dict | None = None
 
 
 def atomic_json(path, value):
@@ -70,6 +76,7 @@ class LazySmallCoT:
         metadata = {"repo": SMALL_REPO, "revision": SMALL_REVISION, "dtype": "float32",
                     "weight_sha256": SMALL_WEIGHTS_SHA256, "device": torch.cuda.get_device_name(0),
                     "torch": torch.__version__, "adapter": "live-cot-only-v1",
+                    "max_context_tokens": min(SMALL_CONTEXT_LIMIT, model.config.max_position_embeddings),
                     "benchmark_equivalence_established": False}
         atomic_json(self.directory / "MODEL.json", metadata)
         return LM(model, tok, "cuda", metadata), metadata
@@ -83,6 +90,9 @@ class LazySmallCoT:
                 from value_math import COT_PREFIX, STOPS, boxed, cut_text
                 prompt = COT_PREFIX + f"Problem:\n{self.problem}\n\nSolution:\n"
                 prompt_ids = self.lm.encode(prompt)
+                context_limit = self.metadata.get("max_context_tokens", SMALL_CONTEXT_LIMIT)
+                if len(prompt_ids) + BOUND > context_limit:
+                    raise ValueError("small prompt plus output reservation exceeds the declared context window")
                 seed = self.seed_base + sample
                 start = time.monotonic()
                 tokens, _ = self.lm.generate([(prompt_ids, "sample", seed)], STOPS, BOUND, batch=1)[0]
@@ -100,7 +110,8 @@ class LazySmallCoT:
                 record["sha256"] = H.digest(record)
                 atomic_json(self.directory / f"call-{sample:02d}.json", record)
                 self.observations.append(record)
-                return S.Observation(action_id, answer, answer, len(tokens), "ok" if answer is not None else "invalid")
+                return SmallObservation(action_id, answer, answer, len(tokens),
+                                        "ok" if answer is not None else "invalid", raw=record)
             yield S.Action(action_id, BOUND, execute)
 
     def close(self):
@@ -116,7 +127,8 @@ class LazySmallCoT:
 
 
 def solve(problem, identity, output, *, small_budget=1024, total_budget=None,
-          mode="cascade", small_loader=None, strong_factory=None):
+          mode="cascade", small_loader=None, strong_factory=None, cache_path=None,
+          cache_namespace=None, previous_context=None):
     """Public custom-problem API; injectable factories permit a CPU-only control."""
     output = Path(output)
     if output.exists() and any(output.iterdir()):
@@ -131,7 +143,8 @@ def solve(problem, identity, output, *, small_budget=1024, total_budget=None,
     small = LazySmallCoT(problem, identity, output / "small", loader=small_loader)
     policy_small = S.Policy("custom-cot", small_budget, max_actions=8, min_votes=3,
                             min_share="1", min_margin=1)
-    budget = total_budget if total_budget is not None else small_budget + (8192 if mode != "small_only" else 0)
+    budget = total_budget if total_budget is not None else ((small_budget if mode != "strong_only" else 0)
+                                                           + (8192 if mode != "small_only" else 0))
     policy = H.HybridPolicy("custom-" + mode, mode, budget,
                             policy_small if mode != "strong_only" else None)
     metadata = {"schema": "prlm.hybrid-live.request.v1", "id": identity, "problem": problem,
@@ -158,9 +171,36 @@ def solve(problem, identity, output, *, small_budget=1024, total_budget=None,
             raise ValueError("strong adapter must preserve the8192-token reservation")
         return action.execute()
     strong = S.Action(identity + ":strong", 8192, execute_strong)
+    actions, cache = small.actions(), None
+    if cache_path is not None:
+        if (small_loader is not None or strong_factory is not None) and not cache_namespace:
+            raise ValueError("injected backends require an explicit cache namespace")
+        import live_context as C
+        root = Path(__file__).resolve().parents[1]
+        def source(name):
+            return hashlib.sha256((root / name).read_bytes()).hexdigest()
+        context = C.Context({"problem": problem, "identity": identity,
+            "backend_namespace": cache_namespace or "pinned-production-v1",
+            "shared_runtime": {name: source("harness/" + name) for name in
+                               ("hybrid_live.py", "selective_policy.py", "live_context.py")},
+            "small_backend": {"repo": SMALL_REPO, "revision": SMALL_REVISION,
+                              "weights_sha256": SMALL_WEIGHTS_SHA256,
+                              "sources": {n: source("harness/" + n) for n in
+                                          ("gpu_gen.py", "value.py", "value_math.py")}},
+            "strong_backend": {name: source(name) for name in
+                ("harness/nemotron_eval.py", "tasks/NEMOTRON_MATH_CONTRACT.json",
+                 "tasks/NEMOTRON_MATH_RUNTIME_AMENDMENT.json")}},
+            {"small": C.Node(("problem", "identity", "backend_namespace", "shared_runtime", "small_backend"),
+                             {"adapter": "cot-only", "bound": BOUND, "temperature": 0.7}),
+             "strong": C.Node(("problem", "identity", "backend_namespace", "shared_runtime", "strong_backend"),
+                              {"regime": "greedy", "bound": 8192})})
+        cache = C.Runtime(cache_path, context, parent=previous_context, receipts=output / "cache")
+        actions = (cache.action("small", action, {"action_id": action.action_id}) for action in actions)
+        strong = cache.action("strong", strong, {"action_id": strong.action_id})
+        atomic_json(output / "CONTEXT.json", context.to_dict())
     started = time.monotonic()
     try:
-        decision = H.decide(small.actions(), strong, policy)
+        decision = H.decide(actions, strong, policy)
         result = {"schema": "prlm.hybrid-live.result.v1", "request_sha256": H.digest(metadata),
                   "decision": decision, "measured_wall_seconds": time.monotonic() - started,
                   "benchmark_accuracy": None, "correctness_certified": False,
@@ -169,6 +209,9 @@ def solve(problem, identity, output, *, small_budget=1024, total_budget=None,
         if backend is not None:
             result["strong_runtime"] = backend.metadata
             result["strong_observation_count"] = len(backend.observations)
+        if cache is not None:
+            result["incremental_reuse"] = cache.accounting()
+            result["incremental_reuse"]["logical_cost_preserves_uncached_policy_semantics"] = True
         result["sha256"] = H.digest(result)
         atomic_json(output / "RESULT.json", result)
         return result
@@ -186,12 +229,16 @@ def main():
     parser.add_argument("--mode", choices=("cascade", "small_only", "strong_only"), default="cascade")
     parser.add_argument("--small-budget", type=int, default=1024)
     parser.add_argument("--budget", type=int)
+    parser.add_argument("--cache", type=Path, help="persistent dependency-addressed observation database")
+    parser.add_argument("--previous-context", help="known parent context digest for reversible lineage")
     args = parser.parse_args()
     problem = args.problem if args.problem is not None else args.problem_file.read_text()
     result = solve(problem, args.id, args.outdir, small_budget=args.small_budget,
-                   total_budget=args.budget, mode=args.mode)
+                   total_budget=args.budget, mode=args.mode, cache_path=args.cache,
+                   previous_context=args.previous_context)
     print(json.dumps({"answer": result["decision"]["answer"], "status": result["decision"]["status"],
-                      "origin": result["decision"]["origin"], "generated_tokens": result["decision"]["consumed_cost"],
+                      "origin": result["decision"]["origin"], "logical_generated_tokens": result["decision"]["consumed_cost"],
+                      "new_execution_tokens": result.get("incremental_reuse", {}).get("new_consumed_cost"),
                       "receipt": str(args.outdir / "RESULT.json")}, indent=2))
     return 0 if result["decision"]["status"] == "accepted" else 2
 
