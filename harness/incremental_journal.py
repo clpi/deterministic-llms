@@ -85,18 +85,15 @@ class Journal:
         self.checkpoint_interval = checkpoint_interval
         self._lock = threading.RLock()
         with self._db(write=True) as db:
-            db.executescript("""
-                CREATE TABLE IF NOT EXISTS states (
-                    state_id TEXT PRIMARY KEY, body TEXT NOT NULL);
-                CREATE TABLE IF NOT EXISTS events (
-                    event_id TEXT PRIMARY KEY, body TEXT NOT NULL, sha TEXT NOT NULL);
-                CREATE TABLE IF NOT EXISTS heads (
-                    branch TEXT PRIMARY KEY, event_id TEXT NOT NULL, state_id TEXT NOT NULL);
-                CREATE TABLE IF NOT EXISTS publications (
-                    event_id TEXT PRIMARY KEY, body TEXT NOT NULL, sha TEXT NOT NULL);
-            """)
-            if not db.in_transaction:
-                db.execute("BEGIN IMMEDIATE")
+            # executescript would implicitly commit the surrounding transaction.
+            # Keep fresh schema creation and routing migration atomic together.
+            for statement in (
+                "CREATE TABLE IF NOT EXISTS states (state_id TEXT PRIMARY KEY, body TEXT NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS events (event_id TEXT PRIMARY KEY, body TEXT NOT NULL, sha TEXT NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS heads (branch TEXT PRIMARY KEY, event_id TEXT NOT NULL, state_id TEXT NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS publications (event_id TEXT PRIMARY KEY, body TEXT NOT NULL, sha TEXT NOT NULL)",
+            ):
+                db.execute(statement)
             self._migrate_publications(db)
 
     def _migrate_publications(self, db):

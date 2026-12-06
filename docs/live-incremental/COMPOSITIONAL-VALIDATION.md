@@ -14,11 +14,11 @@ Definition, Receipt, Journal and Actuator contracts.
 ## Gate and reproducibility
 
 The [combined local receipt](compositional-validation-results.json) records
-**402 passing tests across 19 focused suites**, in 64.205 seconds on the recorded
+**403 passing tests across 19 focused suites**, in 66.622 seconds on the recorded
 host. It records every command, output, exit code, test count, environment and
 SHA-256 source fingerprint. All harness Python and Lean source hashes were the
-same before and after the run. This is 122 more tests than the prior 280-test
-reactive gate, including one additional original-planner metadata control.
+same before and after the run. This is 123 more tests than the prior 280-test
+reactive gate, including an original-planner metadata control and a fresh-schema rollback control.
 
 | Suite | Tests |
 | --- | ---: |
@@ -39,9 +39,9 @@ reactive gate, including one additional original-planner metadata control.
 | Context compiler | 23 |
 | Contingent frontier | 32 |
 | Contingent mixture | 30 |
-| Journal storage | 19 |
+| Journal storage | 20 |
 | Live generation binding | 17 |
-| **Total** | **402** |
+| **Total** | **403** |
 
 The local gate covers the dependency-free semantic suites. The repository's full
 `harness/check_python.py` discovers **38 evaluator test scripts**, including those
@@ -227,7 +227,7 @@ record used to reconstruct the requested state before reusing a validated
 semantic snapshot. Full audit also covers older history. Publication indexes
 route branch/node queries without turning those indexes into semantic authority.
 
-Nineteen storage tests cover full/delta equality, independently maintained facts,
+Twenty storage tests cover full/delta equality, independently maintained facts,
 fork replay, equal-value evidence renewal, checkpoints, malformed deltas, missing
 bases, warm ancestry tampering, migration rollback, concurrent admission, typed
 corruption errors, indexed page isolation, altered routes and forged historical
@@ -242,16 +242,23 @@ facts and replay, and records storage, commit time, recovery and peak RSS.
 | --- | ---: | ---: |
 | State-body bytes | 58,310,770 | 3,548,046 |
 | Actual database bytes | 60,223,488 | 5,390,336 |
-| 32 commits, seconds | 30.739 | 25.582 |
-| Replay, seconds | 24.659 | 17.217 |
-| Terminal cold restore, seconds | 0.672 | 0.800 |
-| Peak worker RSS, KiB | 245,104 | 240,256 |
+| 32 commits, seconds | 26.689 | 20.298 |
+| Replay, seconds | 19.945 | 13.327 |
+| Terminal cold restore, seconds | 0.577 | 0.571 |
+| Peak worker RSS, KiB | 245,444 | 240,400 |
 
-This run has 16.4 times fewer state-body bytes and 16.8% lower measured commit
-time. Cold restoration is slower in this run. The last step is a checkpoint, so
+This run has 16.4 times fewer state-body bytes and 23.9% lower measured commit
+time. Terminal cold restoration is similar in this run. The last step is a checkpoint, so
 the terminal restore measures checkpoint recovery; the commit sequence traverses
 the intervening delta depths. Single-run times are observations, not a statistical
 latency guarantee or deployment-independent speedup.
+
+The earlier verified-cache run, retained in the
+[preceding source revision](https://github.com/clpi/deterministic-llms/blob/95f3522a2ffcf284b7fd2769c9fef3e29e9ce201/docs/live-incremental/journal-storage-results.json),
+recorded 30.739 → 25.582 seconds for commits and 0.672 → 0.800 seconds for terminal
+restoration, with identical storage sizes. The final-source rerun refreshes the
+implementation fingerprint after the constructor fix; timing variation does not
+establish that this fix accelerates commits or that cold recovery is faster.
 
 The [pre-cache experiment](journal-storage-before-cache-results.json) is retained,
 including its exact earlier Journal source. It found a real CPU regression despite
@@ -276,6 +283,8 @@ Independent and adversarial review led to permanent corrections for:
 - Invalid live model metadata such as a metric direction of `sideways`; the same
   canonical validator now serves original Planner, Frontier and Mixture.
 - Warm ancestry BLOB corruption escaping the Journal's typed integrity boundary.
+- Fresh schema creation surviving a constructor failure; one explicit transaction
+  now covers base tables and routing migration, with a red/green rollback control.
 - Completion inspection without actually advancing the live continuation.
 
 Generalization proceeds through declared interpreters and their laws. It does not

@@ -929,7 +929,8 @@
       "warm_integrity": "all checkpoint/delta record bytes used to reconstruct the requested state checked each transaction before cached semantic reconstruction reuse; older history checked by full audit",
       "publications": "branch/node route index with selected-envelope cross-check and full storage audit",
       "remaining_complexity": "Runtime whole-state hashing/copying; complete fact/definition delta granularity",
-      "trust": "not authenticated storage; index hiding detected by full audit; complete database rollback not prevented"
+      "trust": "not authenticated storage; index hiding detected by full audit; complete database rollback not prevented",
+      "initialization": "Fresh base schema and publication routing migration share one explicit write transaction; injected constructor failure leaves no base tables."
     },
     "formal": {
       "module": "lean/Prlm/Frontier.lean",
@@ -966,7 +967,8 @@
       "malformed imported generation parameters",
       "current model metadata direction validation shared by all policy views",
       "warm ancestry BLOB corruption typed errors",
-      "live continuation advanced after completion"
+      "live continuation advanced after completion",
+      "fresh bootstrap schema rollback under injected routing migration failure"
     ],
     "companion_convergence": {
       "pin": "f99fd3f81fc0341332384d82dd677c4f4497c68b",

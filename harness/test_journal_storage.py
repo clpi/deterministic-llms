@@ -287,6 +287,21 @@ class StorageTests(unittest.TestCase):
             self.assertEqual({row[1] for row in db.execute("PRAGMA table_info(publications)")},
                              {"event_id", "body", "sha"})
 
+    def test_fresh_schema_and_routing_migration_rollback_together(self):
+        class FailedMigration(J.Journal):
+            def _migrate_publications(self, db):
+                super()._migrate_publications(db)
+                raise J.IntegrityError("injected migration failure")
+        path = self.root / "fresh-failure.sqlite"
+        with self.assertRaises(J.IntegrityError):
+            FailedMigration(path, self.registry)
+        with sqlite3.connect(path) as db:
+            self.assertEqual(db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall(), [])
+        retried = J.Journal(path, self.registry)
+        retried.create("main", "genesis", self.runtime())
+        self.assertEqual(retried.checkout("main").export(), self.runtime().export())
+        self.assertTrue(retried.audit_storage()["verified"])
+
     def publish_branches(self):
         journal = self.journal()
         for branch in ("other", "third"):

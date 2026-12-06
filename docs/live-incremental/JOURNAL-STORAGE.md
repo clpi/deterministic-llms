@@ -67,6 +67,13 @@ a complete input snapshot in its event.
 
 ## Admission and failure atomicity
 
+Fresh base-table creation and publication routing migration share one explicit
+write transaction. The constructor executes each DDL statement individually;
+SQLite's script interface would first commit the surrounding transaction. A
+failure injected after routing migration now leaves no base tables, and a normal
+retry can initialize and audit the Journal. Existing-database migration retains
+its original rollback protection.
+
 SQLite transactions atomically insert the state encoding, append the event and
 advance the branch head. A stale expected head fails before admission. A storage
 failure after state insertion rolls back the state, event and head together.
@@ -179,7 +186,7 @@ the commit sequence exercises every intervening delta depth.
 [The earlier measurement](journal-storage-before-cache-results.json) records the
 same experiment before verified warm reconstruction, including its original
 source fingerprints and the exact earlier Journal implementation. It exposed the actual CPU regression that motivated the
-cache change. These are phase-labeled single-machine measurements, not a
+cache change. These are source-pinned single-machine measurements, not a
 statistical performance guarantee. The benchmark includes full validation,
 copying, hashing, SQLite transactions and fsync in commit latency.
 
@@ -187,15 +194,22 @@ The final recorded run, with the same verified-cache implementation in both mode
 
 | Input keys | State body bytes: full → delta | Database bytes: full → delta | 32 commits, seconds: full → delta |
 | --- | ---: | ---: | ---: |
-| 1,000 | 5,741,242 → 361,983 | 6,049,792 → 606,208 | 2.665 → 2.563 |
-| 10,000 | 58,310,770 → 3,548,046 | 60,223,488 → 5,390,336 | 30.739 → 25.582 |
+| 1,000 | 5,741,242 → 361,983 | 6,049,792 → 606,208 | 2.715 → 1.928 |
+| 10,000 | 58,310,770 → 3,548,046 | 60,223,488 → 5,390,336 | 26.689 → 20.298 |
 
-At 10,000 keys this is 16.4 times fewer state-body bytes and 16.8% lower measured
-commit time for this run. Terminal cold restoration took 0.672 seconds full and
-0.800 seconds delta; replay took 24.659 and 17.217 seconds respectively. Peak worker
-RSS, including replay, was 245,104 and 240,256 KiB. The receipt retains the exact
+At 10,000 keys this is 16.4 times fewer state-body bytes and 23.9% lower measured
+commit time for this run. Terminal cold restoration took 0.577 seconds full and
+0.571 seconds delta; replay took 19.945 and 13.327 seconds respectively. Peak worker
+RSS, including replay, was 245,444 and 240,400 KiB. The receipt retains the exact
 values and every semantic equality check. Single-run timing differences and
 recovery-phase differences should be evaluated under a deployment's own workload.
+
+An [earlier verified-cache run](https://github.com/clpi/deterministic-llms/blob/95f3522a2ffcf284b7fd2769c9fef3e29e9ce201/docs/live-incremental/journal-storage-results.json)
+before the constructor's transaction correction recorded 30.739 → 25.582 seconds
+for the same commits, and 0.672 → 0.800 seconds for terminal cold restoration.
+The physical body/database sizes were identical. The final-source rerun updates
+the implementation fingerprint; its faster timings do not establish a benefit
+caused by the constructor change or a reliable cold-recovery speedup.
 
 ## Remaining structural work
 

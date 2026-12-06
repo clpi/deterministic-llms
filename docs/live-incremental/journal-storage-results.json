@@ -4,10 +4,10 @@
       "arms": {
         "delta": {
           "checkpoint_interval": 32,
-          "cold_restore_seconds": 0.05673382600070909,
-          "commit_seconds_median": 0.07521631100098602,
-          "commit_seconds_p95": 0.10730949499702547,
-          "commit_seconds_total": 2.5634289730369346,
+          "cold_restore_seconds": 0.05462560200248845,
+          "commit_seconds_median": 0.05259082300472073,
+          "commit_seconds_p95": 0.09471734300313983,
+          "commit_seconds_total": 1.9279048630123725,
           "final_receipt": {
             "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
             "definition_stamp": "a64582bfc097cec2d30f2c71b6463c99764b0476fd7d3546597b6d3b4fd31d09",
@@ -31,12 +31,12 @@
               "value": 1000
             }
           },
-          "genesis_seconds": 0.024113110004691407,
+          "genesis_seconds": 0.03755777700280305,
           "independent_final_facts_equal": true,
           "keys": 1000,
-          "peak_rss_kib": 39620,
+          "peak_rss_kib": 39364,
           "replay_equal": true,
-          "replay_seconds": 1.6579543859988917,
+          "replay_seconds": 1.154835566994734,
           "state_ids": [
             "051f734caabb3f71ba6293bd76546aa98ff8ca2517e4f50bc1af929f988ee287",
             "87efdf6bd6c5583e1a3b1c0a3b4f9d9776ac15c401de64ce01aa5f024436ac5b",
@@ -97,10 +97,10 @@
         },
         "full": {
           "checkpoint_interval": 1,
-          "cold_restore_seconds": 0.0579001539881574,
-          "commit_seconds_median": 0.0764131260002614,
-          "commit_seconds_p95": 0.11322224100877065,
-          "commit_seconds_total": 2.6652518920454895,
+          "cold_restore_seconds": 0.09782876499230042,
+          "commit_seconds_median": 0.07930596699588932,
+          "commit_seconds_p95": 0.11699644899636041,
+          "commit_seconds_total": 2.7145793729723664,
           "final_receipt": {
             "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
             "definition_stamp": "a64582bfc097cec2d30f2c71b6463c99764b0476fd7d3546597b6d3b4fd31d09",
@@ -124,12 +124,12 @@
               "value": 1000
             }
           },
-          "genesis_seconds": 0.03355104799265973,
+          "genesis_seconds": 0.021959468998829834,
           "independent_final_facts_equal": true,
           "keys": 1000,
-          "peak_rss_kib": 38720,
+          "peak_rss_kib": 39696,
           "replay_equal": true,
-          "replay_seconds": 1.8939325240062317,
+          "replay_seconds": 1.7497108969982946,
           "state_ids": [
             "051f734caabb3f71ba6293bd76546aa98ff8ca2517e4f50bc1af929f988ee287",
             "87efdf6bd6c5583e1a3b1c0a3b4f9d9776ac15c401de64ce01aa5f024436ac5b",
@@ -197,10 +197,10 @@
       "arms": {
         "delta": {
           "checkpoint_interval": 32,
-          "cold_restore_seconds": 0.7999821970006451,
-          "commit_seconds_median": 0.761686550504237,
-          "commit_seconds_p95": 1.0820727749960497,
-          "commit_seconds_total": 25.582071171011194,
+          "cold_restore_seconds": 0.570872882992262,
+          "commit_seconds_median": 0.6067110064977896,
+          "commit_seconds_p95": 0.8227013160067145,
+          "commit_seconds_total": 20.29782430603518,
           "final_receipt": {
             "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
             "definition_stamp": "8e2f2ec55a57ca23502cca49d1a7e2103b511c81d171589d4524eb76f76333db",
@@ -224,12 +224,12 @@
               "value": 10000
             }
           },
-          "genesis_seconds": 0.2466134919959586,
+          "genesis_seconds": 0.22191192299942486,
           "independent_final_facts_equal": true,
           "keys": 10000,
-          "peak_rss_kib": 240256,
+          "peak_rss_kib": 240400,
           "replay_equal": true,
-          "replay_seconds": 17.216760919007356,
+          "replay_seconds": 13.326807132994873,
           "state_ids": [
             "ae0b16b91f9acee63fe8b68269f771e2b7f46eb60d762f4a4f1f0a48ca8da784",
             "5a085aa30d68006a0701004d010547953c0fb23544131b6e72b10a80a35d68d6",
@@ -290,10 +290,10 @@
         },
         "full": {
           "checkpoint_interval": 1,
-          "cold_restore_seconds": 0.6720718099968508,
-          "commit_seconds_median": 0.9297566120003466,
-          "commit_seconds_p95": 1.1432714049878996,
-          "commit_seconds_total": 30.73912752502656,
+          "cold_restore_seconds": 0.5766527020023204,
+          "commit_seconds_median": 0.8182031989999814,
+          "commit_seconds_p95": 0.9752642360108439,
+          "commit_seconds_total": 26.688685552988318,
           "final_receipt": {
             "definition": "{\"op\":\"selected\",\"params\":{},\"version\":\"1\"}",
             "definition_stamp": "8e2f2ec55a57ca23502cca49d1a7e2103b511c81d171589d4524eb76f76333db",
@@ -317,12 +317,12 @@
               "value": 10000
             }
           },
-          "genesis_seconds": 0.2589204160030931,
+          "genesis_seconds": 0.23758679200545885,
           "independent_final_facts_equal": true,
           "keys": 10000,
-          "peak_rss_kib": 245104,
+          "peak_rss_kib": 245444,
           "replay_equal": true,
-          "replay_seconds": 24.659076123003615,
+          "replay_seconds": 19.944910636986606,
           "state_ids": [
             "ae0b16b91f9acee63fe8b68269f771e2b7f46eb60d762f4a4f1f0a48ca8da784",
             "5a085aa30d68006a0701004d010547953c0fb23544131b6e72b10a80a35d68d6",
@@ -406,12 +406,11 @@
       "fsync"
     ]
   },
-  "phase": "final checkpoint/delta storage with verified warm reconstruction and typed corruption errors",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "python": "3.12.16",
   "schema": "prlm.journal-storage-benchmark.v1",
   "source_sha256": {
-    "incremental_journal.py": "b9f2de7215ad4204a4a7b2826cd47cb956fef740955d22ab38f8ea6d414346c4",
+    "incremental_journal.py": "b63a91388169cf3ab5feae5d4ebaecd1e1707053eedbd871867e8e050e8c6666",
     "incremental_runtime.py": "8724ef255b0aece8d951cdfd40cfde3542f38aa2ec04ea37e1c6c36b8aec0ec5",
     "journal_storage_benchmark.py": "e184bc14e369c4a70f9f9ad68588e8d94ea8ab134ca359d41e116a49c7e7f28a"
   }
