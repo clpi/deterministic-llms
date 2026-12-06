@@ -1,0 +1,21 @@
+{
+  "source_url": "https://hub.docker.com/v2/repositories/vllm/vllm-openai/tags/v0.15.1",
+  "response_sha256": "cae4380d971635d9382d5ff483f12b10190012eed80af790ffc71833831e41b4",
+  "tag": "v0.15.1",
+  "index_digest": "sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+  "tag_last_pushed": "2026-02-04T23:20:57.422133Z",
+  "images": [
+    {
+      "architecture": "amd64",
+      "os": "linux",
+      "digest": "sha256:06f9f0d5c7cb079504615c51dab70cd18abbf609d1358b940172181ac0a92efa",
+      "size": 9125854482
+    },
+    {
+      "architecture": "arm64",
+      "os": "linux",
+      "digest": "sha256:259f51147fcc947d8469934546b8b83a6067e452ade534f77a8ac51463e3ce29",
+      "size": 9783868576
+    }
+  ]
+}
