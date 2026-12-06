@@ -13,25 +13,19 @@ import numpy as np
 import value as V
 import value_search as S
 import value_verify as W
+import evaluation_integrity as E
 
 CONF7 = ("mean", "bottom10", "lowest", "tail", "selfcert", "cert_share", "cert_low")
 LAMBDAS = (0.01, 0.1, 1.0, 10.0)
 TAUS = (0.5, 0.6, 0.7, 0.8, 0.9)
 FOLDS = 5
+COST_BUDGETS = (512, 1024, 2048, 4096, 8192, 12288)
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 
 # ---------------------------------------------------------------- problems
 def load_dir(d, pat, pred):
-    out = {}
-    for p in sorted(glob.glob(os.path.join(d, "**", pat), recursive=True)):
-        for l in open(p):
-            if l.strip():
-                r = json.loads(l)
-                k = pred(r)
-                if k:
-                    out[k] = r
-    return out
+    return E.load_unique(d, pat, pred)
 
 
 def ntok(p):
@@ -44,6 +38,7 @@ class Problem:
 
     def __init__(self, bench, repo, index, row, ver, st, extra_checks=True):
         self.bench, self.repo, self.index = bench, repo, index
+        E.require_compatible_provenance(row, ver, st)
         if bench == "gsm8k":
             kf = lambda a: None if a is None else round(a, 6)
             g = row["gold"]
@@ -81,6 +76,11 @@ class Problem:
                     self.passes[k] += r is True
         self.csv = [c["result"] for c in ver["csv"]]
         self.shuffled_passes = None
+        self.auxiliary_cost = {
+            "checker_generation_tokens": sum(c["tokens"] for c in ver["checkers"]) if all("tokens" in c for c in ver["checkers"]) else None,
+            "csv_generation_tokens": sum(c["tokens"] for c in ver["csv"]) if all("tokens" in c for c in ver["csv"]) else None,
+            "reward_scored_traces": len(prm),
+        }
 
 
 # ---------------------------------------------------------------- library members
@@ -252,37 +252,62 @@ def stacked_answer(m1, m2, tau, d1, d2):
     return c2[j], True
 
 
+def training_members(Ps, Ms, train):
+    """Fit MATH's base on this training partition, never on held-out labels.
+
+    The original even-index base remains valid for amendments 15/16, which
+    evaluate only odd indices. S17 cross-fits all indices, so every inner and
+    outer partition must fit its own base. GSM8K's base is independently frozen.
+    """
+    if not Ps or Ps[0].bench != "math":
+        return Ms, "independently_frozen"
+    if not train:
+        raise ValueError("MATH base selection requires a nonempty training partition")
+    import value_certify as K
+    base = max(K.ORDER, key=lambda name: (
+        sum(Ps[i].ok(Ms[i][name][0]) for i in train),
+        -sum(Ms[i][name][1] for i in train), -K.ORDER.index(name)))
+    return [members(P, K.BASES[base]) for P in Ps], base
+
+
 def nested(Ps, Ms, train, test, shuffled=False):
     """Fit on train indices (inner 5-fold choice of lambda, tau and learner), decide test indices.
     The shuffled control fits the stacked model only (members keep their true signals, so they are not offered)."""
+    Ms, outer_base = training_members(Ps, Ms, train)
     D1, D2 = stage_data(Ps, Ms, 1, shuffled), stage_data(Ps, Ms, 2, shuffled)
     names = [n for n in Ms[0] if not n.startswith("_")]
     inner = [[i for k, i in enumerate(train) if k % FOLDS == f] for f in range(FOLDS)]
+    fold_data = []
+    for f in range(FOLDS):
+        tr = [i for g in range(FOLDS) if g != f for i in inner[g]]
+        mm, _ = training_members(Ps, Ms, tr)
+        fold_data.append((tr, inner[f], mm, stage_data(Ps, mm, 1, shuffled), stage_data(Ps, mm, 2, shuffled)))
     best = None
-    # library members: inner accuracy is accuracy on the training problems (no parameter)
+    # Static members have no fitted parameters. D16's base is fitted, so its
+    # validation predictions must use the corresponding inner-training base.
     for n in ([] if shuffled else names):
-        acc = sum(Ps[i].ok(Ms[i][n][0]) for i in train)
-        cand = (acc, -sum(Ms[i][n][1] for i in train), "member", n)
+        acc = sum(Ps[i].ok(mm[i][n][0]) for _, val, mm, _, _ in fold_data for i in val)
+        tokens = sum(mm[i][n][1] for _, val, mm, _, _ in fold_data for i in val)
+        cand = (acc, -tokens, "member", n)
         best = cand if best is None or cand[:2] > best[:2] else best
     for lam in LAMBDAS:
         hits = {tau: 0 for tau in TAUS}
         toks = {tau: 0 for tau in TAUS}
-        for f in range(FOLDS):
-            tr = [i for g in range(FOLDS) if g != f for i in inner[g]]
-            m1 = fit([D1[i][1:] for i in tr], lam)
-            m2 = fit([D2[i][1:] for i in tr], lam)
-            for i in inner[f]:
+        for tr, val, mm, dd1, dd2 in fold_data:
+            m1 = fit([dd1[i][1:] for i in tr], lam)
+            m2 = fit([dd2[i][1:] for i in tr], lam)
+            for i in val:
                 for tau in TAUS:
-                    a, esc = stacked_answer(m1, m2, tau, D1[i], D2[i])
+                    a, esc = stacked_answer(m1, m2, tau, dd1[i], dd2[i])
                     hits[tau] += Ps[i].ok(a)
-                    toks[tau] += Ms[i]["F0@16"][1] + (sum(t[3] for t in Ps[i].ext8) if esc else 0)
+                    toks[tau] += mm[i]["F0@16"][1] + (sum(t[3] for t in Ps[i].ext8) if esc else 0)
         for tau in TAUS:
             cand = (hits[tau], -toks[tau], "stack", (lam, tau))
             best = cand if best is None or cand[:2] > best[:2] else best
     out = {}
     if best[2] == "member":
         for i in test:
-            out[i] = (Ms[i][best[3]][0], Ms[i][best[3]][1], False)
+            out[i] = Ms[i][best[3]]
     else:
         lam, tau = best[3]
         m1 = fit([D1[i][1:] for i in train], lam)
@@ -290,7 +315,7 @@ def nested(Ps, Ms, train, test, shuffled=False):
         for i in test:
             a, esc = stacked_answer(m1, m2, tau, D1[i], D2[i])
             out[i] = (a, Ms[i]["F0@16"][1] + (sum(t[3] for t in Ps[i].ext8) if esc else 0), esc)
-    return out, (best[2], best[3])
+    return out, (best[2], best[3], outer_base)
 
 
 def shuffle_signals(Ps, seed):
@@ -312,16 +337,22 @@ def shuffle_signals(Ps, seed):
 
 
 def hoeffding_eps(n, k, delta=0.05):
-    """Half-width e such that all k accuracies over n problems are within e with probability >= 1 - delta."""
+    """Illustrative fixed-library IID bound; not a bound for fitted CV estimates."""
     return math.sqrt(math.log(2 * k / delta) / (2 * n)) if n else None
 
 
 def score_row(Ps, Ms):
     n = len(Ps)
+    if n < FOLDS or len({P.index for P in Ps}) != n:
+        raise ValueError("cross-fitting requires distinct nonempty fold observations")
     idx = list(range(n))
     folds = [[i for i in idx if Ps[i].index % FOLDS == f] for f in range(FOLDS)]
+    if not all(folds):
+        raise ValueError("every declared outer fold must contain observations")
     dec, sh, choices = {}, {}, []
     honest = {}
+    budget_decisions = {b: {} for b in COST_BUDGETS}
+    budget_choices = {b: [] for b in COST_BUDGETS}
     names = [x for x in Ms[0] if not x.startswith("_")]
     floor = [x for x in names if x != "D16"]
     for f in range(FOLDS):
@@ -334,6 +365,15 @@ def score_row(Ps, Ms):
         hb = max(floor, key=lambda x: (sum(Ps[i].ok(Ms[i][x][0]) for i in train), -sum(Ms[i][x][1] for i in train)))
         for i in folds[f]:
             honest[i] = Ms[i][hb][0]
+        fold_ms, _ = training_members(Ps, Ms, train)
+        calibration = {name: {"correct": sum(Ps[i].ok(fold_ms[i][name][0]) for i in train),
+                              "problems": len(train), "cost": sum(fold_ms[i][name][1] for i in train)} for name in names}
+        for budget in COST_BUDGETS:
+            selected = E.choose_under_budget(calibration, budget,
+                                             population_ids=[(Ps[i].bench, Ps[i].repo, Ps[i].index) for i in train])
+            budget_choices[budget].append(selected)
+            for i in folds[f]:
+                budget_decisions[budget][i] = (None, 0, False) if selected is None else fold_ms[i][selected]
     acc = lambda x: sum(Ps[i].ok(Ms[i][x][0]) for i in idx) / n
     tok = lambda x: sum(Ms[i][x][1] for i in idx) / n
     fl = max(floor, key=lambda x: (acc(x), -tok(x)))
@@ -343,6 +383,18 @@ def score_row(Ps, Ms):
     dis = [i for i in idx if i not in set(agree)]
     v = V.verdict(A, B)
     v["bar_3pt"] = v["verdict"] == "WIN" and v["diff"] >= 0.03
+    observed_policies = {name: {"correct": sum(Ps[i].ok(Ms[i][name][0]) for i in idx),
+                                "problems": n, "cost": sum(Ms[i][name][1] for i in idx)} for name in floor}
+    observed_policies["S17"] = {"correct": sum(A), "problems": n, "cost": sum(dec[i][1] for i in idx)}
+    frontier = E.empirical_frontier(observed_policies, population_ids=[(P.bench, P.repo, P.index) for P in Ps])
+    budget_report = {}
+    for budget, predictions in budget_decisions.items():
+        budget_report[str(budget)] = {
+            "accuracy": sum(Ps[i].ok(predictions[i][0]) for i in idx) / n,
+            "mean_solution_tokens": sum(predictions[i][1] for i in idx) / n,
+            "abstained": sum(predictions[i][0] is None for i in idx),
+            "fold_choices": budget_choices[budget],
+        }
     return {
         "problems": n, "best_floor": fl,
         "accuracy": {"S17": round(sum(A) / n, 4), "floor": round(acc(fl), 4), "F0": round(acc("F0"), 4),
@@ -361,7 +413,19 @@ def score_row(Ps, Ms):
         "PRM": {"F8_vs_F0": V.verdict([Ps[i].ok(Ms[i]["F8"][0]) for i in idx], [Ps[i].ok(Ms[i]["F0"][0]) for i in idx]),
                 "F9_vs_F0": V.verdict([Ps[i].ok(Ms[i]["F9"][0]) for i in idx], [Ps[i].ok(Ms[i]["F0"][0]) for i in idx])},
         "fold_choices": [[c[0], c[1]] for c in choices],
-        "hoeffding_eps_95": round(hoeffding_eps(len(idx) * (FOLDS - 1) // FOLDS, len(names) + len(LAMBDAS) * len(TAUS)), 4),
+        "fold_base_choices": [c[2] for c in choices],
+        "selection_bound": {"illustrative_iid_fixed_library_eps_95": round(hoeffding_eps(len(idx) * (FOLDS - 1) // FOLDS, len(names) + len(LAMBDAS) * len(TAUS)), 4),
+                            "valid_confidence_bound_for_this_cross_fit": False,
+                            "reason": "Fitted and overlapping cross-validation estimates do not establish the fixed-rule IID premise."},
+        "empirical_solution_token_frontier": {**frontier, "policies": observed_policies,
+                                               "scope": "Exact observed finite accuracy/solution-token frontier; excludes auxiliary cost and makes no future optimality claim."},
+        "budget_envelope": {"unit": "mean solution-generation tokens on outer training folds",
+                            "hard_test_time_budget": False,
+                            "selection": "Training outcomes only; test outcomes report performance and cost, without reselection.",
+                            "rows": budget_report},
+        "auxiliary_observations": {name: (sum(P.auxiliary_cost[name] for P in Ps) if all(P.auxiliary_cost[name] is not None for P in Ps) else None)
+                                   for name in ("checker_generation_tokens", "csv_generation_tokens", "reward_scored_traces")},
+        "total_inference_cost_measured": False,
         "_A": A, "_B": B, "_F8": [Ps[i].ok(Ms[i]["F8"][0]) for i in idx], "_F9": [Ps[i].ok(Ms[i]["F9"][0]) for i in idx],
         "_F0": [Ps[i].ok(Ms[i]["F0"][0]) for i in idx]}
 
@@ -370,19 +434,22 @@ def main(outfile, stackdir, verifydir, freshdir, mathdir=None, extra_checks=True
     import value_certify as K
     st = load_dir(stackdir, "stack-*.jsonl", lambda r: (r["bench"], r["repo"], r["index"]) if r.get("amendment") == "VALUE_AMEND_17" else None)
     ver = load_dir(verifydir, "verify-*.jsonl", lambda r: (r["bench"], r["repo"], r["index"]) if r.get("amendment") == "VALUE_AMEND_16" else None)
-    srcs = [("gsm8k", W.rows("gsm8k", freshdir))]
+    srcs = [("gsm8k", E.load_unique(freshdir, "fresh-*.jsonl", lambda r: (r["repo"], r["index"]),
+                                    lambda r: r.get("amendment") == "VALUE_AMEND_12"))]
     if mathdir:
-        srcs.append(("math", W.rows("math", mathdir)))
+        srcs.append(("math", E.load_unique(mathdir, "math-*.jsonl", lambda r: (r["repo"], r["index"]),
+                                           lambda r: r.get("amendment") == "VALUE_AMEND_15")))
     frozen = json.load(open(os.path.join(ROOT, "out", "value", "final", "CERTIFY.json")))["frozen_base"]
-    mp = os.path.join(ROOT, "out", "value", "final", "MATH.json")
-    frozen_math = json.load(open(mp))["frozen"]["decoder_base"] if os.path.exists(mp) else None
-    out, pooled = {"rows": {}}, {"A": [], "B": [], "F8": [], "F9": [], "F0": []}
+    out, pooled = {"evaluation_amendment": "VALUE_AMEND_19", "rows": {}}, {"A": [], "B": [], "F8": [], "F9": [], "F0": []}
+    actual_ids = {}
     for bench, R in srcs:
         for repo in sorted({k[0] for k in R}):
             keys = sorted(k for k in R if k[0] == repo)
             if not keys:
                 continue
-            base = K.BASES[frozen[repo]] if bench == "gsm8k" else (K.BASES[frozen_math] if frozen_math else None)
+            # This initial MATH base is label-independent. nested() replaces it
+            # separately inside every inner and outer training partition.
+            base = K.BASES[frozen[repo]] if bench == "gsm8k" else K.BASES["F0"]
             Ps, Ms = [], []
             for k in keys:
                 assert (bench, repo, k[1]) in st and (bench, repo, k[1]) in ver, ("missing rows", bench, repo, k[1])
@@ -394,12 +461,29 @@ def main(outfile, stackdir, verifydir, freshdir, mathdir=None, extra_checks=True
             for a, b in (("A", "_A"), ("B", "_B"), ("F8", "_F8"), ("F9", "_F9"), ("F0", "_F0")):
                 pooled[a] += r.pop(b)
             out["rows"][f"{bench}:{repo}"] = r
+            actual_ids[f"{bench}:{repo}"] = [k[1] for k in keys]
+    if not out["rows"]:
+        raise ValueError("no complete observation triples to score")
     out["pooled"] = V.verdict(pooled["A"], pooled["B"])
-    want = {"gsm8k:Qwen/Qwen3-0.6B-Base": 400, "gsm8k:Qwen/Qwen3-1.7B-Base": 400, "math:Qwen/Qwen3-1.7B-Base": 500, "math:Qwen/Qwen3-4B-Base": 100}
-    out["complete"] = {k: r["problems"] for k, r in out["rows"].items()} == want
+    expected = {f"{bench}:{repo}": E.expected_indices(bench, repo) for bench, repos in
+                (("gsm8k", E.MODELS[:2]), ("math", E.MODELS[1:])) for repo in repos}
+    out["coverage"] = E.coverage(actual_ids, expected)
+    out["complete"] = out["coverage"]["complete"]
     # the claims are over all four complete rows; a partial summary reports statistics but claims nothing
-    out["S17_primary"] = out["complete"] and out["pooled"]["verdict"] == "WIN" and not any(r["S17_vs_floor"]["verdict"] == "LOSS" for r in out["rows"].values())
-    out["S17_compute"] = all(r["tokens"]["S17"] <= r["tokens"]["F0@24"] for r in out["rows"].values())
+    out["historical_pooled_mcnemar_criterion"] = out["complete"] and out["pooled"]["verdict"] == "WIN" and not any(r["S17_vs_floor"]["verdict"] == "LOSS" for r in out["rows"].values())
+    out["primary_claim_admissible"] = False
+    out["primary_claim_admissibility_reason"] = (
+        "The historical pooled criterion does not account for overlapping cross-validation training "
+        "or repeated questions across models. An independent evaluation of the fully frozen policy "
+        "on disjoint questions, with appropriate uncertainty analysis, has not been established.")
+    out["S17_primary"] = out["primary_claim_admissible"] and out["historical_pooled_mcnemar_criterion"]
+    out["generalization_established"] = False
+    out["S17_solution_token_bound"] = out["complete"] and all(r["tokens"]["S17"] <= r["tokens"]["F0@24"] for r in out["rows"].values())
+    out["S17_compute"] = None
+    out["cost_scope"] = "Solution-generation tokens and available auxiliary observations are reported separately. Total inference compute, wall time and dollars are not inferred."
+    out["statistical_scope"] = "Historic pooled McNemar statistics are retained for comparison. Repeated benchmark questions across models are correlated observations; pooled p-values alone do not establish generalization."
+    out["seed_reuse"] = {"original_and_extra_cot_at_index_zero": 8,
+                         "note": "The preregistered original and extra seed formulas coincide at index 0; these draws are not 16 independent samples."}
     out["PRM_pooled"] = {"F8_vs_F0": V.verdict(pooled["F8"], pooled["F0"]), "F9_vs_F0": V.verdict(pooled["F9"], pooled["F0"])}
     json.dump(out, open(outfile, "w"), indent=1)
     print(json.dumps(out))

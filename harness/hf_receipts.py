@@ -40,9 +40,11 @@ BEGIN = "PRLM_ARTIFACT_BEGIN "
 CHUNK = "PRLM_ARTIFACT_CHUNK "
 END = "PRLM_ARTIFACT_END "
 MAX_LINES = 1900                 # leaves room in the connector's 2,000-line tail
-CHUNK_BYTES = 12 * 1024          # 16 KiB base64 lines, below the SSE line bound
+PROVIDER_LINE_BYTES = 16 * 1024  # observed Jobs physical stdout fragment limit
+CHUNK_BYTES = 9 * 1024           # ~12 KiB base64 plus marker, safely below it
 MAX_BYTES = 256 * 1024 * 1024
 MAX_COMPRESSED_BYTES = 64 * 1024 * 1024
+MAX_EMIT_COMPRESSED_BYTES = 16 * 1024 * 1024  # fits default chunks plus largest manifest
 MAX_LOG_BYTES = 128 * 1024 * 1024
 MAX_FILES = 4096
 MAX_MANIFEST_BYTES = 512 * 1024
@@ -150,11 +152,9 @@ def emit_artifact(root, files=None, stream=None, *, repeat=1, max_bytes=MAX_BYTE
                             raise ReceiptError("artifact file changed size during encoding")
                         records.append({"path": name, "size": size, "sha256": hashed.hash.hexdigest()})
         compressed = payload.tell()
-        if compressed > MAX_COMPRESSED_BYTES:
+        if compressed > MAX_EMIT_COMPRESSED_BYTES:
             raise ReceiptError("compressed artifact exceeds byte limit")
         chunks = math.ceil(compressed / chunk_bytes)
-        if repeat * (chunks + 2) > max_lines:
-            raise ReceiptError("receipt will not fit retained logs; split the artifact before submitting")
         payload.seek(0)
         digest = hashlib.file_digest(payload, "sha256").hexdigest()
         manifest = {"protocol": PROTOCOL, "id": digest, "encoding": "tar+gzip+base64",
@@ -163,6 +163,15 @@ def emit_artifact(root, files=None, stream=None, *, repeat=1, max_bytes=MAX_BYTE
         line = BEGIN + json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
         if len(line.encode()) > MAX_MANIFEST_BYTES:
             raise ReceiptError("artifact manifest is too large")
+        # Jobs splits long writes into physical lines. Include wrapped headers,
+        # legacy larger payload chunks, and all repetitions in tail accounting.
+        physical_lines = math.ceil(len(line.encode()) / PROVIDER_LINE_BYTES) + 1
+        for i in range(chunks):
+            size = min(chunk_bytes, compressed - i * chunk_bytes)
+            record_bytes = len(f"{CHUNK}{digest} {i}/{chunks} ") + 4 * math.ceil(size / 3)
+            physical_lines += math.ceil(record_bytes / PROVIDER_LINE_BYTES)
+        if repeat * physical_lines > max_lines:
+            raise ReceiptError("receipt will not fit retained logs; split the artifact before submitting")
         for _ in range(repeat):
             print(line, file=stream, flush=True)
             payload.seek(0)
@@ -234,6 +243,40 @@ def _lines(log, max_log_bytes):
     raise ReceiptError("log JSON does not contain Jobs output lines")
 
 
+def _logical_lines(lines):
+    """Join provider fragments of a bounded protocol record, without whitespace.
+
+    Jobs has been observed splitting stdout at exactly 16,384 bytes. Only a
+    protocol marker opens a logical record and only a full-sized fragment can
+    request continuation. This also handles large manifest / final job JSON.
+    New markers end the preceding record (including exact-multiple lengths);
+    missing or corrupted fragments then fail normal JSON/base64/hash checks.
+    Unfragmented local stdout remains supported. No partial bytes are guessed.
+    """
+    prefixes = (BEGIN, CHUNK, END, "PRLM_JOB_END ")
+    pending, size, limit = [], 0, 0
+    for line in lines:
+        marker = next((p for p in prefixes if line.startswith(p)), None)
+        if pending and marker:
+            yield "".join(pending)
+            pending, size = [], 0
+        if marker:
+            limit = (MAX_MANIFEST_BYTES if marker in (BEGIN, "PRLM_JOB_END ")
+                     else 4 * (48 * 1024 // 3) + 256 if marker == CHUNK else len(END) + 64)
+        elif not pending:
+            yield line
+            continue
+        size += len(line.encode("utf-8"))
+        if size > limit:
+            raise ReceiptError("logical protocol record exceeds byte limit")
+        pending.append(line)
+        if len(line.encode("utf-8")) != PROVIDER_LINE_BYTES:
+            yield "".join(pending)
+            pending, size = [], 0
+    if pending:
+        yield "".join(pending)
+
+
 def decode_artifact(log, destination, *, max_bytes=MAX_BYTES, max_log_bytes=MAX_LOG_BYTES):
     """Verify and extract the last complete receipt into a NEW directory.
 
@@ -246,7 +289,7 @@ def decode_artifact(log, destination, *, max_bytes=MAX_BYTES, max_log_bytes=MAX_
         raise ReceiptError("destination already exists; decode into a new directory")
     current, complete = None, None
     with contextlib.ExitStack() as stack:
-        for line in _lines(log, max_log_bytes):
+        for line in _logical_lines(_lines(log, max_log_bytes)):
             if line.startswith(BEGIN):
                 if len(line.encode()) > MAX_MANIFEST_BYTES:
                     raise ReceiptError("manifest exceeds byte limit")

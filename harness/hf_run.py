@@ -5,7 +5,8 @@
 """Bounded Hugging Face entry point; immutable source, durable log receipts, no write token.
 
 hf_run.py SOURCE_SHA [--limit 2] [--batch 64] [--seconds 16800]
-Optional --model REPO --bench math select one declared model/benchmark.
+Optional --model REPO --bench math select one declared model/benchmark,
+including its reward scores. Cross-cohort scoring runs after verified retrieval.
 The provider's timeout must exceed --seconds plus download/export time. This script
 never launches another paid job. Logs include a verified archive even on failure.
 """
@@ -70,6 +71,8 @@ def main():
     args = ap.parse_args()
     if args.seconds <= 0 or args.batch <= 0 or (args.limit is not None and args.limit <= 0):
         ap.error("positive runtime, batch, and smoke limit required")
+    if args.bench and not args.model:
+        ap.error("--bench requires --model")
     root = Path("/tmp/prlm-job")
     root.mkdir(exist_ok=True)
     out = root / "results"
@@ -77,6 +80,7 @@ def main():
     begun = time.time()
     receipt = {"source_sha": args.source_sha, "started_unix": begun, "arguments": vars(args),
                "production": args.limit is None, "complete": False,
+               "scope_complete": False, "campaign_complete": False,
                "python": sys.version, "packages": {p: importlib.metadata.version(p) for p in
                     ("torch", "transformers", "numpy", "huggingface_hub", "safetensors", "pyarrow", "sympy", "math-verify")}}
     code = 1
@@ -89,9 +93,9 @@ def main():
         receipt["device"] = torch.cuda.get_device_name(0)
         receipt["cuda"] = torch.version.cuda
         receipt["gpu_memory_bytes"] = torch.cuda.get_device_properties(0).total_memory
-        print("PRLM_JOB_START " + json.dumps(receipt, sort_keys=True), flush=True)
+        print("PRLM_JOB_START " + json.dumps({k: v for k, v in receipt.items() if k != "source_files"}, sort_keys=True), flush=True)
         cmd = [sys.executable, "-u", str(root / "source" / "harness" / "gpu_gen.py")]
-        cmd += ["model", args.model, str(out)] if args.model else ["all", str(out)]
+        cmd += ["model", args.model, str(out), "--with-prm"] if args.model else ["all", str(out)]
         cmd += ["--batch", str(args.batch)]
         if args.limit is not None:
             cmd += ["--limit", str(args.limit)]
@@ -109,7 +113,9 @@ def main():
                 os.killpg(process.pid, signal.SIGKILL)
                 process.wait()
             code = 124
-        receipt["complete"] = code == 0 and args.limit is None and args.model is None
+        receipt["scope_complete"] = code == 0 and args.limit is None
+        receipt["campaign_complete"] = receipt["scope_complete"] and args.model is None
+        receipt["complete"] = receipt["campaign_complete"]
     except BaseException as exc:
         receipt["error"] = repr(exc)
         traceback.print_exc()
@@ -119,7 +125,21 @@ def main():
         (out / "JOB_RECEIPT.json").write_text(json.dumps(receipt, indent=2, sort_keys=True))
         try:
             from hf_receipts import emit_artifact
-            emit_artifact(out, chunk_bytes=48 * 1024)
+            # Completed checkpoints duplicate the canonical aggregate rows. Save
+            # their identities without a second copy of all generated text.
+            checkpoints = {}
+            for path in sorted((out / "checkpoints").rglob("*.json")):
+                record = json.loads(path.read_text())
+                checkpoints[path.relative_to(out).as_posix()] = {
+                    "input_sha256": record["input_sha256"],
+                    "row_sha256": record["row_sha256"],
+                    "ids": [row["index"] for row in record["rows"]],
+                }
+            (out / "CHECKPOINT_IDENTITIES.json").write_text(json.dumps(checkpoints, sort_keys=True))
+            # Aggregates are rewritten atomically after each checkpoint, including
+            # interrupted jobs; retrieval preserves every completed aggregate.
+            files = [path.name for path in sorted(out.iterdir()) if path.is_file()]
+            emit_artifact(out, files=files, chunk_bytes=9 * 1024)
         except Exception:
             traceback.print_exc()
             code = 2

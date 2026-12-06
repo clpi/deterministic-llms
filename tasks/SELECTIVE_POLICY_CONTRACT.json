@@ -1,0 +1,28 @@
+{
+  "schema": "prlm.selective-policy.v1",
+  "status": "exploratory extension; separate from registered GPU primary evaluation",
+  "purpose": "Turn a finite stream of candidate evidence into a deterministic answer or explicit abstention under a hard declared cost cap, then report risk, coverage and cost without model recomputation.",
+  "runtime_inputs": ["predeclared policy", "ordered action IDs and worst-case costs", "lazy action callbacks"],
+  "runtime_excludes": ["gold answers", "correctness labels", "actual costs or answers of unexecuted future actions"],
+  "predeclared_family": {
+    "family_size": 18,
+    "budget": [1024, 2048, 4096],
+    "min_votes": [2, 3, 4],
+    "min_share": ["2/3", "1"],
+    "min_margin": 1,
+    "max_actions": 16,
+    "cost_unit": "generated_tokens",
+    "construction": "Cartesian product of budget, min_votes and min_share; fixed other fields. Policy IDs are b{budget}-v{votes}-s{share}, replacing / with _. This family is exploratory, including when frozen before the new GPU results."
+  },
+  "cost_contract": "Before each action, require its declared worst-case cost to fit the remaining cap. Refuse and stop when it does not fit; never skip it using future trace lengths. A callback exception charges its whole reservation. A successful observation exceeding the bound invalidates the execution rather than certifying a cap.",
+  "acceptance_signal": "Observed vote support, observed vote share, and the winner/runner-up vote margin. These are evidence scores, not correctness probabilities. Ties resolve to the earliest observed candidate key.",
+  "answer_adapter": "A task adapter supplies stable answer equivalence keys and original answers without consulting gold labels. Math equivalence, code behavior equivalence, schemas and classifier labels live outside the generic policy.",
+  "evidence_contract": "Stable, unique action and observation IDs; duplicate evidence never earns another vote. Invalid observations consume cost but do not vote. Each decision binds its complete policy contract by SHA256; reusing the ID with changed thresholds or budget fails calibration.",
+  "calibration_contract": "Freeze the complete finite policy family before reading calibration labels. Require pairwise-disjoint training, calibration and evaluation IDs and identical calibration populations across policies. Compute an exact one-sided binomial upper error bound at delta divided by the family size. Select maximum coverage among feasible policies; tie-break by errors, cost, then stable policy ID. If none qualify, return no selected policy.",
+  "statistical_scope": "Binomial coverage is conditional on IID calibration examples and policies fixed independently of their labels, including any learned generator and equivalence adapter. ID checks establish split separation, not IID or absence of hidden training contamination. The present fixed-benchmark campaign remains exploratory; the numeric bounds do not establish future risk or no-regression.",
+  "reported_metrics": ["population digest", "family digest", "coverage", "conditional error among accepted answers", "correct answers per original problem", "total and mean consumed cost including abstentions", "abstention reasons", "simultaneous calibration upper bounds"],
+  "zero_acceptances": "Conditional error is undefined, reported as null; its conservative calibration upper bound is 1. Zero coverage is never sold as zero risk.",
+  "cost_scope": "The cost unit is explicit and common across compared policies. Generated-token limits certify only that unit; they do not imply limits on prompt processing, checker execution, reward-model work, latency or dollars.",
+  "deployment_scope": "A replay demonstrates the policy on retained traces. Live use additionally requires callbacks that enforce their declared resource bound. Neither an empirical frontier nor a calibrated selector establishes global Pareto optimality or universal correctness.",
+  "required_negative_controls": ["labels unavailable to the runtime decision function", "future trace records unread after the budget guard", "refused long action not replaced by a cheaper later action", "duplicate evidence rejected", "zero acceptances not zero risk", "overlapping split IDs rejected", "mismatched population IDs rejected", "per-action cost overrun rejected"]
+}

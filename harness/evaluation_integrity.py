@@ -4,6 +4,7 @@ These checks certify finite records and explicitly named metrics. They make no
 claim about unseen tasks, mathematical correctness, or total inference cost.
 """
 import glob
+import hashlib
 import json
 import math
 import os
@@ -127,20 +128,68 @@ def validate_phase(rows, bench, repo, expected_ids, phase="base", require_proven
             "issues": issues, "model_identities": sorted(identities), "dataset_identities": sorted(datasets)}
 
 
-def empirical_frontier(policies):
+def require_compatible_provenance(*rows):
+    """Reject conflicting recorded identities; missing old fields are not invented."""
+    for field in ("repo", "commit", "dtype", "device", "batched"):
+        values = [row.get("inputs", {}).get(field) for row in rows]
+        values = {canonical(v) for v in values if v is not None}
+        if len(values) > 1:
+            raise ValueError(f"incompatible phase provenance for {field}: {sorted(values)}")
+    data = {row["data_sha256"] for row in rows if row.get("data_sha256")}
+    if len(data) > 1:
+        raise ValueError("incompatible phase dataset identity")
+
+
+def population_fingerprint(ids):
+    """Order-independent digest of distinct, explicit observation identities."""
+    encoded = [canonical(i) for i in ids]
+    if len(set(encoded)) != len(encoded):
+        raise ValueError("duplicate population identity")
+    return hashlib.sha256(canonical(sorted(encoded)).encode()).hexdigest()
+
+
+def _population_identity(policies, population_ids, population_digest):
+    def declared(ids, digest):
+        if digest is not None and (not isinstance(digest, str) or len(digest) != 64 or
+                                   any(c not in "0123456789abcdef" for c in digest)):
+            raise ValueError("population_digest must be a lowercase SHA256 digest")
+        if ids is not None:
+            if len(ids) != next(iter(policies.values()))["problems"]:
+                raise ValueError("population identities do not match the observation count")
+            got = population_fingerprint(ids)
+            if digest is not None and digest != got:
+                raise ValueError("population IDs and digest disagree")
+            return got
+        return digest
+
+    shared = declared(population_ids, population_digest)
+    individual = [declared(p.get("population_ids"), p.get("population_digest")) for p in policies.values()]
+    if shared is None and any(x is not None for x in individual) and any(x is None for x in individual):
+        raise ValueError("mixed population identity declarations")
+    digests = {x for x in individual + [shared] if x is not None}
+    if len(digests) > 1:
+        raise ValueError("policies describe different evaluation populations")
+    return next(iter(digests)) if digests else None
+
+
+def empirical_frontier(policies, population_ids=None, population_digest=None):
     """Exact finite accuracy/cost frontier and domination witnesses.
 
     Policy records contain correct, problems and cost. Cost is one consistently
     measured unit chosen by the caller. Equal metric pairs stay on the frontier.
+    Supply shared population_ids/population_digest, or declare them in every
+    policy record, to establish identity in addition to equal counts. Omitting
+    identities is supported for legacy diagnostics and explicitly marked unchecked.
     """
     if not policies:
-        return {"frontier": [], "dominated_by": {}}
+        return {"frontier": [], "dominated_by": {}, "population_digest": None, "population_identity_checked": False}
     sizes = {p["problems"] for p in policies.values()}
     if len(sizes) != 1 or next(iter(sizes)) <= 0:
         raise ValueError("policies require the same nonempty evaluation population")
     for p in policies.values():
         if not 0 <= p["correct"] <= p["problems"] or not math.isfinite(p["cost"]) or p["cost"] < 0:
             raise ValueError("invalid policy observation")
+    identity = _population_identity(policies, population_ids, population_digest)
     frontier, dominated = [], {}
     for name, p in sorted(policies.items()):
         better = [n for n, q in sorted(policies.items()) if
@@ -150,12 +199,13 @@ def empirical_frontier(policies):
             dominated[name] = better[0]
         else:
             frontier.append(name)
-    return {"frontier": frontier, "dominated_by": dominated}
+    return {"frontier": frontier, "dominated_by": dominated,
+            "population_digest": identity, "population_identity_checked": identity is not None}
 
 
-def choose_under_budget(calibration_policies, max_mean_cost):
+def choose_under_budget(calibration_policies, max_mean_cost, population_ids=None, population_digest=None):
     """Choose using supplied calibration observations only; never reads test data."""
-    empirical_frontier(calibration_policies)  # validate the measured population
+    empirical_frontier(calibration_policies, population_ids, population_digest)
     if not math.isfinite(max_mean_cost) or max_mean_cost < 0:
         raise ValueError("invalid budget")
     feasible = [n for n, p in calibration_policies.items() if p["cost"] / p["problems"] <= max_mean_cost]

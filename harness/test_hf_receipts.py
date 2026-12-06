@@ -6,7 +6,9 @@ import gzip
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
+import random
 import tarfile
 import tempfile
 import unittest
@@ -50,6 +52,63 @@ class Receipts(unittest.TestCase):
         manifest, text = self.encoded()
         wrapped = {"structuredContent": {"outcome": {"kind": "logs", "lines": text.splitlines()}}}
         self.assertEqual(self.decode(json.dumps(wrapped)), manifest)
+
+    @staticmethod
+    def provider_wrap(text):
+        return [line[i:i + H.PROVIDER_LINE_BYTES] for line in text.splitlines()
+                for i in range(0, len(line), H.PROVIDER_LINE_BYTES)]
+
+    def test_actual_provider_wrapping_of_payload_manifest_and_job_end(self):
+        (self.source / "payload").write_bytes(random.Random(42).randbytes(130000))
+        for i in range(160):
+            (self.source / f"evidence-{i:04d}.json").write_text("{}")
+        manifest, text = self.encoded(chunk_bytes=48 * 1024)
+        self.assertGreater(len(text.splitlines()[0]), H.PROVIDER_LINE_BYTES)
+        text += "PRLM_JOB_END " + json.dumps({"padding": "x" * 20000}) + "\n"
+        physical = self.provider_wrap(text)
+        self.assertGreater(len(physical), len(text.splitlines()))
+        wrapped = {"structuredContent": {"outcome": {"lines": physical}}}
+        self.assertEqual(self.decode(json.dumps(wrapped)), manifest)
+        self.assertEqual((self.root / "decoded" / "payload").read_bytes(), (self.source / "payload").read_bytes())
+
+    def test_wrapped_payload_missing_or_tampered_continuation_rejected(self):
+        (self.source / "payload").write_bytes(random.Random(42).randbytes(130000))
+        _, text = self.encoded(chunk_bytes=48 * 1024)
+        lines = self.provider_wrap(text)
+        first_chunk = next(i for i, line in enumerate(lines) if line.startswith(H.CHUNK))
+        for changed in (lines[:first_chunk + 1] + lines[first_chunk + 2:],
+                        lines[:first_chunk + 1] + ["!" + lines[first_chunk + 1][1:]] + lines[first_chunk + 2:],
+                        lines[:first_chunk + 2]):
+            with self.assertRaises(H.ReceiptError):
+                self.decode(json.dumps(changed))
+            self.assertFalse((self.root / "decoded").exists())
+
+    def test_wrapped_manifest_truncation_and_bound_rejected(self):
+        for i in range(160):
+            (self.source / f"evidence-{i:04d}.json").write_text("{}")
+        _, text = self.encoded()
+        lines = self.provider_wrap(text)
+        del lines[1]
+        with self.assertRaisesRegex(H.ReceiptError, "manifest"):
+            self.decode(json.dumps(lines))
+        malicious = [H.BEGIN + " " * (H.PROVIDER_LINE_BYTES - len(H.BEGIN))]
+        malicious += [" " * H.PROVIDER_LINE_BYTES] * (H.MAX_MANIFEST_BYTES // H.PROVIDER_LINE_BYTES)
+        with self.assertRaisesRegex(H.ReceiptError, "byte limit"):
+            self.decode(json.dumps(malicious))
+
+    def test_retention_counts_physical_fragments_before_emitting(self):
+        (self.source / "payload").write_bytes(random.Random(42).randbytes(130000))
+        _, large = self.encoded(chunk_bytes=48 * 1024)
+        self.assertGreater(len(self.provider_wrap(large)), len(large.splitlines()))
+        stream = io.StringIO()
+        with self.assertRaisesRegex(H.ReceiptError, "fit retained"):
+            H.emit_artifact(self.source, stream=stream, chunk_bytes=48 * 1024, max_lines=len(large.splitlines()))
+        self.assertEqual(stream.getvalue(), "")
+        _, safe = self.encoded()
+        self.assertTrue(all(len(line) < H.PROVIDER_LINE_BYTES for line in safe.splitlines()))
+        worst_lines = math.ceil(H.MAX_EMIT_COMPRESSED_BYTES / H.CHUNK_BYTES)
+        worst_lines += math.ceil(H.MAX_MANIFEST_BYTES / H.PROVIDER_LINE_BYTES) + 1
+        self.assertLessEqual(worst_lines, H.MAX_LINES)
 
     def test_partial_final_repetition_preserves_previous_complete(self):
         manifest, text = self.encoded()
