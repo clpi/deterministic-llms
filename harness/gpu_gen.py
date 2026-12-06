@@ -14,7 +14,7 @@ for in the whole decoded path) and the token limit end a path. Confidences (amen
 come from the logits of the forward passes that chose the tokens. Output files keep the CPU runs'
 names and fields, so the existing scorers read them unchanged.
 """
-import glob, json, os, sys, threading, time
+import glob, hashlib, json, os, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import value as V
@@ -25,6 +25,8 @@ K_TOP, QSCALE, BOUND = 20, 256, 4
 MODELS = ("Qwen/Qwen3-0.6B-Base", "Qwen/Qwen3-1.7B-Base", "Qwen/Qwen3-4B-Base")
 WORKERS = max(4, (os.cpu_count() or 4))
 T0 = time.time()
+CHUNK = 32
+CHECKPOINT_VERSION = "prlm-gpu-chunks-v1"
 
 
 def log(*a):
@@ -70,6 +72,8 @@ class LM:
     def generate(self, items, stops, max_new, batch=64):
         """items: (prompt ids, "greedy" | "sample", seed). Returns per item (tokens, stats); stats per
         token (C, SC, LP, AM, CERT) as value_conf.score_paths computes them."""
+        if batch <= 0 or max_new <= 0 or any(not p for p, _, _ in items):
+            raise ValueError("positive batch/token limits and nonempty prompts required")
         order = sorted(range(len(items)), key=lambda i: -len(items[i][0]))
         out = [None] * len(items)
         for s in range(0, len(order), batch):
@@ -77,6 +81,17 @@ class LM:
             for i, r in zip(idx, self._batch([items[i] for i in idx], stops, max_new)):
                 out[i] = r
         return out
+
+    def replay(self, items, selected, stops, max_new, batch):
+        """Repeat the exact original sorted batches, including their nonselected paths."""
+        order = sorted(range(len(items)), key=lambda i: -len(items[i][0]))
+        wanted, result = set(selected), {}
+        for start in range(0, len(order), batch):
+            ids = order[start:start + batch]
+            if wanted.intersection(ids):
+                got = self._batch([items[i] for i in ids], stops, max_new)
+                result.update({i: r for i, r in zip(ids, got) if i in wanted})
+        return result
 
     def _batch(self, items, stops, max_new):
         torch = self.torch
@@ -209,8 +224,9 @@ def gen_rows(lm, bench, probs, batch, replay=3):
             rows[i]["conf"].setdefault(name, []).append(conf_of(t, st))
         # determinism record: greedy of the first problems again in an identical batch, and alone
         g = [k for k in range(len(items)) if keys[k][1] < 0][:replay]
-        again = lm.generate([items[k] for k in g], stops, mx, batch)
-        for k, (t2, _) in zip(g, again):
+        again = lm.replay(items, g, stops, mx, batch)
+        for k in g:
+            t2, _ = again[k]
             i, t = keys[k][0], res[k][0]
             alone = lm.generate([items[k]], stops, mx, 1)[0][0]
             rows[i].setdefault("replay_identical", {})[side] = t2 == t
@@ -219,14 +235,14 @@ def gen_rows(lm, bench, probs, batch, replay=3):
     return [rows[pr["index"]] for pr in probs]
 
 
-def gen_verify(lm, bench, rows, Q, batch):
+def gen_verify(lm, bench, rows, Q, batch, all_rows=None, all_clusters=None):
     """Amendment 16 rows: 8 problem-only checkers (seeds 3000*i+j) and one CSV program per CoT trace."""
     import value_verify as W
     ck_pre, ck_head, cv_pre, cv_head, stops = W.prompts(bench)
     clus = W.gsm_clusters if bench == "gsm8k" else W.math_clusters
-    R = {r["index"]: r for r in rows}
-    idx = sorted(R)
-    nxt = {i: idx[(k + 1) % len(idx)] for k, i in enumerate(idx)}
+    R = {r["index"]: r for r in (all_rows if all_rows is not None else rows)}
+    global_idx, idx = sorted(R), sorted(r["index"] for r in rows)
+    nxt = {i: global_idx[(k + 1) % len(global_idx)] for k, i in enumerate(global_idx)}
     items, keys = [], []
     for i in idx:
         ids = lm.encode(ck_pre + ck_head(Q[i]))
@@ -238,7 +254,8 @@ def gen_verify(lm, bench, rows, Q, batch):
             keys.append((i, "cv", j))
     res = lm.generate(items, stops, W.MAX_NEW, batch)
     body = {k: (len(t), W.cut(lm.decode(t), stops)) for k, (t, _) in zip(keys, res)}
-    cl = {i: clus(R[i]) for i in idx}                       # math-verify parsing stays in this thread
+    needed = set(idx) | {nxt[i] for i in idx}
+    cl = all_clusters if all_clusters is not None else {i: clus(R[i]) for i in needed}
     jobs = []
     for i in idx:
         for j in range(W.N_CHECK):
@@ -302,6 +319,38 @@ def write(path, rows, hub=None):
     push(path, hub)
 
 
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def atomic_json(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w") as f:
+        json.dump(value, f, sort_keys=True, allow_nan=False)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(path + ".tmp", path)
+
+
+def checkpointed(path, inputs, expected_ids, build):
+    """Reuse only a complete chunk bound to this exact execution recipe and row IDs."""
+    key = digest(inputs)
+    if os.path.exists(path):
+        with open(path) as f:
+            saved = json.load(f)
+        if saved.get("input_sha256") != key or saved.get("row_sha256") != digest(saved.get("rows")):
+            raise ValueError(f"checkpoint identity or content mismatch: {path}")
+        rows = saved["rows"]
+    else:
+        rows = build()
+        if [r.get("index") for r in rows] != list(expected_ids):
+            raise ValueError("checkpoint builder returned missing, duplicate, or reordered rows")
+        atomic_json(path, {"input_sha256": key, "row_sha256": digest(rows), "rows": rows})
+    if [r.get("index") for r in rows] != list(expected_ids):
+        raise ValueError(f"checkpoint ID mismatch: {path}")
+    return rows
+
+
 def push(path, hub):
     if not hub:
         return
@@ -332,29 +381,54 @@ def plan(model):
     return [("math", 100)], "bfloat16"
 
 
-def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None):
+def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None, only_bench=None):
     os.makedirs(outdir, exist_ok=True)
     tag = model.replace("/", "_")
     benches, dtype = plan(model)
-    todo = [(b, n) for b, n in benches if not os.path.exists(os.path.join(outdir, f"stackgen-{b}-{tag}-gpu.jsonl"))]
+    todo = [(b, n) for b, n in benches if only_bench is None or b == only_bench]
     if not todo:
-        return
+        raise ValueError(f"{model} has no preregistered {only_bench} benchmark")
     lm = lm or LM.hub(model, dtype)
     log("loaded", model, lm.inputs.get("device"))
     for bench, n in todo:
         probs = questions(bench)[:limit or n]
         Q = {p["index"]: p["question" if bench == "gsm8k" else "problem"] for p in probs}
+        recipe = {"version": CHECKPOINT_VERSION, "model_inputs": lm.inputs, "bench": bench,
+                  "problem_sha256": digest(probs), "ids": [p["index"] for p in probs],
+                  "batch": batch, "chunk": CHUNK, "source_sha256": V.sha256_file(__file__),
+                  "harness_sha256": {os.path.basename(p): V.sha256_file(p) for p in sorted(glob.glob(os.path.join(V.HERE, "*.py")))},
+                  "partial": limit is not None, "planned_problems": n}
+        mp = os.path.join(outdir, f"manifest-{bench}-{tag}.json")
+        if os.path.exists(mp) and json.load(open(mp)) != recipe:
+            raise ValueError(f"refusing to mix incompatible run recipes: {mp}")
+        atomic_json(mp, recipe)
+        ck = os.path.join(outdir, "checkpoints", f"{bench}-{tag}")
+        os.makedirs(ck, exist_ok=True)
         rp = os.path.join(outdir, f"{'fresh' if bench == 'gsm8k' else 'math'}-{tag}-gpu.jsonl")
-        rows = read(rp) if os.path.exists(rp) else None
-        if rows is None or len(rows) != len(probs):
-            rows = gen_rows(lm, bench, probs, batch)
+        rows = []
+        for start in range(0, len(probs), CHUNK):
+            block = probs[start:start + CHUNK]
+            ids = [p["index"] for p in block]
+            rows.extend(checkpointed(os.path.join(ck, f"base-{start}.json"),
+                        {"recipe": recipe, "stage": "base", "start": start}, ids,
+                        lambda: gen_rows(lm, bench, block, batch, replay=3 if start == 0 else 0)))
             write(rp, rows, hub)
+            log(bench, model, "base checkpoint", len(rows), "/", len(probs))
         vp = os.path.join(outdir, f"verify-{bench}-{tag}-gpu.jsonl")
-        if not os.path.exists(vp):
-            write(vp, gen_verify(lm, bench, rows, Q, batch), hub)
         sp = os.path.join(outdir, f"stackgen-{bench}-{tag}-gpu.jsonl")
-        if not os.path.exists(sp):
-            write(sp, gen_extra(lm, bench, rows, Q, batch), hub)
+        import value_verify as W
+        clusters = {r["index"]: (W.gsm_clusters if bench == "gsm8k" else W.math_clusters)(r) for r in rows}
+        source = digest(rows)
+        for stage, target in (("verify", vp), ("extra", sp)):
+            completed = []
+            for start in range(0, len(rows), CHUNK):
+                block = rows[start:start + CHUNK]
+                ids = [r["index"] for r in block]
+                build = (lambda: gen_verify(lm, bench, block, Q, batch, rows, clusters)) if stage == "verify" else (lambda: gen_extra(lm, bench, block, Q, batch))
+                completed.extend(checkpointed(os.path.join(ck, f"{stage}-{start}.json"),
+                                 {"recipe": recipe, "source": source, "stage": stage, "start": start}, ids, build))
+                write(target, completed, hub)
+                log(bench, model, stage, "checkpoint", len(completed), "/", len(rows))
     del lm
     import gc, torch
     gc.collect()
@@ -428,6 +502,8 @@ def score(outdir, hub=None):
             import traceback
             traceback.print_exc()
             res[name] = {"error": repr(e)}
+            atomic_json(os.path.join(outdir, "SCORING_ERRORS.json"), res)
+            raise
         print(f"=== end {name} ===", flush=True)
     return res
 
@@ -440,7 +516,7 @@ def main():
     limit = int(opt("--limit")) if opt("--limit") else None
     batch, hub = int(opt("--batch", 64)), opt("--hub")
     if a[0] == "model":
-        return run_model(a[1], a[2], limit, batch, hub)
+        return run_model(a[1], a[2], limit, batch, hub, only_bench=opt("--bench"))
     if a[0] == "prm":
         return run_prm(a[1], hub)
     if a[0] == "score":
