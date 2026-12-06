@@ -128,6 +128,7 @@ class ContextTests(unittest.TestCase):
                 lambda: S.Observation("e", "x", "x", 101)), {})
             with self.assertRaises(S.ContractViolation):
                 S.decide([action], S.Policy("p", 100, min_votes=1))
+            self.assertFalse(rt.accounting()["execution_contract_valid"])
             with sqlite3.connect(rt.store.path) as db:
                 self.assertEqual(db.execute("SELECT count(*) FROM observations").fetchone()[0], 0)
 
@@ -154,6 +155,20 @@ class ContextTests(unittest.TestCase):
                     lambda: S.Observation("e", "x", answer, 3)), {})
                 with self.assertRaises(S.ContractViolation):
                     S.decide([action], S.Policy("p", 100, min_votes=1))
+
+    def test_rehashed_malformed_cache_cannot_become_an_ordinary_failure(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            rt = C.Runtime(Path(d)/"cache.db", context())
+            action = rt.action("answer", S.Action("a", 100,
+                lambda: S.Observation("e", "x", "x", 3)), {})
+            action.execute()
+            raw = b'[]'
+            with sqlite3.connect(rt.store.path) as db:
+                db.execute("UPDATE observations SET sha=?,body=?", (hashlib.sha256(raw).hexdigest(), raw))
+            with self.assertRaises(S.ContractViolation):
+                S.decide([action], S.Policy("p", 100, min_votes=1))
+            self.assertFalse(rt.accounting()["execution_contract_valid"])
 
     def test_concurrent_same_action_runs_once(self):
         from concurrent.futures import ThreadPoolExecutor

@@ -176,8 +176,15 @@ class EvidenceStore:
         sha, body = row[0], bytes(row[1])
         if hashlib.sha256(body).hexdigest() != sha:
             raise IntegrityError("stored observation hash mismatch")
-        value = json.loads(body)
-        if value.get("action_key") != key or canonical(value) != body:
+        try:
+            value = json.loads(body)
+        except (ValueError, TypeError) as exc:
+            raise IntegrityError("stored observation JSON is malformed") from exc
+        if (not isinstance(value, dict) or value.get("schema") != "prlm.live-observation.v1"
+                or set(value) != {"schema", "action_key", "identity", "observation"}
+                or value.get("action_key") != key or canonical(value) != body
+                or not isinstance(value.get("identity"), dict) or digest(value["identity"]) != key
+                or not isinstance(value.get("observation"), dict)):
             raise IntegrityError("stored observation identity mismatch")
         return value
 
@@ -231,6 +238,7 @@ class Runtime:
         if self.receipts:
             self.receipts.mkdir(parents=True, exist_ok=True)
         self.events = []
+        self.contract_valid = True
 
     def action(self, node, action, invocation, *, effect="observation"):
         if (effect != "observation" or not isinstance(action, S.Action)
@@ -242,7 +250,7 @@ class Runtime:
                     "action_id": action.action_id, "worst_case_cost": action.worst_case_cost,
                     "cost_unit": self.cost_unit, "invocation": clone(invocation)}
         key = digest(identity)
-        def execute():
+        def execute_cached():
             start = time.monotonic()
             with self.store.locked(key):
                 record = self.store.get(key)
@@ -284,11 +292,18 @@ class Runtime:
                         f.write(raw); f.flush(); os.fsync(f.fileno())
                     os.replace(temp, path)
                 return observation
+        def execute():
+            try:
+                return execute_cached()
+            except S.ContractViolation:
+                self.contract_valid = False
+                raise
         return S.Action(action.action_id, action.worst_case_cost, execute)
 
     def accounting(self):
         return {"schema": "prlm.live-accounting.v1", "context_sha256": self.context.sha256,
                 "cost_unit": self.cost_unit,
+                "execution_contract_valid": self.contract_valid,
                 "calls": len(self.events), "hits": sum(e["cache_hit"] for e in self.events),
                 "logical_consumed_cost": sum(e["logical_consumed_cost"] for e in self.events),
                 "new_consumed_cost": sum(e["new_consumed_cost"] for e in self.events),
