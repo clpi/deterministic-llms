@@ -130,3 +130,10 @@ does not authenticate sources or prove execution; current Runtime validation
 and cold reevaluation establish different properties. Historical receipts
 remain historical after a new source event. The reference scans publication rows for selection; an indexed
 delivery service is a later physical optimization, with identical semantics.
+
+The current publication scan verifies encountered records before selecting a
+branch. Detected corruption can therefore block a reader of another branch in
+that journal. This is an explicit whole-journal integrity boundary. Independent
+availability under corruption requires isolated journals or a separately
+validated indexed publication catalog; filtering untrusted malformed envelopes
+first would silently weaken the present integrity contract.

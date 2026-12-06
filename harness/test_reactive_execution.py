@@ -109,6 +109,30 @@ class ExecutionTests(unittest.TestCase):
         with self.assertRaises(Refused):
             self.prepare()
 
+    def test_missing_allow_action_is_malformed_for_null_and_nonnull_requests(self):
+        reg = (Registry().register("missing-action", "1", lambda r, p: {"status": "allow"})
+               .register("null-action", "1", lambda r, p: {"status": "allow", "action": None}))
+        journal = Journal(pathlib.Path(self.directory.name) / "missing-action.sqlite", reg)
+        journal.create("live", "genesis", Runtime({}, {
+            "missing": Definition("missing-action", "1"),
+            "null": Definition("null-action", "1")}, reg, scope="live"))
+        actuator = Actuator(journal, "live")
+        actuator.configure("resources", {"units": 1})
+        head = journal.head("live")
+        for index, action in enumerate((None, {"op": "inspect"})):
+            with self.assertRaises(ContractError) as error:
+                actuator.prepare("bad-" + str(index), "intent", action=action,
+                                 decision_id="missing", reservation={"units": 1})
+            self.assertIs(type(error.exception), ContractError)
+            self.assertEqual(journal.head("live"), head)
+        # An explicit null action is a valid bound JSON value, not absence.
+        self.assertEqual(actuator.prepare("valid-null", "intent", action=None,
+                         decision_id="null", reservation={"units": 1})["status"], "prepared")
+        with self.assertRaises(Refused) as error:
+            actuator.prepare("mismatch", "other", action={"op": "inspect"},
+                             decision_id="null", reservation={"units": 0})
+        self.assertIs(type(error.exception), Refused)
+
     def test_expiry_is_explicit_context(self):
         self.prepare()
         self.mutate("tick", clock=20)
@@ -209,6 +233,49 @@ class ExecutionTests(unittest.TestCase):
             self.actuator.claim("claim-b", "b", worker="w")
         self.actuator.cancel("cancel-b", "b", reason="reconcile-capacity")
         self.assertTrue(self.actuator.status()["within_capacity"])
+
+    def test_malformed_imported_intents_block_accounting_without_skipping_charges(self):
+        self.prepare()
+        self.prepare("prepare-b", "b", reservation={"tokens": 1, "calls": 0})
+        self.claim()
+        self.actuator.settle("settle-a", "a", worker="worker", fence=1, status="completed",
+                             actual={"tokens": 4, "calls": 1}, observation={})
+        original = self.actuator.status()["intents"]["a"]
+        key = self.actuator._key("intent", "a")
+        changes = [
+            {"actual": None}, {"actual": []}, {"actual": {"tokens": -1, "calls": 1}},
+            {"actual": {"tokens": True, "calls": 1}},
+            {"actual": {"tokens": 4}},
+            {"actual": {"tokens": 4, "calls": 1, "unknown": 9}},
+            {"reservation": {"unknown": 1}}, {"reservation": {"tokens": -1, "calls": 1}},
+            {"reservation": None}, {"status": "unrecognized"},
+            {"status": "uncertain"}, {"status": "canceled"}, {"intent_id": "another"},
+        ]
+        malformed = [{**original, **change} for change in changes]
+        malformed.extend([None, {"status": "completed", "actual": None}])
+        for index, record in enumerate(malformed):
+            self.mutate("import-" + str(index), **{key: record})
+            head = self.journal.head("live")
+            operations = [self.actuator.status,
+                lambda: self.prepare("blocked-prepare", "new", reservation={"tokens": 1, "calls": 0}),
+                lambda: self.actuator.claim("blocked-claim", "b", worker="worker")]
+            for operation in operations:
+                with self.assertRaises(ContractError) as error:
+                    operation()
+                self.assertIs(type(error.exception), ContractError)
+                self.assertEqual(self.journal.head("live"), head)
+        self.mutate("restore-valid-accounting", **{key: original})
+        self.assertEqual(self.actuator.status()["resources"]["tokens"],
+                         {"capacity": 10, "spent": 4, "held": 1, "available": 5})
+
+    def test_imported_capacity_vectors_are_validated_before_accounting(self):
+        key = self.actuator._key("configuration")
+        original = self.journal.checkout("live").export()["facts"][key]
+        for index, capacities in enumerate((None, [], {"tokens": -1}, {"tokens": True})):
+            self.mutate("bad-capacity-" + str(index), **{key: {**original, "capacities": capacities}})
+            with self.assertRaises(ContractError) as error:
+                self.actuator.status()
+            self.assertIs(type(error.exception), ContractError)
 
     def test_current_head_precondition(self):
         head = self.journal.head("live").event_id

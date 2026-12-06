@@ -21,16 +21,21 @@ The executed examples and matching source fingerprints are in
 | Contingent policy | 44 | Chance/adversarial semantics, complete-tree oracle, information, caps, resource paths. |
 | Independent hidden-state oracle | 1 | 40 latent models and 1,280 complete observation-only policy trees. |
 | Live knowledge | 28 | Source sequence/epoch, coverage, evidence conflicts, time, atomic deliveries, recovery. |
-| Local execution | 20 | Reservations, guard changes, fences, retries, forks, unknown outcomes and overruns. |
+| Local execution | 23 | Reservations, guard changes, fences, retries, forks, unknown outcomes, overruns and imported schema failures. |
 | General graph watcher | 11 | Coherent bundles, value/evidence modes, cursors, races, corruption and namespaces. |
 | Integrated reactive scenarios | 2 | Information value and evidence→policy→claim→observation→continuation. |
-| **Total focused tests** | **277** | **140 additions relative to the previous 137-test focused gate.** |
+| **Total focused tests** | **280** | **143 additions relative to the previous 137-test focused gate.** |
 
 The exact final command outputs, source hashes, exit codes and timings are in the
 JSON gate receipt. The repository-wide evaluator runner discovers 33 scripts,
 including suites requiring dependencies unavailable in this local focused
 environment; the PR's CI executes that full gate separately. Timings in the
 local test receipt describe test execution and are not performance benchmarks.
+The initial complete local gate ran 277 tests. External review then led to two
+execution validation fixes and three additional tests; the execution and
+integrated suites were rerun, with unchanged source hashes for other semantic
+modules. Both phases and the superseded command outputs are retained in the
+receipt. Repository CI checks every script again at the final PR commit.
 
 ### Independent oracles
 
@@ -153,12 +158,22 @@ declared ceilings; observed overruns are retained as breaches by the protocol.
 | A decision root could change implementation between prepare and claim while returning the same action. | Require a derived decision and pin its root Definition/generation for the intent. |
 | Nested malformed publication receipts could pass an outer hash check and crash consumers. | Shared exact Receipt/Dependency decoders, evidence self-consistency checks, typed IntegrityError across read APIs. |
 | A newly detected source gap could be confused with an automatic retraction of old completeness. | Reject source batch without mutation; explicitly admit `invalidate_coverage`, requiring fresh source watermarks. |
+| Missing action on an allow result had inconsistent error classification. | Check required schema before comparing the exact action; distinguish explicit null from absence. |
+| Malformed imported terminal costs could crash accounting. | Refuse invalid intent/capacity/accounting records with ContractError; never skip a charge or substitute zero. |
 
 The receipt decoder validates structure and evidence binding, not authenticity.
 A negative control constructs a self-consistent forged receipt that passes
 decoding but fails current Runtime validation. Exact business retries remain
 historical results, even after a denied guard or changed expected-head condition;
 they neither execute again nor grant fresh permission.
+
+The reported adversarial-order inversion was rejected after checking its
+arithmetic and existing independent tests: with a lower-is-better objective,
+minimizing its negation selects the largest original objective, exactly the
+adversary's worst branch. The reference's publication scan also retains its
+documented whole-journal integrity boundary: corruption encountered in another
+branch may stop reads. Per-branch availability/indexing is an explicit later
+storage contract, rather than a silent weakening of validation.
 
 ## Boundaries retained
 

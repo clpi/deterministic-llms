@@ -13,7 +13,7 @@
     "harness/incremental_relations.py": "2aa8e9f9b7cc3f541622754d9501a152e787d5f7323ed39a4b49a6fff558c2db",
     "harness/contingent_policy.py": "f570ed5bdda4c7fff06c1b5bd7c9db92b86a1fced72950bf931af05d7b6d0273",
     "harness/live_knowledge.py": "68fb40d2e00e193eb25aadd5dfd9e169e9d3dddb09756f1f264a065b477dd2d9",
-    "harness/reactive_execution.py": "4e03407ac6249d2bfa2360368a2ffbf2b48661edddbe8f80e7dd9e795840a58a",
+    "harness/reactive_execution.py": "44569053bca7bcb6b72c7ae9228a51c3a341d8e48c92dbc6691746d9fed82f8b",
     "harness/reactive_watch.py": "177958c06e2f0ea91b6d6984b8cd859b2f6fb744d6c073e7a8ebe1939e93bec0",
     "harness/reactive_examples.py": "7ec3818f079affbda2d6c75456fbae0863b80ae7a8a0fc3960db191c191b44c7",
     "harness/test_incremental_runtime.py": "122897afcd464b64b36bb60248770759853bf40696d3a14d32e84c7e801da4da",
@@ -27,7 +27,7 @@
     "harness/test_contingent_policy.py": "7870b37e4879e890fbc87747c1d767a1de70466301a9c76114376e9fe6a8f08f",
     "harness/test_belief_oracle.py": "58d80aa20c3096c83a0270af748c853ef6503cd294436bdf99aa0b1c7e449f0c",
     "harness/test_live_knowledge.py": "c798e27a4733d99a87d3b974fdb705b99fefb67063728b14af69afb1cc53d45d",
-    "harness/test_reactive_execution.py": "b1583298f48ab66b2ce14d23446446f3302a195bd7a0993000431d23bea0c7e9",
+    "harness/test_reactive_execution.py": "e25af107ee0a56bea8ee3c0b80d97c3dfc54c9baf2fd2ac24563764f0be0d81a",
     "harness/test_reactive_watch.py": "b6b6aba175672945492917981113899e2c75a2d0d9f618962959f6a3bbb6ba38",
     "harness/test_reactive_integration.py": "dc169ede560bac4474ff8621a586d1e56fc4d3fa874985652f08487e18711e56",
     "lean/Prlm/Change.lean": "5458bdcb4d1253448cee4062f02675bf8dc39c43ce48103304b89d4ee51929f8",
@@ -116,9 +116,9 @@
     {
       "command": "python harness/test_reactive_execution.py -v",
       "exit_code": 0,
-      "tests": 20,
-      "seconds": 0.829752,
-      "output": "test_action_change_cannot_repurpose_prepared_intent (__main__.ExecutionTests.test_action_change_cannot_repurpose_prepared_intent) ... ok\ntest_counterfactual_fork_cannot_duplicate_resource_authority (__main__.ExecutionTests.test_counterfactual_fork_cannot_duplicate_resource_authority) ... ok\ntest_current_head_precondition (__main__.ExecutionTests.test_current_head_precondition) ... ok\ntest_duplicate_retry_returns_historical_result_without_rewinding (__main__.ExecutionTests.test_duplicate_retry_returns_historical_result_without_rewinding) ... ok\ntest_expiry_is_explicit_context (__main__.ExecutionTests.test_expiry_is_explicit_context) ... ok\ntest_hierarchical_namespace_cannot_enter_another_pool_inventory (__main__.ExecutionTests.test_hierarchical_namespace_cannot_enter_another_pool_inventory) ... ok\ntest_historical_retry_does_not_execute_changed_guard_or_head_precondition (__main__.ExecutionTests.test_historical_retry_does_not_execute_changed_guard_or_head_precondition) ... ok\ntest_input_fact_cannot_substitute_for_derived_decision (__main__.ExecutionTests.test_input_fact_cannot_substitute_for_derived_decision) ... ok\ntest_overrun_is_reported_and_blocks_new_claims (__main__.ExecutionTests.test_overrun_is_reported_and_blocks_new_claims) ... ok\ntest_replacing_decision_interpretation_requires_new_intent (__main__.ExecutionTests.test_replacing_decision_interpretation_requires_new_intent) ... ok\ntest_reserve_claim_settle_and_replay (__main__.ExecutionTests.test_reserve_claim_settle_and_replay) ... ok\ntest_restart_does_not_reclaim_inflight_work (__main__.ExecutionTests.test_restart_does_not_reclaim_inflight_work) ... ok\ntest_revoke_between_prepare_and_claim (__main__.ExecutionTests.test_revoke_between_prepare_and_claim) ... ok\ntest_settled_action_cannot_be_charged_twice (__main__.ExecutionTests.test_settled_action_cannot_be_charged_twice) ... ok\ntest_strict_json_before_retry (__main__.ExecutionTests.test_strict_json_before_retry) ... ok\ntest_two_independent_writers_cannot_oversubscribe (__main__.ExecutionTests.test_two_independent_writers_cannot_oversubscribe) ... ok\ntest_unknown_completion_cannot_free_resources (__main__.ExecutionTests.test_unknown_completion_cannot_free_resources) ... ok\ntest_unknown_decision_never_authorizes (__main__.ExecutionTests.test_unknown_decision_never_authorizes) ... ok\ntest_vector_reservation_is_atomic (__main__.ExecutionTests.test_vector_reservation_is_atomic) ... ok\ntest_worker_and_fence_are_both_checked (__main__.ExecutionTests.test_worker_and_fence_are_both_checked) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.735s\n\nOK\n"
+      "tests": 23,
+      "seconds": 5.666939,
+      "output": "test_action_change_cannot_repurpose_prepared_intent (__main__.ExecutionTests.test_action_change_cannot_repurpose_prepared_intent) ... ok\ntest_counterfactual_fork_cannot_duplicate_resource_authority (__main__.ExecutionTests.test_counterfactual_fork_cannot_duplicate_resource_authority) ... ok\ntest_current_head_precondition (__main__.ExecutionTests.test_current_head_precondition) ... ok\ntest_duplicate_retry_returns_historical_result_without_rewinding (__main__.ExecutionTests.test_duplicate_retry_returns_historical_result_without_rewinding) ... ok\ntest_expiry_is_explicit_context (__main__.ExecutionTests.test_expiry_is_explicit_context) ... ok\ntest_hierarchical_namespace_cannot_enter_another_pool_inventory (__main__.ExecutionTests.test_hierarchical_namespace_cannot_enter_another_pool_inventory) ... ok\ntest_historical_retry_does_not_execute_changed_guard_or_head_precondition (__main__.ExecutionTests.test_historical_retry_does_not_execute_changed_guard_or_head_precondition) ... ok\ntest_imported_capacity_vectors_are_validated_before_accounting (__main__.ExecutionTests.test_imported_capacity_vectors_are_validated_before_accounting) ... ok\ntest_input_fact_cannot_substitute_for_derived_decision (__main__.ExecutionTests.test_input_fact_cannot_substitute_for_derived_decision) ... ok\ntest_malformed_imported_intents_block_accounting_without_skipping_charges (__main__.ExecutionTests.test_malformed_imported_intents_block_accounting_without_skipping_charges) ... ok\ntest_missing_allow_action_is_malformed_for_null_and_nonnull_requests (__main__.ExecutionTests.test_missing_allow_action_is_malformed_for_null_and_nonnull_requests) ... ok\ntest_overrun_is_reported_and_blocks_new_claims (__main__.ExecutionTests.test_overrun_is_reported_and_blocks_new_claims) ... ok\ntest_replacing_decision_interpretation_requires_new_intent (__main__.ExecutionTests.test_replacing_decision_interpretation_requires_new_intent) ... ok\ntest_reserve_claim_settle_and_replay (__main__.ExecutionTests.test_reserve_claim_settle_and_replay) ... ok\ntest_restart_does_not_reclaim_inflight_work (__main__.ExecutionTests.test_restart_does_not_reclaim_inflight_work) ... ok\ntest_revoke_between_prepare_and_claim (__main__.ExecutionTests.test_revoke_between_prepare_and_claim) ... ok\ntest_settled_action_cannot_be_charged_twice (__main__.ExecutionTests.test_settled_action_cannot_be_charged_twice) ... ok\ntest_strict_json_before_retry (__main__.ExecutionTests.test_strict_json_before_retry) ... ok\ntest_two_independent_writers_cannot_oversubscribe (__main__.ExecutionTests.test_two_independent_writers_cannot_oversubscribe) ... ok\ntest_unknown_completion_cannot_free_resources (__main__.ExecutionTests.test_unknown_completion_cannot_free_resources) ... ok\ntest_unknown_decision_never_authorizes (__main__.ExecutionTests.test_unknown_decision_never_authorizes) ... ok\ntest_vector_reservation_is_atomic (__main__.ExecutionTests.test_vector_reservation_is_atomic) ... ok\ntest_worker_and_fence_are_both_checked (__main__.ExecutionTests.test_worker_and_fence_are_both_checked) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 4.652s\n\nOK\n"
     },
     {
       "command": "python harness/test_reactive_watch.py -v",
@@ -131,13 +131,12 @@
       "command": "python harness/test_reactive_integration.py -v",
       "exit_code": 0,
       "tests": 2,
-      "seconds": 1.602691,
-      "output": "test_information_has_contingent_value_without_clairvoyance (__main__.IntegrationTests.test_information_has_contingent_value_without_clairvoyance) ... ok\ntest_live_evidence_to_action_to_feedback_and_replay (__main__.IntegrationTests.test_live_evidence_to_action_to_feedback_and_replay) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.466s\n\nOK\n"
+      "seconds": 7.097613,
+      "output": "test_information_has_contingent_value_without_clairvoyance (__main__.IntegrationTests.test_information_has_contingent_value_without_clairvoyance) ... ok\ntest_live_evidence_to_action_to_feedback_and_replay (__main__.IntegrationTests.test_live_evidence_to_action_to_feedback_and_replay) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 6.682s\n\nOK\n"
     }
   ],
   "scope": "local focused semantic, replay, concurrency, generated independent-oracle and negative controls; full repository scripts run in CI; no Python formal refinement",
-  "seconds": 163.212734,
-  "total_tests": 277,
+  "total_tests": 280,
   "source_unchanged": true,
   "passed": true,
   "non_executable_review_after_tests": {
@@ -159,7 +158,7 @@
     "latent_models": 40,
     "observation_only_policy_trees": 1280
   },
-  "additional_focused_tests": 140,
+  "additional_focused_tests": 143,
   "ci_evaluator_scripts_discovered": 33,
   "review_findings_resolved": [
     "belief cap cannot erase safety or terminal cost",
@@ -167,7 +166,45 @@
     "execution and watcher namespace inventory separation",
     "prepared derived root definition and generation pin",
     "nested publication receipt schema/evidence decoder",
-    "explicit source coverage invalidation after gap observation"
+    "explicit source coverage invalidation after gap observation",
+    "missing action is a schema failure before action comparison",
+    "imported malformed resource accounting is refused without skipped charges"
   ],
-  "final_all_recorded_hashes_match": true
+  "final_all_recorded_hashes_match": true,
+  "post_review_validation": {
+    "reason": "Concrete external-review execution schema and imported-accounting diagnostics fixes. Ordinary behavior, relational/planner/source code and Lean unchanged.",
+    "source_sha256": {
+      "harness/reactive_execution.py": "44569053bca7bcb6b72c7ae9228a51c3a341d8e48c92dbc6691746d9fed82f8b",
+      "harness/test_reactive_execution.py": "e25af107ee0a56bea8ee3c0b80d97c3dfc54c9baf2fd2ac24563764f0be0d81a",
+      "harness/reactive_examples.py": "7ec3818f079affbda2d6c75456fbae0863b80ae7a8a0fc3960db191c191b44c7",
+      "harness/test_reactive_integration.py": "dc169ede560bac4474ff8621a586d1e56fc4d3fa874985652f08487e18711e56"
+    },
+    "superseded": [
+      {
+        "command": "python harness/test_reactive_execution.py -v",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 0.829752,
+        "output": "test_action_change_cannot_repurpose_prepared_intent (__main__.ExecutionTests.test_action_change_cannot_repurpose_prepared_intent) ... ok\ntest_counterfactual_fork_cannot_duplicate_resource_authority (__main__.ExecutionTests.test_counterfactual_fork_cannot_duplicate_resource_authority) ... ok\ntest_current_head_precondition (__main__.ExecutionTests.test_current_head_precondition) ... ok\ntest_duplicate_retry_returns_historical_result_without_rewinding (__main__.ExecutionTests.test_duplicate_retry_returns_historical_result_without_rewinding) ... ok\ntest_expiry_is_explicit_context (__main__.ExecutionTests.test_expiry_is_explicit_context) ... ok\ntest_hierarchical_namespace_cannot_enter_another_pool_inventory (__main__.ExecutionTests.test_hierarchical_namespace_cannot_enter_another_pool_inventory) ... ok\ntest_historical_retry_does_not_execute_changed_guard_or_head_precondition (__main__.ExecutionTests.test_historical_retry_does_not_execute_changed_guard_or_head_precondition) ... ok\ntest_input_fact_cannot_substitute_for_derived_decision (__main__.ExecutionTests.test_input_fact_cannot_substitute_for_derived_decision) ... ok\ntest_overrun_is_reported_and_blocks_new_claims (__main__.ExecutionTests.test_overrun_is_reported_and_blocks_new_claims) ... ok\ntest_replacing_decision_interpretation_requires_new_intent (__main__.ExecutionTests.test_replacing_decision_interpretation_requires_new_intent) ... ok\ntest_reserve_claim_settle_and_replay (__main__.ExecutionTests.test_reserve_claim_settle_and_replay) ... ok\ntest_restart_does_not_reclaim_inflight_work (__main__.ExecutionTests.test_restart_does_not_reclaim_inflight_work) ... ok\ntest_revoke_between_prepare_and_claim (__main__.ExecutionTests.test_revoke_between_prepare_and_claim) ... ok\ntest_settled_action_cannot_be_charged_twice (__main__.ExecutionTests.test_settled_action_cannot_be_charged_twice) ... ok\ntest_strict_json_before_retry (__main__.ExecutionTests.test_strict_json_before_retry) ... ok\ntest_two_independent_writers_cannot_oversubscribe (__main__.ExecutionTests.test_two_independent_writers_cannot_oversubscribe) ... ok\ntest_unknown_completion_cannot_free_resources (__main__.ExecutionTests.test_unknown_completion_cannot_free_resources) ... ok\ntest_unknown_decision_never_authorizes (__main__.ExecutionTests.test_unknown_decision_never_authorizes) ... ok\ntest_vector_reservation_is_atomic (__main__.ExecutionTests.test_vector_reservation_is_atomic) ... ok\ntest_worker_and_fence_are_both_checked (__main__.ExecutionTests.test_worker_and_fence_are_both_checked) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.735s\n\nOK\n"
+      },
+      {
+        "command": "python harness/test_reactive_integration.py -v",
+        "exit_code": 0,
+        "tests": 2,
+        "seconds": 1.602691,
+        "output": "test_information_has_contingent_value_without_clairvoyance (__main__.IntegrationTests.test_information_has_contingent_value_without_clairvoyance) ... ok\ntest_live_evidence_to_action_to_feedback_and_replay (__main__.IntegrationTests.test_live_evidence_to_action_to_feedback_and_replay) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.466s\n\nOK\n"
+      }
+    ]
+  },
+  "original_full_gate_seconds": 163.212734,
+  "review_dispositions": [
+    {
+      "finding": "adversarial min(-orientedObjective) selects best",
+      "disposition": "rejected: objective lower is better, so min of its negation picks largest original objective, the worst continuation; existing test gives10 rather than8 and independent exhaustive oracle passes"
+    },
+    {
+      "finding": "publication integrity scans other branches before filtering",
+      "disposition": "explicit whole-journal fail-closed integrity and linear-scan boundary; documented, not replaced by unvalidated filtering; indexed per-branch availability is future physical work"
+    }
+  ]
 }

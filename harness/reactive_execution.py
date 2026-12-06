@@ -33,7 +33,8 @@ def _integer(value):
 def _vector(value):
     if type(value) is not dict:
         raise ContractError("named integer resource vector required")
-    return {_name(k): _integer(v) for k, v in sorted(value.items())}
+    validated = {_name(k): _integer(v) for k, v in value.items()}
+    return dict(sorted(validated.items()))
 
 
 def _digest(value):
@@ -126,20 +127,42 @@ class Actuator:
         return self._commit(head, event_id, request, updates, {"status": "configured"})
 
     def _totals(self, facts, configuration):
-        spent = {name: 0 for name in configuration["capacities"]}
+        if type(configuration) is not dict or "capacities" not in configuration:
+            raise ContractError("resource configuration lacks capacities")
+        capacities = _vector(configuration["capacities"])
+        spent = {name: 0 for name in capacities}
         held = dict(spent)
+        fields = {"intent_id", "action", "decision_id", "reservation", "expires_at", "status",
+                  "prepared_receipt", "fence", "worker", "actual", "observation", "claim_receipt"}
         for key, record in facts.items():
             if not key.startswith(self._prefix("intent")):
                 continue
-            if record["status"] in ("prepared", "claimed", "uncertain"):
-                for name, amount in record["reservation"].items():
-                    held[name] += amount
-            elif record["status"] in ("completed", "failed"):
-                for name, amount in record["actual"].items():
+            # Imported state follows the same accounting contract. Invalid
+            # records must block accounting, never silently discard a charge.
+            if type(record) is not dict or set(record) != fields:
+                raise ContractError("malformed execution intent accounting record")
+            if key != self._key("intent", _name(record["intent_id"])):
+                raise ContractError("intent identity does not match its stored key")
+            status = record["status"]
+            if status not in ("prepared", "claimed", "uncertain", "completed", "failed", "canceled"):
+                raise ContractError("unsupported intent accounting status")
+            reservation = _vector(record["reservation"])
+            if not set(reservation) <= set(capacities):
+                raise ContractError("stored reservation names an unknown resource")
+            if status in ("completed", "failed"):
+                actual = _vector(record["actual"])
+                if set(actual) != set(reservation):
+                    raise ContractError("stored terminal cost must cover exactly the reserved resources")
+                for name, amount in actual.items():
                     spent[name] += amount
+            elif record["actual"] is not None:
+                raise ContractError("nonterminal or canceled intent cannot carry a settled cost")
+            elif status in ("prepared", "claimed", "uncertain"):
+                for name, amount in reservation.items():
+                    held[name] += amount
         return {name: {"capacity": cap, "spent": spent[name], "held": held[name],
                        "available": cap - spent[name] - held[name]}
-                for name, cap in configuration["capacities"].items()}
+                for name, cap in capacities.items()}
 
     def status(self):
         head, runtime = self._cut()
@@ -163,10 +186,10 @@ class Actuator:
         value = receipt.value
         if type(value) is not dict or value.get("status") not in ("allow", "deny", "unknown"):
             raise ContractError("decision must declare allow/deny/unknown and bind an action")
+        if value["status"] == "allow" and "action" not in value:
+            raise ContractError("allow decision must bind an action")
         if value["status"] != "allow" or canonical(value.get("action")) != canonical(action):
             raise Refused("current decision does not allow this exact action")
-        if "action" not in value:
-            raise ContractError("allow decision must bind an action")
         return receipt
 
     def prepare(self, event_id, intent_id, *, action, decision_id, reservation,
