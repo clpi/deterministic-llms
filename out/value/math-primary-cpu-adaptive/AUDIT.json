@@ -1,0 +1,18 @@
+{
+  "schema": "prlm.adaptive-reconstruction-audit.v1",
+  "verified": true,
+  "decisions": 12000,
+  "events": 107476,
+  "certificates": 2688,
+  "original_decision_payload_sha256": "0abb1b7c03a4ed14e51a35220caebc66507aa7b301605116e114bfd578dfec2e",
+  "source_cpu_sha256": "1581c73c412f8f1bd11a4e8489379af176d2fe7a9a00becfc0113207f8f762ae",
+  "reconstructed_calibration_sha256": "022b4f5347381f797064ab206d90c53ad1e4341d316021c6a76b29325371b149",
+  "maximum_archived_vote_vs_refit_absolute_difference": 8.881784197001252e-16,
+  "numerical_comparison_tolerance": 1e-10,
+  "gold_used_for_runtime_audit": false,
+  "incremental_answer_keys_rechecked": true,
+  "all_pre_event_terminal_guards_checked": true,
+  "source_reconstruction_byte_identical": false,
+  "generalization_established": false,
+  "correctness_certified": false
+}

@@ -1,0 +1,35 @@
+{
+  "arch": "amd64",
+  "arguments": [],
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "-c",
+    "import hashlib,json,os,pathlib,runpy,sys,tempfile,urllib.request\nsource=\"7b0649f6335c6134854c318f7598ef89f8cbadaf\"\nroot=pathlib.Path(tempfile.mkdtemp(prefix=\"prlm-probed-launch-\"))\npins={\"cuda_driver_probe.py\":\"66548cff28acddae1172701caad730f1f52a0170ecbe65da5b065930056a17eb\",\"nemotron_run.py\":\"75759cab1eaf38c1419c07a248fd5ec4d296dd5413247bb06bdeb08b1ffd0436\"}\nfor name,sha in pins.items():\n b=urllib.request.urlopen(\"https://raw.githubusercontent.com/clpi/deterministic-llms/\"+source+\"/harness/\"+name,timeout=45).read()\n assert hashlib.sha256(b).hexdigest()==sha,\"launch source mismatch\"\n (root/name).write_bytes(b)\nprobe=runpy.run_path(str(root/\"cuda_driver_probe.py\"))[\"diagnose\"](True,30)\nout=pathlib.Path(\"/tmp/nemotron-out\");out.mkdir(parents=True,exist_ok=True)\n(out/\"CUDA_DRIVER_PROBE.json\").write_text(json.dumps(probe,sort_keys=True,indent=2)+\"\\n\")\nprint(\"PRLM_CUDA_DIAGNOSIS \"+json.dumps(probe,sort_keys=True),flush=True)\nif probe[\"host_first_working\"]:\n os.environ.update(probe[\"host_first\"][\"environment_change\"])\nelif not probe[\"default_working\"]:\n raise RuntimeError(\"Neither controlled CUDA driver environment passed; no model work admitted\")\nsys.argv=[str(root/\"nemotron_run.py\"),source,\"--phase\",\"primary\",\"--seconds\",\"4200\",\"--attempt-id\",\"nemotron-primary-v1\",\"--export-mode\",\"checkpoints\"]\nrunpy.run_path(str(root/\"nemotron_run.py\"),run_name=\"__main__\")"
+  ],
+  "created_at": "2026-12-06T04:34:11.774Z",
+  "created_by": {
+    "id": "647185a23f8330ec73c7c706",
+    "name": "clpi"
+  },
+  "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+  "environment_variable_names": [],
+  "finished_at": "2026-12-06T05:06:50.413Z",
+  "flavor": "l40sx1",
+  "id": "6b14e5c35f905d98005ebd61",
+  "labels": {
+    "name": "prlm-nemotron-primary-v1"
+  },
+  "owner": {
+    "id": "647185a23f8330ec73c7c706",
+    "name": "clpi",
+    "type": "user"
+  },
+  "scheduling_timeout_seconds": 3600,
+  "secret_names": [],
+  "status": {
+    "message": null,
+    "stage": "COMPLETED"
+  },
+  "timeout_seconds": 4500
+}

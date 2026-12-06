@@ -27,6 +27,8 @@ from evaluation_integrity import canonical, expected_indices, validate_phase
 import evaluation_integrity
 
 SOURCE_PIN = "4a2ac39143945ca4a4dcf874ae0d013a07d0af6d"
+LEGACY_PROFILE = "legacy-4a2"
+PERSISTENT_PROFILE = "persistent-v2"
 PRM_REPO = "Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B"
 COHORTS = (("gsm8k", "Qwen/Qwen3-0.6B-Base", 400, "float32"),
            ("gsm8k", "Qwen/Qwen3-1.7B-Base", 400, "float32"),
@@ -80,15 +82,23 @@ def names(bench, repo):
             "receipt": "JOB_RECEIPT.json", "checkpoints": "CHECKPOINT_IDENTITIES.json"}
 
 
-def trusted_source_files(source_root):
+def source_profile(source_pin, profile):
+    """An explicit immutable source may opt into the newer checkpoint contract."""
+    _require(isinstance(source_pin, str) and COMMIT.fullmatch(source_pin), "exact immutable source pin required")
+    _require(profile in (LEGACY_PROFILE, PERSISTENT_PROFILE), "unknown source profile")
+    _require((profile == LEGACY_PROFILE) == (source_pin == SOURCE_PIN), "legacy source/profile cannot be relabeled")
+    return profile
+
+
+def trusted_source_files(source_root, source_pin=SOURCE_PIN):
     """Hash exactly the immutable Git blobs fetched by the pinned hf_run.py."""
-    listing = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", SOURCE_PIN], cwd=source_root, text=True)
+    listing = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", source_pin], cwd=source_root, text=True)
     paths = [p for p in listing.splitlines() if
              (p.startswith("harness/") and p.endswith(".py")) or
              (p.startswith("tasks/") and p.endswith(".json")) or p == "out/value/final/CERTIFY.json"]
     if "harness/gpu_gen.py" not in paths or "harness/hf_run.py" not in paths:
         raise ValueError("pinned generation source is unavailable")
-    return {p: hashlib.sha256(subprocess.check_output(["git", "show", f"{SOURCE_PIN}:{p}"], cwd=source_root)).hexdigest()
+    return {p: hashlib.sha256(subprocess.check_output(["git", "show", f"{source_pin}:{p}"], cwd=source_root)).hexdigest()
             for p in paths}
 
 
@@ -164,16 +174,19 @@ def _argument(command, name):
     return command[positions[0] + 1]
 
 
-def _provider_map(value, errors):
+def _provider_map(value, errors, allow_attempts=False):
     out, ids = {}, set()
     for job in provider_jobs(value):
         try:
             command = job["command"]
             key = cohort_key(_argument(command, "--bench"), _argument(command, "--model"))
-            if key in out or job["id"] in ids:
+            if (key in out and not allow_attempts) or job["id"] in ids:
                 raise ValueError("duplicate provider job or cohort")
             ids.add(job["id"])
-            out[key] = job
+            if allow_attempts:
+                out.setdefault(key, []).append(job)
+            else:
+                out[key] = job
         except (KeyError, TypeError, ValueError) as exc:
             errors.append(f"provider metadata: {exc}")
     return out
@@ -296,8 +309,8 @@ def _cost(rows):
             "total_compute": None, "actual_billing_usd": None}
 
 
-def reconstructed_checkpoints(recipe, rows, bench, repo):
-    """Reconstruct the original 4a2 checkpoint format, including partial phases."""
+def reconstructed_checkpoints(recipe, rows, bench, repo, profile=LEGACY_PROFILE):
+    """Reconstruct the explicitly selected checkpoint format, including prefixes."""
     expected, source = {}, digest(rows["base"])
     prefix = f"checkpoints/{bench}-{repo.replace('/', '_')}/"
     for phase, stage in (("base", "base"), ("verify", "verify"), ("extra", "extra"), ("stack", "reward")):
@@ -311,6 +324,9 @@ def reconstructed_checkpoints(recipe, rows, bench, repo):
                 _require(len(rows["extra"]) == len(recipe["ids"]), "reward checkpoint has incomplete extra source")
                 inputs = {"source": digest(rows["extra"][start:start + 32]),
                           "reward": block[0]["prm_inputs"], "code": recipe["source_sha256"]}
+                if profile == PERSISTENT_PROFILE:
+                    inputs.update(prepare_code=recipe["harness_sha256"]["value_stack.py"],
+                                  questions=recipe["problem_sha256"])
             else:
                 inputs = {"recipe": recipe, "stage": stage, "start": start}
                 if stage != "base":
@@ -321,15 +337,81 @@ def reconstructed_checkpoints(recipe, rows, bench, repo):
     return expected
 
 
-def _checkpoints(records, recipe, rows, bench, repo):
-    rebuilt = reconstructed_checkpoints(recipe, rows, bench, repo)
+def _checkpoints(records, recipe, rows, bench, repo, profile=LEGACY_PROFILE):
+    rebuilt = reconstructed_checkpoints(recipe, rows, bench, repo, profile)
     expected = {name: {"input_sha256": value["input_sha256"], "row_sha256": value["row_sha256"],
                        "ids": [row["index"] for row in value["rows"]]} for name, value in rebuilt.items()}
     _require(canonical(records) == canonical(expected), "checkpoint identities differ from reconstructed canonical rows/inputs")
     return {"verified": len(expected), "reconstructed_sha256": digest(expected)}
 
 
-def _cohort(directory, cohort, trusted, problems, job):
+def _persistent_evidence(directory, receipt, jobs, fingerprints, source_pin, repo, bench):
+    """Bind retrieved mounted bytes and every bounded provider attempt."""
+    _require(receipt.get("schema") == "prlm.hf.job.v2" and receipt.get("source_profile") == PERSISTENT_PROFILE,
+             "receipt does not declare the persistent source profile")
+    args = receipt.get("arguments", {})
+    streamed = args.get("export_mode") == "checkpoints" and receipt.get("transport_mode") == "checkpoint_frames"
+    _require(streamed or (receipt.get("mount_required") is True and receipt.get("mount_observed") is True
+             and args.get("require_mounted_output") is True and Path(args.get("output_dir", "")).is_absolute()),
+             "campaign requires verified checkpoint frames or an observed output mount")
+    _require(receipt.get("durability_guaranteed") is False, "mount presence is not a durability guarantee")
+    attempt = receipt.get("attempt_id")
+    _require(isinstance(attempt, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", attempt)
+             and args.get("attempt_id") == attempt, "missing stable provider attempt label")
+    history = receipt.get("prior_attempts")
+    _require(isinstance(history, list) and len(history) <= 64, "invalid attempt history")
+    evidence = {attempt: receipt}
+    for position, entry in enumerate(history):
+        _require(isinstance(entry, dict), "invalid prior attempt record")
+        prior_id = entry.get("attempt_id")
+        _require(isinstance(prior_id, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", prior_id)
+                 and prior_id not in evidence, "conflicting attempt identity")
+        name = f"attempts/{prior_id}.json"
+        path = directory / name
+        _require(entry.get("receipt") == name and path.is_file() and not path.is_symlink()
+                 and entry.get("sha256") == file_digest(path), "prior receipt missing or digest mismatch")
+        prior = _json(path)
+        old = prior.get("arguments", {})
+        _require(prior.get("attempt_id") == prior_id and prior.get("source_sha") == source_pin
+                 and old.get("source_sha") == source_pin and old.get("model") == repo and old.get("bench") == bench
+                 and old.get("batch") == 64 and old.get("limit") is None
+                 and prior.get("scope_complete") is False and prior.get("prior_attempts") == history[:position],
+                 "prior receipt mixes source, scope, or attempt chain")
+        evidence[prior_id] = prior
+        fingerprints[name] = {"sha256": file_digest(path), "bytes": path.stat().st_size}
+    _require(bool(args.get("resume")) == bool(history), "resume flag and archived attempts disagree")
+    mapped = {}
+    for job in jobs or []:
+        command = job["command"]
+        label = _argument(command, "--attempt-id")
+        _require(label not in mapped and label in evidence, "provider attempts conflict or lack retained receipts")
+        _require(job.get("owner", {}).get("name") == "clpi" and job.get("flavor") == "a100-large"
+                 and source_pin in command and _argument(command, "--model") == repo
+                 and _argument(command, "--bench") == bench and _argument(command, "--batch") == "64"
+                 and "--limit" not in command
+                 and ("--require-mounted-output" in command or _argument(command, "--export-mode") == "checkpoints"),
+                 "provider attempt does not match declared source/cohort/mount")
+        _require(("--resume" in command) == bool(evidence[label].get("prior_attempts")),
+                 "provider resume flag differs from retained attempt chain")
+        state = job.get("status", {}).get("stage")
+        _require(state == "COMPLETED" if label == attempt else state in ("COMPLETED", "CANCELED", "ERROR", "FAILED"),
+                 "provider attempt is not terminal with successful final completion")
+        mapped[label] = job
+    _require(set(mapped) == set(evidence), "missing provider evidence for retained attempt chain")
+    manifest_path = directory / "ARTIFACT_MANIFEST.json"
+    _require(manifest_path.is_file() and not manifest_path.is_symlink(), "missing retained artifact manifest")
+    manifest = _json(manifest_path)
+    expected = {name: value for name, value in fingerprints.items() if name != "JOB_RECEIPT.json"}
+    _require(manifest.get("schema") == "prlm.hf.retained.v1" and manifest.get("source_sha") == source_pin
+             and manifest.get("attempt_id") == attempt and manifest.get("files") == expected,
+             "retained artifact files differ from independently retrieved bytes")
+    _require(manifest.get("manifest_sha256") == digest({k: v for k, v in manifest.items() if k != "manifest_sha256"})
+             == receipt.get("retained_manifest_sha256"), "retained artifact manifest digest mismatch")
+    fingerprints["ARTIFACT_MANIFEST.json"] = {"sha256": file_digest(manifest_path), "bytes": manifest_path.stat().st_size}
+    return mapped[attempt], [mapped[key] for key in list(evidence)[1:] + [attempt]], evidence
+
+
+def _cohort(directory, cohort, trusted, problems, job, source_pin=SOURCE_PIN, profile=LEGACY_PROFILE):
     bench, repo, count, dtype = cohort
     key, files = cohort_key(bench, repo), names(bench, repo)
     errors, paths, fingerprints = [], {}, {}
@@ -346,6 +428,11 @@ def _cohort(directory, cohort, trusted, problems, job):
         return out
     try:
         receipt, recipe, checkpoints = (_json(paths[k]) for k in ("receipt", "manifest", "checkpoints"))
+        if profile == PERSISTENT_PROFILE:
+            job, attempts, prior_receipts = _persistent_evidence(directory, receipt, job, fingerprints, source_pin, repo, bench)
+            out["provider_attempts"] = attempts
+            out["attempts"] = {key: {k: r.get(k) for k in ("exit_code", "status", "elapsed_seconds", "scope_complete")}
+                               for key, r in prior_receipts.items()}
         rows = {phase: _rows(paths[phase]) for phase in PHASES}
         ids = expected_indices(bench, repo)
         out["phases"] = {phase: validate_phase(rs, bench, repo, ids, phase, require_provenance=True)
@@ -353,7 +440,7 @@ def _cohort(directory, cohort, trusted, problems, job):
         out["controls"] = _controls(rows["base"], ids)
         out["control_passed"] = all(c["status"] == "passed" for c in out["controls"].values())
         out["receipt"] = {k: receipt.get(k) for k in ("source_sha", "production", "exit_code", "scope_complete", "complete", "campaign_complete", "elapsed_seconds", "device", "gpu_memory_bytes", "cuda", "packages")}
-        _require(receipt.get("source_sha") == SOURCE_PIN, "wrong source pin")
+        _require(receipt.get("source_sha") == source_pin, "wrong source pin")
         _require(receipt.get("source_files") == trusted, "receipt source blobs differ from pinned Git source")
         _require({k: str(v).split("+")[0] for k, v in receipt.get("packages", {}).items()} == PACKAGES,
                  "runtime packages differ from pinned dependencies")
@@ -361,7 +448,7 @@ def _cohort(directory, cohort, trusted, problems, job):
                  and type(receipt.get("exit_code")) is int and receipt["exit_code"] == 0
                  and not receipt.get("error") and not receipt.get("timeout"), "receipt does not declare successful production scope")
         args = receipt.get("arguments", {})
-        _require(args.get("source_sha") == SOURCE_PIN and args.get("model") == repo
+        _require(args.get("source_sha") == source_pin and args.get("model") == repo
                  and args.get("bench") == bench and args.get("batch") == 64 and args.get("limit") is None,
                  "receipt arguments do not match the fixed cohort")
         _require(receipt.get("complete") is False and receipt.get("campaign_complete") is False,
@@ -372,7 +459,7 @@ def _cohort(directory, cohort, trusted, problems, job):
         _require(job.get("status", {}).get("stage") == "COMPLETED" and job.get("owner", {}).get("name") == "clpi"
                  and job.get("flavor") == "a100-large", "provider job is not a completed clpi A100 job")
         command = job["command"]
-        _require(SOURCE_PIN in command and "--limit" not in command and _argument(command, "--batch") == "64",
+        _require(source_pin in command and "--limit" not in command and _argument(command, "--batch") == "64",
                  "provider command does not match fixed production source/batch")
         out["provider"] = {k: job.get(k) for k in ("id", "status", "owner", "flavor", "docker_image", "command", "created_at", "finished_at", "timeout_seconds")}
         _require(recipe.get("version") == "prlm-gpu-chunks-v1" and recipe.get("bench") == bench
@@ -415,7 +502,7 @@ def _cohort(directory, cohort, trusted, problems, job):
             _require(verify.get("next_clusters") == verification[nxt].get("clusters"), "shuffled checker candidate identity mismatch")
             _reward(reward, extra, receipt)
         _require(len({digest(r["prm_inputs"]) for r in rows["stack"]}) == 1, "mixed reward model execution identities")
-        out["checkpoint_reconstruction"] = _checkpoints(checkpoints, recipe, rows, bench, repo)
+        out["checkpoint_reconstruction"] = _checkpoints(checkpoints, recipe, rows, bench, repo, profile)
         out["problem_sha256"] = recipe["problem_sha256"]
         out["model_inputs"] = recipe["model_inputs"]
         out["reward_inputs"] = rows["stack"][0]["prm_inputs"]
@@ -426,18 +513,20 @@ def _cohort(directory, cohort, trusted, problems, job):
     return out
 
 
-def validate_campaign(directories, *, source_root=None, math_data=None, gsm_data=None, provider=None):
+def validate_campaign(directories, *, source_root=None, math_data=None, gsm_data=None, provider=None,
+                      source_pin=SOURCE_PIN, profile=LEGACY_PROFILE):
     """Return a digest-bound report; errors always keep complete=False."""
     errors, found = [], {}
     source_root = Path(source_root or Path(__file__).resolve().parents[1])
     try:
-        trusted = trusted_source_files(source_root)
+        source_profile(source_pin, profile)
+        trusted = trusted_source_files(source_root, source_pin)
         problems, datasets = load_problem_inputs(math_data, gsm_data)
     except (OSError, ValueError, ImportError, subprocess.CalledProcessError) as exc:
         trusted, problems, datasets = {}, {}, {}
         errors.append(f"trusted input validation unavailable: {exc}")
     allowed = {cohort_key(b, r) for b, r, _, _ in COHORTS}
-    jobs = _provider_map(provider, errors)
+    jobs = _provider_map(provider, errors, allow_attempts=profile == PERSISTENT_PROFILE)
     if set(jobs) != allowed:
         errors.append(f"provider cohorts differ: missing={sorted(allowed - set(jobs))}, unexpected={sorted(set(jobs) - allowed)}")
     for directory in map(Path, directories):
@@ -459,7 +548,7 @@ def validate_campaign(directories, *, source_root=None, math_data=None, gsm_data
     for cohort in COHORTS:
         key = cohort_key(*cohort[:2])
         if key in found and trusted and problems:
-            cohorts[key] = _cohort(found[key], cohort, trusted, problems, jobs.get(key))
+            cohorts[key] = _cohort(found[key], cohort, trusted, problems, jobs.get(key), source_pin, profile)
             errors.extend(f"{key}: {error}" for error in cohorts[key]["errors"])
     model_ids = {}
     rewards = set()
@@ -475,7 +564,7 @@ def validate_campaign(directories, *, source_root=None, math_data=None, gsm_data
     if len(rewards) > 1:
         errors.append("reward model weights/revision differ across cohorts")
     complete = not errors and set(cohorts) == allowed and all(r["generation_complete"] for r in cohorts.values())
-    result = {"schema": "prlm.hf.campaign.v1", "source_pin": SOURCE_PIN,
+    result = {"schema": "prlm.hf.campaign.v1", "source_pin": source_pin, "source_profile": profile,
               "validator_sha256": file_digest(__file__), "generation_complete": complete,
               "validator_dependencies_sha256": {"evaluation_integrity.py": file_digest(evaluation_integrity.__file__)},
               "complete": complete, "eligible_for_scoring": complete,
@@ -497,7 +586,8 @@ def import_verified(report, directories, destination, *, source_root=None, math_
     # Recreate the report from bytes and trusted source/data before copying.
     directories = list(directories)
     again = validate_campaign(directories, source_root=source_root, math_data=math_data, gsm_data=gsm_data,
-                              provider=[r.get("provider", {}) for r in report.get("cohorts", {}).values()])
+                              provider=[r.get("provider_attempts", [r.get("provider", {})]) for r in report.get("cohorts", {}).values()],
+                              source_pin=report.get("source_pin"), profile=report.get("source_profile", LEGACY_PROFILE))
     _require(again.get("complete") is True and again["manifest_sha256"] == report["manifest_sha256"],
              "campaign changed after validation or report does not follow from its inputs")
     destination = Path(destination)
@@ -511,7 +601,7 @@ def import_verified(report, directories, destination, *, source_root=None, math_
             for name, identity in row["files"].items():
                 source = sources[key] / name
                 target = (stage / "receipts" / key.replace("/", "_").replace(":", "-") / name
-                          if name in ("JOB_RECEIPT.json", "CHECKPOINT_IDENTITIES.json") else stage / name)
+                          if name in ("JOB_RECEIPT.json", "CHECKPOINT_IDENTITIES.json", "ARTIFACT_MANIFEST.json") or name.startswith("attempts/") else stage / name)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 _require(not source.is_symlink() and source.is_file(), "input changed to a non-regular file")
                 shutil.copyfile(source, target)
@@ -524,7 +614,8 @@ def import_verified(report, directories, destination, *, source_root=None, math_
         raise
 
 
-def hydrate_checkpoints(source, destination, *, source_root=None, math_data=None, gsm_data=None):
+def hydrate_checkpoints(source, destination, *, source_root=None, math_data=None, gsm_data=None,
+                        source_pin=SOURCE_PIN, profile=LEGACY_PROFILE):
     """Restore exact checkpoints in a new directory for the original generator.
 
     An interrupted production job may contain only full completed prefixes.
@@ -533,6 +624,7 @@ def hydrate_checkpoints(source, destination, *, source_root=None, math_data=None
     no digest is rewritten, and this never launches or completes a GPU job.
     """
     source, destination = Path(source), Path(destination)
+    source_profile(source_pin, profile)
     _require(not destination.exists() and not destination.is_symlink(), "hydration destination already exists")
     manifests = list(source.glob("manifest-*.json"))
     _require(len(manifests) == 1, "hydration requires one cohort manifest")
@@ -543,13 +635,13 @@ def hydrate_checkpoints(source, destination, *, source_root=None, math_data=None
     _, _, count, dtype = candidates[0]
     files = names(bench, repo)
     receipt, identities = _json(source / files["receipt"]), _json(source / files["checkpoints"])
-    trusted = trusted_source_files(source_root or Path(__file__).resolve().parents[1])
+    trusted = trusted_source_files(source_root or Path(__file__).resolve().parents[1], source_pin)
     problems, _ = load_problem_inputs(math_data, gsm_data)
     ids = expected_indices(bench, repo)
-    _require(receipt.get("source_sha") == SOURCE_PIN and receipt.get("source_files") == trusted,
+    _require(receipt.get("source_sha") == source_pin and receipt.get("source_files") == trusted,
              "hydration source differs from pinned Git commit")
     args = receipt.get("arguments", {})
-    _require(receipt.get("production") is True and args.get("source_sha") == SOURCE_PIN
+    _require(receipt.get("production") is True and args.get("source_sha") == source_pin
              and args.get("model") == repo and args.get("bench") == bench
              and args.get("batch") == 64 and args.get("limit") is None, "not an interrupted fixed production cohort")
     _require(recipe.get("version") == "prlm-gpu-chunks-v1" and recipe.get("ids") == ids
@@ -575,12 +667,22 @@ def hydrate_checkpoints(source, destination, *, source_root=None, math_data=None
                  and canonical(row.get("gold")) == canonical(problem["gold"]), "hydration base dataset mismatch")
     for reward, extra in zip(rows["stack"], rows["extra"]):
         _reward(reward, extra, receipt)
-    validation = _checkpoints(identities, recipe, rows, bench, repo)
+    validation = _checkpoints(identities, recipe, rows, bench, repo, profile)
     _require(validation["verified"] > 0, "no completed checkpoint can be hydrated")
-    rebuilt = reconstructed_checkpoints(recipe, rows, bench, repo)
+    rebuilt = reconstructed_checkpoints(recipe, rows, bench, repo, profile)
     copied = {name: {"sha256": file_digest(source / name), "bytes": (source / name).stat().st_size}
               for name in files.values() if (source / name).is_file()}
-    report = {"schema": "prlm.hf.hydration.v1", "source_pin": SOURCE_PIN, "cohort": cohort_key(bench, repo),
+    if profile == PERSISTENT_PROFILE:
+        for entry in receipt.get("prior_attempts", []):
+            _require(isinstance(entry, dict) and isinstance(entry.get("attempt_id"), str)
+                     and re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", entry["attempt_id"]), "invalid hydration attempt identity")
+            name = f"attempts/{entry['attempt_id']}.json"
+            path = source / name
+            _require(entry.get("receipt") == name and path.is_file() and not path.is_symlink()
+                     and file_digest(path) == entry.get("sha256"), "hydration attempt archive missing or changed")
+            copied[name] = {"sha256": file_digest(path), "bytes": path.stat().st_size}
+    report = {"schema": "prlm.hf.hydration.v1", "source_pin": source_pin, "source_profile": profile,
+              "cohort": cohort_key(bench, repo),
               "resume_ready": True, "campaign_complete": False, "checkpoint_reconstruction": validation,
               "retained_rows": {p: len(rs) for p, rs in rows.items()}, "input_files": copied,
               "scope": "Offline restoration only. The original immutable generator independently rechecks recipe, model, row and checkpoint identities on resume."}
@@ -591,6 +693,7 @@ def hydrate_checkpoints(source, destination, *, source_root=None, math_data=None
         for name, identity in copied.items():
             path = source / name
             _require(not path.is_symlink(), "cannot hydrate symbolic-link inputs")
+            (stage / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, stage / name)
             _require(file_digest(stage / name) == identity["sha256"], "hydration input changed during copying")
         for name, value in rebuilt.items():
@@ -610,6 +713,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("directories", nargs="+")
     ap.add_argument("--source-root")
+    ap.add_argument("--source-pin", default=SOURCE_PIN, help="Exact Git commit; legacy4a2 remains the default")
+    ap.add_argument("--source-profile", choices=(LEGACY_PROFILE, PERSISTENT_PROFILE), default=LEGACY_PROFILE)
     ap.add_argument("--math-data")
     ap.add_argument("--gsm-data")
     ap.add_argument("--provider-jobs", help="JSON list of saved complete HF inspect responses")
@@ -623,12 +728,14 @@ def main():
         if len(args.directories) != 1:
             ap.error("--hydrate-dir requires exactly one cohort directory")
         result = hydrate_checkpoints(args.directories[0], args.hydrate_dir, source_root=args.source_root,
-                                     math_data=args.math_data, gsm_data=args.gsm_data)
+                                     math_data=args.math_data, gsm_data=args.gsm_data,
+                                     source_pin=args.source_pin, profile=args.source_profile)
         Path(args.output).write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n")
         print(json.dumps({k: result[k] for k in ("resume_ready", "campaign_complete", "retained_rows", "manifest_sha256")}))
         return 0
     result = validate_campaign(args.directories, source_root=args.source_root, math_data=args.math_data,
-                               gsm_data=args.gsm_data, provider=_json(args.provider_jobs) if args.provider_jobs else None)
+                               gsm_data=args.gsm_data, provider=_json(args.provider_jobs) if args.provider_jobs else None,
+                               source_pin=args.source_pin, profile=args.source_profile)
     Path(args.output).write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n")
     if args.import_dir:
         import_verified(result, args.directories, args.import_dir, source_root=args.source_root,

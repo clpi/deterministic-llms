@@ -1,0 +1,15 @@
+{
+  "actual_charge_usd": null,
+  "authorized_by": "root task delegation within user total $30 HF budget",
+  "credential": "connector-supported HF_TOKEN substitution; never retained",
+  "flavor": "cpu-basic",
+  "hard_timeout_seconds": 300,
+  "hourly_rate_usd": "0.01",
+  "prior_continuation_hardware_upper_bound_usd": "16.63",
+  "purpose": "Recover exact original missing MATH500 receipt frames, no inference",
+  "reserved_usd": "0.01",
+  "schema": "prlm.recovery-reservation.v1",
+  "script_sha256": "bb08ca47c740bc9dadbcf50a335623e5352e144023c3ffeb8d5414cd73fb51f9",
+  "source_job_id": "6b14d7f55f905d98005e8226",
+  "total_user_cap_usd": "30.00"
+}

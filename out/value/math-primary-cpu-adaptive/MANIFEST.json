@@ -1,0 +1,65 @@
+{
+  "schema": "prlm.adaptive-reconstructed-evidence.v1",
+  "files": {
+    "AUDIT.json": {
+      "bytes": 822,
+      "sha256": "c359ae8ea5a64063fed68cd9f7168ea3acb70a041e783885acb5f09bbcb40eb8"
+    },
+    "CALIBRATION_RECONSTRUCTED.json": {
+      "bytes": 12018,
+      "sha256": "7545f8fd428ed52170a79331f8e7369239148d456c75df73b50122e2f9dbdd40"
+    },
+    "METRICS.csv": {
+      "bytes": 8128,
+      "sha256": "2c2246f140b61e652ab538f4273907b7364aae98446cafd3b10cdc82854c171b"
+    },
+    "README.md": {
+      "bytes": 3345,
+      "sha256": "7813036f280006a3d746038a555d5168afa5a0afe294c0b5ab01a78536d503d5"
+    },
+    "RECOVERY.json": {
+      "bytes": 2321,
+      "sha256": "583cef1dd6db475f524751e72d3c1bceb25cd515181e8dffcc0cf3c0df89b5c6"
+    },
+    "REPORT.json": {
+      "bytes": 57895,
+      "sha256": "f07bf1da85915ffe01dbebc37a137dc7bd9529a3bb2155c2e20e2e745eb1c916"
+    },
+    "RUNTIME_RECONSTRUCTION_CHECK.json": {
+      "bytes": 233,
+      "sha256": "b3514e91b112b6411028a691a0c64cdecd3108aec1d28971f5aa955e43086ed7"
+    },
+    "decisions.archive.json": {
+      "bytes": 1084,
+      "sha256": "7f908a56d1a65b0d95d9198fd1314023e71eca886776f6493bd79d86bb88190a"
+    },
+    "decisions.jsonl.xz.part-0000": {
+      "bytes": 1048576,
+      "sha256": "14ef7e918791da6ee581a37e05aa6cbb34df8b9c0f5459f4dffa16dcfc106e11"
+    },
+    "decisions.jsonl.xz.part-0001": {
+      "bytes": 1048576,
+      "sha256": "04f657375d2cce7191d27db838936fae9347110072c1e2d33150733bf246dfa5"
+    },
+    "decisions.jsonl.xz.part-0002": {
+      "bytes": 1048576,
+      "sha256": "259115e51053bb9e9f488933c2ff00b5b3a77742561870c9e8335448add697f7"
+    },
+    "decisions.jsonl.xz.part-0003": {
+      "bytes": 460040,
+      "sha256": "cdfc999a9ba4adaa52e7c8dcea5e58be05b651f342aeb3435a75f2c9f7c34533"
+    },
+    "judgments.jsonl": {
+      "bytes": 1300397,
+      "sha256": "cefdf805cc9e2a4c45407ce820dad535191a8b063520f7c39554d95ae78d0d50"
+    }
+  },
+  "source_files": {
+    "adaptive_math.py": "ed102007f200c4e67c214144d43afca986beda37a2e428951253d1ab40f633e8",
+    "verify_adaptive_math.py": "78ded720e0a45c644fb0243235f1e6da0c1adeec44dad0f8910eef2b2786099a",
+    "adaptive_archive.py": "222394f5815a6702420426eb364d8b71081bed6cf7de4974218ab272e8b1b151",
+    "test_adaptive_math.py": "025ef24988ce273b391d035a7af375603966c5ede606a30e43ae65a4ef24e3fd",
+    "test_verify_adaptive_math.py": "d3be527d5921e989a0f08c3f8d2e12ac823b9c0f7b7194a66dee8da2826c1d78"
+  },
+  "original_decision_bytes_preserved": true
+}

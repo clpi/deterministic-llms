@@ -1,0 +1,4025 @@
+{
+  "protocol": "prlm-frozen-even-odd-holdout-v1",
+  "rows": {
+    "gsm8k:Qwen/Qwen3-0.6B-Base": {
+      "protocol": "prlm-frozen-even-odd-holdout-v1",
+      "benchmark": "gsm8k",
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "designation": "EXPLORATORY_REUSED_BENCHMARK_INTERNAL_HOLDOUT",
+      "fresh_external_confirmation": false,
+      "test_labels_used_for_selection": false,
+      "split": {
+        "train_ids": [
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            0
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            2
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            4
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            14
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            16
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            24
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            26
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            30
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            34
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            36
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            40
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            44
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            54
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            62
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            64
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            66
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            74
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            76
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            84
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            88
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            120
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            126
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            150
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            152
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            164
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            174
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            184
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            186
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            188
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            194
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            196
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            198
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            200
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            204
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            210
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            218
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            226
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            234
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            242
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            244
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            248
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            252
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            260
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            274
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            276
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            286
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            294
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            300
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            306
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            324
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            328
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            332
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            336
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            348
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            356
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            360
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            366
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            372
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            378
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            382
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            384
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            390
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            392
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            394
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            412
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            422
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            430
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            440
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            450
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            454
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            456
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            460
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            462
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            466
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            468
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            472
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            478
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            492
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            498
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            532
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            540
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            548
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            550
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            552
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            554
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            560
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            562
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            580
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            588
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            600
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            608
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            612
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            616
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            618
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            622
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            628
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            632
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            642
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            644
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            646
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            650
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            654
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            658
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            660
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            662
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            668
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            674
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            678
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            688
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            690
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            694
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            702
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            706
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            710
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            712
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            714
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            716
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            718
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            720
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            722
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            732
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            734
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            754
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            766
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            778
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            800
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            802
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            810
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            832
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            840
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            858
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            860
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            862
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            874
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            884
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            886
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            914
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            916
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            918
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            922
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            930
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            940
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            952
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            956
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            962
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            966
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            968
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            976
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            980
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            986
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            990
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1018
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1020
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1022
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1024
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1042
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1054
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1056
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1060
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1062
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1064
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1066
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1068
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1074
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1080
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1082
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1088
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1102
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1104
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1108
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1110
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1114
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1116
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1134
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1144
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1148
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1152
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1160
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1162
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1166
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1174
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1176
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1178
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1184
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1188
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1190
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1192
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1194
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1200
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1206
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1214
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1218
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1222
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1226
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1228
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1236
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1238
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1240
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1244
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1250
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1264
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1278
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1302
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1314
+          ]
+        ],
+        "test_ids": [
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            5
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            13
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            15
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            21
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            27
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            29
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            41
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            45
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            47
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            55
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            57
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            59
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            69
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            79
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            83
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            85
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            87
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            89
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            93
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            95
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            97
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            117
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            139
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            153
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            159
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            163
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            165
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            169
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            171
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            185
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            195
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            197
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            219
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            221
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            229
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            253
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            261
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            265
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            269
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            275
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            287
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            295
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            299
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            303
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            305
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            309
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            313
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            321
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            341
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            355
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            359
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            367
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            369
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            371
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            373
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            377
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            379
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            391
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            401
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            411
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            417
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            419
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            431
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            449
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            457
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            465
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            473
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            483
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            489
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            497
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            507
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            513
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            519
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            525
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            535
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            537
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            547
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            549
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            557
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            559
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            565
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            567
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            575
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            577
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            579
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            583
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            585
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            589
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            595
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            597
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            609
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            613
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            615
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            633
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            639
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            655
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            659
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            669
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            677
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            679
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            689
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            691
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            695
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            703
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            705
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            709
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            713
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            747
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            749
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            751
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            771
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            773
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            777
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            781
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            783
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            789
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            807
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            837
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            841
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            853
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            857
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            865
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            871
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            873
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            875
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            891
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            901
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            905
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            917
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            923
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            925
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            929
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            935
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            937
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            947
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            949
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            959
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            965
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            971
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            973
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            977
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            985
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            995
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            997
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1001
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1003
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1005
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1009
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1021
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1029
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1039
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1043
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1045
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1047
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1051
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1063
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1065
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1075
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1079
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1083
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1087
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1093
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1097
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1103
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1105
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1121
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1123
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1131
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1135
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1139
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1141
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1143
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1151
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1155
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1175
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1183
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1195
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1197
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1203
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1205
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1211
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1217
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1233
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1239
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1243
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1245
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1255
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1261
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1263
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1267
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1277
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1279
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1281
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1297
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1309
+          ],
+          [
+            "gsm8k",
+            "Qwen/Qwen3-0.6B-Base",
+            1313
+          ]
+        ],
+        "train_digest": "7bff33fb9c2847ef2d26280f1c415f98abb6eaea90a71eeea56695e431089fd2",
+        "test_digest": "63f2523d4319fc57dd61d51209ae951e4b857c0216d860d96584b0c8fcaa9831",
+        "rule": "even original question indices train; odd original question indices test"
+      },
+      "configuration": {
+        "protocol": "prlm-frozen-even-odd-holdout-v1",
+        "kind": "stack",
+        "choice": [
+          0.1,
+          0.5
+        ],
+        "base_rule": "F2@16",
+        "feature_confidences": [
+          "mean",
+          "bottom10",
+          "lowest",
+          "tail",
+          "selfcert",
+          "cert_share",
+          "cert_low"
+        ],
+        "inner_folds": 5,
+        "implementation_sha256": {
+          "frozen_holdout.py": "c0bcdb7f80e752834e797d43d9769787126891efec3521413f539287417ed58a",
+          "stack_score.py": "a4a3f3d4102487659d2ce78609d168975a2e3dcdbc5a1b978fb9017be17b7621",
+          "value_search.py": "04419ddf2ec499215c9b876abb4828bc38738a664a2f5f4c03690f66022e4695",
+          "value_verify.py": "847de3342b33e49b1eb3a49cab6c186498584d386ed630e283858d51c6855488",
+          "value_certify.py": "485d2bd177859c3e644f777149efc5d1dcca2873b589d73954bd05bb4142431e",
+          "value.py": "58d31664ccf173ddfa64c1c77196dbb08f83dafbac2e43f85eee8471a29e6bc4"
+        },
+        "lambda": 0.1,
+        "threshold": 0.5,
+        "stage1": {
+          "weights": [
+            -1.9334761558262508,
+            0.9055171032263483,
+            0.7412268106792187,
+            2.3602640352800113,
+            -0.818208108234571,
+            1.5667105702571256,
+            -1.3718723857453026,
+            -1.8060218290643666,
+            2.485086012287973,
+            0.05800802382672147,
+            1.081337915188845,
+            -2.5322168207013607,
+            -0.6979239917299138,
+            0.0019022124167349858,
+            -0.7255884187712409,
+            0.07270701285718525,
+            0.0011489578816947803,
+            1.4067398485051723,
+            0.4728290590050998,
+            1.385315203950761,
+            2.3465514135981556,
+            0.06670340384275833,
+            -0.4541354921785053
+          ],
+          "mean": [
+            2.0434782608695654,
+            1.5144927536231885,
+            34.73493475334619,
+            10.062717782728809,
+            31.610567703305268,
+            9.127749381975592,
+            31.008594055037896,
+            8.946190670975215,
+            36.92659287922629,
+            10.884107808907892,
+            64.04206697383873,
+            18.824894061652834,
+            3.541150908386304,
+            0.9978145880714628,
+            3.516637720550583,
+            0.9939990942028986,
+            0.8695652173913043,
+            1.4304347826086934,
+            0.45850698339352425,
+            0.40799936230101064,
+            1.330126939348978,
+            6.3768115942028984,
+            0.35507246376811596
+          ],
+          "scale": [
+            2.1105997678295583,
+            1.8717406734102398,
+            28.70887138446135,
+            1.2038388612185356,
+            26.1467197865261,
+            0.980361485294567,
+            25.655412358073974,
+            0.9293507766311191,
+            30.752190821991935,
+            1.5847210291362548,
+            51.86032707806748,
+            2.109639886243955,
+            2.7846898063798635,
+            0.005700733198330132,
+            2.7704232584077215,
+            0.014426702832397756,
+            1.3396197111062425,
+            1.8405697249529431,
+            0.3932571952065903,
+            0.36098530796618955,
+            1.8910606982547977,
+            5.941383846208012,
+            0.47853527481446634
+          ]
+        },
+        "stage2": {
+          "weights": [
+            -0.4490165872018643,
+            1.2425645036318003,
+            0.0674074363227257,
+            2.890415162904123,
+            -1.3802033864025296,
+            1.685101385818269,
+            -2.0014806207720532,
+            -2.09595998270081,
+            2.396061529857026,
+            -0.6298980357536264,
+            0.41296472717725274,
+            -0.738834113110497,
+            0.20760189774629173,
+            -0.04633185440457265,
+            -0.033723792265160174,
+            -0.12156583203076136,
+            0.059736551644598596,
+            0.7513270471684003,
+            0.8455663528090701,
+            0.9657967866724391,
+            1.216934463154151,
+            0.17418908501819227,
+            -0.479519463087937
+          ],
+          "mean": [
+            3.6867469879518073,
+            1.4126506024096386,
+            51.05056062892365,
+            10.1843734752444,
+            45.9227757898971,
+            9.232854739393334,
+            44.92272401095812,
+            9.052601793010195,
+            54.661550704716035,
+            11.037871811221507,
+            94.83567558652578,
+            19.090742346189852,
+            5.074106737152257,
+            0.998210028977397,
+            5.033210660974065,
+            0.9950112951807228,
+            0.8313253012048193,
+            1.3557228915662627,
+            0.5000963701124528,
+            0.4294533002707008,
+            2.4366227605494406,
+            10.716867469879517,
+            0.3253012048192771
+          ],
+          "scale": [
+            4.1170457031137095,
+            1.9173171418676755,
+            51.628328829001944,
+            1.1844540105266417,
+            46.48661878631651,
+            0.976408771339457,
+            45.442380815296694,
+            0.9391190558511092,
+            55.826451762815175,
+            1.579047762372925,
+            94.16799716313031,
+            1.982643353560232,
+            4.843158073128065,
+            0.00520533174143068,
+            4.807984469185053,
+            0.012896018361787711,
+            1.3246438676515424,
+            1.881664162276696,
+            0.3913878327495199,
+            0.35326077427395847,
+            3.64912896281529,
+            11.325334849988481,
+            0.4684872794029771
+          ]
+        },
+        "training_population_digest": "7bff33fb9c2847ef2d26280f1c415f98abb6eaea90a71eeea56695e431089fd2",
+        "frozen_floor_rule": "F9@c16"
+      },
+      "configuration_sha256": "919047a4d0088f9a53a29466e253b80359b35c811cbd3500280d28d2b741abd4",
+      "configuration_replay_identical": true,
+      "accuracy": {
+        "frozen_decoder": 0.7806122448979592,
+        "training_selected_floor": 0.7448979591836735,
+        "observational_test_best_floor": 0.75
+      },
+      "correct": {
+        "frozen_decoder": 153,
+        "training_selected_floor": 146,
+        "observational_test_best_floor": 147
+      },
+      "test_problems": 196,
+      "comparators": {
+        "training_selected_floor": "F9@c16",
+        "observational_test_best_floor": "F8@c16",
+        "test_best_is_deployable_selection": false
+      },
+      "paired_vs_training_selected_floor": {
+        "problems": 196,
+        "a_only_correct": 15,
+        "b_only_correct": 8,
+        "both_correct": 138,
+        "both_incorrect": 35,
+        "accuracy_difference": 0.03571428571428571,
+        "conditional_exact_mcnemar_p": 0.21003961563110352,
+        "interpretation": "Per-row exploratory statistic conditional on a fixed training-selected policy and IID paired test questions; benchmark reuse prevents fresh-confirmation claims."
+      },
+      "observed_difference_vs_test_best_floor": 0.030612244897959183,
+      "mean_solution_tokens": {
+        "frozen_decoder": 1374.0408163265306,
+        "training_selected_floor": 1747.4132653061224
+      },
+      "total_inference_cost_measured": false,
+      "predictions": [
+        {
+          "index": 5,
+          "candidate_key": 64.0,
+          "solution_tokens": 1298,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 64.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 13,
+          "candidate_key": 18.0,
+          "solution_tokens": 1544,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 3.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 15,
+          "candidate_key": 2971.0,
+          "solution_tokens": 1575,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 221.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 21,
+          "candidate_key": 2.0,
+          "solution_tokens": 944,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 27,
+          "candidate_key": 16.0,
+          "solution_tokens": 1075,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 16.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 29,
+          "candidate_key": 104.0,
+          "solution_tokens": 965,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 104.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 41,
+          "candidate_key": 200.0,
+          "solution_tokens": 1227,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 200.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 45,
+          "candidate_key": 104.0,
+          "solution_tokens": 1524,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 104.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 47,
+          "candidate_key": 800.0,
+          "solution_tokens": 1554,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 800.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 55,
+          "candidate_key": 14.0,
+          "solution_tokens": 979,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 14.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 57,
+          "candidate_key": 83.0,
+          "solution_tokens": 1254,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 83.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 59,
+          "candidate_key": 187.0,
+          "solution_tokens": 923,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 187.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 69,
+          "candidate_key": 60.0,
+          "solution_tokens": 862,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 60.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 79,
+          "candidate_key": 70.0,
+          "solution_tokens": 962,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 70.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 83,
+          "candidate_key": 600.0,
+          "solution_tokens": 976,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 600.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 85,
+          "candidate_key": 44.0,
+          "solution_tokens": 1304,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 44.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 87,
+          "candidate_key": 798.6,
+          "solution_tokens": 1530,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 726.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 89,
+          "candidate_key": 24.0,
+          "solution_tokens": 895,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 24.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 93,
+          "candidate_key": 44.0,
+          "solution_tokens": 1743,
+          "used_extra_samples": true,
+          "correct": false,
+          "frozen_floor_candidate_key": 44.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 95,
+          "candidate_key": 40.0,
+          "solution_tokens": 1420,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 40.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 97,
+          "candidate_key": 12.0,
+          "solution_tokens": 1217,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 117,
+          "candidate_key": 360.0,
+          "solution_tokens": 794,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 360.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 139,
+          "candidate_key": 70.0,
+          "solution_tokens": 760,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 70.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 153,
+          "candidate_key": -7.416667,
+          "solution_tokens": 1245,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 5.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 159,
+          "candidate_key": 3.0,
+          "solution_tokens": 936,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 7.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 163,
+          "candidate_key": 34.0,
+          "solution_tokens": 1903,
+          "used_extra_samples": true,
+          "correct": false,
+          "frozen_floor_candidate_key": 34.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 165,
+          "candidate_key": 77.0,
+          "solution_tokens": 1493,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 77.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 169,
+          "candidate_key": 120.0,
+          "solution_tokens": 1187,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 120.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 171,
+          "candidate_key": 1110.0,
+          "solution_tokens": 2834,
+          "used_extra_samples": true,
+          "correct": false,
+          "frozen_floor_candidate_key": 1170.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 185,
+          "candidate_key": 30.0,
+          "solution_tokens": 676,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 30.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 195,
+          "candidate_key": 12.0,
+          "solution_tokens": 983,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 197,
+          "candidate_key": 6277.0,
+          "solution_tokens": 1047,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 6277.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 219,
+          "candidate_key": 54.0,
+          "solution_tokens": 1645,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 54.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 221,
+          "candidate_key": 90.0,
+          "solution_tokens": 1132,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 90.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 229,
+          "candidate_key": 21.0,
+          "solution_tokens": 1793,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 21.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 253,
+          "candidate_key": 18.0,
+          "solution_tokens": 738,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 18.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 261,
+          "candidate_key": 62.0,
+          "solution_tokens": 1001,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 62.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 265,
+          "candidate_key": 27000.0,
+          "solution_tokens": 1751,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 10500.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 269,
+          "candidate_key": 4.0,
+          "solution_tokens": 802,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 275,
+          "candidate_key": 84.0,
+          "solution_tokens": 1811,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 84.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 287,
+          "candidate_key": 8.0,
+          "solution_tokens": 1764,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 8.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 295,
+          "candidate_key": 370.0,
+          "solution_tokens": 2281,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 370.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 299,
+          "candidate_key": 31800.0,
+          "solution_tokens": 1987,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 31800.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 303,
+          "candidate_key": 900.0,
+          "solution_tokens": 2537,
+          "used_extra_samples": true,
+          "correct": false,
+          "frozen_floor_candidate_key": 900.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 305,
+          "candidate_key": 4.0,
+          "solution_tokens": 841,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 309,
+          "candidate_key": 8.0,
+          "solution_tokens": 966,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 8.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 313,
+          "candidate_key": 120000.0,
+          "solution_tokens": 1694,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 120000.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 321,
+          "candidate_key": 1.0,
+          "solution_tokens": 717,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 341,
+          "candidate_key": 250.0,
+          "solution_tokens": 1608,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 250.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 355,
+          "candidate_key": 34.0,
+          "solution_tokens": 1066,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 34.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 359,
+          "candidate_key": -1000.0,
+          "solution_tokens": 1657,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 367,
+          "candidate_key": 50.0,
+          "solution_tokens": 682,
+          "used_extra_samples": true,
+          "correct": false,
+          "frozen_floor_candidate_key": 50.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 369,
+          "candidate_key": 1208.0,
+          "solution_tokens": 1755,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 1208.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 371,
+          "candidate_key": 50.0,
+          "solution_tokens": 1384,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 50.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 373,
+          "candidate_key": 240000.0,
+          "solution_tokens": 1296,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 240000.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 377,
+          "candidate_key": 50.0,
+          "solution_tokens": 1184,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 14.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 379,
+          "candidate_key": 21.0,
+          "solution_tokens": 869,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 21.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 391,
+          "candidate_key": 15.0,
+          "solution_tokens": 1468,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 15.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 401,
+          "candidate_key": 14400.0,
+          "solution_tokens": 1184,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 14400.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 411,
+          "candidate_key": 1110.0,
+          "solution_tokens": 1760,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1110.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 417,
+          "candidate_key": 3140.0,
+          "solution_tokens": 2124,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 3140.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 419,
+          "candidate_key": 3000.0,
+          "solution_tokens": 1318,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 3000.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 431,
+          "candidate_key": 1.0,
+          "solution_tokens": 1237,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 449,
+          "candidate_key": 112.0,
+          "solution_tokens": 1116,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 112.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 457,
+          "candidate_key": 45.0,
+          "solution_tokens": 1431,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 45.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 465,
+          "candidate_key": 30.0,
+          "solution_tokens": 1705,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 30.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 473,
+          "candidate_key": 10.0,
+          "solution_tokens": 1418,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 10.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 483,
+          "candidate_key": 40.0,
+          "solution_tokens": 1289,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 40.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 489,
+          "candidate_key": -10.0,
+          "solution_tokens": 1207,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": -8.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 497,
+          "candidate_key": 224.0,
+          "solution_tokens": 1198,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 224.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 507,
+          "candidate_key": 2.0,
+          "solution_tokens": 1100,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 513,
+          "candidate_key": 300.0,
+          "solution_tokens": 1483,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 300.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 519,
+          "candidate_key": 280.0,
+          "solution_tokens": 915,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 280.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 525,
+          "candidate_key": 36.0,
+          "solution_tokens": 953,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 535,
+          "candidate_key": 16.0,
+          "solution_tokens": 724,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 16.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 537,
+          "candidate_key": 188.0,
+          "solution_tokens": 1318,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 188.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 547,
+          "candidate_key": 81.0,
+          "solution_tokens": 814,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 81.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 549,
+          "candidate_key": 398.0,
+          "solution_tokens": 1005,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 398.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 557,
+          "candidate_key": 70.0,
+          "solution_tokens": 1199,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 70.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 559,
+          "candidate_key": 16.0,
+          "solution_tokens": 1167,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 565,
+          "candidate_key": 5.0,
+          "solution_tokens": 984,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 5.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 567,
+          "candidate_key": 9.0,
+          "solution_tokens": 1918,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 11.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 575,
+          "candidate_key": 36.0,
+          "solution_tokens": 1178,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 288.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 577,
+          "candidate_key": 40.0,
+          "solution_tokens": 1373,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 40.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 579,
+          "candidate_key": 7.0,
+          "solution_tokens": 608,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 7.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 583,
+          "candidate_key": 136.0,
+          "solution_tokens": 1595,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 136.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 585,
+          "candidate_key": 40.0,
+          "solution_tokens": 1856,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 40.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 589,
+          "candidate_key": 2.5,
+          "solution_tokens": 1104,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 2.5,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 595,
+          "candidate_key": 13.0,
+          "solution_tokens": 1087,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 13.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 597,
+          "candidate_key": 90.0,
+          "solution_tokens": 1677,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 90.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 609,
+          "candidate_key": 7.0,
+          "solution_tokens": 987,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 7.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 613,
+          "candidate_key": 93000.0,
+          "solution_tokens": 950,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 93000.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 615,
+          "candidate_key": 33.0,
+          "solution_tokens": 1819,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 23.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 633,
+          "candidate_key": 5.0,
+          "solution_tokens": 888,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 5.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 639,
+          "candidate_key": 216.0,
+          "solution_tokens": 1049,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 216.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 655,
+          "candidate_key": 10.0,
+          "solution_tokens": 729,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 10.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 659,
+          "candidate_key": 3.0,
+          "solution_tokens": 1966,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 3.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 669,
+          "candidate_key": 132.0,
+          "solution_tokens": 1584,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 132.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 677,
+          "candidate_key": 36.0,
+          "solution_tokens": 1205,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 36.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 679,
+          "candidate_key": 576.0,
+          "solution_tokens": 895,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 576.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 689,
+          "candidate_key": 14.8,
+          "solution_tokens": 1863,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 36.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 691,
+          "candidate_key": 61.0,
+          "solution_tokens": 1614,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 61.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 695,
+          "candidate_key": 5.0,
+          "solution_tokens": 1126,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 5.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 703,
+          "candidate_key": 50.0,
+          "solution_tokens": 1166,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 50.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 705,
+          "candidate_key": 120.0,
+          "solution_tokens": 1022,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 120.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 709,
+          "candidate_key": 3000.0,
+          "solution_tokens": 1622,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 3000.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 713,
+          "candidate_key": 576.0,
+          "solution_tokens": 1004,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 576.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 747,
+          "candidate_key": 350.0,
+          "solution_tokens": 1039,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 50.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 749,
+          "candidate_key": 6.0,
+          "solution_tokens": 694,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 6.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 751,
+          "candidate_key": 43.0,
+          "solution_tokens": 1705,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 43.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 771,
+          "candidate_key": 20.0,
+          "solution_tokens": 1244,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 3.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 773,
+          "candidate_key": 10.0,
+          "solution_tokens": 1525,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 10.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 777,
+          "candidate_key": 3320.0,
+          "solution_tokens": 2300,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 4400.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 781,
+          "candidate_key": 17.0,
+          "solution_tokens": 1040,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 783,
+          "candidate_key": 7.0,
+          "solution_tokens": 1300,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 7.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 789,
+          "candidate_key": 4.0,
+          "solution_tokens": 1380,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 807,
+          "candidate_key": 4.0,
+          "solution_tokens": 1262,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 837,
+          "candidate_key": 580.0,
+          "solution_tokens": 1743,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 220.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 841,
+          "candidate_key": 5600.0,
+          "solution_tokens": 1329,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 5600.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 853,
+          "candidate_key": 15.0,
+          "solution_tokens": 1244,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 15.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 857,
+          "candidate_key": 14000.0,
+          "solution_tokens": 1280,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 14000.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 865,
+          "candidate_key": 23.0,
+          "solution_tokens": 1420,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 23.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 871,
+          "candidate_key": 48.0,
+          "solution_tokens": 1825,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 48.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 873,
+          "candidate_key": 12.0,
+          "solution_tokens": 1010,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 875,
+          "candidate_key": 60.0,
+          "solution_tokens": 1127,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 60.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 891,
+          "candidate_key": 55.0,
+          "solution_tokens": 1082,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 55.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 901,
+          "candidate_key": 4.0,
+          "solution_tokens": 1308,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 905,
+          "candidate_key": 5.0,
+          "solution_tokens": 1122,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 5.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 917,
+          "candidate_key": 12.0,
+          "solution_tokens": 913,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 923,
+          "candidate_key": 4.0,
+          "solution_tokens": 1355,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 925,
+          "candidate_key": 2000.0,
+          "solution_tokens": 1407,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2000.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 929,
+          "candidate_key": 60.0,
+          "solution_tokens": 1182,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 60.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 935,
+          "candidate_key": 64800.0,
+          "solution_tokens": 2597,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 64800.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 937,
+          "candidate_key": 159.0,
+          "solution_tokens": 1411,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 159.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 947,
+          "candidate_key": 13.0,
+          "solution_tokens": 777,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 13.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 949,
+          "candidate_key": 42.0,
+          "solution_tokens": 866,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 42.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 959,
+          "candidate_key": 7.0,
+          "solution_tokens": 1464,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 7.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 965,
+          "candidate_key": 446.0,
+          "solution_tokens": 1937,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 446.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 971,
+          "candidate_key": 100.0,
+          "solution_tokens": 957,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 100.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 973,
+          "candidate_key": 79.0,
+          "solution_tokens": 1168,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 977,
+          "candidate_key": 4.0,
+          "solution_tokens": 1079,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 985,
+          "candidate_key": 63.0,
+          "solution_tokens": 899,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 63.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 995,
+          "candidate_key": 12.0,
+          "solution_tokens": 1072,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 997,
+          "candidate_key": 6000.0,
+          "solution_tokens": 1372,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 6000.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1001,
+          "candidate_key": 2.0,
+          "solution_tokens": 1977,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1003,
+          "candidate_key": 795.0,
+          "solution_tokens": 1360,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 480.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1005,
+          "candidate_key": 170.0,
+          "solution_tokens": 1512,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 170.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1009,
+          "candidate_key": 1875.0,
+          "solution_tokens": 2903,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1875.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1021,
+          "candidate_key": 36.0,
+          "solution_tokens": 2179,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 36.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1029,
+          "candidate_key": 15.0,
+          "solution_tokens": 3756,
+          "used_extra_samples": true,
+          "correct": false,
+          "frozen_floor_candidate_key": 15.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1039,
+          "candidate_key": 160.0,
+          "solution_tokens": 1382,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 160.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1043,
+          "candidate_key": 130000.0,
+          "solution_tokens": 1040,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 130000.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1045,
+          "candidate_key": 420.0,
+          "solution_tokens": 1479,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 420.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1047,
+          "candidate_key": 10.0,
+          "solution_tokens": 1348,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1051,
+          "candidate_key": 15.0,
+          "solution_tokens": 967,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 15.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1063,
+          "candidate_key": 320.0,
+          "solution_tokens": 1128,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 320.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1065,
+          "candidate_key": 95.0,
+          "solution_tokens": 1158,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 95.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1075,
+          "candidate_key": 20.0,
+          "solution_tokens": 2769,
+          "used_extra_samples": true,
+          "correct": false,
+          "frozen_floor_candidate_key": 20.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1079,
+          "candidate_key": 10.0,
+          "solution_tokens": 1775,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 10.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1083,
+          "candidate_key": 2.0,
+          "solution_tokens": 1722,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1087,
+          "candidate_key": 12.0,
+          "solution_tokens": 1257,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1093,
+          "candidate_key": 144.0,
+          "solution_tokens": 1777,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 144.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1097,
+          "candidate_key": 480.0,
+          "solution_tokens": 1203,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 480.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1103,
+          "candidate_key": 90.0,
+          "solution_tokens": 1702,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 90.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1105,
+          "candidate_key": 18.0,
+          "solution_tokens": 2123,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 40.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1121,
+          "candidate_key": 35.0,
+          "solution_tokens": 953,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 35.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1123,
+          "candidate_key": 75.0,
+          "solution_tokens": 1185,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 105.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1131,
+          "candidate_key": 96.0,
+          "solution_tokens": 1414,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 96.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1135,
+          "candidate_key": 32.0,
+          "solution_tokens": 1281,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 32.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1139,
+          "candidate_key": 1.0,
+          "solution_tokens": 1753,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1141,
+          "candidate_key": 20.0,
+          "solution_tokens": 1446,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 20.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1143,
+          "candidate_key": 300.0,
+          "solution_tokens": 945,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 300.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1151,
+          "candidate_key": 50.0,
+          "solution_tokens": 1544,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 50.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1155,
+          "candidate_key": 13.0,
+          "solution_tokens": 954,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 13.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1175,
+          "candidate_key": 14.0,
+          "solution_tokens": 1699,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 14.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1183,
+          "candidate_key": 6.0,
+          "solution_tokens": 1664,
+          "used_extra_samples": true,
+          "correct": false,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1195,
+          "candidate_key": 410.0,
+          "solution_tokens": 1496,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 90.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1197,
+          "candidate_key": 2400.0,
+          "solution_tokens": 2012,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2400.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1203,
+          "candidate_key": 240.0,
+          "solution_tokens": 1467,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 240.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1205,
+          "candidate_key": 4.0,
+          "solution_tokens": 1154,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 3.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1211,
+          "candidate_key": 448.0,
+          "solution_tokens": 1070,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 448.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1217,
+          "candidate_key": 75.0,
+          "solution_tokens": 3192,
+          "used_extra_samples": true,
+          "correct": true,
+          "frozen_floor_candidate_key": 75.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1233,
+          "candidate_key": 81.0,
+          "solution_tokens": 1584,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 81.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1239,
+          "candidate_key": 250.0,
+          "solution_tokens": 1900,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 31.25,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1243,
+          "candidate_key": 50.0,
+          "solution_tokens": 1308,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 50.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1245,
+          "candidate_key": 96.0,
+          "solution_tokens": 1006,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 96.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1255,
+          "candidate_key": 12.0,
+          "solution_tokens": 1561,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 12.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1261,
+          "candidate_key": 235.0,
+          "solution_tokens": 1625,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 235.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1263,
+          "candidate_key": 500.0,
+          "solution_tokens": 1773,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 560.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1267,
+          "candidate_key": 80.0,
+          "solution_tokens": 1214,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 40.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1277,
+          "candidate_key": 48.0,
+          "solution_tokens": 867,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 48.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1279,
+          "candidate_key": 45.0,
+          "solution_tokens": 1554,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 15.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1281,
+          "candidate_key": 20.0,
+          "solution_tokens": 1424,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 20.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 1297,
+          "candidate_key": 60.0,
+          "solution_tokens": 2230,
+          "used_extra_samples": true,
+          "correct": true,
+          "frozen_floor_candidate_key": 10.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1309,
+          "candidate_key": 1880.0,
+          "solution_tokens": 1342,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 1880.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 1313,
+          "candidate_key": 2.0,
+          "solution_tokens": 1151,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": true
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "groups": {
+          "Qwen/Qwen3-0.6B-Base": {
+            "observed": 400,
+            "expected": 400,
+            "missing_ids": [],
+            "unexpected_ids": []
+          }
+        }
+      }
+    }
+  },
+  "pooled_significance_computed": false,
+  "scope": "One frozen even/odd internal holdout per model/domain; all data belong to previously used benchmarks. No fresh external or universal no-regression claim.",
+  "source_sha256": {
+    "frozen_holdout.py": "c0bcdb7f80e752834e797d43d9769787126891efec3521413f539287417ed58a",
+    "stack_score.py": "a4a3f3d4102487659d2ce78609d168975a2e3dcdbc5a1b978fb9017be17b7621",
+    "evaluation_integrity.py": "54da99f72bdf04becf5add282eef4cebeb562e6f2e476fc914c88b9a47071437"
+  }
+}

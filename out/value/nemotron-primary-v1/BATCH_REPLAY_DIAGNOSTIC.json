@@ -1,0 +1,69 @@
+{
+  "scope": "Four predeclared greedy overlaps: batch4 smoke versus batch32 primary; no gold consulted.",
+  "questions": 4,
+  "rows": [
+    {
+      "index": 0,
+      "smoke_generated_tokens": 286,
+      "primary_generated_tokens": 283,
+      "smoke_batch_size": 4,
+      "primary_batch_size": 32,
+      "token_sequence_identical": false,
+      "first_token_divergence": 244,
+      "answer_text_identical": true,
+      "both_have_answers": true,
+      "answer_math_equivalent": true,
+      "smoke_row_sha256": "c8682cb706926adc8089b02e5994c6a779aa156479ece11d0356257bde9323e1",
+      "primary_row_sha256": "4398b077838a36ac4694192e97cc13b84ab9da8644b9f050d9471d6766f5970e"
+    },
+    {
+      "index": 127,
+      "smoke_generated_tokens": 663,
+      "primary_generated_tokens": 645,
+      "smoke_batch_size": 4,
+      "primary_batch_size": 32,
+      "token_sequence_identical": false,
+      "first_token_divergence": 214,
+      "answer_text_identical": false,
+      "both_have_answers": true,
+      "answer_math_equivalent": true,
+      "smoke_row_sha256": "bcb50de84f565cffacfbb0d372f2ec1b7c8b85112ab7d03d8e4ad89a7678c586",
+      "primary_row_sha256": "93df3aaf8edddb5706eb574309c43e938e8769583fdae948e579faf6699fe831"
+    },
+    {
+      "index": 255,
+      "smoke_generated_tokens": 371,
+      "primary_generated_tokens": 377,
+      "smoke_batch_size": 4,
+      "primary_batch_size": 32,
+      "token_sequence_identical": false,
+      "first_token_divergence": 145,
+      "answer_text_identical": true,
+      "both_have_answers": true,
+      "answer_math_equivalent": true,
+      "smoke_row_sha256": "64fa38b340ed2ad9816f58926f2e739f195d8498cb100f559aeeb3e92104d137",
+      "primary_row_sha256": "6193b42aa993fff7260cd0058181a808fef8503cb4ba55c689cea1f315e361dd"
+    },
+    {
+      "index": 383,
+      "smoke_generated_tokens": 425,
+      "primary_generated_tokens": 395,
+      "smoke_batch_size": 4,
+      "primary_batch_size": 32,
+      "token_sequence_identical": false,
+      "first_token_divergence": 17,
+      "answer_text_identical": true,
+      "both_have_answers": true,
+      "answer_math_equivalent": true,
+      "smoke_row_sha256": "584cf379b1541bf03575f39fb8d3f5bff90e2e4640f4b0be7db2246738febc8b",
+      "primary_row_sha256": "76be9d70931b8c06294d48c31aedd5ff2ea85396dffe7d266c82c39571c24f93"
+    }
+  ],
+  "identical_token_sequences": 0,
+  "equivalent_answers": 4,
+  "same_runtime_receipt": true,
+  "global_batch_invariance_established": false,
+  "performance_equivalence_established": false,
+  "smoke_run_sha256": "56053a4539283e2b50f39984b2d120c1bb1ee583424f9e9d1b87c382c4af6c4b",
+  "primary_run_sha256": "fa91818faa4f00e4bd1ee4b69bb17cabe8c5c9b725e91655a3dec036a0bee10a"
+}

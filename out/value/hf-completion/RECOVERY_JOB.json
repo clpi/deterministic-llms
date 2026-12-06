@@ -1,0 +1,33 @@
+{
+  "actual_provider_charge_usd": null,
+  "measured_created_to_finished_seconds": 16.318,
+  "new_inference": false,
+  "provider_job": {
+    "arch": "amd64",
+    "command_sha256": "538aade6ee77e045e84af8fbcb9b72e7b966ed73391ef23adb808a0df45cf750",
+    "created_at": "2026-12-06T22:34:09.734Z",
+    "docker_image": "python:3.12",
+    "environment_variable_names": [],
+    "finished_at": "2026-12-06T22:34:26.052Z",
+    "flavor": "cpu-basic",
+    "id": "6b15e2e1dccc34da945b7c57",
+    "labels": {
+      "name": "prlm-original-math-log-recovery"
+    },
+    "provider_metadata_sha256": "2cde143ed552eee394c6785175593533acf9990e04cec9ae76c3d943fa6da106",
+    "scheduling_timeout_seconds": 300,
+    "secret_names": [
+      "HF_TOKEN"
+    ],
+    "status": {
+      "message": null,
+      "stage": "COMPLETED"
+    },
+    "timeout_seconds": 300,
+    "url": "https://huggingface.co/jobs/clpi/6b15e2e1dccc34da945b7c57"
+  },
+  "reservation_usd": "0.01",
+  "schema": "prlm.hf.recovery-job.v1",
+  "script": "recover_math_logs.py",
+  "script_sha256": "bb08ca47c740bc9dadbcf50a335623e5352e144023c3ffeb8d5414cd73fb51f9"
+}

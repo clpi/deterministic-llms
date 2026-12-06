@@ -326,12 +326,18 @@ def read(path):
     return [json.loads(l) for l in open(path) if l.strip()]
 
 
-def write(path, rows, hub=None):
+def write(path, rows, hub=None, chunk_start=None):
     with open(path + ".tmp", "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     os.replace(path + ".tmp", path)
     push(path, hub)
+    if CHECKPOINT_STREAM and chunk_start is not None:
+        from hf_checkpoint_stream import emit_checkpoint
+        emit_checkpoint(path, chunk_start)
+
+
+CHECKPOINT_STREAM = False
 
 
 def digest(value):
@@ -437,7 +443,7 @@ def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None, only_bench
             if not control["complete"]:
                 raise ValueError(f"invalid base checkpoint: {control}")
             rows.extend(portion)
-            write(rp, rows, hub)
+            write(rp, rows, hub, chunk_start=start)
             log(bench, model, "base checkpoint", len(rows), "/", len(probs))
         vp = os.path.join(outdir, f"verify-{bench}-{tag}-gpu.jsonl")
         sp = os.path.join(outdir, f"stackgen-{bench}-{tag}-gpu.jsonl")
@@ -456,7 +462,7 @@ def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None, only_bench
                 if not control["complete"]:
                     raise ValueError(f"invalid {stage} checkpoint: {control}")
                 completed.extend(portion)
-                write(target, completed, hub)
+                write(target, completed, hub, chunk_start=start)
                 log(bench, model, stage, "checkpoint", len(completed), "/", len(rows))
     del lm
     import gc, torch
@@ -539,7 +545,7 @@ def run_prm(outdir, hub=None, batch=32):
             if not control["complete"]:
                 raise ValueError(f"invalid reward checkpoint: {control}")
             completed.extend(portion)
-            write(gp.replace("stackgen-", "stack-"), completed, hub)
+            write(gp.replace("stackgen-", "stack-"), completed, hub, chunk_start=start)
             log("rewards", tag, "checkpoint", len(completed), "/", len(rows))
 
 
@@ -573,7 +579,9 @@ def score(outdir, hub=None):
 
 
 def main():
+    global CHECKPOINT_STREAM
     a = sys.argv[1:]
+    CHECKPOINT_STREAM = "--checkpoint-stream" in a
     if not a:
         raise SystemExit(__doc__)
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d

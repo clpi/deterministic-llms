@@ -546,17 +546,17 @@ Existing HF provider accounting remains authoritative for its real jobs; a new
 driver must reconcile with it rather than charge the same job in an independent
 money ledger.
 
-A separate committed continuation at
-`f99fd3f81fc0341332384d82dd677c4f4497c68b` contains an additive Pareto specialization,
-immutable policy revisions and selective-observation memoization. Those artifacts
-were reviewed read-only and are not merged by this change. Their useful contracts
-include completion bounds, tied-choice classes, retained evidence identities,
-and distinct logical versus newly executed costs. An adapter must preserve those
-contracts and canonical/verifier identities while admitting observations into
-this Journal. Its stricter selective runtime also has dependencies absent from
-this baseline, so copying its adapter alone is invalid. Arbitrary context layouts
-cannot use additive pruning until separability is established for their tokenizer,
-rendering and constraints.
+The continuation through `f99fd3f81fc0341332384d82dd677c4f4497c68b` is now
+integrated, including its additive Pareto specialization, immutable policy
+revisions and selective-observation memoization. Its `live_context` inference
+evidence store and `live_policy` controller remain specialized implementations;
+integration in this repository does not unify them with the general Runtime and
+Journal. Their contracts include completion bounds, tied-choice classes,
+retained evidence identities, and distinct logical versus newly executed costs.
+A future Journal adapter must preserve those contracts and canonical/verifier
+identities while admitting observations into the shared graph. Arbitrary context
+layouts cannot use additive pruning until separability is established for their
+tokenizer, rendering and constraints.
 
 ## 8. Universal application through interpreters
 

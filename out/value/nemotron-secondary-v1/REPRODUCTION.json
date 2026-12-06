@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "exact_score_reproduced": true,
+  "complete": true,
+  "metrics": {
+    "sampled": {
+      "expected": 100,
+      "observed": 100,
+      "correct": 90,
+      "observed_accuracy": 0.9,
+      "truncated": 1,
+      "missing_final_answer": 1,
+      "judge_errors": 0,
+      "generated_tokens": 112994,
+      "prompt_tokens": 11341
+    }
+  }
+}

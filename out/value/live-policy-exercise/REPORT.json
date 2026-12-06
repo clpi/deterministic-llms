@@ -1,0 +1,292 @@
+{
+  "domain_configurations": 893871739,
+  "domain_sha256": "403e330384816346e4281863f81b2fab427a9a2f9deda6386dcb24e6dc5ebb7c",
+  "no_new_accuracy_measurement": true,
+  "no_new_inference": true,
+  "schema": "prlm.live-policy.exercise.v1",
+  "scope": "Persistent controller integration on retained125 calibration metric table; edited metric is synthetic",
+  "source_sha256": {
+    "harness/demo_live_policy.py": "20e433caf9c4fd4db57d8e20bb1448105973cbb62fe79076ec30904e189b7cf6",
+    "harness/live_context.py": "07cf973cd658aede125bc8e53dd27945ff1ffa472bf32d98bf5e7a8bca71e7bb",
+    "harness/live_policy.py": "f2cee41ee1b0a87913223e044819aec7d283adcd347ebf0fcbb39ae44871f337",
+    "harness/pareto_policy.py": "cf75f3a567a1bdcf3381cb1bb82aaa1c0df6f124c6722dd5e1677a62fe68e4cb"
+  },
+  "stages": {
+    "interrupted_edit": {
+      "changed_dependencies": [
+        "group:Intermediate Algebra",
+        "prefix:3",
+        "prefix:4",
+        "prefix:5",
+        "prefix:6"
+      ],
+      "new_expansions": 0,
+      "reused_stages": 3,
+      "revision": "711ca6cc70ba95918163c18bdbb26783e4bb4b1763ae63681abcf58b1d4682fd",
+      "selection": null,
+      "status": "unresolved"
+    },
+    "original": {
+      "changed_dependencies": null,
+      "new_expansions": 6289,
+      "reused_stages": 0,
+      "revision": "0840d401bc287523343088a6454f83c27aae5db806a0c25de35ea67762ab1447",
+      "selection": {
+        "certificate_sha256": "3f3947267dd04b7b0651c09f83d26b686fbb223d9f9e6d4cd6973550e7bd4a49",
+        "domain_sha256": "403e330384816346e4281863f81b2fab427a9a2f9deda6386dcb24e6dc5ebb7c",
+        "feasible": true,
+        "feasible_frontier_vectors": 57,
+        "finite_domain_optimum_established": true,
+        "query": {
+          "lexicographic_minimize": [
+            "abstentions",
+            "errors",
+            "generated_tokens"
+          ],
+          "upper_bounds": [
+            {
+              "coefficients": [
+                1,
+                0,
+                0
+              ],
+              "maximum": 128000
+            },
+            {
+              "coefficients": [
+                0,
+                10,
+                1
+              ],
+              "maximum": 125
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 124
+            }
+          ]
+        },
+        "selected": {
+          "choices": [
+            "b2048-v2-s2_3",
+            "abstain",
+            "b1024-v3-s2_3",
+            "b1024-v3-s1",
+            "b2048-v3-s2_3",
+            "b1024-v2-s2_3",
+            "b1024-v2-s2_3"
+          ],
+          "equivalent_count": 2,
+          "values": [
+            81985,
+            4,
+            83
+          ]
+        },
+        "statistical_or_universal_optimality": false
+      },
+      "status": "closed"
+    },
+    "query_only": {
+      "changed_dependencies": [],
+      "new_expansions": 0,
+      "reused_stages": 7,
+      "revision": "8ae0586f699f3057d1dfc8e308cc8edc64d4887764a6318325ab8ab5029670b3",
+      "selection": {
+        "certificate_sha256": "d4242fa918a0a70126455ae588b76f9d8b9f2942c3be371ca69717175112009d",
+        "domain_sha256": "403e330384816346e4281863f81b2fab427a9a2f9deda6386dcb24e6dc5ebb7c",
+        "feasible": true,
+        "feasible_frontier_vectors": 55,
+        "finite_domain_optimum_established": true,
+        "query": {
+          "lexicographic_minimize": [
+            "abstentions",
+            "errors",
+            "generated_tokens"
+          ],
+          "upper_bounds": [
+            {
+              "coefficients": [
+                1,
+                0,
+                0
+              ],
+              "maximum": 96000
+            },
+            {
+              "coefficients": [
+                0,
+                10,
+                1
+              ],
+              "maximum": 125
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 124
+            }
+          ]
+        },
+        "selected": {
+          "choices": [
+            "b2048-v2-s2_3",
+            "abstain",
+            "b1024-v3-s2_3",
+            "b1024-v3-s1",
+            "b2048-v3-s2_3",
+            "b1024-v2-s2_3",
+            "b1024-v2-s2_3"
+          ],
+          "equivalent_count": 2,
+          "values": [
+            81985,
+            4,
+            83
+          ]
+        },
+        "statistical_or_universal_optimality": false
+      },
+      "status": "closed"
+    },
+    "resumed_edit": {
+      "changed_dependencies": [],
+      "new_expansions": 5890,
+      "reused_stages": 3,
+      "revision": "4ce492ae09c895e074cf87968f313350ad17c9d94487bd52831a65ab3066169b",
+      "selection": {
+        "certificate_sha256": "f62aba57a649925f170b208510f4736d6fb2c6e37cf32c654e7c1857015201aa",
+        "domain_sha256": "b0cccc6b93b135cf9d2adb11059903cfaca324ca8372b44c6e9101277cf063f8",
+        "feasible": true,
+        "feasible_frontier_vectors": 57,
+        "finite_domain_optimum_established": true,
+        "query": {
+          "lexicographic_minimize": [
+            "abstentions",
+            "errors",
+            "generated_tokens"
+          ],
+          "upper_bounds": [
+            {
+              "coefficients": [
+                1,
+                0,
+                0
+              ],
+              "maximum": 128000
+            },
+            {
+              "coefficients": [
+                0,
+                10,
+                1
+              ],
+              "maximum": 125
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 124
+            }
+          ]
+        },
+        "selected": {
+          "choices": [
+            "b2048-v2-s2_3",
+            "abstain",
+            "b1024-v3-s2_3",
+            "b1024-v3-s1",
+            "b2048-v3-s2_3",
+            "b1024-v2-s2_3",
+            "b1024-v2-s2_3"
+          ],
+          "equivalent_count": 2,
+          "values": [
+            81985,
+            4,
+            83
+          ]
+        },
+        "statistical_or_universal_optimality": false
+      },
+      "status": "closed"
+    },
+    "rollback": {
+      "changed_dependencies": [],
+      "new_expansions": 0,
+      "reused_stages": 7,
+      "revision": "23e6eb09fb926cc64229ced51d98f9d8fe8d341ed2495611779bfacbc63d9f5b",
+      "selection": {
+        "certificate_sha256": "d4242fa918a0a70126455ae588b76f9d8b9f2942c3be371ca69717175112009d",
+        "domain_sha256": "403e330384816346e4281863f81b2fab427a9a2f9deda6386dcb24e6dc5ebb7c",
+        "feasible": true,
+        "feasible_frontier_vectors": 57,
+        "finite_domain_optimum_established": true,
+        "query": {
+          "lexicographic_minimize": [
+            "abstentions",
+            "errors",
+            "generated_tokens"
+          ],
+          "upper_bounds": [
+            {
+              "coefficients": [
+                1,
+                0,
+                0
+              ],
+              "maximum": 128000
+            },
+            {
+              "coefficients": [
+                0,
+                10,
+                1
+              ],
+              "maximum": 125
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 124
+            }
+          ]
+        },
+        "selected": {
+          "choices": [
+            "b2048-v2-s2_3",
+            "abstain",
+            "b1024-v3-s2_3",
+            "b1024-v3-s1",
+            "b2048-v3-s2_3",
+            "b1024-v2-s2_3",
+            "b1024-v2-s2_3"
+          ],
+          "equivalent_count": 2,
+          "values": [
+            81985,
+            4,
+            83
+          ]
+        },
+        "statistical_or_universal_optimality": false
+      },
+      "status": "closed"
+    }
+  },
+  "verified": true,
+  "verifier_rechecks_all_stages": true
+}

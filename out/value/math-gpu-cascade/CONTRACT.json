@@ -1,0 +1,4002 @@
+{
+  "protocol": "prlm.hybrid-cascade-analysis.v1",
+  "hybrid_contract_sha256": "9600dc2f7ec3e85d5baec760aa11a7d95a26d4abbc861e63a938be4ca54826e7",
+  "designation": "EXPLORATORY_REUSED_BENCHMARK",
+  "source_validation": {
+    "primary_sources_validated": true,
+    "small_source_sha": "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+    "small_validation": {
+      "cohort": "math:Qwen/Qwen3-1.7B-Base",
+      "expected_problems": 500,
+      "files": {
+        "math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+          "sha256": "df654fc6737847d071ad52e7ece1c4c73e303b65e273ad7a9294eea4177d2316",
+          "bytes": 9589507
+        },
+        "verify-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+          "sha256": "17d5a2126bfeffa63eae19f81ef29a6ee8d919b2f1fb9850d991d4fbc3f66f72",
+          "bytes": 2665084
+        },
+        "stackgen-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+          "sha256": "bc24b236d46b68473b81e14e1696e62b9d795524faaba98e98734d970b26535e",
+          "bytes": 7977960
+        },
+        "stack-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+          "sha256": "4ef90666d92e68b7cd0d34c34e6bec105a1ac9212c5bfaf9b910258173cfcc35",
+          "bytes": 5644743
+        },
+        "manifest-math-Qwen_Qwen3-1.7B-Base.json": {
+          "sha256": "49cc870947b1f048ab842c6ada298ddd0bf4c25194611770c84c86bd44f41090",
+          "bytes": 11583
+        },
+        "JOB_RECEIPT.json": {
+          "sha256": "3ede1abc9215446eb09ca9f75771eeeebd050b8fe1c672619258d51892c27fa4",
+          "bytes": 16065
+        },
+        "CHECKPOINT_IDENTITIES.json": {
+          "sha256": "12fb90971e65b3802a97d2792c99aff5e0007f08a405238dc43d10a3f82e0a72",
+          "bytes": 24468
+        },
+        "ARTIFACT_MANIFEST.json": {
+          "sha256": "42f0c31d89932087eb6bd249dcf57964225fa11c6e8574206d518196cccf8611",
+          "bytes": 1058
+        }
+      },
+      "generation_complete": true,
+      "control_passed": true,
+      "errors": [],
+      "provider_attempts": [
+        {
+          "arch": "amd64",
+          "arguments": [],
+          "command": [
+            "uv",
+            "run",
+            "-p",
+            "3.13",
+            "https://raw.githubusercontent.com/clpi/deterministic-llms/96f91c67d8d8ad0fb3221836a8e429a668f51b70/harness/hf_run.py",
+            "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+            "--model",
+            "Qwen/Qwen3-1.7B-Base",
+            "--bench",
+            "math",
+            "--batch",
+            "64",
+            "--seconds",
+            "10500",
+            "--attempt-id",
+            "math-1p7b-500-v2",
+            "--export-mode",
+            "checkpoints"
+          ],
+          "created_at": "2026-12-06T03:35:17.620Z",
+          "created_by": {
+            "id": "647185a23f8330ec73c7c706",
+            "name": "clpi"
+          },
+          "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+          "environment_variable_names": [],
+          "finished_at": "2026-12-06T06:20:06.966Z",
+          "flavor": "a100-large",
+          "id": "6b14d7f55f905d98005e8226",
+          "labels": {
+            "name": "prlm-math500-1p7b-v2"
+          },
+          "owner": {
+            "id": "647185a23f8330ec73c7c706",
+            "name": "clpi",
+            "type": "user"
+          },
+          "scheduling_timeout_seconds": 300,
+          "secret_names": [],
+          "status": {
+            "message": null,
+            "stage": "COMPLETED"
+          },
+          "timeout_seconds": 10800
+        }
+      ],
+      "attempts": {
+        "math-1p7b-500-v2": {
+          "exit_code": 0,
+          "status": "completed",
+          "elapsed_seconds": 9794.708474636078,
+          "scope_complete": true
+        }
+      },
+      "phases": {
+        "base": {
+          "complete": true,
+          "rows": 500,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "issues": [],
+          "model_identities": [
+            "{\"batched\":true,\"commit\":\"ea980cb0a6c2ae4b936e82123acc929f1cec04c1\",\"device\":\"NVIDIA A100-SXM4-80GB\",\"dtype\":\"float32\",\"repo\":\"Qwen/Qwen3-1.7B-Base\"}"
+          ],
+          "dataset_identities": [
+            "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+          ]
+        },
+        "verify": {
+          "complete": true,
+          "rows": 500,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "issues": [],
+          "model_identities": [
+            "{\"batched\":true,\"commit\":\"ea980cb0a6c2ae4b936e82123acc929f1cec04c1\",\"device\":\"NVIDIA A100-SXM4-80GB\",\"dtype\":\"float32\",\"repo\":\"Qwen/Qwen3-1.7B-Base\"}"
+          ],
+          "dataset_identities": []
+        },
+        "extra": {
+          "complete": true,
+          "rows": 500,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "issues": [],
+          "model_identities": [
+            "{\"batched\":true,\"commit\":\"ea980cb0a6c2ae4b936e82123acc929f1cec04c1\",\"device\":\"NVIDIA A100-SXM4-80GB\",\"dtype\":\"float32\",\"repo\":\"Qwen/Qwen3-1.7B-Base\"}"
+          ],
+          "dataset_identities": []
+        },
+        "stack": {
+          "complete": true,
+          "rows": 500,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "issues": [],
+          "model_identities": [
+            "{\"batched\":true,\"commit\":\"ea980cb0a6c2ae4b936e82123acc929f1cec04c1\",\"device\":\"NVIDIA A100-SXM4-80GB\",\"dtype\":\"float32\",\"repo\":\"Qwen/Qwen3-1.7B-Base\"}"
+          ],
+          "dataset_identities": []
+        }
+      },
+      "controls": {
+        "replay_identical": {
+          "observed": 6,
+          "expected": 6,
+          "failures": [],
+          "missing": [],
+          "status": "passed"
+        },
+        "replay_alone_identical": {
+          "observed": 6,
+          "expected": 6,
+          "failures": [],
+          "missing": [],
+          "status": "passed"
+        },
+        "greedy_argmax": {
+          "observed": 1000,
+          "expected": 1000,
+          "failures": [],
+          "missing": [],
+          "status": "passed"
+        }
+      },
+      "receipt": {
+        "source_sha": "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+        "production": true,
+        "exit_code": 0,
+        "scope_complete": true,
+        "complete": false,
+        "campaign_complete": false,
+        "elapsed_seconds": 9794.708474636078,
+        "device": "NVIDIA A100-SXM4-80GB",
+        "gpu_memory_bytes": 85094825984,
+        "cuda": "13.2",
+        "packages": {
+          "huggingface_hub": "2.6.0",
+          "math-verify": "0.8.0",
+          "numpy": "2.5.3",
+          "pyarrow": "26.0.1",
+          "safetensors": "0.8.0",
+          "sympy": "1.14.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "provider": {
+        "id": "6b14d7f55f905d98005e8226",
+        "status": {
+          "message": null,
+          "stage": "COMPLETED"
+        },
+        "owner": {
+          "id": "647185a23f8330ec73c7c706",
+          "name": "clpi",
+          "type": "user"
+        },
+        "flavor": "a100-large",
+        "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+        "command": [
+          "uv",
+          "run",
+          "-p",
+          "3.13",
+          "https://raw.githubusercontent.com/clpi/deterministic-llms/96f91c67d8d8ad0fb3221836a8e429a668f51b70/harness/hf_run.py",
+          "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+          "--model",
+          "Qwen/Qwen3-1.7B-Base",
+          "--bench",
+          "math",
+          "--batch",
+          "64",
+          "--seconds",
+          "10500",
+          "--attempt-id",
+          "math-1p7b-500-v2",
+          "--export-mode",
+          "checkpoints"
+        ],
+        "created_at": "2026-12-06T03:35:17.620Z",
+        "finished_at": "2026-12-06T06:20:06.966Z",
+        "timeout_seconds": 10800
+      },
+      "checkpoint_reconstruction": {
+        "verified": 64,
+        "reconstructed_sha256": "f47421e8466536244a245fc8340c162b099e1a9f05c41eb3c36dda9f0ecd2fa7"
+      },
+      "problem_sha256": "e4125dcb933161fc5d6c8be303ce413ad3798899a6b537f915476539a313bc4d",
+      "model_inputs": {
+        "amendment": "VALUE_AMEND_18",
+        "batched": true,
+        "commit": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+        "device": "NVIDIA A100-SXM4-80GB",
+        "dtype": "float32",
+        "repo": "Qwen/Qwen3-1.7B-Base",
+        "torch": "2.15.0+cu132",
+        "weights_sha256": {
+          "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+        }
+      },
+      "reward_inputs": {
+        "repo": "Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B",
+        "commit": "98d69606595eedbdbbbf0a7d28efdcd462ba6a67",
+        "weights_sha256": "c1de1109b83e4835855daf766ae4281bd1be38a0a4fd165820b5a3a1498d3ceb",
+        "bos": "<|im_start|>",
+        "device": "NVIDIA A100-SXM4-80GB",
+        "batched": true,
+        "dtype": "float32",
+        "torch": "2.15.0+cu132",
+        "batch": 32,
+        "chunk": 32
+      },
+      "cost": {
+        "base_generated_tokens": 1103277,
+        "extra_generated_tokens": 641143,
+        "checker_generated_tokens": 300619,
+        "csv_generated_tokens": 198636,
+        "retained_generation_tokens": 2243675,
+        "reward_input_tokens": 1875834,
+        "reward_sequences": 8000,
+        "reward_scored_steps": 21153,
+        "checker_result_slots": 54224,
+        "csv_result_slots": 4000,
+        "replay_generation_tokens": null,
+        "prompt_prefill_tokens": null,
+        "padded_compute_tokens": null,
+        "checker_cpu_seconds": null,
+        "total_compute": null,
+        "actual_billing_usd": null
+      }
+    },
+    "strong_source_sha": "7b0649f6335c6134854c318f7598ef89f8cbadaf",
+    "strong_run_sha256": "fa91818faa4f00e4bd1ee4b69bb17cabe8c5c9b725e91655a3dec036a0bee10a",
+    "strong_effective_contract_sha256": "bbf2dbc495933ba945749a1084c283819c1f6b9413e9fdca05fb74aee91bdb55",
+    "strong_model": {
+      "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "revision": "dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f",
+      "dtype": "bfloat16",
+      "trust_remote_code": true,
+      "download_token": false
+    },
+    "strong_population_sha256": "577bff37b54b3ffe8b7dfd31f15d33e171581144fa3807306b2173302e8e4fea",
+    "dataset_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+    "source_files": {
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/math-1p7b-500-v2/math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": "df654fc6737847d071ad52e7ece1c4c73e303b65e273ad7a9294eea4177d2316",
+      "/workspace/scratch/e7cb38e28fb9/hf-campaign-datasets/math-test.jsonl": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/QWEN_V2_PROVIDER_JOBS.json": "9930ca77eb898da9268ed94899a91a744f68083b783a70b059793e413c66d96b",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/math-1p7b-500-v2/verify-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": "17d5a2126bfeffa63eae19f81ef29a6ee8d919b2f1fb9850d991d4fbc3f66f72",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/math-1p7b-500-v2/stackgen-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": "bc24b236d46b68473b81e14e1696e62b9d795524faaba98e98734d970b26535e",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/math-1p7b-500-v2/stack-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": "4ef90666d92e68b7cd0d34c34e6bec105a1ac9212c5bfaf9b910258173cfcc35",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/math-1p7b-500-v2/manifest-math-Qwen_Qwen3-1.7B-Base.json": "49cc870947b1f048ab842c6ada298ddd0bf4c25194611770c84c86bd44f41090",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/math-1p7b-500-v2/JOB_RECEIPT.json": "3ede1abc9215446eb09ca9f75771eeeebd050b8fe1c672619258d51892c27fa4",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/math-1p7b-500-v2/CHECKPOINT_IDENTITIES.json": "12fb90971e65b3802a97d2792c99aff5e0007f08a405238dc43d10a3f82e0a72",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/math-1p7b-500-v2/ARTIFACT_MANIFEST.json": "42f0c31d89932087eb6bd249dcf57964225fa11c6e8574206d518196cccf8611",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/nemotron-primary-v1/RUN.json": "fa91818faa4f00e4bd1ee4b69bb17cabe8c5c9b725e91655a3dec036a0bee10a",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/nemotron-primary-v1/PROVENANCE.json": "3799d17e85929d5cddfe5479bdbe1e1b356aa785d6b411621b8832164f2776e8",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/nemotron-primary-v1/SOURCE.json": "8c7f55ca915acb81203d4de15d56f4428fc74a452a0abacca009e9b165b67c64",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/nemotron-primary-v1/EFFECTIVE_CONTRACT.json": "37be62061b368cdbe41191df7ca609af3ff9aa643738ea9e65c9b137f3b1535d",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/nemotron-primary-v1/RUNTIME.json": "74a4875768d924e5fc9191c8d0f8aac59bb7b78094c1811057341e6e056f9519",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/nemotron-primary-v1/MODEL_FILES.json": "b9821f4fcc2a6ea643a2961828012be3053a51d31afc0d4eb7c1a9761ba41618",
+      "/workspace/scratch/0d0bd6b4cf78/hf-evidence/assembled/nemotron-primary-v1/nemotron.jsonl": "a46c7e48ea61e692b53925ee25a5b80fa97ecbb0145c1fd14344c65ca2d1589f"
+    },
+    "validators": {
+      "hf_campaign.py": "a2cee2c9689f81c7cf0f2d3c638156716624cb2020266b167ddc1f67e2c9e93d",
+      "nemotron_eval.py": "b6111a76a8451ff53ea74c9465c1701ab5dffc5f826e260841408e4bfe1ab893"
+    },
+    "strong_provider_attestation": "Raw worker/source/runtime receipts validated; this function does not independently attest provider billing."
+  },
+  "metadata": [
+    {
+      "index": 0,
+      "unique_id": "test/precalculus/807.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 1,
+      "unique_id": "test/intermediate_algebra/1994.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 2,
+      "unique_id": "test/algebra/2584.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 3,
+      "unique_id": "test/number_theory/572.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 4,
+      "unique_id": "test/algebra/1349.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 5,
+      "unique_id": "test/prealgebra/1622.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 6,
+      "unique_id": "test/number_theory/515.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 7,
+      "unique_id": "test/precalculus/927.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 8,
+      "unique_id": "test/algebra/2036.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 9,
+      "unique_id": "test/prealgebra/1139.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 10,
+      "unique_id": "test/number_theory/1032.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 11,
+      "unique_id": "test/intermediate_algebra/1197.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 12,
+      "unique_id": "test/number_theory/737.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 13,
+      "unique_id": "test/geometry/248.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 14,
+      "unique_id": "test/precalculus/1303.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 15,
+      "unique_id": "test/precalculus/990.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 16,
+      "unique_id": "test/intermediate_algebra/134.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 17,
+      "unique_id": "test/precalculus/1199.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 18,
+      "unique_id": "test/geometry/434.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 19,
+      "unique_id": "test/intermediate_algebra/1000.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 20,
+      "unique_id": "test/algebra/1098.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 21,
+      "unique_id": "test/intermediate_algebra/607.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 22,
+      "unique_id": "test/algebra/1837.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 23,
+      "unique_id": "test/algebra/2193.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 24,
+      "unique_id": "test/algebra/2427.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 25,
+      "unique_id": "test/intermediate_algebra/1388.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 26,
+      "unique_id": "test/counting_and_probability/525.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 27,
+      "unique_id": "test/prealgebra/1840.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 28,
+      "unique_id": "test/precalculus/779.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 29,
+      "unique_id": "test/counting_and_probability/666.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 30,
+      "unique_id": "test/number_theory/864.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 31,
+      "unique_id": "test/prealgebra/1302.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 32,
+      "unique_id": "test/counting_and_probability/134.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 33,
+      "unique_id": "test/algebra/1072.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 34,
+      "unique_id": "test/counting_and_probability/119.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 35,
+      "unique_id": "test/number_theory/627.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 36,
+      "unique_id": "test/intermediate_algebra/428.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 37,
+      "unique_id": "test/geometry/967.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 38,
+      "unique_id": "test/algebra/24.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 39,
+      "unique_id": "test/number_theory/45.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 40,
+      "unique_id": "test/prealgebra/930.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 41,
+      "unique_id": "test/geometry/627.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 42,
+      "unique_id": "test/algebra/2214.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 43,
+      "unique_id": "test/intermediate_algebra/1454.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 44,
+      "unique_id": "test/prealgebra/1558.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 45,
+      "unique_id": "test/geometry/178.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 46,
+      "unique_id": "test/precalculus/285.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 47,
+      "unique_id": "test/algebra/305.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 48,
+      "unique_id": "test/algebra/1265.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 49,
+      "unique_id": "test/prealgebra/1388.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 50,
+      "unique_id": "test/number_theory/1055.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 51,
+      "unique_id": "test/intermediate_algebra/1217.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 52,
+      "unique_id": "test/prealgebra/951.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 53,
+      "unique_id": "test/precalculus/1105.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 54,
+      "unique_id": "test/prealgebra/572.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 55,
+      "unique_id": "test/algebra/187.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 56,
+      "unique_id": "test/algebra/769.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 57,
+      "unique_id": "test/intermediate_algebra/1168.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 58,
+      "unique_id": "test/algebra/722.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 59,
+      "unique_id": "test/prealgebra/1247.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 60,
+      "unique_id": "test/intermediate_algebra/956.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 61,
+      "unique_id": "test/intermediate_algebra/1247.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 62,
+      "unique_id": "test/precalculus/675.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 63,
+      "unique_id": "test/intermediate_algebra/279.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 64,
+      "unique_id": "test/precalculus/1146.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 65,
+      "unique_id": "test/prealgebra/1747.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 66,
+      "unique_id": "test/algebra/2046.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 67,
+      "unique_id": "test/prealgebra/1233.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 68,
+      "unique_id": "test/precalculus/1313.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 69,
+      "unique_id": "test/intermediate_algebra/207.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 70,
+      "unique_id": "test/number_theory/46.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 71,
+      "unique_id": "test/number_theory/516.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 72,
+      "unique_id": "test/geometry/456.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 73,
+      "unique_id": "test/algebra/2253.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 74,
+      "unique_id": "test/precalculus/24313.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 75,
+      "unique_id": "test/counting_and_probability/1114.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 76,
+      "unique_id": "test/intermediate_algebra/623.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 77,
+      "unique_id": "test/algebra/1004.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 78,
+      "unique_id": "test/intermediate_algebra/47.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 79,
+      "unique_id": "test/prealgebra/192.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 80,
+      "unique_id": "test/intermediate_algebra/1849.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 81,
+      "unique_id": "test/algebra/1035.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 82,
+      "unique_id": "test/algebra/2700.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 83,
+      "unique_id": "test/intermediate_algebra/2046.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 84,
+      "unique_id": "test/algebra/893.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 85,
+      "unique_id": "test/geometry/353.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 86,
+      "unique_id": "test/prealgebra/307.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 87,
+      "unique_id": "test/algebra/567.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 88,
+      "unique_id": "test/algebra/892.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 89,
+      "unique_id": "test/number_theory/357.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 90,
+      "unique_id": "test/prealgebra/1761.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 91,
+      "unique_id": "test/algebra/2023.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 92,
+      "unique_id": "test/counting_and_probability/377.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 93,
+      "unique_id": "test/algebra/873.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 94,
+      "unique_id": "test/prealgebra/1646.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 95,
+      "unique_id": "test/precalculus/34.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 96,
+      "unique_id": "test/intermediate_algebra/662.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 97,
+      "unique_id": "test/prealgebra/105.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 98,
+      "unique_id": "test/prealgebra/1924.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 99,
+      "unique_id": "test/precalculus/1300.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 100,
+      "unique_id": "test/geometry/183.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 101,
+      "unique_id": "test/intermediate_algebra/582.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 102,
+      "unique_id": "test/intermediate_algebra/431.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 103,
+      "unique_id": "test/intermediate_algebra/558.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 104,
+      "unique_id": "test/intermediate_algebra/362.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 105,
+      "unique_id": "test/prealgebra/1804.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 106,
+      "unique_id": "test/intermediate_algebra/515.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 107,
+      "unique_id": "test/number_theory/914.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 108,
+      "unique_id": "test/intermediate_algebra/894.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 109,
+      "unique_id": "test/precalculus/44.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 110,
+      "unique_id": "test/intermediate_algebra/345.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 111,
+      "unique_id": "test/counting_and_probability/23957.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 112,
+      "unique_id": "test/algebra/2058.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 113,
+      "unique_id": "test/algebra/2593.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 114,
+      "unique_id": "test/intermediate_algebra/1898.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 115,
+      "unique_id": "test/counting_and_probability/1060.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 116,
+      "unique_id": "test/algebra/2157.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 117,
+      "unique_id": "test/algebra/2251.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 118,
+      "unique_id": "test/intermediate_algebra/232.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 119,
+      "unique_id": "test/prealgebra/1733.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 120,
+      "unique_id": "test/intermediate_algebra/128.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 121,
+      "unique_id": "test/prealgebra/505.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 122,
+      "unique_id": "test/algebra/1332.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 123,
+      "unique_id": "test/geometry/283.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 124,
+      "unique_id": "test/algebra/972.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 125,
+      "unique_id": "test/algebra/2232.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 126,
+      "unique_id": "test/intermediate_algebra/1063.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 127,
+      "unique_id": "test/number_theory/847.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 128,
+      "unique_id": "test/algebra/661.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 129,
+      "unique_id": "test/geometry/1140.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 130,
+      "unique_id": "test/number_theory/753.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 131,
+      "unique_id": "test/algebra/246.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 132,
+      "unique_id": "test/prealgebra/1686.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 133,
+      "unique_id": "test/prealgebra/1807.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 134,
+      "unique_id": "test/intermediate_algebra/1126.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 135,
+      "unique_id": "test/prealgebra/1297.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 136,
+      "unique_id": "test/intermediate_algebra/2022.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 137,
+      "unique_id": "test/number_theory/1257.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 138,
+      "unique_id": "test/counting_and_probability/430.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 139,
+      "unique_id": "test/intermediate_algebra/1151.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 140,
+      "unique_id": "test/number_theory/156.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 141,
+      "unique_id": "test/number_theory/612.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 142,
+      "unique_id": "test/counting_and_probability/159.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 143,
+      "unique_id": "test/precalculus/477.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 144,
+      "unique_id": "test/precalculus/43.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 145,
+      "unique_id": "test/intermediate_algebra/1408.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 146,
+      "unique_id": "test/algebra/1519.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 147,
+      "unique_id": "test/intermediate_algebra/966.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 148,
+      "unique_id": "test/algebra/988.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 149,
+      "unique_id": "test/number_theory/931.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 150,
+      "unique_id": "test/intermediate_algebra/964.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 151,
+      "unique_id": "test/precalculus/986.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 152,
+      "unique_id": "test/geometry/172.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 153,
+      "unique_id": "test/counting_and_probability/230.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 154,
+      "unique_id": "test/geometry/880.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 155,
+      "unique_id": "test/counting_and_probability/803.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 156,
+      "unique_id": "test/precalculus/117.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 157,
+      "unique_id": "test/intermediate_algebra/1410.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 158,
+      "unique_id": "test/algebra/2570.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 159,
+      "unique_id": "test/algebra/621.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 160,
+      "unique_id": "test/number_theory/521.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 161,
+      "unique_id": "test/algebra/1255.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 162,
+      "unique_id": "test/prealgebra/1655.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 163,
+      "unique_id": "test/algebra/2517.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 164,
+      "unique_id": "test/precalculus/697.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 165,
+      "unique_id": "test/prealgebra/1356.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 166,
+      "unique_id": "test/prealgebra/1003.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 167,
+      "unique_id": "test/algebra/478.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 168,
+      "unique_id": "test/counting_and_probability/181.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 169,
+      "unique_id": "test/geometry/802.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 170,
+      "unique_id": "test/algebra/297.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 171,
+      "unique_id": "test/prealgebra/1272.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 172,
+      "unique_id": "test/algebra/841.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 173,
+      "unique_id": "test/algebra/686.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 174,
+      "unique_id": "test/algebra/351.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 175,
+      "unique_id": "test/intermediate_algebra/991.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 176,
+      "unique_id": "test/number_theory/598.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 177,
+      "unique_id": "test/geometry/65.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 178,
+      "unique_id": "test/prealgebra/1113.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 179,
+      "unique_id": "test/precalculus/659.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 180,
+      "unique_id": "test/prealgebra/1908.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 181,
+      "unique_id": "test/algebra/1275.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 182,
+      "unique_id": "test/prealgebra/1922.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 183,
+      "unique_id": "test/algebra/1082.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 184,
+      "unique_id": "test/intermediate_algebra/183.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 185,
+      "unique_id": "test/algebra/1214.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 186,
+      "unique_id": "test/number_theory/978.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 187,
+      "unique_id": "test/algebra/2199.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 188,
+      "unique_id": "test/algebra/733.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 189,
+      "unique_id": "test/geometry/702.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 190,
+      "unique_id": "test/counting_and_probability/51.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 191,
+      "unique_id": "test/algebra/109.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 192,
+      "unique_id": "test/geometry/221.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 193,
+      "unique_id": "test/intermediate_algebra/1422.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 194,
+      "unique_id": "test/intermediate_algebra/2196.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 195,
+      "unique_id": "test/intermediate_algebra/591.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 196,
+      "unique_id": "test/algebra/1937.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 197,
+      "unique_id": "test/number_theory/838.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 198,
+      "unique_id": "test/counting_and_probability/508.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 199,
+      "unique_id": "test/prealgebra/1907.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 200,
+      "unique_id": "test/prealgebra/2086.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 201,
+      "unique_id": "test/number_theory/149.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 202,
+      "unique_id": "test/algebra/291.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 203,
+      "unique_id": "test/intermediate_algebra/1555.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 204,
+      "unique_id": "test/intermediate_algebra/1510.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 205,
+      "unique_id": "test/precalculus/263.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 206,
+      "unique_id": "test/precalculus/541.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 207,
+      "unique_id": "test/counting_and_probability/389.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 208,
+      "unique_id": "test/number_theory/1201.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 209,
+      "unique_id": "test/number_theory/234.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 210,
+      "unique_id": "test/prealgebra/378.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 211,
+      "unique_id": "test/prealgebra/1555.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 212,
+      "unique_id": "test/algebra/2102.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 213,
+      "unique_id": "test/intermediate_algebra/102.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 214,
+      "unique_id": "test/counting_and_probability/765.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 215,
+      "unique_id": "test/algebra/907.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 216,
+      "unique_id": "test/prealgebra/1436.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 217,
+      "unique_id": "test/number_theory/417.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 218,
+      "unique_id": "test/algebra/864.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 219,
+      "unique_id": "test/counting_and_probability/282.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 220,
+      "unique_id": "test/prealgebra/1961.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 221,
+      "unique_id": "test/number_theory/89.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 222,
+      "unique_id": "test/geometry/547.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 223,
+      "unique_id": "test/number_theory/183.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 224,
+      "unique_id": "test/precalculus/190.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 225,
+      "unique_id": "test/algebra/2159.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 226,
+      "unique_id": "test/counting_and_probability/71.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 227,
+      "unique_id": "test/precalculus/819.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 228,
+      "unique_id": "test/precalculus/1056.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 229,
+      "unique_id": "test/prealgebra/2057.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 230,
+      "unique_id": "test/intermediate_algebra/986.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 231,
+      "unique_id": "test/algebra/1578.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 232,
+      "unique_id": "test/intermediate_algebra/1354.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 233,
+      "unique_id": "test/precalculus/441.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 234,
+      "unique_id": "test/intermediate_algebra/1837.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 235,
+      "unique_id": "test/prealgebra/153.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 236,
+      "unique_id": "test/precalculus/989.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 237,
+      "unique_id": "test/intermediate_algebra/337.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 238,
+      "unique_id": "test/algebra/975.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 239,
+      "unique_id": "test/geometry/229.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 240,
+      "unique_id": "test/prealgebra/874.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 241,
+      "unique_id": "test/algebra/1143.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 242,
+      "unique_id": "test/algebra/2626.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 243,
+      "unique_id": "test/geometry/254.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 244,
+      "unique_id": "test/prealgebra/1251.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 245,
+      "unique_id": "test/intermediate_algebra/1210.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 246,
+      "unique_id": "test/algebra/1787.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 247,
+      "unique_id": "test/intermediate_algebra/1123.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 248,
+      "unique_id": "test/precalculus/920.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 249,
+      "unique_id": "test/number_theory/1065.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 250,
+      "unique_id": "test/algebra/1934.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 251,
+      "unique_id": "test/counting_and_probability/894.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 252,
+      "unique_id": "test/algebra/2064.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 253,
+      "unique_id": "test/prealgebra/1458.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 254,
+      "unique_id": "test/counting_and_probability/1009.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 255,
+      "unique_id": "test/precalculus/452.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 256,
+      "unique_id": "test/prealgebra/1995.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 257,
+      "unique_id": "test/geometry/473.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 258,
+      "unique_id": "test/algebra/694.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 259,
+      "unique_id": "test/intermediate_algebra/149.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 260,
+      "unique_id": "test/precalculus/580.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 261,
+      "unique_id": "test/geometry/347.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 262,
+      "unique_id": "test/prealgebra/1317.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 263,
+      "unique_id": "test/geometry/483.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 264,
+      "unique_id": "test/geometry/826.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 265,
+      "unique_id": "test/algebra/524.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 266,
+      "unique_id": "test/prealgebra/1742.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 267,
+      "unique_id": "test/geometry/226.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 268,
+      "unique_id": "test/number_theory/466.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 269,
+      "unique_id": "test/counting_and_probability/913.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 270,
+      "unique_id": "test/algebra/2551.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 271,
+      "unique_id": "test/number_theory/634.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 272,
+      "unique_id": "test/number_theory/533.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 273,
+      "unique_id": "test/prealgebra/993.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 274,
+      "unique_id": "test/geometry/686.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 275,
+      "unique_id": "test/algebra/346.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 276,
+      "unique_id": "test/algebra/1282.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 277,
+      "unique_id": "test/prealgebra/1834.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 278,
+      "unique_id": "test/number_theory/691.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 279,
+      "unique_id": "test/prealgebra/1512.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 280,
+      "unique_id": "test/number_theory/1287.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 281,
+      "unique_id": "test/prealgebra/260.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 282,
+      "unique_id": "test/algebra/1184.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 283,
+      "unique_id": "test/prealgebra/1787.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 284,
+      "unique_id": "test/precalculus/768.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 285,
+      "unique_id": "test/intermediate_algebra/1411.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 286,
+      "unique_id": "test/intermediate_algebra/960.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 287,
+      "unique_id": "test/number_theory/631.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 288,
+      "unique_id": "test/precalculus/1172.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 289,
+      "unique_id": "test/intermediate_algebra/1300.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 290,
+      "unique_id": "test/algebra/634.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 291,
+      "unique_id": "test/counting_and_probability/25149.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 292,
+      "unique_id": "test/intermediate_algebra/90.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 293,
+      "unique_id": "test/algebra/2486.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 294,
+      "unique_id": "test/number_theory/488.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 295,
+      "unique_id": "test/precalculus/1201.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 296,
+      "unique_id": "test/intermediate_algebra/754.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 297,
+      "unique_id": "test/number_theory/1172.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 298,
+      "unique_id": "test/precalculus/881.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 299,
+      "unique_id": "test/geometry/1097.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 300,
+      "unique_id": "test/counting_and_probability/339.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 301,
+      "unique_id": "test/prealgebra/1044.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 302,
+      "unique_id": "test/prealgebra/465.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 303,
+      "unique_id": "test/geometry/965.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 304,
+      "unique_id": "test/intermediate_algebra/446.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 305,
+      "unique_id": "test/algebra/2257.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 306,
+      "unique_id": "test/intermediate_algebra/1544.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 307,
+      "unique_id": "test/precalculus/695.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 308,
+      "unique_id": "test/geometry/711.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 309,
+      "unique_id": "test/number_theory/203.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 310,
+      "unique_id": "test/algebra/1842.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 311,
+      "unique_id": "test/number_theory/911.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 312,
+      "unique_id": "test/intermediate_algebra/1714.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 313,
+      "unique_id": "test/prealgebra/1423.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 314,
+      "unique_id": "test/geometry/1108.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 315,
+      "unique_id": "test/algebra/791.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 316,
+      "unique_id": "test/algebra/276.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 317,
+      "unique_id": "test/intermediate_algebra/2152.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 318,
+      "unique_id": "test/algebra/2735.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 319,
+      "unique_id": "test/algebra/425.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 320,
+      "unique_id": "test/geometry/947.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 321,
+      "unique_id": "test/prealgebra/954.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 322,
+      "unique_id": "test/algebra/1936.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 323,
+      "unique_id": "test/counting_and_probability/870.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 324,
+      "unique_id": "test/geometry/465.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 325,
+      "unique_id": "test/geometry/73.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 326,
+      "unique_id": "test/precalculus/742.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 327,
+      "unique_id": "test/intermediate_algebra/117.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 328,
+      "unique_id": "test/algebra/2176.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 329,
+      "unique_id": "test/prealgebra/1973.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 330,
+      "unique_id": "test/counting_and_probability/216.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 331,
+      "unique_id": "test/algebra/509.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 332,
+      "unique_id": "test/intermediate_algebra/190.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 333,
+      "unique_id": "test/intermediate_algebra/776.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 334,
+      "unique_id": "test/algebra/1457.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 335,
+      "unique_id": "test/number_theory/483.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 336,
+      "unique_id": "test/algebra/2592.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 337,
+      "unique_id": "test/prealgebra/1730.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 338,
+      "unique_id": "test/number_theory/368.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 339,
+      "unique_id": "test/intermediate_algebra/1566.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 340,
+      "unique_id": "test/precalculus/801.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 341,
+      "unique_id": "test/algebra/858.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 342,
+      "unique_id": "test/prealgebra/1238.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 343,
+      "unique_id": "test/counting_and_probability/737.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 344,
+      "unique_id": "test/intermediate_algebra/1572.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 345,
+      "unique_id": "test/algebra/1529.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 346,
+      "unique_id": "test/algebra/1338.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 347,
+      "unique_id": "test/algebra/1547.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 348,
+      "unique_id": "test/counting_and_probability/116.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 349,
+      "unique_id": "test/counting_and_probability/238.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 350,
+      "unique_id": "test/number_theory/686.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 351,
+      "unique_id": "test/precalculus/826.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 352,
+      "unique_id": "test/precalculus/1281.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 353,
+      "unique_id": "test/counting_and_probability/1014.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 354,
+      "unique_id": "test/algebra/529.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 355,
+      "unique_id": "test/intermediate_algebra/1166.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 356,
+      "unique_id": "test/algebra/1078.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 357,
+      "unique_id": "test/prealgebra/1353.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 358,
+      "unique_id": "test/intermediate_algebra/860.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 359,
+      "unique_id": "test/intermediate_algebra/1407.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 360,
+      "unique_id": "test/precalculus/96.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 361,
+      "unique_id": "test/intermediate_algebra/1405.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 362,
+      "unique_id": "test/counting_and_probability/14.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 363,
+      "unique_id": "test/algebra/251.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 364,
+      "unique_id": "test/intermediate_algebra/690.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 365,
+      "unique_id": "test/number_theory/820.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 366,
+      "unique_id": "test/number_theory/109.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 367,
+      "unique_id": "test/algebra/1199.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 368,
+      "unique_id": "test/geometry/106.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 369,
+      "unique_id": "test/prealgebra/1187.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 370,
+      "unique_id": "test/precalculus/1289.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 371,
+      "unique_id": "test/intermediate_algebra/955.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 372,
+      "unique_id": "test/geometry/846.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 373,
+      "unique_id": "test/algebra/2264.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 374,
+      "unique_id": "test/algebra/1303.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 375,
+      "unique_id": "test/number_theory/427.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 376,
+      "unique_id": "test/geometry/538.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 377,
+      "unique_id": "test/number_theory/1185.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 378,
+      "unique_id": "test/prealgebra/1743.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 379,
+      "unique_id": "test/prealgebra/1865.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 380,
+      "unique_id": "test/intermediate_algebra/1992.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 381,
+      "unique_id": "test/counting_and_probability/188.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 382,
+      "unique_id": "test/intermediate_algebra/1111.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 383,
+      "unique_id": "test/algebra/101.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 384,
+      "unique_id": "test/prealgebra/1298.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 385,
+      "unique_id": "test/prealgebra/2066.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 386,
+      "unique_id": "test/algebra/170.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 387,
+      "unique_id": "test/algebra/849.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 388,
+      "unique_id": "test/algebra/1031.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 389,
+      "unique_id": "test/geometry/795.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 390,
+      "unique_id": "test/algebra/853.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 391,
+      "unique_id": "test/algebra/2277.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 392,
+      "unique_id": "test/precalculus/902.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 393,
+      "unique_id": "test/algebra/518.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 394,
+      "unique_id": "test/intermediate_algebra/1791.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 395,
+      "unique_id": "test/algebra/114.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 396,
+      "unique_id": "test/prealgebra/631.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 397,
+      "unique_id": "test/prealgebra/977.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 398,
+      "unique_id": "test/prealgebra/1991.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 399,
+      "unique_id": "test/prealgebra/1784.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 400,
+      "unique_id": "test/geometry/817.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 401,
+      "unique_id": "test/intermediate_algebra/1806.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 402,
+      "unique_id": "test/precalculus/1291.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 403,
+      "unique_id": "test/number_theory/928.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 404,
+      "unique_id": "test/counting_and_probability/761.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 405,
+      "unique_id": "test/prealgebra/1572.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 406,
+      "unique_id": "test/number_theory/132.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 407,
+      "unique_id": "test/algebra/1960.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 408,
+      "unique_id": "test/precalculus/398.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 409,
+      "unique_id": "test/intermediate_algebra/1797.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 410,
+      "unique_id": "test/prealgebra/65.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 411,
+      "unique_id": "test/prealgebra/1227.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 412,
+      "unique_id": "test/intermediate_algebra/2146.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 413,
+      "unique_id": "test/algebra/2680.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 414,
+      "unique_id": "test/algebra/2391.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 415,
+      "unique_id": "test/number_theory/769.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 416,
+      "unique_id": "test/precalculus/681.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 417,
+      "unique_id": "test/algebra/776.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 418,
+      "unique_id": "test/algebra/1796.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 419,
+      "unique_id": "test/precalculus/145.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 420,
+      "unique_id": "test/precalculus/625.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 421,
+      "unique_id": "test/precalculus/1202.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 422,
+      "unique_id": "test/intermediate_algebra/2015.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 423,
+      "unique_id": "test/number_theory/1002.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 424,
+      "unique_id": "test/algebra/1339.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 425,
+      "unique_id": "test/precalculus/1133.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 426,
+      "unique_id": "test/geometry/843.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 427,
+      "unique_id": "test/algebra/2743.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 428,
+      "unique_id": "test/intermediate_algebra/121.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 429,
+      "unique_id": "test/intermediate_algebra/1014.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 430,
+      "unique_id": "test/prealgebra/2019.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 431,
+      "unique_id": "test/precalculus/499.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 432,
+      "unique_id": "test/intermediate_algebra/1462.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 433,
+      "unique_id": "test/number_theory/410.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 434,
+      "unique_id": "test/prealgebra/1640.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 435,
+      "unique_id": "test/algebra/2043.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 436,
+      "unique_id": "test/counting_and_probability/10.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 437,
+      "unique_id": "test/algebra/1553.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 438,
+      "unique_id": "test/number_theory/255.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 439,
+      "unique_id": "test/intermediate_algebra/199.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 440,
+      "unique_id": "test/algebra/2080.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 441,
+      "unique_id": "test/prealgebra/2037.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 442,
+      "unique_id": "test/algebra/1343.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 443,
+      "unique_id": "test/algebra/668.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 444,
+      "unique_id": "test/counting_and_probability/731.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 445,
+      "unique_id": "test/intermediate_algebra/1779.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 446,
+      "unique_id": "test/algebra/2430.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 447,
+      "unique_id": "test/prealgebra/996.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 448,
+      "unique_id": "test/number_theory/1000.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 449,
+      "unique_id": "test/algebra/2789.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 450,
+      "unique_id": "test/number_theory/13.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 451,
+      "unique_id": "test/number_theory/459.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 452,
+      "unique_id": "test/algebra/1814.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 453,
+      "unique_id": "test/algebra/2476.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 454,
+      "unique_id": "test/precalculus/323.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 455,
+      "unique_id": "test/counting_and_probability/190.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 456,
+      "unique_id": "test/intermediate_algebra/1102.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 457,
+      "unique_id": "test/number_theory/342.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 458,
+      "unique_id": "test/prealgebra/805.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 459,
+      "unique_id": "test/algebra/2780.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 460,
+      "unique_id": "test/prealgebra/914.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 461,
+      "unique_id": "test/algebra/824.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 462,
+      "unique_id": "test/number_theory/679.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 463,
+      "unique_id": "test/algebra/1425.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 464,
+      "unique_id": "test/intermediate_algebra/834.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 465,
+      "unique_id": "test/number_theory/72.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 466,
+      "unique_id": "test/precalculus/703.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 467,
+      "unique_id": "test/prealgebra/1114.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 468,
+      "unique_id": "test/algebra/224.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 469,
+      "unique_id": "test/algebra/435.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 470,
+      "unique_id": "test/intermediate_algebra/158.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 471,
+      "unique_id": "test/prealgebra/846.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 472,
+      "unique_id": "test/algebra/2470.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 473,
+      "unique_id": "test/prealgebra/1930.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 474,
+      "unique_id": "test/intermediate_algebra/752.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 475,
+      "unique_id": "test/counting_and_probability/1003.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 476,
+      "unique_id": "test/prealgebra/1252.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 477,
+      "unique_id": "test/number_theory/22.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 478,
+      "unique_id": "test/intermediate_algebra/1279.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 479,
+      "unique_id": "test/number_theory/1128.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 480,
+      "unique_id": "test/precalculus/1252.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 481,
+      "unique_id": "test/intermediate_algebra/1467.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 482,
+      "unique_id": "test/number_theory/1090.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 483,
+      "unique_id": "test/precalculus/1082.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 484,
+      "unique_id": "test/intermediate_algebra/101.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 485,
+      "unique_id": "test/counting_and_probability/199.json",
+      "subject": "Counting & Probability"
+    },
+    {
+      "index": 486,
+      "unique_id": "test/geometry/477.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 487,
+      "unique_id": "test/number_theory/239.json",
+      "subject": "Number Theory"
+    },
+    {
+      "index": 488,
+      "unique_id": "test/prealgebra/1203.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 489,
+      "unique_id": "test/intermediate_algebra/1365.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 490,
+      "unique_id": "test/intermediate_algebra/1350.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 491,
+      "unique_id": "test/prealgebra/1128.json",
+      "subject": "Prealgebra"
+    },
+    {
+      "index": 492,
+      "unique_id": "test/precalculus/356.json",
+      "subject": "Precalculus"
+    },
+    {
+      "index": 493,
+      "unique_id": "test/algebra/2779.json",
+      "subject": "Algebra"
+    },
+    {
+      "index": 494,
+      "unique_id": "test/intermediate_algebra/1930.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 495,
+      "unique_id": "test/intermediate_algebra/1981.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 496,
+      "unique_id": "test/intermediate_algebra/1232.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 497,
+      "unique_id": "test/geometry/561.json",
+      "subject": "Geometry"
+    },
+    {
+      "index": 498,
+      "unique_id": "test/intermediate_algebra/1508.json",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "index": 499,
+      "unique_id": "test/geometry/615.json",
+      "subject": "Geometry"
+    }
+  ],
+  "split_ids": {
+    "DEV": [
+      "math500:0:test/precalculus/807.json",
+      "math500:2:test/algebra/2584.json",
+      "math500:4:test/algebra/1349.json",
+      "math500:6:test/number_theory/515.json",
+      "math500:8:test/algebra/2036.json",
+      "math500:10:test/number_theory/1032.json",
+      "math500:12:test/number_theory/737.json",
+      "math500:14:test/precalculus/1303.json",
+      "math500:16:test/intermediate_algebra/134.json",
+      "math500:18:test/geometry/434.json",
+      "math500:20:test/algebra/1098.json",
+      "math500:22:test/algebra/1837.json",
+      "math500:24:test/algebra/2427.json",
+      "math500:26:test/counting_and_probability/525.json",
+      "math500:28:test/precalculus/779.json",
+      "math500:30:test/number_theory/864.json",
+      "math500:32:test/counting_and_probability/134.json",
+      "math500:34:test/counting_and_probability/119.json",
+      "math500:36:test/intermediate_algebra/428.json",
+      "math500:38:test/algebra/24.json",
+      "math500:40:test/prealgebra/930.json",
+      "math500:42:test/algebra/2214.json",
+      "math500:44:test/prealgebra/1558.json",
+      "math500:46:test/precalculus/285.json",
+      "math500:48:test/algebra/1265.json",
+      "math500:50:test/number_theory/1055.json",
+      "math500:52:test/prealgebra/951.json",
+      "math500:54:test/prealgebra/572.json",
+      "math500:56:test/algebra/769.json",
+      "math500:58:test/algebra/722.json",
+      "math500:60:test/intermediate_algebra/956.json",
+      "math500:62:test/precalculus/675.json",
+      "math500:64:test/precalculus/1146.json",
+      "math500:66:test/algebra/2046.json",
+      "math500:68:test/precalculus/1313.json",
+      "math500:70:test/number_theory/46.json",
+      "math500:72:test/geometry/456.json",
+      "math500:74:test/precalculus/24313.json",
+      "math500:76:test/intermediate_algebra/623.json",
+      "math500:78:test/intermediate_algebra/47.json",
+      "math500:80:test/intermediate_algebra/1849.json",
+      "math500:82:test/algebra/2700.json",
+      "math500:84:test/algebra/893.json",
+      "math500:86:test/prealgebra/307.json",
+      "math500:88:test/algebra/892.json",
+      "math500:90:test/prealgebra/1761.json",
+      "math500:92:test/counting_and_probability/377.json",
+      "math500:94:test/prealgebra/1646.json",
+      "math500:96:test/intermediate_algebra/662.json",
+      "math500:98:test/prealgebra/1924.json",
+      "math500:100:test/geometry/183.json",
+      "math500:102:test/intermediate_algebra/431.json",
+      "math500:104:test/intermediate_algebra/362.json",
+      "math500:106:test/intermediate_algebra/515.json",
+      "math500:108:test/intermediate_algebra/894.json",
+      "math500:110:test/intermediate_algebra/345.json",
+      "math500:112:test/algebra/2058.json",
+      "math500:114:test/intermediate_algebra/1898.json",
+      "math500:116:test/algebra/2157.json",
+      "math500:118:test/intermediate_algebra/232.json",
+      "math500:120:test/intermediate_algebra/128.json",
+      "math500:122:test/algebra/1332.json",
+      "math500:124:test/algebra/972.json",
+      "math500:126:test/intermediate_algebra/1063.json",
+      "math500:128:test/algebra/661.json",
+      "math500:130:test/number_theory/753.json",
+      "math500:132:test/prealgebra/1686.json",
+      "math500:134:test/intermediate_algebra/1126.json",
+      "math500:136:test/intermediate_algebra/2022.json",
+      "math500:138:test/counting_and_probability/430.json",
+      "math500:140:test/number_theory/156.json",
+      "math500:142:test/counting_and_probability/159.json",
+      "math500:144:test/precalculus/43.json",
+      "math500:146:test/algebra/1519.json",
+      "math500:148:test/algebra/988.json",
+      "math500:150:test/intermediate_algebra/964.json",
+      "math500:152:test/geometry/172.json",
+      "math500:154:test/geometry/880.json",
+      "math500:156:test/precalculus/117.json",
+      "math500:158:test/algebra/2570.json",
+      "math500:160:test/number_theory/521.json",
+      "math500:162:test/prealgebra/1655.json",
+      "math500:164:test/precalculus/697.json",
+      "math500:166:test/prealgebra/1003.json",
+      "math500:168:test/counting_and_probability/181.json",
+      "math500:170:test/algebra/297.json",
+      "math500:172:test/algebra/841.json",
+      "math500:174:test/algebra/351.json",
+      "math500:176:test/number_theory/598.json",
+      "math500:178:test/prealgebra/1113.json",
+      "math500:180:test/prealgebra/1908.json",
+      "math500:182:test/prealgebra/1922.json",
+      "math500:184:test/intermediate_algebra/183.json",
+      "math500:186:test/number_theory/978.json",
+      "math500:188:test/algebra/733.json",
+      "math500:190:test/counting_and_probability/51.json",
+      "math500:192:test/geometry/221.json",
+      "math500:194:test/intermediate_algebra/2196.json",
+      "math500:196:test/algebra/1937.json",
+      "math500:198:test/counting_and_probability/508.json",
+      "math500:200:test/prealgebra/2086.json",
+      "math500:202:test/algebra/291.json",
+      "math500:204:test/intermediate_algebra/1510.json",
+      "math500:206:test/precalculus/541.json",
+      "math500:208:test/number_theory/1201.json",
+      "math500:210:test/prealgebra/378.json",
+      "math500:212:test/algebra/2102.json",
+      "math500:214:test/counting_and_probability/765.json",
+      "math500:216:test/prealgebra/1436.json",
+      "math500:218:test/algebra/864.json",
+      "math500:220:test/prealgebra/1961.json",
+      "math500:222:test/geometry/547.json",
+      "math500:224:test/precalculus/190.json",
+      "math500:226:test/counting_and_probability/71.json",
+      "math500:228:test/precalculus/1056.json",
+      "math500:230:test/intermediate_algebra/986.json",
+      "math500:232:test/intermediate_algebra/1354.json",
+      "math500:234:test/intermediate_algebra/1837.json",
+      "math500:236:test/precalculus/989.json",
+      "math500:238:test/algebra/975.json",
+      "math500:240:test/prealgebra/874.json",
+      "math500:242:test/algebra/2626.json",
+      "math500:244:test/prealgebra/1251.json",
+      "math500:246:test/algebra/1787.json",
+      "math500:248:test/precalculus/920.json",
+      "math500:250:test/algebra/1934.json",
+      "math500:252:test/algebra/2064.json",
+      "math500:254:test/counting_and_probability/1009.json",
+      "math500:256:test/prealgebra/1995.json",
+      "math500:258:test/algebra/694.json",
+      "math500:260:test/precalculus/580.json",
+      "math500:262:test/prealgebra/1317.json",
+      "math500:264:test/geometry/826.json",
+      "math500:266:test/prealgebra/1742.json",
+      "math500:268:test/number_theory/466.json",
+      "math500:270:test/algebra/2551.json",
+      "math500:272:test/number_theory/533.json",
+      "math500:274:test/geometry/686.json",
+      "math500:276:test/algebra/1282.json",
+      "math500:278:test/number_theory/691.json",
+      "math500:280:test/number_theory/1287.json",
+      "math500:282:test/algebra/1184.json",
+      "math500:284:test/precalculus/768.json",
+      "math500:286:test/intermediate_algebra/960.json",
+      "math500:288:test/precalculus/1172.json",
+      "math500:290:test/algebra/634.json",
+      "math500:292:test/intermediate_algebra/90.json",
+      "math500:294:test/number_theory/488.json",
+      "math500:296:test/intermediate_algebra/754.json",
+      "math500:298:test/precalculus/881.json",
+      "math500:300:test/counting_and_probability/339.json",
+      "math500:302:test/prealgebra/465.json",
+      "math500:304:test/intermediate_algebra/446.json",
+      "math500:306:test/intermediate_algebra/1544.json",
+      "math500:308:test/geometry/711.json",
+      "math500:310:test/algebra/1842.json",
+      "math500:312:test/intermediate_algebra/1714.json",
+      "math500:314:test/geometry/1108.json",
+      "math500:316:test/algebra/276.json",
+      "math500:318:test/algebra/2735.json",
+      "math500:320:test/geometry/947.json",
+      "math500:322:test/algebra/1936.json",
+      "math500:324:test/geometry/465.json",
+      "math500:326:test/precalculus/742.json",
+      "math500:328:test/algebra/2176.json",
+      "math500:330:test/counting_and_probability/216.json",
+      "math500:332:test/intermediate_algebra/190.json",
+      "math500:334:test/algebra/1457.json",
+      "math500:336:test/algebra/2592.json",
+      "math500:338:test/number_theory/368.json",
+      "math500:340:test/precalculus/801.json",
+      "math500:342:test/prealgebra/1238.json",
+      "math500:344:test/intermediate_algebra/1572.json",
+      "math500:346:test/algebra/1338.json",
+      "math500:348:test/counting_and_probability/116.json",
+      "math500:350:test/number_theory/686.json",
+      "math500:352:test/precalculus/1281.json",
+      "math500:354:test/algebra/529.json",
+      "math500:356:test/algebra/1078.json",
+      "math500:358:test/intermediate_algebra/860.json",
+      "math500:360:test/precalculus/96.json",
+      "math500:362:test/counting_and_probability/14.json",
+      "math500:364:test/intermediate_algebra/690.json",
+      "math500:366:test/number_theory/109.json",
+      "math500:368:test/geometry/106.json",
+      "math500:370:test/precalculus/1289.json",
+      "math500:372:test/geometry/846.json",
+      "math500:374:test/algebra/1303.json",
+      "math500:376:test/geometry/538.json",
+      "math500:378:test/prealgebra/1743.json",
+      "math500:380:test/intermediate_algebra/1992.json",
+      "math500:382:test/intermediate_algebra/1111.json",
+      "math500:384:test/prealgebra/1298.json",
+      "math500:386:test/algebra/170.json",
+      "math500:388:test/algebra/1031.json",
+      "math500:390:test/algebra/853.json",
+      "math500:392:test/precalculus/902.json",
+      "math500:394:test/intermediate_algebra/1791.json",
+      "math500:396:test/prealgebra/631.json",
+      "math500:398:test/prealgebra/1991.json",
+      "math500:400:test/geometry/817.json",
+      "math500:402:test/precalculus/1291.json",
+      "math500:404:test/counting_and_probability/761.json",
+      "math500:406:test/number_theory/132.json",
+      "math500:408:test/precalculus/398.json",
+      "math500:410:test/prealgebra/65.json",
+      "math500:412:test/intermediate_algebra/2146.json",
+      "math500:414:test/algebra/2391.json",
+      "math500:416:test/precalculus/681.json",
+      "math500:418:test/algebra/1796.json",
+      "math500:420:test/precalculus/625.json",
+      "math500:422:test/intermediate_algebra/2015.json",
+      "math500:424:test/algebra/1339.json",
+      "math500:426:test/geometry/843.json",
+      "math500:428:test/intermediate_algebra/121.json",
+      "math500:430:test/prealgebra/2019.json",
+      "math500:432:test/intermediate_algebra/1462.json",
+      "math500:434:test/prealgebra/1640.json",
+      "math500:436:test/counting_and_probability/10.json",
+      "math500:438:test/number_theory/255.json",
+      "math500:440:test/algebra/2080.json",
+      "math500:442:test/algebra/1343.json",
+      "math500:444:test/counting_and_probability/731.json",
+      "math500:446:test/algebra/2430.json",
+      "math500:448:test/number_theory/1000.json",
+      "math500:450:test/number_theory/13.json",
+      "math500:452:test/algebra/1814.json",
+      "math500:454:test/precalculus/323.json",
+      "math500:456:test/intermediate_algebra/1102.json",
+      "math500:458:test/prealgebra/805.json",
+      "math500:460:test/prealgebra/914.json",
+      "math500:462:test/number_theory/679.json",
+      "math500:464:test/intermediate_algebra/834.json",
+      "math500:466:test/precalculus/703.json",
+      "math500:468:test/algebra/224.json",
+      "math500:470:test/intermediate_algebra/158.json",
+      "math500:472:test/algebra/2470.json",
+      "math500:474:test/intermediate_algebra/752.json",
+      "math500:476:test/prealgebra/1252.json",
+      "math500:478:test/intermediate_algebra/1279.json",
+      "math500:480:test/precalculus/1252.json",
+      "math500:482:test/number_theory/1090.json",
+      "math500:484:test/intermediate_algebra/101.json",
+      "math500:486:test/geometry/477.json",
+      "math500:488:test/prealgebra/1203.json",
+      "math500:490:test/intermediate_algebra/1350.json",
+      "math500:492:test/precalculus/356.json",
+      "math500:494:test/intermediate_algebra/1930.json",
+      "math500:496:test/intermediate_algebra/1232.json",
+      "math500:498:test/intermediate_algebra/1508.json"
+    ],
+    "TEST": [
+      "math500:1:test/intermediate_algebra/1994.json",
+      "math500:3:test/number_theory/572.json",
+      "math500:5:test/prealgebra/1622.json",
+      "math500:7:test/precalculus/927.json",
+      "math500:9:test/prealgebra/1139.json",
+      "math500:11:test/intermediate_algebra/1197.json",
+      "math500:13:test/geometry/248.json",
+      "math500:15:test/precalculus/990.json",
+      "math500:17:test/precalculus/1199.json",
+      "math500:19:test/intermediate_algebra/1000.json",
+      "math500:21:test/intermediate_algebra/607.json",
+      "math500:23:test/algebra/2193.json",
+      "math500:25:test/intermediate_algebra/1388.json",
+      "math500:27:test/prealgebra/1840.json",
+      "math500:29:test/counting_and_probability/666.json",
+      "math500:31:test/prealgebra/1302.json",
+      "math500:33:test/algebra/1072.json",
+      "math500:35:test/number_theory/627.json",
+      "math500:37:test/geometry/967.json",
+      "math500:39:test/number_theory/45.json",
+      "math500:41:test/geometry/627.json",
+      "math500:43:test/intermediate_algebra/1454.json",
+      "math500:45:test/geometry/178.json",
+      "math500:47:test/algebra/305.json",
+      "math500:49:test/prealgebra/1388.json",
+      "math500:51:test/intermediate_algebra/1217.json",
+      "math500:53:test/precalculus/1105.json",
+      "math500:55:test/algebra/187.json",
+      "math500:57:test/intermediate_algebra/1168.json",
+      "math500:59:test/prealgebra/1247.json",
+      "math500:61:test/intermediate_algebra/1247.json",
+      "math500:63:test/intermediate_algebra/279.json",
+      "math500:65:test/prealgebra/1747.json",
+      "math500:67:test/prealgebra/1233.json",
+      "math500:69:test/intermediate_algebra/207.json",
+      "math500:71:test/number_theory/516.json",
+      "math500:73:test/algebra/2253.json",
+      "math500:75:test/counting_and_probability/1114.json",
+      "math500:77:test/algebra/1004.json",
+      "math500:79:test/prealgebra/192.json",
+      "math500:81:test/algebra/1035.json",
+      "math500:83:test/intermediate_algebra/2046.json",
+      "math500:85:test/geometry/353.json",
+      "math500:87:test/algebra/567.json",
+      "math500:89:test/number_theory/357.json",
+      "math500:91:test/algebra/2023.json",
+      "math500:93:test/algebra/873.json",
+      "math500:95:test/precalculus/34.json",
+      "math500:97:test/prealgebra/105.json",
+      "math500:99:test/precalculus/1300.json",
+      "math500:101:test/intermediate_algebra/582.json",
+      "math500:103:test/intermediate_algebra/558.json",
+      "math500:105:test/prealgebra/1804.json",
+      "math500:107:test/number_theory/914.json",
+      "math500:109:test/precalculus/44.json",
+      "math500:111:test/counting_and_probability/23957.json",
+      "math500:113:test/algebra/2593.json",
+      "math500:115:test/counting_and_probability/1060.json",
+      "math500:117:test/algebra/2251.json",
+      "math500:119:test/prealgebra/1733.json",
+      "math500:121:test/prealgebra/505.json",
+      "math500:123:test/geometry/283.json",
+      "math500:125:test/algebra/2232.json",
+      "math500:127:test/number_theory/847.json",
+      "math500:129:test/geometry/1140.json",
+      "math500:131:test/algebra/246.json",
+      "math500:133:test/prealgebra/1807.json",
+      "math500:135:test/prealgebra/1297.json",
+      "math500:137:test/number_theory/1257.json",
+      "math500:139:test/intermediate_algebra/1151.json",
+      "math500:141:test/number_theory/612.json",
+      "math500:143:test/precalculus/477.json",
+      "math500:145:test/intermediate_algebra/1408.json",
+      "math500:147:test/intermediate_algebra/966.json",
+      "math500:149:test/number_theory/931.json",
+      "math500:151:test/precalculus/986.json",
+      "math500:153:test/counting_and_probability/230.json",
+      "math500:155:test/counting_and_probability/803.json",
+      "math500:157:test/intermediate_algebra/1410.json",
+      "math500:159:test/algebra/621.json",
+      "math500:161:test/algebra/1255.json",
+      "math500:163:test/algebra/2517.json",
+      "math500:165:test/prealgebra/1356.json",
+      "math500:167:test/algebra/478.json",
+      "math500:169:test/geometry/802.json",
+      "math500:171:test/prealgebra/1272.json",
+      "math500:173:test/algebra/686.json",
+      "math500:175:test/intermediate_algebra/991.json",
+      "math500:177:test/geometry/65.json",
+      "math500:179:test/precalculus/659.json",
+      "math500:181:test/algebra/1275.json",
+      "math500:183:test/algebra/1082.json",
+      "math500:185:test/algebra/1214.json",
+      "math500:187:test/algebra/2199.json",
+      "math500:189:test/geometry/702.json",
+      "math500:191:test/algebra/109.json",
+      "math500:193:test/intermediate_algebra/1422.json",
+      "math500:195:test/intermediate_algebra/591.json",
+      "math500:197:test/number_theory/838.json",
+      "math500:199:test/prealgebra/1907.json",
+      "math500:201:test/number_theory/149.json",
+      "math500:203:test/intermediate_algebra/1555.json",
+      "math500:205:test/precalculus/263.json",
+      "math500:207:test/counting_and_probability/389.json",
+      "math500:209:test/number_theory/234.json",
+      "math500:211:test/prealgebra/1555.json",
+      "math500:213:test/intermediate_algebra/102.json",
+      "math500:215:test/algebra/907.json",
+      "math500:217:test/number_theory/417.json",
+      "math500:219:test/counting_and_probability/282.json",
+      "math500:221:test/number_theory/89.json",
+      "math500:223:test/number_theory/183.json",
+      "math500:225:test/algebra/2159.json",
+      "math500:227:test/precalculus/819.json",
+      "math500:229:test/prealgebra/2057.json",
+      "math500:231:test/algebra/1578.json",
+      "math500:233:test/precalculus/441.json",
+      "math500:235:test/prealgebra/153.json",
+      "math500:237:test/intermediate_algebra/337.json",
+      "math500:239:test/geometry/229.json",
+      "math500:241:test/algebra/1143.json",
+      "math500:243:test/geometry/254.json",
+      "math500:245:test/intermediate_algebra/1210.json",
+      "math500:247:test/intermediate_algebra/1123.json",
+      "math500:249:test/number_theory/1065.json",
+      "math500:251:test/counting_and_probability/894.json",
+      "math500:253:test/prealgebra/1458.json",
+      "math500:255:test/precalculus/452.json",
+      "math500:257:test/geometry/473.json",
+      "math500:259:test/intermediate_algebra/149.json",
+      "math500:261:test/geometry/347.json",
+      "math500:263:test/geometry/483.json",
+      "math500:265:test/algebra/524.json",
+      "math500:267:test/geometry/226.json",
+      "math500:269:test/counting_and_probability/913.json",
+      "math500:271:test/number_theory/634.json",
+      "math500:273:test/prealgebra/993.json",
+      "math500:275:test/algebra/346.json",
+      "math500:277:test/prealgebra/1834.json",
+      "math500:279:test/prealgebra/1512.json",
+      "math500:281:test/prealgebra/260.json",
+      "math500:283:test/prealgebra/1787.json",
+      "math500:285:test/intermediate_algebra/1411.json",
+      "math500:287:test/number_theory/631.json",
+      "math500:289:test/intermediate_algebra/1300.json",
+      "math500:291:test/counting_and_probability/25149.json",
+      "math500:293:test/algebra/2486.json",
+      "math500:295:test/precalculus/1201.json",
+      "math500:297:test/number_theory/1172.json",
+      "math500:299:test/geometry/1097.json",
+      "math500:301:test/prealgebra/1044.json",
+      "math500:303:test/geometry/965.json",
+      "math500:305:test/algebra/2257.json",
+      "math500:307:test/precalculus/695.json",
+      "math500:309:test/number_theory/203.json",
+      "math500:311:test/number_theory/911.json",
+      "math500:313:test/prealgebra/1423.json",
+      "math500:315:test/algebra/791.json",
+      "math500:317:test/intermediate_algebra/2152.json",
+      "math500:319:test/algebra/425.json",
+      "math500:321:test/prealgebra/954.json",
+      "math500:323:test/counting_and_probability/870.json",
+      "math500:325:test/geometry/73.json",
+      "math500:327:test/intermediate_algebra/117.json",
+      "math500:329:test/prealgebra/1973.json",
+      "math500:331:test/algebra/509.json",
+      "math500:333:test/intermediate_algebra/776.json",
+      "math500:335:test/number_theory/483.json",
+      "math500:337:test/prealgebra/1730.json",
+      "math500:339:test/intermediate_algebra/1566.json",
+      "math500:341:test/algebra/858.json",
+      "math500:343:test/counting_and_probability/737.json",
+      "math500:345:test/algebra/1529.json",
+      "math500:347:test/algebra/1547.json",
+      "math500:349:test/counting_and_probability/238.json",
+      "math500:351:test/precalculus/826.json",
+      "math500:353:test/counting_and_probability/1014.json",
+      "math500:355:test/intermediate_algebra/1166.json",
+      "math500:357:test/prealgebra/1353.json",
+      "math500:359:test/intermediate_algebra/1407.json",
+      "math500:361:test/intermediate_algebra/1405.json",
+      "math500:363:test/algebra/251.json",
+      "math500:365:test/number_theory/820.json",
+      "math500:367:test/algebra/1199.json",
+      "math500:369:test/prealgebra/1187.json",
+      "math500:371:test/intermediate_algebra/955.json",
+      "math500:373:test/algebra/2264.json",
+      "math500:375:test/number_theory/427.json",
+      "math500:377:test/number_theory/1185.json",
+      "math500:379:test/prealgebra/1865.json",
+      "math500:381:test/counting_and_probability/188.json",
+      "math500:383:test/algebra/101.json",
+      "math500:385:test/prealgebra/2066.json",
+      "math500:387:test/algebra/849.json",
+      "math500:389:test/geometry/795.json",
+      "math500:391:test/algebra/2277.json",
+      "math500:393:test/algebra/518.json",
+      "math500:395:test/algebra/114.json",
+      "math500:397:test/prealgebra/977.json",
+      "math500:399:test/prealgebra/1784.json",
+      "math500:401:test/intermediate_algebra/1806.json",
+      "math500:403:test/number_theory/928.json",
+      "math500:405:test/prealgebra/1572.json",
+      "math500:407:test/algebra/1960.json",
+      "math500:409:test/intermediate_algebra/1797.json",
+      "math500:411:test/prealgebra/1227.json",
+      "math500:413:test/algebra/2680.json",
+      "math500:415:test/number_theory/769.json",
+      "math500:417:test/algebra/776.json",
+      "math500:419:test/precalculus/145.json",
+      "math500:421:test/precalculus/1202.json",
+      "math500:423:test/number_theory/1002.json",
+      "math500:425:test/precalculus/1133.json",
+      "math500:427:test/algebra/2743.json",
+      "math500:429:test/intermediate_algebra/1014.json",
+      "math500:431:test/precalculus/499.json",
+      "math500:433:test/number_theory/410.json",
+      "math500:435:test/algebra/2043.json",
+      "math500:437:test/algebra/1553.json",
+      "math500:439:test/intermediate_algebra/199.json",
+      "math500:441:test/prealgebra/2037.json",
+      "math500:443:test/algebra/668.json",
+      "math500:445:test/intermediate_algebra/1779.json",
+      "math500:447:test/prealgebra/996.json",
+      "math500:449:test/algebra/2789.json",
+      "math500:451:test/number_theory/459.json",
+      "math500:453:test/algebra/2476.json",
+      "math500:455:test/counting_and_probability/190.json",
+      "math500:457:test/number_theory/342.json",
+      "math500:459:test/algebra/2780.json",
+      "math500:461:test/algebra/824.json",
+      "math500:463:test/algebra/1425.json",
+      "math500:465:test/number_theory/72.json",
+      "math500:467:test/prealgebra/1114.json",
+      "math500:469:test/algebra/435.json",
+      "math500:471:test/prealgebra/846.json",
+      "math500:473:test/prealgebra/1930.json",
+      "math500:475:test/counting_and_probability/1003.json",
+      "math500:477:test/number_theory/22.json",
+      "math500:479:test/number_theory/1128.json",
+      "math500:481:test/intermediate_algebra/1467.json",
+      "math500:483:test/precalculus/1082.json",
+      "math500:485:test/counting_and_probability/199.json",
+      "math500:487:test/number_theory/239.json",
+      "math500:489:test/intermediate_algebra/1365.json",
+      "math500:491:test/prealgebra/1128.json",
+      "math500:493:test/algebra/2779.json",
+      "math500:495:test/intermediate_algebra/1981.json",
+      "math500:497:test/geometry/561.json",
+      "math500:499:test/geometry/615.json"
+    ]
+  },
+  "split_sha256": {
+    "DEV": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+    "TEST": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8"
+  },
+  "family": [
+    {
+      "policy_id": "abstain",
+      "mode": "abstain",
+      "budget": 0,
+      "small": null,
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "strong_only",
+      "mode": "strong_only",
+      "budget": 8192,
+      "small": null,
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b1024-v2-s2_3",
+      "mode": "small_only",
+      "budget": 1024,
+      "small": {
+        "policy_id": "b1024-v2-s2_3",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b1024-v2-s2_3",
+      "mode": "cascade",
+      "budget": 9216,
+      "small": {
+        "policy_id": "b1024-v2-s2_3",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b1024-v2-s1",
+      "mode": "small_only",
+      "budget": 1024,
+      "small": {
+        "policy_id": "b1024-v2-s1",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b1024-v2-s1",
+      "mode": "cascade",
+      "budget": 9216,
+      "small": {
+        "policy_id": "b1024-v2-s1",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b1024-v3-s2_3",
+      "mode": "small_only",
+      "budget": 1024,
+      "small": {
+        "policy_id": "b1024-v3-s2_3",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b1024-v3-s2_3",
+      "mode": "cascade",
+      "budget": 9216,
+      "small": {
+        "policy_id": "b1024-v3-s2_3",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b1024-v3-s1",
+      "mode": "small_only",
+      "budget": 1024,
+      "small": {
+        "policy_id": "b1024-v3-s1",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b1024-v3-s1",
+      "mode": "cascade",
+      "budget": 9216,
+      "small": {
+        "policy_id": "b1024-v3-s1",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b1024-v4-s2_3",
+      "mode": "small_only",
+      "budget": 1024,
+      "small": {
+        "policy_id": "b1024-v4-s2_3",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b1024-v4-s2_3",
+      "mode": "cascade",
+      "budget": 9216,
+      "small": {
+        "policy_id": "b1024-v4-s2_3",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b1024-v4-s1",
+      "mode": "small_only",
+      "budget": 1024,
+      "small": {
+        "policy_id": "b1024-v4-s1",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b1024-v4-s1",
+      "mode": "cascade",
+      "budget": 9216,
+      "small": {
+        "policy_id": "b1024-v4-s1",
+        "budget": 1024,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b2048-v2-s2_3",
+      "mode": "small_only",
+      "budget": 2048,
+      "small": {
+        "policy_id": "b2048-v2-s2_3",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b2048-v2-s2_3",
+      "mode": "cascade",
+      "budget": 10240,
+      "small": {
+        "policy_id": "b2048-v2-s2_3",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b2048-v2-s1",
+      "mode": "small_only",
+      "budget": 2048,
+      "small": {
+        "policy_id": "b2048-v2-s1",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b2048-v2-s1",
+      "mode": "cascade",
+      "budget": 10240,
+      "small": {
+        "policy_id": "b2048-v2-s1",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b2048-v3-s2_3",
+      "mode": "small_only",
+      "budget": 2048,
+      "small": {
+        "policy_id": "b2048-v3-s2_3",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b2048-v3-s2_3",
+      "mode": "cascade",
+      "budget": 10240,
+      "small": {
+        "policy_id": "b2048-v3-s2_3",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b2048-v3-s1",
+      "mode": "small_only",
+      "budget": 2048,
+      "small": {
+        "policy_id": "b2048-v3-s1",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b2048-v3-s1",
+      "mode": "cascade",
+      "budget": 10240,
+      "small": {
+        "policy_id": "b2048-v3-s1",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b2048-v4-s2_3",
+      "mode": "small_only",
+      "budget": 2048,
+      "small": {
+        "policy_id": "b2048-v4-s2_3",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b2048-v4-s2_3",
+      "mode": "cascade",
+      "budget": 10240,
+      "small": {
+        "policy_id": "b2048-v4-s2_3",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b2048-v4-s1",
+      "mode": "small_only",
+      "budget": 2048,
+      "small": {
+        "policy_id": "b2048-v4-s1",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b2048-v4-s1",
+      "mode": "cascade",
+      "budget": 10240,
+      "small": {
+        "policy_id": "b2048-v4-s1",
+        "budget": 2048,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b4096-v2-s2_3",
+      "mode": "small_only",
+      "budget": 4096,
+      "small": {
+        "policy_id": "b4096-v2-s2_3",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b4096-v2-s2_3",
+      "mode": "cascade",
+      "budget": 12288,
+      "small": {
+        "policy_id": "b4096-v2-s2_3",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b4096-v2-s1",
+      "mode": "small_only",
+      "budget": 4096,
+      "small": {
+        "policy_id": "b4096-v2-s1",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b4096-v2-s1",
+      "mode": "cascade",
+      "budget": 12288,
+      "small": {
+        "policy_id": "b4096-v2-s1",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 2,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b4096-v3-s2_3",
+      "mode": "small_only",
+      "budget": 4096,
+      "small": {
+        "policy_id": "b4096-v3-s2_3",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b4096-v3-s2_3",
+      "mode": "cascade",
+      "budget": 12288,
+      "small": {
+        "policy_id": "b4096-v3-s2_3",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b4096-v3-s1",
+      "mode": "small_only",
+      "budget": 4096,
+      "small": {
+        "policy_id": "b4096-v3-s1",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b4096-v3-s1",
+      "mode": "cascade",
+      "budget": 12288,
+      "small": {
+        "policy_id": "b4096-v3-s1",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 3,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b4096-v4-s2_3",
+      "mode": "small_only",
+      "budget": 4096,
+      "small": {
+        "policy_id": "b4096-v4-s2_3",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b4096-v4-s2_3",
+      "mode": "cascade",
+      "budget": 12288,
+      "small": {
+        "policy_id": "b4096-v4-s2_3",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "2/3",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "small_only:b4096-v4-s1",
+      "mode": "small_only",
+      "budget": 4096,
+      "small": {
+        "policy_id": "b4096-v4-s1",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    },
+    {
+      "policy_id": "cascade:b4096-v4-s1",
+      "mode": "cascade",
+      "budget": 12288,
+      "small": {
+        "policy_id": "b4096-v4-s1",
+        "budget": 4096,
+        "max_actions": 16,
+        "min_votes": 4,
+        "min_share": "1",
+        "min_margin": 1,
+        "cost_unit": "generated_tokens"
+      },
+      "reserve_fallback": true,
+      "cost_unit": "generated_tokens"
+    }
+  ],
+  "family_sha256": "9854557e8eeb08333a9885e34161dc0e8bea6d44e54e9de813526d3390d36a58",
+  "source_hashes": {
+    "harness/cascade_analysis.py": "63728e94840c6ad337bf85f9d74270f1e2451ca93c0da35fca27e307e2c4fc16",
+    "harness/hybrid_solver.py": "512a5cf0b319b8791cfb04dba7b77fdcfd28ac378c09f20ffa6a882019d564ae",
+    "harness/pareto_policy.py": "cf75f3a567a1bdcf3381cb1bb82aaa1c0df6f124c6722dd5e1677a62fe68e4cb",
+    "harness/selective_math.py": "80ffc25dd0bfa1178574ae12489a6a1416884eff399a132c909ca6260923435c",
+    "harness/selective_policy.py": "7b0cdecbcb6fbdaee39d97771898651876a1fa0566e132d574c7208c768cbe61",
+    "harness/adaptive_archive.py": "222394f5815a6702420426eb364d8b71081bed6cf7de4974218ab272e8b1b151"
+  },
+  "per_question_policy_budgets": {
+    "abstain": 0,
+    "strong_only": 8192,
+    "small_only:b1024-v2-s2_3": 1024,
+    "cascade:b1024-v2-s2_3": 9216,
+    "small_only:b1024-v2-s1": 1024,
+    "cascade:b1024-v2-s1": 9216,
+    "small_only:b1024-v3-s2_3": 1024,
+    "cascade:b1024-v3-s2_3": 9216,
+    "small_only:b1024-v3-s1": 1024,
+    "cascade:b1024-v3-s1": 9216,
+    "small_only:b1024-v4-s2_3": 1024,
+    "cascade:b1024-v4-s2_3": 9216,
+    "small_only:b1024-v4-s1": 1024,
+    "cascade:b1024-v4-s1": 9216,
+    "small_only:b2048-v2-s2_3": 2048,
+    "cascade:b2048-v2-s2_3": 10240,
+    "small_only:b2048-v2-s1": 2048,
+    "cascade:b2048-v2-s1": 10240,
+    "small_only:b2048-v3-s2_3": 2048,
+    "cascade:b2048-v3-s2_3": 10240,
+    "small_only:b2048-v3-s1": 2048,
+    "cascade:b2048-v3-s1": 10240,
+    "small_only:b2048-v4-s2_3": 2048,
+    "cascade:b2048-v4-s2_3": 10240,
+    "small_only:b2048-v4-s1": 2048,
+    "cascade:b2048-v4-s1": 10240,
+    "small_only:b4096-v2-s2_3": 4096,
+    "cascade:b4096-v2-s2_3": 12288,
+    "small_only:b4096-v2-s1": 4096,
+    "cascade:b4096-v2-s1": 12288,
+    "small_only:b4096-v3-s2_3": 4096,
+    "cascade:b4096-v3-s2_3": 12288,
+    "small_only:b4096-v3-s1": 4096,
+    "cascade:b4096-v3-s1": 12288,
+    "small_only:b4096-v4-s2_3": 4096,
+    "cascade:b4096-v4-s2_3": 12288,
+    "small_only:b4096-v4-s1": 4096,
+    "cascade:b4096-v4-s1": 12288
+  },
+  "routing_features": [
+    "public subject"
+  ],
+  "cost_scope": {
+    "unit": "sum of generated solution tokens across both models, including thinking and unsuccessful attempts",
+    "separate_breakdown": [
+      "small_model_tokens",
+      "strong_model_tokens"
+    ],
+    "excluded": [
+      "prompt and prefill tokens",
+      "confidence computation",
+      "program execution",
+      "grading",
+      "load time",
+      "already-paid collection"
+    ],
+    "not_established": [
+      "GPU seconds saved",
+      "dollars saved",
+      "token equality implies equal hardware cost across different models"
+    ]
+  },
+  "label_barrier": "Integrity validation may compare source gold with pinned data; prediction has no gold interface. TEST grading starts only after DEV choices are persisted.",
+  "selection_budget_scope": "Aggregate observed DEV generated tokens; each policy separately enforces its per-question reservation budget."
+}

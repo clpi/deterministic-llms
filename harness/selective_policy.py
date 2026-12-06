@@ -13,6 +13,10 @@ import json
 import math
 
 
+class ContractViolation(ValueError):
+    """A backend contradicted its bound; callers must not certify a cost cap."""
+
+
 @dataclass(frozen=True)
 class Observation:
     evidence_id: str
@@ -79,6 +83,15 @@ def predeclared_family():
             for budget in (1024, 2048, 4096) for votes in (2, 3, 4) for share in ("2/3", "1")]
 
 
+def validate_observation(observation, bound):
+    if (not isinstance(observation, Observation) or not isinstance(observation.evidence_id, str)
+            or not observation.evidence_id or observation.status not in ("ok", "invalid", "error")
+            or type(observation.consumed_cost) is not int
+            or not 0 <= observation.consumed_cost <= bound
+            or (observation.answer_key is not None and not isinstance(observation.answer_key, str))):
+        raise ContractViolation("observation violates its action contract; cost cap cannot be certified")
+
+
 def decide(actions, policy):
     """Execute only an affordable prefix; terminate when its threshold accepts.
 
@@ -109,17 +122,13 @@ def decide(actions, policy):
             break
         try:
             observation = action.execute()
+        except ContractViolation:
+            raise
         except Exception:
             observation = Observation("error:" + action.action_id, None, None, action.worst_case_cost, "error")
-        if (not isinstance(observation, Observation) or not isinstance(observation.evidence_id, str)
-                or not observation.evidence_id or observation.status not in ("ok", "invalid", "error")
-                or type(observation.consumed_cost) is not int
-                or not 0 <= observation.consumed_cost <= action.worst_case_cost):
-            raise ValueError("observation violates its action contract; cost cap cannot be certified")
+        validate_observation(observation, action.worst_case_cost)
         if observation.evidence_id in evidence:
             raise ValueError("duplicate evidence cannot earn another vote")
-        if observation.answer_key is not None and not isinstance(observation.answer_key, str):
-            raise ValueError("answer keys must be label-independent strings")
         spent += observation.consumed_cost
         action_ids.append(action.action_id)
         evidence.append(observation.evidence_id)

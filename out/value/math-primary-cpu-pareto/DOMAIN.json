@@ -1,0 +1,5165 @@
+{
+  "composition": "independent_sum",
+  "context": {
+    "calibration_population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+    "decision_archive_sha256": "51faf65a272be0903f393b67e1cd16e965a228624f13c9a0c1168f5645591e42",
+    "metadata_archive_sha256": "1581c73c412f8f1bd11a4e8489379af176d2fe7a9a00becfc0113207f8f762ae",
+    "scope": "Additive observed calibration tokens/errors/abstentions on original125 IDs only; no statistical correction for19^7 family.",
+    "source_contract_sha256": "22f98a30df74dea7b4925c578b0e8d41c533f2ecc0631a2d935d85237c5229cb"
+  },
+  "groups": [
+    {
+      "id": "Algebra",
+      "options": [
+        {
+          "id": "abstain",
+          "payload": {
+            "policy": null,
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            0,
+            0,
+            29
+          ]
+        },
+        {
+          "id": "b1024-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            12318,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b1024-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            11406,
+            2,
+            12
+          ]
+        },
+        {
+          "id": "b1024-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            14003,
+            0,
+            20
+          ]
+        },
+        {
+          "id": "b1024-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            12994,
+            1,
+            15
+          ]
+        },
+        {
+          "id": "b1024-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            14643,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b1024-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            14009,
+            1,
+            16
+          ]
+        },
+        {
+          "id": "b2048-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            26032,
+            0,
+            16
+          ]
+        },
+        {
+          "id": "b2048-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            21950,
+            2,
+            11
+          ]
+        },
+        {
+          "id": "b2048-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            30255,
+            0,
+            20
+          ]
+        },
+        {
+          "id": "b2048-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            25513,
+            1,
+            13
+          ]
+        },
+        {
+          "id": "b2048-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            31233,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b2048-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            27066,
+            1,
+            13
+          ]
+        },
+        {
+          "id": "b4096-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            31026,
+            0,
+            16
+          ]
+        },
+        {
+          "id": "b4096-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            25239,
+            2,
+            11
+          ]
+        },
+        {
+          "id": "b4096-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            35665,
+            0,
+            20
+          ]
+        },
+        {
+          "id": "b4096-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            30507,
+            1,
+            13
+          ]
+        },
+        {
+          "id": "b4096-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            36643,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b4096-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:33",
+              "math:Qwen/Qwen3-1.7B-Base:73",
+              "math:Qwen/Qwen3-1.7B-Base:77",
+              "math:Qwen/Qwen3-1.7B-Base:81",
+              "math:Qwen/Qwen3-1.7B-Base:93",
+              "math:Qwen/Qwen3-1.7B-Base:113",
+              "math:Qwen/Qwen3-1.7B-Base:117",
+              "math:Qwen/Qwen3-1.7B-Base:125",
+              "math:Qwen/Qwen3-1.7B-Base:161",
+              "math:Qwen/Qwen3-1.7B-Base:173",
+              "math:Qwen/Qwen3-1.7B-Base:181",
+              "math:Qwen/Qwen3-1.7B-Base:185",
+              "math:Qwen/Qwen3-1.7B-Base:225",
+              "math:Qwen/Qwen3-1.7B-Base:241",
+              "math:Qwen/Qwen3-1.7B-Base:265",
+              "math:Qwen/Qwen3-1.7B-Base:293",
+              "math:Qwen/Qwen3-1.7B-Base:305",
+              "math:Qwen/Qwen3-1.7B-Base:341",
+              "math:Qwen/Qwen3-1.7B-Base:345",
+              "math:Qwen/Qwen3-1.7B-Base:373",
+              "math:Qwen/Qwen3-1.7B-Base:393",
+              "math:Qwen/Qwen3-1.7B-Base:413",
+              "math:Qwen/Qwen3-1.7B-Base:417",
+              "math:Qwen/Qwen3-1.7B-Base:437",
+              "math:Qwen/Qwen3-1.7B-Base:449",
+              "math:Qwen/Qwen3-1.7B-Base:453",
+              "math:Qwen/Qwen3-1.7B-Base:461",
+              "math:Qwen/Qwen3-1.7B-Base:469",
+              "math:Qwen/Qwen3-1.7B-Base:493"
+            ]
+          },
+          "values": [
+            32060,
+            1,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Counting & Probability",
+      "options": [
+        {
+          "id": "abstain",
+          "payload": {
+            "policy": null,
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b1024-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            2626,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "b1024-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            2363,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "b1024-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            3628,
+            1,
+            6
+          ]
+        },
+        {
+          "id": "b1024-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            3400,
+            1,
+            5
+          ]
+        },
+        {
+          "id": "b1024-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            4107,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b1024-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            3771,
+            1,
+            5
+          ]
+        },
+        {
+          "id": "b2048-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            5284,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "b2048-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            4828,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "b2048-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            7708,
+            1,
+            6
+          ]
+        },
+        {
+          "id": "b2048-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            7287,
+            1,
+            5
+          ]
+        },
+        {
+          "id": "b2048-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            9083,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b2048-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            7658,
+            1,
+            5
+          ]
+        },
+        {
+          "id": "b4096-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            6841,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "b4096-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            6385,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "b4096-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            9665,
+            1,
+            6
+          ]
+        },
+        {
+          "id": "b4096-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            9244,
+            1,
+            5
+          ]
+        },
+        {
+          "id": "b4096-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            11061,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b4096-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:29",
+              "math:Qwen/Qwen3-1.7B-Base:153",
+              "math:Qwen/Qwen3-1.7B-Base:269",
+              "math:Qwen/Qwen3-1.7B-Base:349",
+              "math:Qwen/Qwen3-1.7B-Base:353",
+              "math:Qwen/Qwen3-1.7B-Base:381",
+              "math:Qwen/Qwen3-1.7B-Base:485"
+            ]
+          },
+          "values": [
+            9615,
+            1,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Geometry",
+      "options": [
+        {
+          "id": "abstain",
+          "payload": {
+            "policy": null,
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "id": "b1024-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            6981,
+            0,
+            10
+          ]
+        },
+        {
+          "id": "b1024-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            5535,
+            1,
+            6
+          ]
+        },
+        {
+          "id": "b1024-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            7838,
+            0,
+            12
+          ]
+        },
+        {
+          "id": "b1024-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            7394,
+            0,
+            8
+          ]
+        },
+        {
+          "id": "b1024-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            7931,
+            0,
+            12
+          ]
+        },
+        {
+          "id": "b1024-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            7548,
+            0,
+            8
+          ]
+        },
+        {
+          "id": "b2048-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            14806,
+            0,
+            10
+          ]
+        },
+        {
+          "id": "b2048-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            10089,
+            2,
+            5
+          ]
+        },
+        {
+          "id": "b2048-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            17317,
+            0,
+            12
+          ]
+        },
+        {
+          "id": "b2048-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            14850,
+            0,
+            8
+          ]
+        },
+        {
+          "id": "b2048-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            17410,
+            0,
+            12
+          ]
+        },
+        {
+          "id": "b2048-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            15004,
+            0,
+            8
+          ]
+        },
+        {
+          "id": "b4096-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            18956,
+            0,
+            10
+          ]
+        },
+        {
+          "id": "b4096-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            12282,
+            2,
+            5
+          ]
+        },
+        {
+          "id": "b4096-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            21910,
+            0,
+            12
+          ]
+        },
+        {
+          "id": "b4096-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            19443,
+            0,
+            8
+          ]
+        },
+        {
+          "id": "b4096-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            22003,
+            0,
+            12
+          ]
+        },
+        {
+          "id": "b4096-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:13",
+              "math:Qwen/Qwen3-1.7B-Base:37",
+              "math:Qwen/Qwen3-1.7B-Base:41",
+              "math:Qwen/Qwen3-1.7B-Base:45",
+              "math:Qwen/Qwen3-1.7B-Base:85",
+              "math:Qwen/Qwen3-1.7B-Base:129",
+              "math:Qwen/Qwen3-1.7B-Base:169",
+              "math:Qwen/Qwen3-1.7B-Base:177",
+              "math:Qwen/Qwen3-1.7B-Base:189",
+              "math:Qwen/Qwen3-1.7B-Base:257",
+              "math:Qwen/Qwen3-1.7B-Base:261",
+              "math:Qwen/Qwen3-1.7B-Base:325",
+              "math:Qwen/Qwen3-1.7B-Base:389",
+              "math:Qwen/Qwen3-1.7B-Base:497"
+            ]
+          },
+          "values": [
+            19597,
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Intermediate Algebra",
+      "options": [
+        {
+          "id": "abstain",
+          "payload": {
+            "policy": null,
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            0,
+            0,
+            24
+          ]
+        },
+        {
+          "id": "b1024-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            16015,
+            2,
+            21
+          ]
+        },
+        {
+          "id": "b1024-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            15481,
+            3,
+            19
+          ]
+        },
+        {
+          "id": "b1024-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            16089,
+            0,
+            23
+          ]
+        },
+        {
+          "id": "b1024-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            16089,
+            0,
+            23
+          ]
+        },
+        {
+          "id": "b1024-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            16109,
+            0,
+            23
+          ]
+        },
+        {
+          "id": "b1024-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            16109,
+            0,
+            23
+          ]
+        },
+        {
+          "id": "b2048-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            38524,
+            2,
+            21
+          ]
+        },
+        {
+          "id": "b2048-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            32860,
+            8,
+            14
+          ]
+        },
+        {
+          "id": "b2048-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            40258,
+            0,
+            23
+          ]
+        },
+        {
+          "id": "b2048-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            38747,
+            3,
+            20
+          ]
+        },
+        {
+          "id": "b2048-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            40278,
+            0,
+            23
+          ]
+        },
+        {
+          "id": "b2048-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            39718,
+            1,
+            22
+          ]
+        },
+        {
+          "id": "b4096-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            61946,
+            2,
+            21
+          ]
+        },
+        {
+          "id": "b4096-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            48191,
+            8,
+            14
+          ]
+        },
+        {
+          "id": "b4096-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            66438,
+            0,
+            23
+          ]
+        },
+        {
+          "id": "b4096-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            61162,
+            4,
+            19
+          ]
+        },
+        {
+          "id": "b4096-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            66458,
+            0,
+            23
+          ]
+        },
+        {
+          "id": "b4096-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:1",
+              "math:Qwen/Qwen3-1.7B-Base:21",
+              "math:Qwen/Qwen3-1.7B-Base:25",
+              "math:Qwen/Qwen3-1.7B-Base:57",
+              "math:Qwen/Qwen3-1.7B-Base:61",
+              "math:Qwen/Qwen3-1.7B-Base:69",
+              "math:Qwen/Qwen3-1.7B-Base:101",
+              "math:Qwen/Qwen3-1.7B-Base:145",
+              "math:Qwen/Qwen3-1.7B-Base:157",
+              "math:Qwen/Qwen3-1.7B-Base:193",
+              "math:Qwen/Qwen3-1.7B-Base:213",
+              "math:Qwen/Qwen3-1.7B-Base:237",
+              "math:Qwen/Qwen3-1.7B-Base:245",
+              "math:Qwen/Qwen3-1.7B-Base:285",
+              "math:Qwen/Qwen3-1.7B-Base:289",
+              "math:Qwen/Qwen3-1.7B-Base:317",
+              "math:Qwen/Qwen3-1.7B-Base:333",
+              "math:Qwen/Qwen3-1.7B-Base:361",
+              "math:Qwen/Qwen3-1.7B-Base:401",
+              "math:Qwen/Qwen3-1.7B-Base:409",
+              "math:Qwen/Qwen3-1.7B-Base:429",
+              "math:Qwen/Qwen3-1.7B-Base:445",
+              "math:Qwen/Qwen3-1.7B-Base:481",
+              "math:Qwen/Qwen3-1.7B-Base:489"
+            ]
+          },
+          "values": [
+            64473,
+            2,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Number Theory",
+      "options": [
+        {
+          "id": "abstain",
+          "payload": {
+            "policy": null,
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            0,
+            0,
+            18
+          ]
+        },
+        {
+          "id": "b1024-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            9785,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b1024-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            9785,
+            1,
+            16
+          ]
+        },
+        {
+          "id": "b1024-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            9796,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b1024-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            9796,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b1024-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            9827,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b1024-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            9827,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b2048-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            23302,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b2048-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            22066,
+            1,
+            15
+          ]
+        },
+        {
+          "id": "b2048-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            23313,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b2048-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            23082,
+            0,
+            16
+          ]
+        },
+        {
+          "id": "b2048-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            23344,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b2048-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            23113,
+            0,
+            16
+          ]
+        },
+        {
+          "id": "b4096-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            26606,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b4096-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            25025,
+            1,
+            15
+          ]
+        },
+        {
+          "id": "b4096-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            26617,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b4096-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            26386,
+            0,
+            16
+          ]
+        },
+        {
+          "id": "b4096-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            26648,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b4096-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:89",
+              "math:Qwen/Qwen3-1.7B-Base:137",
+              "math:Qwen/Qwen3-1.7B-Base:141",
+              "math:Qwen/Qwen3-1.7B-Base:149",
+              "math:Qwen/Qwen3-1.7B-Base:197",
+              "math:Qwen/Qwen3-1.7B-Base:201",
+              "math:Qwen/Qwen3-1.7B-Base:209",
+              "math:Qwen/Qwen3-1.7B-Base:217",
+              "math:Qwen/Qwen3-1.7B-Base:221",
+              "math:Qwen/Qwen3-1.7B-Base:249",
+              "math:Qwen/Qwen3-1.7B-Base:297",
+              "math:Qwen/Qwen3-1.7B-Base:309",
+              "math:Qwen/Qwen3-1.7B-Base:365",
+              "math:Qwen/Qwen3-1.7B-Base:377",
+              "math:Qwen/Qwen3-1.7B-Base:433",
+              "math:Qwen/Qwen3-1.7B-Base:457",
+              "math:Qwen/Qwen3-1.7B-Base:465",
+              "math:Qwen/Qwen3-1.7B-Base:477"
+            ]
+          },
+          "values": [
+            26417,
+            0,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Prealgebra",
+      "options": [
+        {
+          "id": "abstain",
+          "payload": {
+            "policy": null,
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            0,
+            0,
+            26
+          ]
+        },
+        {
+          "id": "b1024-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            11368,
+            0,
+            18
+          ]
+        },
+        {
+          "id": "b1024-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            9303,
+            2,
+            12
+          ]
+        },
+        {
+          "id": "b1024-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            12932,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b1024-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            11891,
+            1,
+            16
+          ]
+        },
+        {
+          "id": "b1024-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            13141,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b1024-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            12544,
+            0,
+            18
+          ]
+        },
+        {
+          "id": "b2048-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            25510,
+            0,
+            18
+          ]
+        },
+        {
+          "id": "b2048-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            19443,
+            2,
+            12
+          ]
+        },
+        {
+          "id": "b2048-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            28438,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b2048-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            25119,
+            1,
+            16
+          ]
+        },
+        {
+          "id": "b2048-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            28647,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b2048-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            26130,
+            0,
+            17
+          ]
+        },
+        {
+          "id": "b4096-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            32026,
+            0,
+            18
+          ]
+        },
+        {
+          "id": "b4096-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            24821,
+            2,
+            12
+          ]
+        },
+        {
+          "id": "b4096-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            34954,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b4096-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            31635,
+            1,
+            16
+          ]
+        },
+        {
+          "id": "b4096-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            35163,
+            0,
+            21
+          ]
+        },
+        {
+          "id": "b4096-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:5",
+              "math:Qwen/Qwen3-1.7B-Base:9",
+              "math:Qwen/Qwen3-1.7B-Base:49",
+              "math:Qwen/Qwen3-1.7B-Base:65",
+              "math:Qwen/Qwen3-1.7B-Base:97",
+              "math:Qwen/Qwen3-1.7B-Base:105",
+              "math:Qwen/Qwen3-1.7B-Base:121",
+              "math:Qwen/Qwen3-1.7B-Base:133",
+              "math:Qwen/Qwen3-1.7B-Base:165",
+              "math:Qwen/Qwen3-1.7B-Base:229",
+              "math:Qwen/Qwen3-1.7B-Base:253",
+              "math:Qwen/Qwen3-1.7B-Base:273",
+              "math:Qwen/Qwen3-1.7B-Base:277",
+              "math:Qwen/Qwen3-1.7B-Base:281",
+              "math:Qwen/Qwen3-1.7B-Base:301",
+              "math:Qwen/Qwen3-1.7B-Base:313",
+              "math:Qwen/Qwen3-1.7B-Base:321",
+              "math:Qwen/Qwen3-1.7B-Base:329",
+              "math:Qwen/Qwen3-1.7B-Base:337",
+              "math:Qwen/Qwen3-1.7B-Base:357",
+              "math:Qwen/Qwen3-1.7B-Base:369",
+              "math:Qwen/Qwen3-1.7B-Base:385",
+              "math:Qwen/Qwen3-1.7B-Base:397",
+              "math:Qwen/Qwen3-1.7B-Base:405",
+              "math:Qwen/Qwen3-1.7B-Base:441",
+              "math:Qwen/Qwen3-1.7B-Base:473"
+            ]
+          },
+          "values": [
+            32646,
+            0,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Precalculus",
+      "options": [
+        {
+          "id": "abstain",
+          "payload": {
+            "policy": null,
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b1024-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            4547,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b1024-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b1024-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            4167,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "b1024-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            4547,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b1024-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b1024-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            4185,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "b1024-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            4547,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b1024-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 1024,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b1024-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            4252,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "b2048-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            10769,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b2048-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b2048-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            10278,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "b2048-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            10769,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b2048-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b2048-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            10296,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "b2048-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            10769,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b2048-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 2048,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b2048-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            10363,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "b4096-v2-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            19300,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b4096-v2-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 2,
+              "policy_id": "b4096-v2-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            18809,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "b4096-v3-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            19300,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b4096-v3-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 3,
+              "policy_id": "b4096-v3-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            18827,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "b4096-v4-s1",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "1",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s1"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            19300,
+            0,
+            7
+          ]
+        },
+        {
+          "id": "b4096-v4-s2_3",
+          "payload": {
+            "policy": {
+              "budget": 4096,
+              "cost_unit": "generated_tokens",
+              "max_actions": 16,
+              "min_margin": 1,
+              "min_share": "2/3",
+              "min_votes": 4,
+              "policy_id": "b4096-v4-s2_3"
+            },
+            "population_ids": [
+              "math:Qwen/Qwen3-1.7B-Base:17",
+              "math:Qwen/Qwen3-1.7B-Base:53",
+              "math:Qwen/Qwen3-1.7B-Base:109",
+              "math:Qwen/Qwen3-1.7B-Base:205",
+              "math:Qwen/Qwen3-1.7B-Base:233",
+              "math:Qwen/Qwen3-1.7B-Base:421",
+              "math:Qwen/Qwen3-1.7B-Base:425"
+            ]
+          },
+          "values": [
+            18894,
+            0,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    "generated_tokens",
+    "errors",
+    "abstentions"
+  ],
+  "schema": "prlm.pareto-policy.v1"
+}

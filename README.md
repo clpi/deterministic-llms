@@ -73,7 +73,60 @@ python harness/incremental_examples.py
 python harness/test_incremental_system.py -v
 ```
 
-## MATH evidence and bounded policies — 2026-12-05
+## Completed Hugging Face campaign — 2026-12-06
+
+The complete four-cohort Qwen campaign and both Nemotron capability runs are
+recovered, validated and scored. The exact original outputs and immutable
+scorers are retained for offline reproduction. No new inference was needed
+to finish the results.
+
+**The frozen MATH routing result selects the strong model directly.**
+Nemotron scored **454/500 (90.8%)** overall and **237/250 (94.8%)** on the
+odd-index evaluation subset. The exact search checked the declared
+**114,415,582,592** subject routes using **21,470** prefix expansions.
+The cheapest route satisfying the frozen development constraints is
+`strong_only` for all seven subjects. Neither the 80% nor 90% token-budget
+query is feasible at the required development coverage. These are complete
+results, including the unsuccessful routing hypotheses.
+
+The smaller-model frozen stack also has an exploratory positive result:
+Qwen 1.7B scores **164/250 versus 151/250** for its training-selected comparison
+member, with **27.5% fewer solution tokens**. That internal holdout reuses the
+benchmark and does not establish fresh external generalization.
+
+- [Completed campaign, decisions, costs and reproduction](out/value/hf-completion/README.md)
+- [Primary Nemotron result and batch-divergence control](out/value/nemotron-primary-v1/README.md)
+- [Finite cascade search and frozen selection](out/value/math-gpu-cascade/README.md)
+- [Learned escalation results, including its regression](out/value/math-gpu-paired/README.md)
+- [Execute the audited frozen selection](harness/FROZEN-CASCADE.md)
+- [Actual inference, persistent observation reuse and policy edits](harness/LIVE-INFERENCE.md)
+
+With `PYTHONPATH=harness`:
+
+```python
+# Existing lazy Action callbacks provide model observations under declared caps.
+from frozen_cascade import FrozenCascade
+
+route = FrozenCascade("out/value/math-gpu-cascade", "match-strong-calibration")
+assert route.policy_for("Algebra").mode == "strong_only"
+# receipt = route.decide("Algebra", small_actions, strong_action)
+```
+
+The policy loader audits the saved selection and complete certificate once,
+then executes an immutable in-memory snapshot through the shared budgeted
+runtime. It performs no artifact I/O per prediction. Reload is explicit and
+re-audited. Existing context, knowledge, change algebra and reactive execution
+remain the general live runtime. The inference-specific cache provides
+separately scoped reuse of model observations for the budgeted solver.
+
+All four Qwen populations are complete. Scientific controls are reported
+separately: Qwen 4B fails two single-question replay checks, and Nemotron's four
+batch-size comparisons differ at the token level while preserving equivalent
+final answers. The full claim ledger retains these limits. Exact finite
+optimization and cached replay do not make the underlying model universally
+deterministic or establish a state-of-the-art result.
+
+## Historical CPU MATH evidence and bounded policies — 2026-12-05
 
 The original primary MATH-500 corpus is recovered and independently reproduced:
 all 500 generated examples, the original 250-question holdout, exact source
@@ -89,11 +142,10 @@ at its declared 10% conditional-error target.
 - [Machine-checked resource bounds and scope](lean/BUDGET-CORRESPONDENCE.md)
 - [Hugging Face execution receipts and continuation](out/value/hf/README.md)
 
-The A100 smoke run completed all model/domain and generation/checker/reward
-paths. Four full GPU cohorts were subsequently reported as canceled with
-no reason exposed; no usable production archive was received. Full GPU
-evaluation remains incomplete. This is distinct from the completed primary
-CPU analysis and the tested policy implementation.
+The first GPU attempt was interrupted by credit exhaustion. Its dated
+[initial receipts](out/value/hf/README.md) remain intact. The completed
+continuation and its independently recovered artifacts are documented in the
+current campaign section above; CPU and GPU observations remain separate.
 
 ```sh
 # Verify the historical data and exact archived source without model downloads.

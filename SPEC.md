@@ -288,8 +288,9 @@ updates, idempotency, replay and local current-receipt publication.
 The policy view evaluates complete finite configurations with arbitrary coupled
 metrics, checks exact rational Pareto/selection certificates, and refuses a
 full-domain claim while alternatives remain unknown or unenumerated. The additive
-optimizer remains a conditional adapter target under a separability law; the
-separate companion implementation is not merged here (see
+optimizer is now included as a specialized companion under a separability law;
+its inference evidence store and policy controller remain separate from the
+general Runtime and Journal pending an explicit adapter (see
 [the convergence boundary](REACTIVE-CONTEXT-POLICY.md#7-prlm-integration)).
 
 `Prlm.Incremental.trace_replay_exact` proves equality of result and adaptive trace

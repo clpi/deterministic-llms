@@ -17,7 +17,7 @@ def write(path, value):
         path.write_text(json.dumps(value))
 
 
-def checkpoint_records(directory, bench, repo):
+def checkpoint_records(directory, bench, repo, persistent=False):
     """Independent fixture construction from the checkpoint recipe contract."""
     files = H.names(bench, repo)
     recipe = H._json(directory / files["manifest"])
@@ -30,6 +30,9 @@ def checkpoint_records(directory, bench, repo):
             if phase == "stack":
                 inputs = dict(source=H.digest(rows["extra"][start:start + 32]),
                               reward=portion[0]["prm_inputs"], code=recipe["source_sha256"])
+                if persistent:
+                    inputs.update(prepare_code=recipe["harness_sha256"]["value_stack.py"],
+                                  questions=recipe["problem_sha256"])
             else:
                 inputs = dict(recipe=recipe, stage=stage, start=start)
                 if phase != "base":
@@ -46,7 +49,8 @@ class CampaignTests(unittest.TestCase):
         cls.fixture = tempfile.TemporaryDirectory()
         cls.fixture_root = Path(cls.fixture.name)
         cls.trusted = {"harness/gpu_gen.py": "1" * 64, "harness/hf_run.py": "2" * 64,
-                       "harness/evaluation_integrity.py": "3" * 64, "tasks/VALUE_AMEND_18.json": "4" * 64}
+                       "harness/evaluation_integrity.py": "3" * 64, "tasks/VALUE_AMEND_18.json": "4" * 64,
+                       "harness/value_stack.py": "7" * 64}
         cls.problems = {
             "math": [{"index": i, "problem": f"Problem {i}", "gold": "a", "level": 1,
                       "subject": "Algebra", "data_sha256": "5" * 64} for i in range(500)],
@@ -129,7 +133,115 @@ class CampaignTests(unittest.TestCase):
         self.temp.cleanup()
 
     def collect(self, **kwargs):
-        return H.validate_campaign(self.dirs, provider=kwargs.get("provider", self.provider))
+        return H.validate_campaign(self.dirs, provider=kwargs.pop("provider", self.provider), **kwargs)
+
+    def stamp_retained(self, number):
+        directory = self.dirs[number]
+        receipt = H._json(self.file("receipt", number))
+        names = [p.name for p in directory.iterdir() if p.is_file() and p.name not in ("JOB_RECEIPT.json", "ARTIFACT_MANIFEST.json")]
+        names += [p.relative_to(directory).as_posix() for p in (directory / "attempts").glob("*.json")]
+        manifest = dict(schema="prlm.hf.retained.v1", source_sha=receipt["source_sha"], attempt_id=receipt["attempt_id"],
+                        files={name: dict(sha256=H.file_digest(directory / name), bytes=(directory / name).stat().st_size) for name in names})
+        manifest["manifest_sha256"] = H.digest(manifest)
+        write(directory / "ARTIFACT_MANIFEST.json", manifest)
+        receipt["retained_manifest_sha256"] = manifest["manifest_sha256"]
+        write(self.file("receipt", number), receipt)
+
+    def persistent_fixture(self):
+        provider = copy.deepcopy(self.provider)
+        for number, cohort in enumerate(H.COHORTS):
+            receipt = H._json(self.file("receipt", number))
+            label = f"cohort-{number}-first"
+            receipt.update(schema="prlm.hf.job.v2", source_profile=H.PERSISTENT_PROFILE, source_sha="f" * 40,
+                           attempt_id=label, prior_attempts=[], mount_required=True, mount_observed=True,
+                           durability_guaranteed=False, export_mode="mounted")
+            receipt["arguments"].update(source_sha="f" * 40, attempt_id=label, resume=False,
+                                         output_dir="/output", require_mounted_output=True, export_mode="mounted")
+            write(self.file("receipt", number), receipt)
+            job = provider["structuredContent"]["outcome"]["inspections"][number]["job"]
+            job["command"] = ["f" * 40 if x == H.SOURCE_PIN else x for x in job["command"]]
+            job["command"] += ["--attempt-id", label, "--output-dir", "/output", "--require-mounted-output", "--export-mode", "mounted"]
+            checkpoint_records(self.dirs[number], *cohort[:2], persistent=True)
+            self.stamp_retained(number)
+        return provider
+
+    def persistent_report(self, provider):
+        return self.collect(provider=provider, source_pin="f" * 40, profile=H.PERSISTENT_PROFILE)
+
+    def test_explicit_new_profile_collects_and_imports_with_new_reward_keys(self):
+        provider = self.persistent_fixture()
+        report = self.persistent_report(provider)
+        self.assertTrue(report["complete"], report["errors"])
+        self.assertEqual(report["source_profile"], H.PERSISTENT_PROFILE)
+        H.import_verified(report, self.dirs, self.root / "imported")
+        self.assertEqual(len(list((self.root / "imported").rglob("ARTIFACT_MANIFEST.json"))), 4)
+        self.assertFalse(self.collect(provider=provider)["complete"])
+
+    def test_verified_checkpoint_frame_profile_does_not_require_bucket_credentials(self):
+        provider = self.persistent_fixture()
+        for number in range(4):
+            receipt = H._json(self.file("receipt", number))
+            receipt.update(mount_required=False, mount_observed=False, transport_mode="checkpoint_frames", export_mode="checkpoints")
+            receipt["arguments"].update(require_mounted_output=False, output_dir=None, export_mode="checkpoints")
+            write(self.file("receipt", number), receipt)
+            job = provider["structuredContent"]["outcome"]["inspections"][number]["job"]
+            job["command"] = ["checkpoints" if x == "mounted" else x for x in job["command"] if x not in ("--require-mounted-output", "--output-dir", "/output")]
+        report = self.persistent_report(provider)
+        self.assertTrue(report["complete"], report["errors"])
+
+    def test_legacy_reward_checkpoint_key_cannot_pass_new_profile(self):
+        provider = self.persistent_fixture()
+        checkpoint_records(self.dirs[0], *H.COHORTS[0][:2], persistent=False)
+        self.stamp_retained(0)
+        report = self.persistent_report(provider)
+        self.assertFalse(report["complete"])
+        self.assertIn("checkpoint identities", " ".join(report["errors"]))
+
+    def test_mounted_retrieval_checks_exact_bytes_independently(self):
+        provider = self.persistent_fixture()
+        with self.file("extra").open("a") as stream:
+            stream.write("\n")               # same parsed rows, different retained bytes
+        report = self.persistent_report(provider)
+        self.assertFalse(report["complete"])
+        self.assertIn("retrieved bytes", " ".join(report["errors"]))
+
+    def test_resumed_campaign_requires_prior_receipt_and_terminal_provider(self):
+        provider = self.persistent_fixture()
+        receipt = H._json(self.file("receipt"))
+        previous = copy.deepcopy(receipt)
+        previous.update(attempt_id="prior", scope_complete=False, exit_code=124, timeout=True)
+        previous["arguments"]["attempt_id"] = "prior"
+        path = self.dirs[0] / "attempts/prior.json"
+        path.parent.mkdir()
+        write(path, previous)
+        receipt["prior_attempts"] = [dict(attempt_id="prior", receipt="attempts/prior.json", sha256=H.file_digest(path))]
+        receipt["arguments"]["resume"] = True
+        write(self.file("receipt"), receipt)
+        jobs = provider["structuredContent"]["outcome"]["inspections"]
+        old_job = copy.deepcopy(jobs[0]["job"])
+        old_job.update(id="earlier-attempt", status={"stage": "CANCELED"})
+        old_job["command"] = ["prior" if x == receipt["attempt_id"] else x for x in old_job["command"]]
+        jobs[0]["job"]["command"].append("--resume")
+        jobs.append({"job": old_job})
+        self.stamp_retained(0)
+        report = self.persistent_report(provider)
+        self.assertTrue(report["complete"], report["errors"])
+        cohort = report["cohorts"][H.cohort_key(*H.COHORTS[0][:2])]
+        self.assertEqual(len(cohort["provider_attempts"]), 2)
+        H.import_verified(report, self.dirs, self.root / "imported")
+        self.assertEqual(len(list((self.root / "imported").rglob("prior.json"))), 1)
+        old_job["status"]["stage"] = "RUNNING"
+        self.assertFalse(self.persistent_report(provider)["complete"])
+        jobs.pop()
+        self.assertFalse(self.persistent_report(provider)["complete"])
+        path.write_text("tampered")
+        self.assertIn("receipt missing or digest mismatch", " ".join(self.persistent_report(provider)["errors"]))
+
+    def test_source_profiles_require_explicit_immutable_pairing(self):
+        for source, profile in ((H.SOURCE_PIN, H.PERSISTENT_PROFILE), ("f" * 40, H.LEGACY_PROFILE), ("main", H.PERSISTENT_PROFILE)):
+            report = self.collect(source_pin=source, profile=profile)
+            self.assertFalse(report["complete"])
+            self.assertIn("trusted input validation unavailable", " ".join(report["errors"]))
 
     def file(self, phase, cohort=0):
         return self.dirs[cohort] / H.names(*H.COHORTS[cohort][:2])[phase]

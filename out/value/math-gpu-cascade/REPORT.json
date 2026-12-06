@@ -1,0 +1,2028 @@
+{
+  "protocol": "prlm.hybrid-cascade-analysis.v1",
+  "designation": "EXPLORATORY_REUSED_BENCHMARK",
+  "analysis_complete": true,
+  "search_complete": true,
+  "domain_configurations": 114415582592,
+  "frontier_vectors": 418,
+  "retained_prefix_vectors": 418,
+  "expanded_pairs": 21470,
+  "unresolved_groups": [],
+  "certificate_check": {
+    "verified": true,
+    "complete": true,
+    "groups_checked": 7,
+    "domain_configurations": 114415582592,
+    "expanded_pairs": 21470,
+    "frontier_vectors": 418,
+    "equivalent_frontier_configurations": 418
+  },
+  "selection_sha256": "43168adc97f904c05ffa826b49bb1b1d99720d1a76be3ad07e3e0c28ebf22fbe",
+  "queries": {
+    "match-strong-calibration": {
+      "DEV": {
+        "route": {
+          "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+          "problems": 250,
+          "accepted": 241,
+          "correct": 217,
+          "errors": 24,
+          "abstentions": 9,
+          "coverage": 0.964,
+          "conditional_risk": 0.0995850622406639,
+          "correct_overall": 0.868,
+          "generated_tokens": 321237,
+          "small_model_tokens": 0,
+          "strong_model_tokens": 321237,
+          "mean_generated_tokens": 1284.948,
+          "origins": {
+            "None": 9,
+            "strong": 241
+          },
+          "stop_reasons": {
+            "strong_abstained": 9,
+            "strong_accepted": 241
+          }
+        },
+        "global": {
+          "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+          "problems": 250,
+          "accepted": 241,
+          "correct": 217,
+          "errors": 24,
+          "abstentions": 9,
+          "coverage": 0.964,
+          "conditional_risk": 0.0995850622406639,
+          "correct_overall": 0.868,
+          "generated_tokens": 321237,
+          "small_model_tokens": 0,
+          "strong_model_tokens": 321237,
+          "mean_generated_tokens": 1284.948,
+          "origins": {
+            "None": 9,
+            "strong": 241
+          },
+          "stop_reasons": {
+            "strong_abstained": 9,
+            "strong_accepted": 241
+          }
+        },
+        "paired_against_strong": {
+          "comparator": "strong_only",
+          "problems": 250,
+          "repairs": 0,
+          "regressions": 0,
+          "both_correct": 217,
+          "neither_correct": 33,
+          "strong_to_route_outcomes": {
+            "abstained->abstained": 9,
+            "correct->correct": 217,
+            "error->error": 24
+          },
+          "pooled_significance_claim": false
+        }
+      },
+      "TEST": {
+        "route": {
+          "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+          "problems": 250,
+          "accepted": 244,
+          "correct": 237,
+          "errors": 7,
+          "abstentions": 6,
+          "coverage": 0.976,
+          "conditional_risk": 0.028688524590163935,
+          "correct_overall": 0.948,
+          "generated_tokens": 258515,
+          "small_model_tokens": 0,
+          "strong_model_tokens": 258515,
+          "mean_generated_tokens": 1034.06,
+          "origins": {
+            "None": 6,
+            "strong": 244
+          },
+          "stop_reasons": {
+            "strong_abstained": 6,
+            "strong_accepted": 244
+          }
+        },
+        "global": {
+          "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+          "problems": 250,
+          "accepted": 244,
+          "correct": 237,
+          "errors": 7,
+          "abstentions": 6,
+          "coverage": 0.976,
+          "conditional_risk": 0.028688524590163935,
+          "correct_overall": 0.948,
+          "generated_tokens": 258515,
+          "small_model_tokens": 0,
+          "strong_model_tokens": 258515,
+          "mean_generated_tokens": 1034.06,
+          "origins": {
+            "None": 6,
+            "strong": 244
+          },
+          "stop_reasons": {
+            "strong_abstained": 6,
+            "strong_accepted": 244
+          }
+        },
+        "paired_against_strong": {
+          "comparator": "strong_only",
+          "problems": 250,
+          "repairs": 0,
+          "regressions": 0,
+          "both_correct": 237,
+          "neither_correct": 13,
+          "strong_to_route_outcomes": {
+            "abstained->abstained": 6,
+            "correct->correct": 237,
+            "error->error": 7
+          },
+          "pooled_significance_claim": false
+        }
+      }
+    },
+    "eighty-percent-tokens": {
+      "DEV": {
+        "route": null,
+        "global": null,
+        "paired_against_strong": null
+      },
+      "TEST": {
+        "route": null,
+        "global": null,
+        "paired_against_strong": null
+      }
+    },
+    "ninety-percent-tokens": {
+      "DEV": {
+        "route": null,
+        "global": null,
+        "paired_against_strong": null
+      },
+      "TEST": {
+        "route": null,
+        "global": null,
+        "paired_against_strong": null
+      }
+    }
+  },
+  "full_family_TEST_selection_prohibited": {
+    "DEV": {
+      "abstain": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 0,
+        "correct": 0,
+        "errors": 0,
+        "abstentions": 250,
+        "coverage": 0.0,
+        "conditional_risk": null,
+        "correct_overall": 0.0,
+        "generated_tokens": 0,
+        "small_model_tokens": 0,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 0.0,
+        "origins": {
+          "None": 250
+        },
+        "stop_reasons": {
+          "declared_abstention": 250
+        }
+      },
+      "strong_only": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 241,
+        "correct": 217,
+        "errors": 24,
+        "abstentions": 9,
+        "coverage": 0.964,
+        "conditional_risk": 0.0995850622406639,
+        "correct_overall": 0.868,
+        "generated_tokens": 321237,
+        "small_model_tokens": 0,
+        "strong_model_tokens": 321237,
+        "mean_generated_tokens": 1284.948,
+        "origins": {
+          "None": 9,
+          "strong": 241
+        },
+        "stop_reasons": {
+          "strong_abstained": 9,
+          "strong_accepted": 241
+        }
+      },
+      "small_only:b1024-v2-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 91,
+        "correct": 74,
+        "errors": 17,
+        "abstentions": 159,
+        "coverage": 0.364,
+        "conditional_risk": 0.18681318681318682,
+        "correct_overall": 0.296,
+        "generated_tokens": 121230,
+        "small_model_tokens": 121230,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 484.92,
+        "origins": {
+          "None": 159,
+          "small": 91
+        },
+        "stop_reasons": {
+          "small_abstained": 159,
+          "small_accepted": 91
+        }
+      },
+      "cascade:b1024-v2-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 243,
+        "correct": 204,
+        "errors": 39,
+        "abstentions": 7,
+        "coverage": 0.972,
+        "conditional_risk": 0.16049382716049382,
+        "correct_overall": 0.816,
+        "generated_tokens": 385631,
+        "small_model_tokens": 121230,
+        "strong_model_tokens": 264401,
+        "mean_generated_tokens": 1542.524,
+        "origins": {
+          "None": 7,
+          "small": 91,
+          "strong": 152
+        },
+        "stop_reasons": {
+          "small_accepted": 91,
+          "strong_abstained": 7,
+          "strong_accepted": 152
+        }
+      },
+      "small_only:b1024-v2-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 52,
+        "correct": 47,
+        "errors": 5,
+        "abstentions": 198,
+        "coverage": 0.208,
+        "conditional_risk": 0.09615384615384616,
+        "correct_overall": 0.188,
+        "generated_tokens": 131715,
+        "small_model_tokens": 131715,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 526.86,
+        "origins": {
+          "None": 198,
+          "small": 52
+        },
+        "stop_reasons": {
+          "small_abstained": 198,
+          "small_accepted": 52
+        }
+      },
+      "cascade:b1024-v2-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 214,
+        "errors": 28,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.11570247933884298,
+        "correct_overall": 0.856,
+        "generated_tokens": 423414,
+        "small_model_tokens": 131715,
+        "strong_model_tokens": 291699,
+        "mean_generated_tokens": 1693.656,
+        "origins": {
+          "None": 8,
+          "small": 52,
+          "strong": 190
+        },
+        "stop_reasons": {
+          "small_accepted": 52,
+          "strong_abstained": 8,
+          "strong_accepted": 190
+        }
+      },
+      "small_only:b1024-v3-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 60,
+        "correct": 59,
+        "errors": 1,
+        "abstentions": 190,
+        "coverage": 0.24,
+        "conditional_risk": 0.016666666666666666,
+        "correct_overall": 0.236,
+        "generated_tokens": 134907,
+        "small_model_tokens": 134907,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 539.628,
+        "origins": {
+          "None": 190,
+          "small": 60
+        },
+        "stop_reasons": {
+          "small_abstained": 190,
+          "small_accepted": 60
+        }
+      },
+      "cascade:b1024-v3-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 217,
+        "errors": 25,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.10330578512396695,
+        "correct_overall": 0.868,
+        "generated_tokens": 428402,
+        "small_model_tokens": 134907,
+        "strong_model_tokens": 293495,
+        "mean_generated_tokens": 1713.608,
+        "origins": {
+          "None": 8,
+          "small": 60,
+          "strong": 182
+        },
+        "stop_reasons": {
+          "small_accepted": 60,
+          "strong_abstained": 8,
+          "strong_accepted": 182
+        }
+      },
+      "small_only:b1024-v3-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 32,
+        "correct": 32,
+        "errors": 0,
+        "abstentions": 218,
+        "coverage": 0.128,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.128,
+        "generated_tokens": 141988,
+        "small_model_tokens": 141988,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 567.952,
+        "origins": {
+          "None": 218,
+          "small": 32
+        },
+        "stop_reasons": {
+          "small_abstained": 218,
+          "small_accepted": 32
+        }
+      },
+      "cascade:b1024-v3-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 218,
+        "errors": 24,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.09917355371900827,
+        "correct_overall": 0.872,
+        "generated_tokens": 446333,
+        "small_model_tokens": 141988,
+        "strong_model_tokens": 304345,
+        "mean_generated_tokens": 1785.332,
+        "origins": {
+          "None": 8,
+          "small": 32,
+          "strong": 210
+        },
+        "stop_reasons": {
+          "small_accepted": 32,
+          "strong_abstained": 8,
+          "strong_accepted": 210
+        }
+      },
+      "small_only:b1024-v4-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 51,
+        "correct": 50,
+        "errors": 1,
+        "abstentions": 199,
+        "coverage": 0.204,
+        "conditional_risk": 0.0196078431372549,
+        "correct_overall": 0.2,
+        "generated_tokens": 138824,
+        "small_model_tokens": 138824,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 555.296,
+        "origins": {
+          "None": 199,
+          "small": 51
+        },
+        "stop_reasons": {
+          "small_abstained": 199,
+          "small_accepted": 51
+        }
+      },
+      "cascade:b1024-v4-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 241,
+        "correct": 216,
+        "errors": 25,
+        "abstentions": 9,
+        "coverage": 0.964,
+        "conditional_risk": 0.1037344398340249,
+        "correct_overall": 0.864,
+        "generated_tokens": 445239,
+        "small_model_tokens": 138824,
+        "strong_model_tokens": 306415,
+        "mean_generated_tokens": 1780.956,
+        "origins": {
+          "None": 9,
+          "small": 51,
+          "strong": 190
+        },
+        "stop_reasons": {
+          "small_accepted": 51,
+          "strong_abstained": 9,
+          "strong_accepted": 190
+        }
+      },
+      "small_only:b1024-v4-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 23,
+        "correct": 23,
+        "errors": 0,
+        "abstentions": 227,
+        "coverage": 0.092,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.092,
+        "generated_tokens": 144789,
+        "small_model_tokens": 144789,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 579.156,
+        "origins": {
+          "None": 227,
+          "small": 23
+        },
+        "stop_reasons": {
+          "small_abstained": 227,
+          "small_accepted": 23
+        }
+      },
+      "cascade:b1024-v4-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 241,
+        "correct": 217,
+        "errors": 24,
+        "abstentions": 9,
+        "coverage": 0.964,
+        "conditional_risk": 0.0995850622406639,
+        "correct_overall": 0.868,
+        "generated_tokens": 459947,
+        "small_model_tokens": 144789,
+        "strong_model_tokens": 315158,
+        "mean_generated_tokens": 1839.788,
+        "origins": {
+          "None": 9,
+          "small": 23,
+          "strong": 218
+        },
+        "stop_reasons": {
+          "small_accepted": 23,
+          "strong_abstained": 9,
+          "strong_accepted": 218
+        }
+      },
+      "small_only:b2048-v2-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 98,
+        "correct": 80,
+        "errors": 18,
+        "abstentions": 152,
+        "coverage": 0.392,
+        "conditional_risk": 0.1836734693877551,
+        "correct_overall": 0.32,
+        "generated_tokens": 260163,
+        "small_model_tokens": 260163,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1040.652,
+        "origins": {
+          "None": 152,
+          "small": 98
+        },
+        "stop_reasons": {
+          "small_abstained": 152,
+          "small_accepted": 98
+        }
+      },
+      "cascade:b2048-v2-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 243,
+        "correct": 203,
+        "errors": 40,
+        "abstentions": 7,
+        "coverage": 0.972,
+        "conditional_risk": 0.1646090534979424,
+        "correct_overall": 0.812,
+        "generated_tokens": 519150,
+        "small_model_tokens": 260163,
+        "strong_model_tokens": 258987,
+        "mean_generated_tokens": 2076.6,
+        "origins": {
+          "None": 7,
+          "small": 98,
+          "strong": 145
+        },
+        "stop_reasons": {
+          "small_accepted": 98,
+          "strong_abstained": 7,
+          "strong_accepted": 145
+        }
+      },
+      "small_only:b2048-v2-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 53,
+        "correct": 47,
+        "errors": 6,
+        "abstentions": 197,
+        "coverage": 0.212,
+        "conditional_risk": 0.11320754716981132,
+        "correct_overall": 0.188,
+        "generated_tokens": 297111,
+        "small_model_tokens": 297111,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1188.444,
+        "origins": {
+          "None": 197,
+          "small": 53
+        },
+        "stop_reasons": {
+          "small_abstained": 197,
+          "small_accepted": 53
+        }
+      },
+      "cascade:b2048-v2-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 213,
+        "errors": 29,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.11983471074380166,
+        "correct_overall": 0.852,
+        "generated_tokens": 587410,
+        "small_model_tokens": 297111,
+        "strong_model_tokens": 290299,
+        "mean_generated_tokens": 2349.64,
+        "origins": {
+          "None": 8,
+          "small": 53,
+          "strong": 189
+        },
+        "stop_reasons": {
+          "small_accepted": 53,
+          "strong_abstained": 8,
+          "strong_accepted": 189
+        }
+      },
+      "small_only:b2048-v3-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 69,
+        "correct": 68,
+        "errors": 1,
+        "abstentions": 181,
+        "coverage": 0.276,
+        "conditional_risk": 0.014492753623188406,
+        "correct_overall": 0.272,
+        "generated_tokens": 297188,
+        "small_model_tokens": 297188,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1188.752,
+        "origins": {
+          "None": 181,
+          "small": 69
+        },
+        "stop_reasons": {
+          "small_abstained": 181,
+          "small_accepted": 69
+        }
+      },
+      "cascade:b2048-v3-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 217,
+        "errors": 25,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.10330578512396695,
+        "correct_overall": 0.868,
+        "generated_tokens": 585403,
+        "small_model_tokens": 297188,
+        "strong_model_tokens": 288215,
+        "mean_generated_tokens": 2341.612,
+        "origins": {
+          "None": 8,
+          "small": 69,
+          "strong": 173
+        },
+        "stop_reasons": {
+          "small_accepted": 69,
+          "strong_abstained": 8,
+          "strong_accepted": 173
+        }
+      },
+      "small_only:b2048-v3-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 34,
+        "correct": 34,
+        "errors": 0,
+        "abstentions": 216,
+        "coverage": 0.136,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.136,
+        "generated_tokens": 320819,
+        "small_model_tokens": 320819,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1283.276,
+        "origins": {
+          "None": 216,
+          "small": 34
+        },
+        "stop_reasons": {
+          "small_abstained": 216,
+          "small_accepted": 34
+        }
+      },
+      "cascade:b2048-v3-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 218,
+        "errors": 24,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.09917355371900827,
+        "correct_overall": 0.872,
+        "generated_tokens": 623727,
+        "small_model_tokens": 320819,
+        "strong_model_tokens": 302908,
+        "mean_generated_tokens": 2494.908,
+        "origins": {
+          "None": 8,
+          "small": 34,
+          "strong": 208
+        },
+        "stop_reasons": {
+          "small_accepted": 34,
+          "strong_abstained": 8,
+          "strong_accepted": 208
+        }
+      },
+      "small_only:b2048-v4-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 65,
+        "correct": 64,
+        "errors": 1,
+        "abstentions": 185,
+        "coverage": 0.26,
+        "conditional_risk": 0.015384615384615385,
+        "correct_overall": 0.256,
+        "generated_tokens": 305875,
+        "small_model_tokens": 305875,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1223.5,
+        "origins": {
+          "None": 185,
+          "small": 65
+        },
+        "stop_reasons": {
+          "small_abstained": 185,
+          "small_accepted": 65
+        }
+      },
+      "cascade:b2048-v4-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 217,
+        "errors": 25,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.10330578512396695,
+        "correct_overall": 0.868,
+        "generated_tokens": 597306,
+        "small_model_tokens": 305875,
+        "strong_model_tokens": 291431,
+        "mean_generated_tokens": 2389.224,
+        "origins": {
+          "None": 8,
+          "small": 65,
+          "strong": 177
+        },
+        "stop_reasons": {
+          "small_accepted": 65,
+          "strong_abstained": 8,
+          "strong_accepted": 177
+        }
+      },
+      "small_only:b2048-v4-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 27,
+        "correct": 27,
+        "errors": 0,
+        "abstentions": 223,
+        "coverage": 0.108,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.108,
+        "generated_tokens": 328048,
+        "small_model_tokens": 328048,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1312.192,
+        "origins": {
+          "None": 223,
+          "small": 27
+        },
+        "stop_reasons": {
+          "small_abstained": 223,
+          "small_accepted": 27
+        }
+      },
+      "cascade:b2048-v4-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 241,
+        "correct": 217,
+        "errors": 24,
+        "abstentions": 9,
+        "coverage": 0.964,
+        "conditional_risk": 0.0995850622406639,
+        "correct_overall": 0.868,
+        "generated_tokens": 641387,
+        "small_model_tokens": 328048,
+        "strong_model_tokens": 313339,
+        "mean_generated_tokens": 2565.548,
+        "origins": {
+          "None": 9,
+          "small": 27,
+          "strong": 214
+        },
+        "stop_reasons": {
+          "small_accepted": 27,
+          "strong_abstained": 9,
+          "strong_accepted": 214
+        }
+      },
+      "small_only:b4096-v2-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 101,
+        "correct": 81,
+        "errors": 20,
+        "abstentions": 149,
+        "coverage": 0.404,
+        "conditional_risk": 0.19801980198019803,
+        "correct_overall": 0.324,
+        "generated_tokens": 376288,
+        "small_model_tokens": 376288,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1505.152,
+        "origins": {
+          "None": 149,
+          "small": 101
+        },
+        "stop_reasons": {
+          "small_abstained": 149,
+          "small_accepted": 101
+        }
+      },
+      "cascade:b4096-v2-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 243,
+        "correct": 201,
+        "errors": 42,
+        "abstentions": 7,
+        "coverage": 0.972,
+        "conditional_risk": 0.1728395061728395,
+        "correct_overall": 0.804,
+        "generated_tokens": 629775,
+        "small_model_tokens": 376288,
+        "strong_model_tokens": 253487,
+        "mean_generated_tokens": 2519.1,
+        "origins": {
+          "None": 7,
+          "small": 101,
+          "strong": 142
+        },
+        "stop_reasons": {
+          "small_accepted": 101,
+          "strong_abstained": 7,
+          "strong_accepted": 142
+        }
+      },
+      "small_only:b4096-v2-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 53,
+        "correct": 47,
+        "errors": 6,
+        "abstentions": 197,
+        "coverage": 0.212,
+        "conditional_risk": 0.11320754716981132,
+        "correct_overall": 0.188,
+        "generated_tokens": 424463,
+        "small_model_tokens": 424463,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1697.852,
+        "origins": {
+          "None": 197,
+          "small": 53
+        },
+        "stop_reasons": {
+          "small_abstained": 197,
+          "small_accepted": 53
+        }
+      },
+      "cascade:b4096-v2-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 213,
+        "errors": 29,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.11983471074380166,
+        "correct_overall": 0.852,
+        "generated_tokens": 714762,
+        "small_model_tokens": 424463,
+        "strong_model_tokens": 290299,
+        "mean_generated_tokens": 2859.048,
+        "origins": {
+          "None": 8,
+          "small": 53,
+          "strong": 189
+        },
+        "stop_reasons": {
+          "small_accepted": 53,
+          "strong_abstained": 8,
+          "strong_accepted": 189
+        }
+      },
+      "small_only:b4096-v3-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 69,
+        "correct": 68,
+        "errors": 1,
+        "abstentions": 181,
+        "coverage": 0.276,
+        "conditional_risk": 0.014492753623188406,
+        "correct_overall": 0.272,
+        "generated_tokens": 426552,
+        "small_model_tokens": 426552,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1706.208,
+        "origins": {
+          "None": 181,
+          "small": 69
+        },
+        "stop_reasons": {
+          "small_abstained": 181,
+          "small_accepted": 69
+        }
+      },
+      "cascade:b4096-v3-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 217,
+        "errors": 25,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.10330578512396695,
+        "correct_overall": 0.868,
+        "generated_tokens": 714767,
+        "small_model_tokens": 426552,
+        "strong_model_tokens": 288215,
+        "mean_generated_tokens": 2859.068,
+        "origins": {
+          "None": 8,
+          "small": 69,
+          "strong": 173
+        },
+        "stop_reasons": {
+          "small_accepted": 69,
+          "strong_abstained": 8,
+          "strong_accepted": 173
+        }
+      },
+      "small_only:b4096-v3-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 34,
+        "correct": 34,
+        "errors": 0,
+        "abstentions": 216,
+        "coverage": 0.136,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.136,
+        "generated_tokens": 453611,
+        "small_model_tokens": 453611,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1814.444,
+        "origins": {
+          "None": 216,
+          "small": 34
+        },
+        "stop_reasons": {
+          "small_abstained": 216,
+          "small_accepted": 34
+        }
+      },
+      "cascade:b4096-v3-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 218,
+        "errors": 24,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.09917355371900827,
+        "correct_overall": 0.872,
+        "generated_tokens": 756519,
+        "small_model_tokens": 453611,
+        "strong_model_tokens": 302908,
+        "mean_generated_tokens": 3026.076,
+        "origins": {
+          "None": 8,
+          "small": 34,
+          "strong": 208
+        },
+        "stop_reasons": {
+          "small_accepted": 34,
+          "strong_abstained": 8,
+          "strong_accepted": 208
+        }
+      },
+      "small_only:b4096-v4-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 65,
+        "correct": 64,
+        "errors": 1,
+        "abstentions": 185,
+        "coverage": 0.26,
+        "conditional_risk": 0.015384615384615385,
+        "correct_overall": 0.256,
+        "generated_tokens": 437123,
+        "small_model_tokens": 437123,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1748.492,
+        "origins": {
+          "None": 185,
+          "small": 65
+        },
+        "stop_reasons": {
+          "small_abstained": 185,
+          "small_accepted": 65
+        }
+      },
+      "cascade:b4096-v4-s2_3": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 242,
+        "correct": 217,
+        "errors": 25,
+        "abstentions": 8,
+        "coverage": 0.968,
+        "conditional_risk": 0.10330578512396695,
+        "correct_overall": 0.868,
+        "generated_tokens": 728554,
+        "small_model_tokens": 437123,
+        "strong_model_tokens": 291431,
+        "mean_generated_tokens": 2914.216,
+        "origins": {
+          "None": 8,
+          "small": 65,
+          "strong": 177
+        },
+        "stop_reasons": {
+          "small_accepted": 65,
+          "strong_abstained": 8,
+          "strong_accepted": 177
+        }
+      },
+      "small_only:b4096-v4-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 27,
+        "correct": 27,
+        "errors": 0,
+        "abstentions": 223,
+        "coverage": 0.108,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.108,
+        "generated_tokens": 463804,
+        "small_model_tokens": 463804,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1855.216,
+        "origins": {
+          "None": 223,
+          "small": 27
+        },
+        "stop_reasons": {
+          "small_abstained": 223,
+          "small_accepted": 27
+        }
+      },
+      "cascade:b4096-v4-s1": {
+        "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+        "problems": 250,
+        "accepted": 241,
+        "correct": 217,
+        "errors": 24,
+        "abstentions": 9,
+        "coverage": 0.964,
+        "conditional_risk": 0.0995850622406639,
+        "correct_overall": 0.868,
+        "generated_tokens": 777143,
+        "small_model_tokens": 463804,
+        "strong_model_tokens": 313339,
+        "mean_generated_tokens": 3108.572,
+        "origins": {
+          "None": 9,
+          "small": 27,
+          "strong": 214
+        },
+        "stop_reasons": {
+          "small_accepted": 27,
+          "strong_abstained": 9,
+          "strong_accepted": 214
+        }
+      }
+    },
+    "TEST": {
+      "abstain": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 0,
+        "correct": 0,
+        "errors": 0,
+        "abstentions": 250,
+        "coverage": 0.0,
+        "conditional_risk": null,
+        "correct_overall": 0.0,
+        "generated_tokens": 0,
+        "small_model_tokens": 0,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 0.0,
+        "origins": {
+          "None": 250
+        },
+        "stop_reasons": {
+          "declared_abstention": 250
+        }
+      },
+      "strong_only": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 237,
+        "errors": 7,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.028688524590163935,
+        "correct_overall": 0.948,
+        "generated_tokens": 258515,
+        "small_model_tokens": 0,
+        "strong_model_tokens": 258515,
+        "mean_generated_tokens": 1034.06,
+        "origins": {
+          "None": 6,
+          "strong": 244
+        },
+        "stop_reasons": {
+          "strong_abstained": 6,
+          "strong_accepted": 244
+        }
+      },
+      "small_only:b1024-v2-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 107,
+        "correct": 84,
+        "errors": 23,
+        "abstentions": 143,
+        "coverage": 0.428,
+        "conditional_risk": 0.21495327102803738,
+        "correct_overall": 0.336,
+        "generated_tokens": 114369,
+        "small_model_tokens": 114369,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 457.476,
+        "origins": {
+          "None": 143,
+          "small": 107
+        },
+        "stop_reasons": {
+          "small_abstained": 143,
+          "small_accepted": 107
+        }
+      },
+      "cascade:b1024-v2-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 214,
+        "errors": 30,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.12295081967213115,
+        "correct_overall": 0.856,
+        "generated_tokens": 319263,
+        "small_model_tokens": 114369,
+        "strong_model_tokens": 204894,
+        "mean_generated_tokens": 1277.052,
+        "origins": {
+          "None": 6,
+          "small": 107,
+          "strong": 137
+        },
+        "stop_reasons": {
+          "small_accepted": 107,
+          "strong_abstained": 6,
+          "strong_accepted": 137
+        }
+      },
+      "small_only:b1024-v2-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 65,
+        "correct": 57,
+        "errors": 8,
+        "abstentions": 185,
+        "coverage": 0.26,
+        "conditional_risk": 0.12307692307692308,
+        "correct_overall": 0.228,
+        "generated_tokens": 126392,
+        "small_model_tokens": 126392,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 505.568,
+        "origins": {
+          "None": 185,
+          "small": 65
+        },
+        "stop_reasons": {
+          "small_abstained": 185,
+          "small_accepted": 65
+        }
+      },
+      "cascade:b1024-v2-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 229,
+        "errors": 15,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.06147540983606557,
+        "correct_overall": 0.916,
+        "generated_tokens": 354413,
+        "small_model_tokens": 126392,
+        "strong_model_tokens": 228021,
+        "mean_generated_tokens": 1417.652,
+        "origins": {
+          "None": 6,
+          "small": 65,
+          "strong": 179
+        },
+        "stop_reasons": {
+          "small_accepted": 65,
+          "strong_abstained": 6,
+          "strong_accepted": 179
+        }
+      },
+      "small_only:b1024-v3-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 73,
+        "correct": 68,
+        "errors": 5,
+        "abstentions": 177,
+        "coverage": 0.292,
+        "conditional_risk": 0.0684931506849315,
+        "correct_overall": 0.272,
+        "generated_tokens": 131890,
+        "small_model_tokens": 131890,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 527.56,
+        "origins": {
+          "None": 177,
+          "small": 73
+        },
+        "stop_reasons": {
+          "small_abstained": 177,
+          "small_accepted": 73
+        }
+      },
+      "cascade:b1024-v3-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 232,
+        "errors": 12,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.04918032786885246,
+        "correct_overall": 0.928,
+        "generated_tokens": 368652,
+        "small_model_tokens": 131890,
+        "strong_model_tokens": 236762,
+        "mean_generated_tokens": 1474.608,
+        "origins": {
+          "None": 6,
+          "small": 73,
+          "strong": 171
+        },
+        "stop_reasons": {
+          "small_accepted": 73,
+          "strong_abstained": 6,
+          "strong_accepted": 171
+        }
+      },
+      "small_only:b1024-v3-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 35,
+        "correct": 34,
+        "errors": 1,
+        "abstentions": 215,
+        "coverage": 0.14,
+        "conditional_risk": 0.02857142857142857,
+        "correct_overall": 0.136,
+        "generated_tokens": 139333,
+        "small_model_tokens": 139333,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 557.332,
+        "origins": {
+          "None": 215,
+          "small": 35
+        },
+        "stop_reasons": {
+          "small_abstained": 215,
+          "small_accepted": 35
+        }
+      },
+      "cascade:b1024-v3-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 236,
+        "errors": 8,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.03278688524590164,
+        "correct_overall": 0.944,
+        "generated_tokens": 388126,
+        "small_model_tokens": 139333,
+        "strong_model_tokens": 248793,
+        "mean_generated_tokens": 1552.504,
+        "origins": {
+          "None": 6,
+          "small": 35,
+          "strong": 209
+        },
+        "stop_reasons": {
+          "small_accepted": 35,
+          "strong_abstained": 6,
+          "strong_accepted": 209
+        }
+      },
+      "small_only:b1024-v4-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 60,
+        "correct": 58,
+        "errors": 2,
+        "abstentions": 190,
+        "coverage": 0.24,
+        "conditional_risk": 0.03333333333333333,
+        "correct_overall": 0.232,
+        "generated_tokens": 137153,
+        "small_model_tokens": 137153,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 548.612,
+        "origins": {
+          "None": 190,
+          "small": 60
+        },
+        "stop_reasons": {
+          "small_abstained": 190,
+          "small_accepted": 60
+        }
+      },
+      "cascade:b1024-v4-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 235,
+        "errors": 9,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.036885245901639344,
+        "correct_overall": 0.94,
+        "generated_tokens": 378595,
+        "small_model_tokens": 137153,
+        "strong_model_tokens": 241442,
+        "mean_generated_tokens": 1514.38,
+        "origins": {
+          "None": 6,
+          "small": 60,
+          "strong": 184
+        },
+        "stop_reasons": {
+          "small_accepted": 60,
+          "strong_abstained": 6,
+          "strong_accepted": 184
+        }
+      },
+      "small_only:b1024-v4-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 31,
+        "correct": 31,
+        "errors": 0,
+        "abstentions": 219,
+        "coverage": 0.124,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.124,
+        "generated_tokens": 141940,
+        "small_model_tokens": 141940,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 567.76,
+        "origins": {
+          "None": 219,
+          "small": 31
+        },
+        "stop_reasons": {
+          "small_abstained": 219,
+          "small_accepted": 31
+        }
+      },
+      "cascade:b1024-v4-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 237,
+        "errors": 7,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.028688524590163935,
+        "correct_overall": 0.948,
+        "generated_tokens": 393107,
+        "small_model_tokens": 141940,
+        "strong_model_tokens": 251167,
+        "mean_generated_tokens": 1572.428,
+        "origins": {
+          "None": 6,
+          "small": 31,
+          "strong": 213
+        },
+        "stop_reasons": {
+          "small_accepted": 31,
+          "strong_abstained": 6,
+          "strong_accepted": 213
+        }
+      },
+      "small_only:b2048-v2-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 124,
+        "correct": 90,
+        "errors": 34,
+        "abstentions": 126,
+        "coverage": 0.496,
+        "conditional_risk": 0.27419354838709675,
+        "correct_overall": 0.36,
+        "generated_tokens": 237346,
+        "small_model_tokens": 237346,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 949.384,
+        "origins": {
+          "None": 126,
+          "small": 124
+        },
+        "stop_reasons": {
+          "small_abstained": 126,
+          "small_accepted": 124
+        }
+      },
+      "cascade:b2048-v2-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 204,
+        "errors": 40,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.16393442622950818,
+        "correct_overall": 0.816,
+        "generated_tokens": 419016,
+        "small_model_tokens": 237346,
+        "strong_model_tokens": 181670,
+        "mean_generated_tokens": 1676.064,
+        "origins": {
+          "None": 6,
+          "small": 124,
+          "strong": 120
+        },
+        "stop_reasons": {
+          "small_accepted": 124,
+          "strong_abstained": 6,
+          "strong_accepted": 120
+        }
+      },
+      "small_only:b2048-v2-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 69,
+        "correct": 59,
+        "errors": 10,
+        "abstentions": 181,
+        "coverage": 0.276,
+        "conditional_risk": 0.14492753623188406,
+        "correct_overall": 0.236,
+        "generated_tokens": 284609,
+        "small_model_tokens": 284609,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1138.436,
+        "origins": {
+          "None": 181,
+          "small": 69
+        },
+        "stop_reasons": {
+          "small_abstained": 181,
+          "small_accepted": 69
+        }
+      },
+      "cascade:b2048-v2-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 227,
+        "errors": 17,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.06967213114754098,
+        "correct_overall": 0.908,
+        "generated_tokens": 505971,
+        "small_model_tokens": 284609,
+        "strong_model_tokens": 221362,
+        "mean_generated_tokens": 2023.884,
+        "origins": {
+          "None": 6,
+          "small": 69,
+          "strong": 175
+        },
+        "stop_reasons": {
+          "small_accepted": 69,
+          "strong_abstained": 6,
+          "strong_accepted": 175
+        }
+      },
+      "small_only:b2048-v3-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 88,
+        "correct": 76,
+        "errors": 12,
+        "abstentions": 162,
+        "coverage": 0.352,
+        "conditional_risk": 0.13636363636363635,
+        "correct_overall": 0.304,
+        "generated_tokens": 285991,
+        "small_model_tokens": 285991,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1143.964,
+        "origins": {
+          "None": 162,
+          "small": 88
+        },
+        "stop_reasons": {
+          "small_abstained": 162,
+          "small_accepted": 88
+        }
+      },
+      "cascade:b2048-v3-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 225,
+        "errors": 19,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.0778688524590164,
+        "correct_overall": 0.9,
+        "generated_tokens": 509308,
+        "small_model_tokens": 285991,
+        "strong_model_tokens": 223317,
+        "mean_generated_tokens": 2037.232,
+        "origins": {
+          "None": 6,
+          "small": 88,
+          "strong": 156
+        },
+        "stop_reasons": {
+          "small_accepted": 88,
+          "strong_abstained": 6,
+          "strong_accepted": 156
+        }
+      },
+      "small_only:b2048-v3-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 38,
+        "correct": 35,
+        "errors": 3,
+        "abstentions": 212,
+        "coverage": 0.152,
+        "conditional_risk": 0.07894736842105263,
+        "correct_overall": 0.14,
+        "generated_tokens": 319357,
+        "small_model_tokens": 319357,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1277.428,
+        "origins": {
+          "None": 212,
+          "small": 38
+        },
+        "stop_reasons": {
+          "small_abstained": 212,
+          "small_accepted": 38
+        }
+      },
+      "cascade:b2048-v3-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 234,
+        "errors": 10,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.040983606557377046,
+        "correct_overall": 0.936,
+        "generated_tokens": 562733,
+        "small_model_tokens": 319357,
+        "strong_model_tokens": 243376,
+        "mean_generated_tokens": 2250.932,
+        "origins": {
+          "None": 6,
+          "small": 38,
+          "strong": 206
+        },
+        "stop_reasons": {
+          "small_accepted": 38,
+          "strong_abstained": 6,
+          "strong_accepted": 206
+        }
+      },
+      "small_only:b2048-v4-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 78,
+        "correct": 73,
+        "errors": 5,
+        "abstentions": 172,
+        "coverage": 0.312,
+        "conditional_risk": 0.0641025641025641,
+        "correct_overall": 0.292,
+        "generated_tokens": 299630,
+        "small_model_tokens": 299630,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1198.52,
+        "origins": {
+          "None": 172,
+          "small": 78
+        },
+        "stop_reasons": {
+          "small_abstained": 172,
+          "small_accepted": 78
+        }
+      },
+      "cascade:b2048-v4-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 232,
+        "errors": 12,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.04918032786885246,
+        "correct_overall": 0.928,
+        "generated_tokens": 529067,
+        "small_model_tokens": 299630,
+        "strong_model_tokens": 229437,
+        "mean_generated_tokens": 2116.268,
+        "origins": {
+          "None": 6,
+          "small": 78,
+          "strong": 166
+        },
+        "stop_reasons": {
+          "small_accepted": 78,
+          "strong_abstained": 6,
+          "strong_accepted": 166
+        }
+      },
+      "small_only:b2048-v4-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 32,
+        "correct": 32,
+        "errors": 0,
+        "abstentions": 218,
+        "coverage": 0.128,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.128,
+        "generated_tokens": 326313,
+        "small_model_tokens": 326313,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1305.252,
+        "origins": {
+          "None": 218,
+          "small": 32
+        },
+        "stop_reasons": {
+          "small_abstained": 218,
+          "small_accepted": 32
+        }
+      },
+      "cascade:b2048-v4-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 237,
+        "errors": 7,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.028688524590163935,
+        "correct_overall": 0.948,
+        "generated_tokens": 577093,
+        "small_model_tokens": 326313,
+        "strong_model_tokens": 250780,
+        "mean_generated_tokens": 2308.372,
+        "origins": {
+          "None": 6,
+          "small": 32,
+          "strong": 212
+        },
+        "stop_reasons": {
+          "small_accepted": 32,
+          "strong_abstained": 6,
+          "strong_accepted": 212
+        }
+      },
+      "small_only:b4096-v2-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 124,
+        "correct": 90,
+        "errors": 34,
+        "abstentions": 126,
+        "coverage": 0.496,
+        "conditional_risk": 0.27419354838709675,
+        "correct_overall": 0.36,
+        "generated_tokens": 327843,
+        "small_model_tokens": 327843,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1311.372,
+        "origins": {
+          "None": 126,
+          "small": 124
+        },
+        "stop_reasons": {
+          "small_abstained": 126,
+          "small_accepted": 124
+        }
+      },
+      "cascade:b4096-v2-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 204,
+        "errors": 40,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.16393442622950818,
+        "correct_overall": 0.816,
+        "generated_tokens": 509513,
+        "small_model_tokens": 327843,
+        "strong_model_tokens": 181670,
+        "mean_generated_tokens": 2038.052,
+        "origins": {
+          "None": 6,
+          "small": 124,
+          "strong": 120
+        },
+        "stop_reasons": {
+          "small_accepted": 124,
+          "strong_abstained": 6,
+          "strong_accepted": 120
+        }
+      },
+      "small_only:b4096-v2-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 69,
+        "correct": 59,
+        "errors": 10,
+        "abstentions": 181,
+        "coverage": 0.276,
+        "conditional_risk": 0.14492753623188406,
+        "correct_overall": 0.236,
+        "generated_tokens": 394960,
+        "small_model_tokens": 394960,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1579.84,
+        "origins": {
+          "None": 181,
+          "small": 69
+        },
+        "stop_reasons": {
+          "small_abstained": 181,
+          "small_accepted": 69
+        }
+      },
+      "cascade:b4096-v2-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 227,
+        "errors": 17,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.06967213114754098,
+        "correct_overall": 0.908,
+        "generated_tokens": 616322,
+        "small_model_tokens": 394960,
+        "strong_model_tokens": 221362,
+        "mean_generated_tokens": 2465.288,
+        "origins": {
+          "None": 6,
+          "small": 69,
+          "strong": 175
+        },
+        "stop_reasons": {
+          "small_accepted": 69,
+          "strong_abstained": 6,
+          "strong_accepted": 175
+        }
+      },
+      "small_only:b4096-v3-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 89,
+        "correct": 76,
+        "errors": 13,
+        "abstentions": 161,
+        "coverage": 0.356,
+        "conditional_risk": 0.14606741573033707,
+        "correct_overall": 0.304,
+        "generated_tokens": 396653,
+        "small_model_tokens": 396653,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1586.612,
+        "origins": {
+          "None": 161,
+          "small": 89
+        },
+        "stop_reasons": {
+          "small_abstained": 161,
+          "small_accepted": 89
+        }
+      },
+      "cascade:b4096-v3-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 224,
+        "errors": 20,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.08196721311475409,
+        "correct_overall": 0.896,
+        "generated_tokens": 619017,
+        "small_model_tokens": 396653,
+        "strong_model_tokens": 222364,
+        "mean_generated_tokens": 2476.068,
+        "origins": {
+          "None": 6,
+          "small": 89,
+          "strong": 155
+        },
+        "stop_reasons": {
+          "small_accepted": 89,
+          "strong_abstained": 6,
+          "strong_accepted": 155
+        }
+      },
+      "small_only:b4096-v3-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 38,
+        "correct": 35,
+        "errors": 3,
+        "abstentions": 212,
+        "coverage": 0.152,
+        "conditional_risk": 0.07894736842105263,
+        "correct_overall": 0.14,
+        "generated_tokens": 437497,
+        "small_model_tokens": 437497,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1749.988,
+        "origins": {
+          "None": 212,
+          "small": 38
+        },
+        "stop_reasons": {
+          "small_abstained": 212,
+          "small_accepted": 38
+        }
+      },
+      "cascade:b4096-v3-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 234,
+        "errors": 10,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.040983606557377046,
+        "correct_overall": 0.936,
+        "generated_tokens": 680873,
+        "small_model_tokens": 437497,
+        "strong_model_tokens": 243376,
+        "mean_generated_tokens": 2723.492,
+        "origins": {
+          "None": 6,
+          "small": 38,
+          "strong": 206
+        },
+        "stop_reasons": {
+          "small_accepted": 38,
+          "strong_abstained": 6,
+          "strong_accepted": 206
+        }
+      },
+      "small_only:b4096-v4-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 79,
+        "correct": 73,
+        "errors": 6,
+        "abstentions": 171,
+        "coverage": 0.316,
+        "conditional_risk": 0.0759493670886076,
+        "correct_overall": 0.292,
+        "generated_tokens": 414512,
+        "small_model_tokens": 414512,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1658.048,
+        "origins": {
+          "None": 171,
+          "small": 79
+        },
+        "stop_reasons": {
+          "small_abstained": 171,
+          "small_accepted": 79
+        }
+      },
+      "cascade:b4096-v4-s2_3": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 231,
+        "errors": 13,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.05327868852459016,
+        "correct_overall": 0.924,
+        "generated_tokens": 642996,
+        "small_model_tokens": 414512,
+        "strong_model_tokens": 228484,
+        "mean_generated_tokens": 2571.984,
+        "origins": {
+          "None": 6,
+          "small": 79,
+          "strong": 165
+        },
+        "stop_reasons": {
+          "small_accepted": 79,
+          "strong_abstained": 6,
+          "strong_accepted": 165
+        }
+      },
+      "small_only:b4096-v4-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 32,
+        "correct": 32,
+        "errors": 0,
+        "abstentions": 218,
+        "coverage": 0.128,
+        "conditional_risk": 0.0,
+        "correct_overall": 0.128,
+        "generated_tokens": 449072,
+        "small_model_tokens": 449072,
+        "strong_model_tokens": 0,
+        "mean_generated_tokens": 1796.288,
+        "origins": {
+          "None": 218,
+          "small": 32
+        },
+        "stop_reasons": {
+          "small_abstained": 218,
+          "small_accepted": 32
+        }
+      },
+      "cascade:b4096-v4-s1": {
+        "population_sha256": "f3bfea8f2b89f81cab76102e1f2922493b635352441adf32736f334a7218a7a8",
+        "problems": 250,
+        "accepted": 244,
+        "correct": 237,
+        "errors": 7,
+        "abstentions": 6,
+        "coverage": 0.976,
+        "conditional_risk": 0.028688524590163935,
+        "correct_overall": 0.948,
+        "generated_tokens": 699852,
+        "small_model_tokens": 449072,
+        "strong_model_tokens": 250780,
+        "mean_generated_tokens": 2799.408,
+        "origins": {
+          "None": 6,
+          "small": 32,
+          "strong": 212
+        },
+        "stop_reasons": {
+          "small_accepted": 32,
+          "strong_abstained": 6,
+          "strong_accepted": 212
+        }
+      }
+    }
+  },
+  "cost_scope": {
+    "unit": "sum of generated solution tokens across both models, including thinking and unsuccessful attempts",
+    "separate_breakdown": [
+      "small_model_tokens",
+      "strong_model_tokens"
+    ],
+    "excluded": [
+      "prompt and prefill tokens",
+      "confidence computation",
+      "program execution",
+      "grading",
+      "load time",
+      "already-paid collection"
+    ],
+    "not_established": [
+      "GPU seconds saved",
+      "dollars saved",
+      "token equality implies equal hardware cost across different models"
+    ]
+  },
+  "actual_new_model_generations": 0,
+  "new_paid_compute_usd": 0,
+  "statistical_risk_certified": false,
+  "SOTA_established": false,
+  "universal_pareto_optimality": false,
+  "fresh_external_confirmation": false,
+  "limitations": [
+    "The exact optimum is over the frozen finite independent subject-routing family and observed DEV metrics only.",
+    "All TEST results reuse MATH-500; TEST family rows cannot select or retune a policy.",
+    "Generated tokens from different models are reported separately and do not establish GPU-time or dollar savings.",
+    "Replaying stored outputs does not refund already incurred generation costs.",
+    "Provenance validation checks reference-field alignment; inference has no label interface and optimization sees DEV judgments only."
+  ]
+}

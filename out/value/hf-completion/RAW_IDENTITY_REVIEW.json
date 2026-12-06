@@ -1,0 +1,136 @@
+{
+  "audits": [
+    {
+      "aggregate_files": [
+        {
+          "bytes": 24468,
+          "filename": "CHECKPOINT_IDENTITIES.json",
+          "sha256": "12fb90971e65b3802a97d2792c99aff5e0007f08a405238dc43d10a3f82e0a72"
+        },
+        {
+          "bytes": 11583,
+          "filename": "manifest-math-Qwen_Qwen3-1.7B-Base.json",
+          "sha256": "49cc870947b1f048ab842c6ada298ddd0bf4c25194611770c84c86bd44f41090"
+        },
+        {
+          "bytes": 9589507,
+          "filename": "math-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "sha256": "df654fc6737847d071ad52e7ece1c4c73e303b65e273ad7a9294eea4177d2316"
+        },
+        {
+          "bytes": 5644743,
+          "filename": "stack-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "sha256": "4ef90666d92e68b7cd0d34c34e6bec105a1ac9212c5bfaf9b910258173cfcc35"
+        },
+        {
+          "bytes": 7977960,
+          "filename": "stackgen-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "sha256": "bc24b236d46b68473b81e14e1696e62b9d795524faaba98e98734d970b26535e"
+        },
+        {
+          "bytes": 2665084,
+          "filename": "verify-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "sha256": "17d5a2126bfeffa63eae19f81ef29a6ee8d919b2f1fb9850d991d4fbc3f66f72"
+        }
+      ],
+      "attempt_id": "math-1p7b-500-v2",
+      "exact_checkpoint_input_and_row_digests_verified": 64,
+      "model_inputs": {
+        "amendment": "VALUE_AMEND_18",
+        "batched": true,
+        "commit": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+        "device": "NVIDIA A100-SXM4-80GB",
+        "dtype": "float32",
+        "repo": "Qwen/Qwen3-1.7B-Base",
+        "torch": "2.15.0+cu132",
+        "weights_sha256": {
+          "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+        }
+      },
+      "ordered_ids_exact_in_every_phase": true,
+      "original_manifest_sha256": "71b1a1fc81775e137ca3fee3dd3ad74ac5cf1ee505365883d99f7e183e902ae5",
+      "phase_row_counts": {
+        "base": 500,
+        "extra": 500,
+        "reward": 500,
+        "verify": 500
+      },
+      "problem_population_sha256": "e4125dcb933161fc5d6c8be303ce413ad3798899a6b537f915476539a313bc4d",
+      "source_mismatches": 0,
+      "source_python_files_compared_to_git_commit": 97,
+      "source_sha": "96f91c67d8d8ad0fb3221836a8e429a668f51b70"
+    },
+    {
+      "aggregate_files": [
+        {
+          "bytes": 20401,
+          "filename": "CHECKPOINT_IDENTITIES.json",
+          "sha256": "4a5524e77ff9d661c2111af6b6fc327533323c83fe522e9e6714bc7969edd6da"
+        },
+        {
+          "bytes": 5155395,
+          "filename": "fresh-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "sha256": "c3bdea9362a760aa26e31440bd7194c09760a052ca76d398a0320aa8279f3ed8"
+        },
+        {
+          "bytes": 11254,
+          "filename": "manifest-gsm8k-Qwen_Qwen3-1.7B-Base.json",
+          "sha256": "deafbc6836a28dc418ffa6c015fe2c4133def287b1b9d4832a4487e1702ad67b"
+        },
+        {
+          "bytes": 3299319,
+          "filename": "stack-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "sha256": "057aa3bc2e84325002e8c1adbcd86f0c731193fecd56340a72e9470ad3a33b7c"
+        },
+        {
+          "bytes": 4651128,
+          "filename": "stackgen-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "sha256": "c25dc1b842c590c3de738e73985325ee21ce7706488dbf74730069a60c8dd771"
+        },
+        {
+          "bytes": 1410564,
+          "filename": "verify-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "sha256": "9638110eb5b43a60a52a6a779384f17fae019c85270c42854b85b32e9d5d5f9f"
+        }
+      ],
+      "attempt_id": "gsm-1p7b-400-v2",
+      "exact_checkpoint_input_and_row_digests_verified": 52,
+      "model_inputs": {
+        "amendment": "VALUE_AMEND_18",
+        "batched": true,
+        "commit": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+        "device": "NVIDIA A100-SXM4-80GB",
+        "dtype": "float32",
+        "repo": "Qwen/Qwen3-1.7B-Base",
+        "torch": "2.15.0+cu132",
+        "weights_sha256": {
+          "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+        }
+      },
+      "ordered_ids_exact_in_every_phase": true,
+      "original_manifest_sha256": "ba70049e915569c1268a9149d7555589a3b756155a794295de538226d6864c04",
+      "phase_row_counts": {
+        "base": 400,
+        "extra": 400,
+        "reward": 400,
+        "verify": 400
+      },
+      "problem_population_sha256": "80b9064dd9dcb848cacd587d93ea085b53630816fca85aa9cf8b866ca9193170",
+      "source_mismatches": 0,
+      "source_python_files_compared_to_git_commit": 97,
+      "source_sha": "96f91c67d8d8ad0fb3221836a8e429a668f51b70"
+    }
+  ],
+  "limitations": [
+    "Provider completion is not an inference-correctness or SOTA certificate.",
+    "Hashes prove equality to retained original job bytes; they are not a hardware attestation or a repeat execution.",
+    "Historical unpinned image tags and package resolution cannot establish a future bitwise rerun.",
+    "Qwen dataset loader used the Hub default revision; content hashes bind the observed data, but the Qwen job did not retain a dataset revision.",
+    "Original interrupted/failing historical jobs remain failed/canceled and are not silently replaced.",
+    "Actual per-job provider charges remain unavailable; BUDGET.json contains hardware upper bounds.",
+    "MATH recovery used one CPU job to replay22 exact existing frames; it generated no new model outputs."
+  ],
+  "schema": "prlm.hf.raw-identity-review.v1",
+  "status": "PASS",
+  "verification": "Independent SHA256 comparison of original terminal manifests, aggregate byte lengths and digests, all97 source Python blobs at recorded Git pin, exact checkpoint input and row identities and ordered population IDs. No generation."
+}

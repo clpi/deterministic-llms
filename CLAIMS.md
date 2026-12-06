@@ -534,11 +534,34 @@ the preferred reproduction path.
 | Historical self-verification improves both GSM8K rows | **NOT SUPPORTED by retrieved CI summary** | D16 59.0% versus 69.25% for 0.6B; 70.25% versus 79.25% for 1.7B. `out/value/verify-cpu-historical/` is verified downloaded summary evidence, not an independent rescore. |
 | Nested MATH selection can use a globally chosen even-index base while cross-fitting all 500 rows | **CORRECTED** | Base selection is now repeated within each outer and inner training partition. Held-out label perturbation and partition controls are tested. Pooled significance is not promoted to independent generalization evidence. `tasks/VALUE_AMEND_19.json` |
 | An 18-policy selective family establishes conditional error ≤ 10% | **NOT ESTABLISHED** | 125 calibration examples, 125 separate evaluation examples; no qualifying policy at family delta=.05. Minimum calibration upper bound 27.56%. Evaluation-family tables are exploratory and cannot choose deployment. `out/value/math-primary-cpu-selective/` |
-| Selective replay respects its declared evidence prefix and token caps | **VERIFIED for4, 500 retained decisions** | Independent receipt audit recomputes actual source-token charges, reservation guards, acceptance thresholds and selection-event ordering. It does not independently recompute symbolic correctness. |
+| Selective replay respects its declared evidence prefix and token caps | **VERIFIED for 4, 500 retained decisions** | Independent receipt audit recomputes actual source-token charges, reservation guards, acceptance thresholds and selection-event ordering. It does not independently recompute symbolic correctness. |
 | Reserving a worst-case action bound before execution bounds cumulative spend | **PROVED under local honest action bounds** | Ten Lean theorems in `Prlm/Budget.lean`, standard axioms only. Pure state/charge model; no formal Python refinement, accuracy guarantee or external-billing theorem. `lean/BUDGET-CORRESPONDENCE.md` |
-| The full HF MATH/GSM campaign completed | **INCOMPLETE** | The A100 smoke completed every phase; four production jobs subsequently reported CANCELED without a reason. No usable production archive was received. `out/value/hf/` |
+| The full HF MATH/GSM campaign completed | **COMPLETED IN CONTINUATION** | The initial four jobs were canceled. All four v2 cohorts are now retained with exact ordered populations, phases, source hashes and original terminal manifests. Scientific controls remain separate; Qwen 4B single-question replay fails 2/6. `out/value/hf-completion/VALIDATION.json` |
 | The new system universally dominates prior decoders, proves all answers, or establishes global Pareto optimality | **NOT CLAIMED** | Exact finite empirical frontiers and scoped resource invariants do not establish these stronger statements. |
 
 Readable report: `out/value/reports/prlm_math_report.html`. Reusable interface:
 `DECISION-POLICIES.md`. Source, population and configuration identities are part
 of every new report; absent measurements remain absent.
+
+
+## Completed HF continuation and executable frozen policy (2026-12-06)
+
+| Claim | Verdict | Evidence and boundary |
+|---|---|---|
+| Original GPU outputs are complete and recoverable | **VERIFIED** | All four Qwen cohorts (500, 400, 400, 100 questions), all four phases; Nemotron primary 500 and sampled 100. Original byte, checkpoint and source identities retained. No model responses regenerated during recovery. `out/value/hf-completion/` |
+| Nemotron greedy capability on the full MATH-500 population | **OBSERVED 454/500 = 90.8%** | 15 truncated outputs remain unsuccessful; no grading exceptions. Exact immutable scorer replay. Reused benchmark, not fresh external confirmation. `out/value/nemotron-primary-v1/` |
+| Sampling improves the fixed 100-question Nemotron subset | **NOT SUPPORTED** | Both regimes 90/100; five sampled-only successes and five greedy-only successes. `out/value/nemotron-secondary-v1/PAIRED.json` |
+| Small/strong cascades reduce tokens while preserving the declared DEV quality/coverage | **NO IMPROVEMENT IN THE FROZEN FAMILY** | Complete checked 38^7 subject-route domain. Strong-only is the cheapest feasible matching route; 80% and 90% token queries are infeasible at the coverage constraint. Odd TEST 237/250. `out/value/math-gpu-cascade/` |
+| The frozen paired rescue-minus-regression gate improves on strong-only | **NOT SUPPORTED** | TEST 236/250 versus 237/250, zero repairs and one regression, 388126 versus 258515 summed output tokens. Model tokens are not interchangeable hardware costs. `out/value/math-gpu-paired/` |
+| Frozen Qwen 1.7B MATH stacking improves its training-selected fixed comparison | **OBSERVED INTERNAL-HOLDOUT GAIN** | Odd TEST 164/250 versus F2@24 151/250; 20 rescues and 7 regressions; conditional exact paired p=0.01915729. Mean solution tokens 2307.416 versus 3182.532 (27.5% fewer). Even-only fitting and identical frozen configuration replay; reused benchmark, no fresh external confirmation. `out/value/hf-completion/FROZEN_HOLDOUT.json` |
+| The finite Pareto optimum is globally optimal for all inputs/backends | **NOT ESTABLISHED** | Lean and the independently checked empirical certificate cover the declared finite additive DEV table and exact action-bound assumptions. They do not prove Python refinement, semantic correctness, hardware determinism or future optimality. `lean/PARETO-CORRESPONDENCE.md` |
+| Frozen analysis results can execute without test-based reselection | **IMPLEMENTED AND TESTED** | `frozen_cascade.py` audits the complete artifact, retains an immutable route, uses the unchanged shared reservation engine and requires explicit audited reload. Unknown/infeasible inputs fail closed. |
+| An operational cache failure can erase observed consumption | **FIXED** | The observation and exact charge are retained before persistence; disk/SQLite failure is explicitly non-durable. Integrity failure aborts without hiding consumed work. Exact JSON declarations prevent tuple/list and key-type cache aliases. `test_live_context.py` |
+| Model generation is batch-invariant | **REFUTED FOR TESTED TOKEN SEQUENCES** | Qwen 4B: 2/6 single-question CoT replays differ; Nemotron: 0/4 smoke/primary token sequences identical, but 4/4 final answers equivalent. No global determinism claim. |
+| Original and extra CoT runs provide 16 independently seeded draws at every question | **FALSE AT INDEX 0** | The seed formulas coincide at index 0 in all four Qwen cohorts. Eight corresponding paths duplicate in each GSM cohort and MATH 1.7B; four in MATH 4B. Index 0 is training in the frozen even/odd protocol. Canonical replay controls do not test seed independence. `out/value/hf-completion/SEED_REUSE_DIAGNOSTIC.json` |
+| Campaign spending is a known final invoice amount | **NOT CLAIMED** | Prior observed usage 2.29 USD plus conservative continuation hardware bound 16.62 USD gives 18.91 USD, below 30 USD authorization. The 25 USD credit purchase is separate; final charges remain unknown. `out/value/hf-completion/BUDGET.json` |
+
+The separate public Qwen3.5 eight-draw replay is retained in
+`out/value/public-qwen35-draw-replay/`; it is externally generated evidence,
+not one of the owned HF job cohorts. Its perfect observed evaluation subset
+does not establish a universally correct model or an independent SOTA claim.
