@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - name: Install pinned evaluator dependencies
-        run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu transformers==5.24.1 numpy==2.5.3 huggingface_hub==2.6.0 safetensors==0.8.0 pyarrow==26.0.1 sympy==1.14.0 math-verify==0.8.0
+        run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu transformers==5.24.1 numpy==2.5.3 huggingface_hub==2.6.0 safetensors==0.8.0 pyarrow==26.0.1 sympy==1.14.0 math-verify==0.8.0 wasmtime==51.0.0
       - name: Run every evaluator test script, including negative controls
         run: python harness/check_python.py
       - name: Verify complete Hugging Face evidence at its immutable historical code cut
