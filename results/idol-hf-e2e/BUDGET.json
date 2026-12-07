@@ -1,0 +1,90 @@
+{
+  "cap_usd": "8.09",
+  "reservations": {
+    "idol-main-v1": {
+      "actual_usd": null,
+      "ceiling_usd": "5.40",
+      "hourly_rate_usd": "1.80",
+      "job_id": null,
+      "timeout_seconds": 10800
+    },
+    "idol-smoke-v1": {
+      "actual_usd": null,
+      "ceiling_usd": "0.60",
+      "hourly_rate_usd": "1.80",
+      "job_id": null,
+      "timeout_seconds": 1200
+    },
+    "idol-transport-01": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-02": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-03": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-04": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-05": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-06": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-07": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-08": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-09": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    },
+    "idol-transport-10": {
+      "actual_usd": null,
+      "ceiling_usd": "0.01",
+      "hourly_rate_usd": "0.01",
+      "job_id": null,
+      "timeout_seconds": 600
+    }
+  },
+  "schema": "prlm.hf.budget.v1"
+}

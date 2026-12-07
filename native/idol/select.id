@@ -1,0 +1,44 @@
+select: i64 = (base: *i64, features: *i64, weights: *i64, count: i64, axes: i64, output: *i64)
+  if count < 1 or count > 1048576 or axes < 0 or axes > 64
+    return 1
+  axis: i64 = 0
+  while axis < axes
+    weight: i64 = weights[axis + 1]
+    if weight < -1048576 or weight > 1048576
+      return 2
+    axis = axis + 1
+  winner: i64 = -1
+  score: i64 = 0
+  runner: i64 = -1
+  rival: i64 = 0
+  token: i64 = 0
+  while token < count
+    value: i64 = base[token + 1]
+    if value < -1099511627776 or value > 1099511627776
+      return 3
+    axis = 0
+    while axis < axes
+      feature: i64 = features[token * axes + axis + 1]
+      if feature < -1048576 or feature > 1048576
+        return 4
+      value = value + feature * weights[axis + 1]
+      axis = axis + 1
+    if winner < 0 or value > score
+      runner = winner
+      rival = score
+      winner = token
+      score = value
+    else
+      if runner < 0 or value > rival
+        runner = token
+        rival = value
+    token = token + 1
+  output[1] = winner
+  output[2] = score
+  output[3] = runner
+  output[4] = rival
+  output[5] = 0
+  if count > 1
+    output[5] = score - rival
+  output[6] = count
+  0
