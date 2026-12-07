@@ -15,6 +15,7 @@ caches. There is no separate history, authorization system, or persistence store
 from __future__ import annotations
 
 from collections import defaultdict
+from bisect import bisect_left, bisect_right
 from fractions import Fraction
 import hashlib
 import math
@@ -24,13 +25,13 @@ import incremental_runtime as R
 import incremental_policy as P
 import pareto_policy as A
 
-SCHEMA = "prlm.incremental-factor-policy.v1"
-DOMAIN_SCHEMA = "prlm.factor-domain.v1"
-SPEC_SCHEMA = "prlm.factor-spec.v1"
+SCHEMA = "prlm.incremental-factor-policy.v2"
+DOMAIN_SCHEMA = "prlm.factor-domain.v2"
+SPEC_SCHEMA = "prlm.factor-spec.v2"
 NODE_SCHEMA = "prlm.factor-table.v1"
 VALUE_OP = "prlm.factor-table"
 SELECT_OP = "prlm.factor-selection"
-VERSION = "1"
+VERSION = "2"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 PRUNER_SHA256 = hashlib.sha256(Path(A.__file__).read_bytes()).hexdigest()
 COMPOSITION = "sum-of-scoped-factors"
@@ -67,6 +68,27 @@ def _variables(value):
             R._label(option)
         require(len(set(options)) == len(options), "duplicate variable option")
     return {name: sorted(options) for name, options in sorted(value.items())}
+
+
+def _observer(value, metrics):
+    """Declare which coordinates users observe and which may not be ordered.
+
+    Compiler accumulators can constrain feasibility without becoming public
+    objectives. Improving such an accumulator must not erase the canonical
+    representative of an equal public vector. Protected coordinates compare
+    only for equality, permitting nonmonotone root predicates.
+    """
+    if value is None:
+        return None
+    require(type(value) is dict and set(value) == {"public", "protected"},
+            "exact public/protected observer required")
+    for name in ("public", "protected"):
+        items = value[name]
+        require(type(items) is list and all(type(m) is str and m in metrics for m in items)
+                and len(items) == len(set(items)), "distinct declared observer coordinates required")
+    require(bool(value["public"]) and not set(value["public"]) & set(value["protected"]),
+            "nonempty public objectives and separate protected channels required")
+    return {name: sorted(value[name]) for name in ("public", "protected")}
 
 
 def row(assignment, metrics=None, *, status="eligible", guards=()):
@@ -110,7 +132,7 @@ def _factor(value, variables, metrics):
             "default": value["default"]}
 
 
-def domain(variables, metrics, factors, *, order=None, context=None):
+def domain(variables, metrics, factors, *, order=None, context=None, observer=None):
     """A complete finite factorization; row omission semantics are explicit."""
     variables, metrics = _variables(R.clone(variables)), _metrics(R.clone(metrics))
     require(type(factors) is dict, "named finite factors required")
@@ -124,15 +146,16 @@ def domain(variables, metrics, factors, *, order=None, context=None):
     context = {} if context is None else R.clone(context)
     require(type(context) is dict, "explicit factorization context required")
     return {"schema": DOMAIN_SCHEMA, "composition": COMPOSITION, "variables": variables,
-            "metrics": metrics, "factors": factors, "order": order, "context": context}
+            "metrics": metrics, "factors": factors, "order": order, "context": context,
+            "observer": _observer(observer, metrics)}
 
 
 def validate_domain(value):
     R.canonical(value)
-    require(type(value) is dict and set(value) == {"schema", "composition", "variables", "metrics", "factors", "order", "context"}
+    require(type(value) is dict and set(value) == {"schema", "composition", "variables", "metrics", "factors", "order", "context", "observer"}
             and value["schema"] == DOMAIN_SCHEMA and value["composition"] == COMPOSITION,
             "exact finite scoped-factor domain required")
-    return domain(value["variables"], value["metrics"], value["factors"], order=value["order"], context=value["context"])
+    return domain(value["variables"], value["metrics"], value["factors"], order=value["order"], context=value["context"], observer=value["observer"])
 
 
 def from_additive(value):
@@ -157,12 +180,13 @@ def from_additive(value):
 
 
 def _spec(value):
-    fields = {"schema", "interpreter", "variables", "metrics", "factor_scopes", "order", "context"}
+    fields = {"schema", "interpreter", "variables", "metrics", "factor_scopes", "order", "context", "observer"}
     require(type(value) is dict and set(value) == fields and value["schema"] == SPEC_SCHEMA,
             "exact factor interpretation required")
     require(value["interpreter"] == _pin(), "factor interpreter changed; explicitly reconfigure")
     require(value["variables"] == _variables(value["variables"]), "canonical variable domains required")
     _metrics(value["metrics"])
+    require(value["observer"] == _observer(value["observer"], value["metrics"]), "canonical observer required")
     scopes = value["factor_scopes"]
     require(type(scopes) is dict, "factor scope mapping required")
     for name, scope in scopes.items():
@@ -206,15 +230,67 @@ def _vector(values, metrics):
     return tuple(P.rational(values[m]) * (1 if metrics[m] == "min" else -1) for m in metrics)
 
 
-def _prune(rows, separator, variables, metrics):
+def _observer_prune(candidates, metrics, observer):
+    """Coverage under public dominance, hidden limits, and canonical ties.
+
+    Public vectors precede assignment ranks in the traversal order. Therefore
+    an earlier weakly dominating row either improves a public coordinate, or
+    has an equal public vector and a no-larger canonical assignment. Equality
+    channels have already partitioned the input. For three ordered coordinates
+    use the same prefix-minimum geometry as the existing additive pruner.
+    """
+    names = list(metrics)
+    public = [names.index(m) for m in observer["public"]]
+    active = public + [i for i, m in enumerate(names) if i not in public and m not in observer["protected"]]
+    vectors = [tuple(row["values"][i] for i in active) for row in candidates]
+    order = sorted(range(len(candidates)), key=lambda i: (
+        tuple(candidates[i]["values"][j] for j in public), candidates[i]["choices"], vectors[i]))
+    kept, cover = [], [None] * len(candidates)
+    three = len(active) == 3
+    if three:
+        coordinates = sorted({v[1] for v in vectors})
+        tree = [None] * (len(coordinates) + 1)
+    for index in order:
+        value, witness = vectors[index], None
+        if three:
+            position, best = bisect_right(coordinates, value[1]), None
+            while position:
+                item = tree[position]
+                if item is not None and (best is None or item < best):
+                    best = item
+                position -= position & -position
+            if best is not None and best[0] <= value[2]:
+                witness = best[1]
+        else:
+            witness = next((j for j, old in enumerate(kept)
+                            if all(a <= b for a, b in zip(vectors[old], value))), None)
+        if witness is None:
+            witness = len(kept)
+            kept.append(index)
+            if three:
+                position = bisect_left(coordinates, value[1]) + 1
+                item = (value[2], witness)
+                while position < len(tree):
+                    if tree[position] is None or item < tree[position]:
+                        tree[position] = item
+                    position += position & -position
+        cover[index] = witness
+    return kept, cover
+
+
+def _prune(rows, separator, variables, metrics, observer=None):
     groups = defaultdict(list)
     for item in rows:
-        groups[tuple(item["assignment"][v] for v in separator)].append(item)
+        key = tuple(item["assignment"][v] for v in separator)
+        protected = (() if observer is None else
+                     tuple(P.rational(item["values"][m]) for m in observer["protected"]))
+        groups[(key, protected)].append(item)
     result = []
-    for key, group in sorted(groups.items()):
+    for (key, _), group in sorted(groups.items()):
         candidates = [{"values": list(_vector(item["values"], metrics)),
                        "choices": [item["assignment"][v] for v in variables]} for item in group]
-        kept, cover = A._prune(candidates)
+        kept, cover = (A._prune(candidates) if observer is None else
+                       _observer_prune(candidates, metrics, observer))
         counts = [0] * len(kept)
         for i, witness in enumerate(cover):
             if candidates[i]["values"] == candidates[kept[witness]]["values"]:
@@ -266,12 +342,12 @@ def _leaf(reader, namespace, spec, node, path):
                 unknown += 1
             elif status == "eligible":
                 rows.append({"assignment": item["assignment"], "values": item["metrics"], "equivalent_count": 1})
-        return _result(path, node, _prune(rows, node["separator"], node["variables"], metrics), unknown == 0, unknown=unknown)
+        return _result(path, node, _prune(rows, node["separator"], node["variables"], metrics, spec["observer"]), unknown == 0, unknown=unknown)
     zero = {m: 0 for m in metrics}
     rows = ([{"assignment": {node["variable"]: option}, "values": zero, "equivalent_count": 1}
              for option in spec["variables"][node["variable"]]] if node["kind"] == "domain" else
             [{"assignment": {}, "values": zero, "equivalent_count": 1}])
-    return _result(path, node, _prune(rows, node["separator"], node["variables"], metrics), True)
+    return _result(path, node, _prune(rows, node["separator"], node["variables"], metrics, spec["observer"]), True)
 
 
 def _join_inputs(reader, namespace, node):
@@ -305,7 +381,7 @@ def _join(reader, spec, node, path, left, right, budget, previous=None):
         rows.append({"assignment": {**a["assignment"], **b["assignment"]},
                      "values": {m: P.encoded(P.rational(a["values"][m]) + P.rational(b["values"][m])) for m in spec["metrics"]},
                      "equivalent_count": a["equivalent_count"] * b["equivalent_count"]})
-    rows = _prune(rows, node["separator"], node["variables"], spec["metrics"])
+    rows = _prune(rows, node["separator"], node["variables"], spec["metrics"], spec["observer"])
     return _result(path, node, rows, stop == total, processed=stop, total=total)
 
 
@@ -411,7 +487,7 @@ class FactorPolicy:
         """Reconstruct the current admitted factorization through Runtime reads."""
         cut, spec = self.runtime.snapshot_sha256, self._current_spec()
         factors = {name: self.runtime.demand(self.factor_key(name)).value for name in spec["factor_scopes"]}
-        result = domain(spec["variables"], spec["metrics"], factors, order=spec["order"], context=spec["context"])
+        result = domain(spec["variables"], spec["metrics"], factors, order=spec["order"], context=spec["context"], observer=spec["observer"])
         require(cut == self.runtime.snapshot_sha256, "factor domain read crossed runtime revisions")
         return result
 
@@ -422,7 +498,7 @@ class FactorPolicy:
                 "nonnegative initial pair budget or null required")
         spec = {"schema": SPEC_SCHEMA, "interpreter": _pin(), "variables": problem["variables"],
                 "metrics": problem["metrics"], "factor_scopes": {name: f["scope"] for name, f in problem["factors"].items()},
-                "order": problem["order"], "context": problem["context"]}
+                "order": problem["order"], "context": problem["context"], "observer": problem["observer"]}
         plan = _plan(spec)
         before = self.runtime.export()
         prefix = self.namespace + "/factor/"

@@ -104,6 +104,10 @@ def register(registry):
 
     registry.register(BOUND_OP, "1", bound)
     registry.register(POINT_OP, "1", point)
+    # Every expression search can derive its structural specialization without
+    # replacing the Runtime or requiring a second evaluator registry.
+    from residual_specialization import register as register_specialization
+    register_specialization(registry)
     return registry
 
 
@@ -534,6 +538,20 @@ class ResidualSearch:
         P.require(not any(key.startswith(self.namespace + "/") for key in [*(updates or {}), *remove]),
                   "source update cannot replace search-owned state")
         return self._apply(updates, remove=remove, expected_revision=self.runtime.revision)
+
+    def optimize(self, additional_work=0, **structural_options):
+        """Derive a factor specialization, with retained residual fallback.
+
+        Exact structural results cover metric vectors and their least original
+        candidate ID. They do not enumerate every tied candidate identity.
+        Work units are visited factor pairs when specialized and ordinary
+        residual split/admission steps otherwise; receipts distinguish them.
+        """
+        from residual_specialization import SpecializedSearch
+        compiled = SpecializedSearch(self)
+        if structural_options:
+            compiled.configure(**structural_options)
+        return compiled.advance(additional_work)
 
     def reweight(self, preference=None, bounds=None):
         spec = self.runtime.demand(_key(self.namespace, "problem")).value

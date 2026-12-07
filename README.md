@@ -4,6 +4,25 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Automatic structural specialization
+
+Ordinary finite expression programs now compile automatically into scoped,
+evidence-dependent factor computations. The same Runtime derives interacting
+separator messages, preserves public objectives and canonical choices, and
+falls back to retained residual search when a local expression is too dense.
+An independent checker derives global coverage from local evaluations and
+compatible joins. The unchanged Hugging Face DEV program closes all
+**114,415,582,592** assignments with **266** local rows and **6,048** pair visits.
+
+- [Architecture, API, observer law and proof boundaries](docs/live-incremental/STRUCTURAL-SPECIALIZATION.md)
+- [Measured results and integrated qualification](out/structural-search/README.md)
+
+```python
+result = search.optimize()
+search.update_sources({"measurement/cost": corrected_cost})
+updated = search.optimize()
+```
+
 ## Live incremental context and policy
 
 [REACTIVE-CONTEXT-POLICY.md](REACTIVE-CONTEXT-POLICY.md) is the current architecture:
