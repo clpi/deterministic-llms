@@ -1,0 +1,28 @@
+{
+  "absolute_budget": "launcher_start + seconds + 315 for main",
+  "actual_sigterm_test": {
+    "exit_code": 143,
+    "retry": false,
+    "status": "INTERRUPTED"
+  },
+  "clock_simulated_real_encoder_case": {
+    "final_index": true,
+    "parts": 22,
+    "round_trip_identical": true,
+    "simulated_pacing_seconds": 330
+  },
+  "current_main_producer": "ce404c337a6c1f91225ac2da9e8046ef19a68473",
+  "current_main_used_this_change": false,
+  "failed_main_export_cap_seconds": 300,
+  "local_test_seconds": 15.336,
+  "new_paid_jobs": 0,
+  "qualification": "Local launcher regression tests; hosted full gate follows on the published commit.",
+  "schema": "prlm.idol-final-export-regression.v1",
+  "smoke_export_cap_seconds": 45,
+  "source_sha256": {
+    "harness/hf_idol_run.py": "ec0d16a4cc09c91d40853be6782705f923e3c4c41304552ba9994177b97f55f3",
+    "harness/test_hf_idol_run.py": "81d1a7cef39c697c2fb49654e60456bdb9bb4e9864df9a16f19dd0901eef61ed"
+  },
+  "tests_passed": 23,
+  "tests_total": 23
+}

@@ -25,6 +25,16 @@ The exact pre-execution contract is
 It remains unchanged across all four attempts. Failed and canceled attempts
 are not scientific observations and remain in the spending record.
 
+Later operational hardening in this PR lets a successfully completed main
+worker use unused body-budget time for its final evidence export. The absolute
+launcher budget remains `seconds + 315`; failed or interrupted main runs keep
+their 300-second export cap, and smoke keeps 45 seconds. Extended successful
+exports remain interruptible. All 23 launcher tests pass, including an actual
+encoder/reconstruction test whose simulated pacing takes 330 seconds and a
+real SIGTERM interruption test. This change applies to future launches. The
+main experiment recorded above continues to identify its original `ce404c3`
+producer and original 300-second final exporter.
+
 ## Frozen comparisons
 
 Both pinned Qwen3 Base models, 0.6B and 1.7B, run all four methods on every
@@ -121,7 +131,7 @@ bundle, independent analysis and tokenizer report, and actual native/Lean
 replay. Ordered one-MiB parts retain every Journal and trace; reconstruction
 checks every part, complete archive, file identity and inventory.
 
-From a checkout of the evidence commit, with Python 3.13 and the project's
+From a Linux checkout of the evidence commit, with Python 3.13 and the project's
 Lean 4.19.0 toolchain available:
 
 ```sh

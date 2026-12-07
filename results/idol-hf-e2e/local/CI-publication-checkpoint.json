@@ -1,0 +1,29 @@
+{
+  "compiled_idol_and_lean_replayed": true,
+  "evaluator_scripts_passed": 91,
+  "evaluator_scripts_total": 91,
+  "historical_audit_scoring_passed": true,
+  "main_covered": false,
+  "published_smoke_manifest_sha256": "ee7920b2a8b2924d436f37f768e53e7323ba337bd4901a99f127b7d9aa7cc1ce",
+  "published_smoke_scoring_replayed": true,
+  "push_evaluator_seconds": 341.68,
+  "scope": "Source checkpoint and corrected smoke evidence; the main campaign was still running.",
+  "source_commit": "011ea522027ae96342f09b022c4defca307ecf0c",
+  "tree": "9d8968ac43670fe14434ed3e339241f28f44af31",
+  "workflows": [
+    {
+      "conclusion": "success",
+      "event": "push",
+      "id": 47805289570,
+      "status": "completed",
+      "url": "https://github.com/clpi/deterministic-llms/actions/runs/47805289570"
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 47805302865,
+      "status": "completed",
+      "url": "https://github.com/clpi/deterministic-llms/actions/runs/47805302865"
+    }
+  ]
+}
