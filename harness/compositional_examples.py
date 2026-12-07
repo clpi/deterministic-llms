@@ -205,10 +205,13 @@ def joint_example():
         prior = F.Frontier(C.Planner(before_observation, "generation-route"))
         continuation = prior.continuation(prior.solve(), "completion")
         next_query = {k: continuation["policy"][k] for k in ("state", "steps", "resources")}
-        head = journal.head("live")
-        journal.commit("live", "observe", expected_head=head.event_id,
-                       updates={"observed-completion": {"tokens": tokens, "model": lm.inputs},
-                                C._key("generation-route", "query"): next_query})
+        def observe(rt):
+            rt.update({"observed-completion": {"tokens": tokens, "model": lm.inputs},
+                       C._key("generation-route", "query"): next_query})
+            # Reachable preparation can change model/definition facts. Admit
+            # those changes with the observation, before exposing its plan.
+            F.Frontier(C.Planner(rt, "generation-route")).solve()
+        commit_edit(journal, "live", "observe", observe)
         end = journal.checkout("live")
         live = F.Frontier(C.Planner(end, "generation-route"))
         terminal = live.solve()
@@ -216,8 +219,14 @@ def joint_example():
         completed_blocked = end.demand("inference-guard").value["status"] == "deny"
         if terminal["root"]["value"]["selected"] is not None or not completed_blocked:
             raise AssertionError("observed completion did not advance and disable the old invocation")
-        if R.canonical(journal.replay("live").export()) != R.canonical(end.export()):
+        # A new Journal instance has no process-local evaluator/storage cache.
+        reopened = Journal(journal.path, registry)
+        replayed = reopened.replay("live")
+        if R.canonical(replayed.export()) != R.canonical(end.export()):
             raise AssertionError("delta replay did not match admitted state")
+        restarted = F.Frontier(C.Planner(replayed, "generation-route")).solve()
+        if R.canonical(restarted) != R.canonical(terminal):
+            raise AssertionError("restarted continuation differs from the admitted plan")
         audit = journal.audit_storage()
         return {"revoked_dispatch_refused": refused, "final_prompt": decision.value["action"]["prompt"],
                 "route": decision.value["action"]["route"], "generated_fixture_tokens": tokens,
@@ -226,6 +235,7 @@ def joint_example():
                 "completed_request_blocked": completed_blocked,
                 "resources": actuator.status()["resources"], "storage": journal.storage_stats(),
                 "storage_audit": audit, "replay_equal": True, "current_equals_cold": True,
+                "restart_plan_equal": True,
                 "real_LM_generate_interface_calls": len(lm.calls), "remote_calls": 0,
                 "scope": "injected completion through actual PRLM batching interface; no model-quality claim"}
 

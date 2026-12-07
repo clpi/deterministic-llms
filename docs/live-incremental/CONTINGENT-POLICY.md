@@ -108,13 +108,18 @@ actions can also name a tracked `guard` computation whose result is exactly one
 of those three values. Guards are evidence-sensitive reads. A missing guard is
 unknown, not permission; an explicit false value is known inadmissibility.
 
-An action declares a nonnegative integer consumption vector. Its full vector is
-subtracted before entering **every** continuation. Any positive-probability or
+An action declares a nonnegative integer reservation vector in `consume`.
+The full reservation must fit before the action is admitted. Each outcome may
+declare `actual_consume`, a nonnegative vector bounded coordinatewise by that
+reservation; its branch receives the inventory after that actual consumption.
+Omitting `actual_consume` uses the full action vector, preserving fixed
+consumption. Explicit partial vectors default unspecified resources to zero.
+Any positive-probability or
 adversarial continuation that cannot meet its subsequent resource or state
 constraints makes that action infeasible. The optimizer cannot pay an expected
-resource amount that overspends on a low-probability branch. Consumption is
-action-level in this interpreter; uncertain consumption requires a conservative
-action cost or an expanded state/action model that expresses the path budget.
+resource amount that overspends on a low-probability branch. These vectors are
+declared model semantics; the interpreter does not reserve or settle a remote
+execution ledger. The latent-transition schema in `lower_beliefs` is unchanged.
 
 Exactly zero-probability outcomes do not enter the reachable policy graph. This
 is sound only under the supplied exact model. Raising their probability above
@@ -151,11 +156,29 @@ The potential compilation domain has size
 \]
 
 `configure(max_nodes=...)` limits how many value definitions are installed. The
-compiler decodes integer indices lazily, so even a huge resource domain does
-not materialize an enormous Cartesian product before applying a small cap.
+compiler follows positive-support successors from the actual query with a
+bounded queue. It does not spend that allowance on an unrelated Cartesian
+resource prefix. `total_nodes` retains the theoretical count above;
+`compiled_nodes` counts the installed reachable tuples.
 An omitted node is observed as absent and contributes `unknown`, never zero
 cost, terminal success, or proven infeasibility. Increasing the cap through
 configuration can make those nodes available through normal dependency repair.
+
+`solve()` calls `prepare_query()` to synchronize the reachable definitions
+after query or structural model changes. This bounded reachability pass runs
+outside Runtime evaluator counters, including on a repeated solve. It is not
+an incrementally maintained graph compiler. Directly demanding an old root
+without preparation can remain conservatively unknown after a structural edit.
+For Journal-backed applications, preparation's definition and model changes
+must be admitted in the same durable edit as the query/observation. The
+`compositional_examples.joint_example` uses the existing `commit_edit` helper
+and verifies both event replay and an independent Journal restart.
+
+Interpreter version 2 requires current program admission and qualification.
+For an old durable snapshot, export its ordinary program/facts under the pinned
+old implementation and import them into a new Runtime with current
+`Planner.configure()`. A current registry does not silently accept or rename
+version-1 computations.
 
 ## 4. Hidden state and value of information
 

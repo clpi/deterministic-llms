@@ -208,6 +208,7 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(result["final_prompt"], "Q?")
         self.assertEqual(result["resources"]["generated_tokens"], {"capacity": 8, "spent": 1, "held": 0, "available": 7})
         self.assertTrue(result["replay_equal"] and result["current_equals_cold"])
+        self.assertTrue(result["restart_plan_equal"])
         self.assertTrue(result["storage_audit"]["verified"])
         self.assertGreater(result["storage"]["state_encodings"]["deltas"], 0)
         self.assertEqual(result["real_LM_generate_interface_calls"], 1)

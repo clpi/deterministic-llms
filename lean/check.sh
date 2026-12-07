@@ -29,6 +29,7 @@ import Prlm.Incremental
 import Prlm.Change
 import Prlm.ParetoPolicy
 import Prlm.Frontier
+import Prlm.Search
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -175,6 +176,42 @@ open Prlm
 #print axioms Prlm.Frontier.covers_worst
 #print axioms Prlm.Frontier.covers_limits
 #print axioms Prlm.Frontier.replacement_preserves_observers
+#print axioms Prlm.Search.split_coverage
+#print axioms Prlm.Search.split_disjoint
+#print axioms Prlm.Search.checked_cut_coverage
+#print axioms Prlm.Search.Interval.exact_contains
+#print axioms Prlm.Search.Interval.add_contains
+#print axioms Prlm.Search.Interval.sub_contains
+#print axioms Prlm.Search.Interval.mul_contains
+#print axioms Prlm.Search.Interval.minimum_contains
+#print axioms Prlm.Search.Interval.maximum_contains
+#print axioms Prlm.Search.Interval.hull_left
+#print axioms Prlm.Search.Interval.hull_right
+#print axioms Prlm.Search.Interval.include_first
+#print axioms Prlm.Search.Interval.include_member
+#print axioms Prlm.Search.Interval.values_enclosure
+#print axioms Prlm.Search.expression_enclosure
+#print axioms Prlm.Search.span_value_member
+#print axioms Prlm.Search.factor_ranges_enclosure
+#print axioms Prlm.Search.box_expression_enclosure
+#print axioms Prlm.Search.strict_dominance_from_enclosure
+#print axioms Prlm.Search.exclusion_from_enclosure
+#print axioms Prlm.Search.feasible_dominator_from_enclosure
+#print axioms Prlm.Search.strict_below_trans
+#print axioms Prlm.Search.checked_leaf_cover
+#print axioms Prlm.Search.checked_search_cover
+#print axioms Prlm.Search.checked_frontier_exact
+#print axioms Prlm.Search.cut_lower_bound
+#print axioms Prlm.Search.bestValue_le_incumbent
+#print axioms Prlm.Search.lower_le_bestValue
+#print axioms Prlm.Search.selected_value_gap
+#print axioms Prlm.Search.gap_closed_optimal
+#print axioms Prlm.Search.advance_add
+#print axioms Prlm.Search.signed_product_example
+#print axioms Prlm.Search.checked_cut_prunes_unevaluated
+#print axioms Prlm.Search.checker_rejects_boundary_split
+#print axioms Prlm.Search.checker_rejects_hidden_ties
+#print axioms Prlm.Search.checker_rejects_infeasible_dominator
 X
 ax=$(lake env lean "$prlm_axioms_file" 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }

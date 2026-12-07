@@ -31,7 +31,7 @@ MODEL_SCHEMA = "prlm.contingent-model.v1"
 PLAN_SCHEMA = "prlm.contingent-plan.v1"
 VALUE_OP = "prlm.contingent-value"
 ROOT_OP = "prlm.contingent-root"
-VERSION = "1"
+VERSION = "2"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
@@ -97,7 +97,7 @@ def action_record(record, metrics, capacities, state_names):
     consume = resource_vector(record.get("consume", {}), capacities)
     outcomes, observations, mass = [], set(), Fraction(0)
     for item in record["outcomes"]:
-        require(type(item) is dict and set(item) <= {"observation", "next", "metrics", "probability"}
+        require(type(item) is dict and set(item) <= {"observation", "next", "metrics", "probability", "actual_consume"}
                 and {"observation", "next", "metrics"} <= set(item), "malformed outcome")
         observation = label(item["observation"])
         require(observation not in observations, "indistinguishable outcomes must be merged into one information state")
@@ -112,13 +112,30 @@ def action_record(record, metrics, capacities, state_names):
         else:
             require(item.get("probability") is None, "adversarial outcomes do not have probabilities")
             probability = None
-        outcomes.append({"observation": observation, "next": item["next"],
-                         "metrics": metric_vector(item["metrics"], metrics), "probability": probability})
+        outcome = {"observation": observation, "next": item["next"],
+                   "metrics": metric_vector(item["metrics"], metrics), "probability": probability}
+        if "actual_consume" in item:
+            actual = resource_vector(item["actual_consume"], capacities)
+            require(all(actual[r] <= consume[r] for r in consume),
+                    "outcome actual consumption exceeds the action reservation")
+            outcome["actual_consume"] = actual
+        outcomes.append(outcome)
     require(not complete or bool(outcomes), "complete action needs an outcome")
     if kind == "chance":
         require(mass == 1 if complete else mass <= 1, "chance outcome mass disagrees with coverage")
     return {"kind": kind, "outcomes": sorted(outcomes, key=lambda x: x["observation"]),
             "consume": consume, "guard": guard, "enabled": enabled, "complete": complete}
+
+
+def remaining_resources(resources, action, outcome):
+    """Reserve the action bound before dispatch, then settle its observed cost.
+
+    Admission still requires the entire action.consume vector. A declared
+    outcome may release unused reservation before its continuation. Omitting
+    actual_consume retains the original fixed-consumption interpretation.
+    """
+    actual = outcome.get("actual_consume", action["consume"])
+    return {r: resources[r] - actual[r] for r in resources}
 
 
 class Program:
@@ -160,7 +177,7 @@ class Program:
 
 def model_record(meta):
     fields = {"schema", "states", "actions", "metrics", "capacities", "horizon", "boundary",
-              "total_nodes", "compiled_nodes", "interpreter"}
+              "total_nodes", "compiled_nodes", "compilation", "interpreter"}
     require(type(meta) is dict and set(meta) == fields and meta["schema"] == MODEL_SCHEMA
               and meta["interpreter"] == {"op": VALUE_OP, "version": VERSION,
                                           "source_sha256": SOURCE_SHA256},
@@ -185,6 +202,11 @@ def model_record(meta):
     require(type(meta["total_nodes"]) is int and meta["total_nodes"] == total
               and type(meta["compiled_nodes"]) is int and 0 <= meta["compiled_nodes"] <= total,
               "invalid declared model compilation counts")
+    compilation = meta["compilation"]
+    require(type(compilation) is dict and set(compilation) == {"strategy", "max_nodes"}
+            and compilation["strategy"] == "reachable-from-query"
+            and type(compilation["max_nodes"]) is int and compilation["max_nodes"] >= 0
+            and meta["compiled_nodes"] <= compilation["max_nodes"], "invalid reachable compilation contract")
     return meta
 
 
@@ -256,16 +278,19 @@ def _value(reader, params):
         elif not action["complete"]:
             row["reasons"] = ["outcome_coverage_unknown"]
         else:
-            remaining = {r: resources[r] - action["consume"][r] for r in resources}
             for outcome in action["outcomes"]:
                 if action["kind"] == "chance" and rational(outcome["probability"]) == 0:
                     continue
+                remaining = remaining_resources(resources, action, outcome)
                 child_key = value_key(namespace, outcome["next"], steps - 1, remaining)
                 child = reader.get(child_key) if reader.exists(child_key) else None
                 branch = {"observation": outcome["observation"], "probability": outcome["probability"],
                           "next": outcome["next"], "node": child_key,
                           "status": "unknown" if child is None else child["status"], "metrics": None,
                           "reason": "compilation_cap" if child is None else None}
+                if "actual_consume" in outcome:
+                    branch.update(reserved=clone(action["consume"]), actual_consume=clone(outcome["actual_consume"]),
+                                  remaining_resources=remaining)
                 if child is not None and child["metrics"] is not None:
                     branch["metrics"] = {m: encoded(rational(outcome["metrics"][m]) + rational(child["metrics"][m]))
                                          for m in directions}
@@ -330,6 +355,53 @@ def _validate_query(query, meta):
             and all(resources[k] <= meta["capacities"][k] for k in resources), "query resource inventory outside domain")
 
 
+def _reachable_definitions(namespace, query, meta, facts):
+    """Compile the bounded reachable graph, never a Cartesian resource prefix.
+
+    Guards remain tracked runtime observations. Compilation follows declared
+    positive-support outcomes, including guarded alternatives, so a later guard
+    change does not need to know hidden information or invent a transition.
+    Missing successors at the cap remain explicit unknowns in the interpreter.
+    """
+    _validate_query(query, meta)
+    limit = meta["compilation"]["max_nodes"]
+    if not limit:
+        return {}
+    pending, seen, definitions = deque([clone(query)]), {value_key(namespace, **query)}, {}
+    states, actions = {}, {}
+    while pending:
+        node = pending.popleft()
+        key = value_key(namespace, **node)
+        definitions[key] = Definition(VALUE_OP, VERSION, {"namespace": namespace, **node})
+        state = node["state"]
+        if state not in states:
+            raw = facts.get(_key(namespace, "state", state))
+            require(raw is not None, "declared information-state record was withdrawn")
+            states[state] = state_record(raw, meta["metrics"], meta["actions"])
+        current = states[state]
+        if current["terminal"] is not None or node["steps"] == 0 or current["safe"] is False:
+            continue
+        for action_id in current["actions"]:
+            if action_id not in actions:
+                raw = facts.get(_key(namespace, "action", action_id))
+                require(raw is not None, "declared action record was withdrawn")
+                actions[action_id] = action_record(raw, meta["metrics"], meta["capacities"], meta["states"])
+            action = actions[action_id]
+            if action["enabled"] is False or not action["complete"] or any(
+                    action["consume"][r] > node["resources"][r] for r in node["resources"]):
+                continue
+            for outcome in action["outcomes"]:
+                if action["kind"] == "chance" and rational(outcome["probability"]) == 0:
+                    continue
+                successor = {"state": outcome["next"], "steps": node["steps"] - 1,
+                             "resources": remaining_resources(node["resources"], action, outcome)}
+                child = value_key(namespace, **successor)
+                if child not in seen and len(seen) < limit:
+                    seen.add(child)
+                    pending.append(successor)
+    return definitions
+
+
 class Planner:
     """A policy view; definitions, facts, evidence, caching and branches are Runtime-owned."""
     def __init__(self, runtime, namespace="contingent"):
@@ -364,11 +436,11 @@ class Planner:
         reserved = {k for k in before["facts"] | before["definitions"] if k.startswith(prefix)}
         require(not reserved or type(previous) is dict and previous.get("schema") == MODEL_SCHEMA,
                 "namespace already contains a different owner")
-        resources = sorted(spec["capacities"])
         total = len(spec["states"]) * (spec["horizon"] + 1) * math.prod(v + 1 for v in spec["capacities"].values())
         meta = {"schema": MODEL_SCHEMA, "states": sorted(spec["states"]), "actions": sorted(spec["actions"]),
                 "metrics": spec["metrics"], "capacities": spec["capacities"], "horizon": spec["horizon"],
-                "boundary": spec["boundary"], "total_nodes": total, "compiled_nodes": min(total, max_nodes),
+                "boundary": spec["boundary"], "total_nodes": total, "compiled_nodes": 0,
+                "compilation": {"strategy": "reachable-from-query", "max_nodes": max_nodes},
                 "interpreter": {"op": VALUE_OP, "version": VERSION, "source_sha256": SOURCE_SHA256}}
         query = {"state": spec["start"], "steps": spec["horizon"], "resources": spec["capacities"]}
         facts = {_key(self.namespace, "model"): meta, _key(self.namespace, "query"): query,
@@ -376,20 +448,9 @@ class Planner:
         facts.update({self.state_key(s): v for s, v in spec["states"].items()})
         facts.update({self.action_key(a): v for a, v in spec["actions"].items()})
         definitions = {self.root_key: Definition(ROOT_OP, VERSION, {"namespace": self.namespace})}
-        states = [spec["start"]] + [s for s in sorted(spec["states"]) if s != spec["start"]]
-        inventory_count = math.prod(spec["capacities"][r] + 1 for r in resources)
-        # Decode mixed-radix indices lazily. itertools.product would materialize
-        # an enormous resource range before an otherwise tiny compilation cap.
-        for index in range(min(total, max_nodes)):
-            block, cursor = divmod(index, inventory_count)
-            step_offset, state_index = divmod(block, len(states))
-            steps, state = spec["horizon"] - step_offset, states[state_index]
-            inventory = {}
-            for resource in reversed(resources):
-                cursor, offset = divmod(cursor, spec["capacities"][resource] + 1)
-                inventory[resource] = spec["capacities"][resource] - offset
-            definitions[self.node_key(state, steps, inventory)] = Definition(VALUE_OP, VERSION,
-                {"namespace": self.namespace, "state": state, "steps": steps, "resources": inventory})
+        reachable = _reachable_definitions(self.namespace, query, meta, facts)
+        definitions.update(reachable)
+        meta["compiled_nodes"] = len(reachable)
         # The namespace is the controller's explicit ownership boundary. No
         # metadata or closure lives in Planner and nothing is changed mid-read.
         return self.runtime.update(facts, definitions=definitions,
@@ -419,21 +480,48 @@ class Planner:
         return self.runtime.update({_key(self.namespace, "preference"): preference_record(preference, meta.value["metrics"])},
                                    expected_revision=meta.revision)
 
+    def prepare_query(self, start=None, *, resources=None, steps=None):
+        """Atomically compile the current query's reachable tuples before demand.
+
+        Existing definitions are checked, not silently repaired if replaced by
+        inputs or foreign code. This also discovers newly reachable successors
+        after an admitted model edit, while unchanged definitions keep their
+        original runtime identities and caches.
+        """
+        before = self.runtime.export()
+        meta = model_record(before["facts"].get(_key(self.namespace, "model")))
+        original = before["facts"].get(_key(self.namespace, "query"))
+        _validate_query(original, meta)
+        query = clone(original)
+        if start is not None:
+            query["state"] = start
+        if resources is not None:
+            query["resources"] = clone(resources)
+        if steps is not None:
+            query["steps"] = steps
+        _validate_query(query, meta)
+        reachable = _reachable_definitions(self.namespace, query, meta, before["facts"])
+        changed = {}
+        for key, definition in reachable.items():
+            require(key not in before["facts"], "policy value was replaced by an input")
+            existing = before["definitions"].get(key)
+            require(existing is None or canonical(existing) == canonical(definition.to_record()),
+                    "policy value was replaced by another computation")
+            if existing is None:
+                changed[key] = definition
+        removed = sorted(k for k in before["definitions"]
+                         if k.startswith(self.namespace + "/value/") and k not in reachable)
+        updates = {}
+        if canonical(original) != canonical(query):
+            updates[_key(self.namespace, "query")] = query
+        if meta["compiled_nodes"] != len(reachable):
+            updates[_key(self.namespace, "model")] = {**meta, "compiled_nodes": len(reachable)}
+        if updates or changed or removed:
+            self.runtime.update(updates, definitions=changed, remove_definitions=removed,
+                                expected_revision=before["revision"])
+
     def solve(self, start=None, *, resources=None, steps=None):
-        if start is not None or resources is not None or steps is not None:
-            query = self.runtime.demand(_key(self.namespace, "query"))
-            updated = query.value
-            if start is not None:
-                updated["state"] = start
-            if resources is not None:
-                updated["resources"] = clone(resources)
-            if steps is not None:
-                updated["steps"] = steps
-            meta = self._meta()
-            require(meta.revision == query.revision, "context changed while preparing query")
-            _validate_query(updated, meta.value)
-            if canonical(updated) != canonical(query.value):
-                self.runtime.update({_key(self.namespace, "query"): updated}, expected_revision=query.revision)
+        self.prepare_query(start, resources=resources, steps=steps)
         cut = self.runtime.snapshot_sha256
         root = self.runtime.demand(self.root_key)
         require(root.definition == Definition(ROOT_OP, VERSION, {"namespace": self.namespace}).identity,

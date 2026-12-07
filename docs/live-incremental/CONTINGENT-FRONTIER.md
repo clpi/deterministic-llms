@@ -6,6 +6,24 @@ action, query and preference facts. Every frontier, envelope and selection is an
 ordinary Runtime computation with current receipts. It introduces no separate
 model store, effect authority, event history or invalidation engine.
 
+Before an `attach()` changes the finite combination caps, the frontier now
+retains its concrete observation-labelled policy trees as ordinary Runtime
+facts. It reinterprets their guards, actions, probabilities, branch resources,
+and child policies under current evidence; old metric values are not trusted.
+This prevents a larger enumeration cap from discarding a previously feasible
+incumbent. `checkpoint(plan=None)` admits the current trees explicitly, and
+`retention_updates(plan)` returns validated writes for a Journal transaction.
+Call those before arbitrary model edits when preservation across that edit or
+restart is needed.
+
+Combination enumeration itself still restarts and reports
+`enumeration_resumed: false`. Retained-policy validation is separate work from
+`max_combinations`. A general controller with retained region geometry is
+documented in [RESIDUAL-SEARCH.md](RESIDUAL-SEARCH.md). Per-outcome
+`actual_consume` and reachable query compilation share the version-2 scalar
+interpreter's contracts; old interpreter snapshots require explicit program
+reconstruction and requalification.
+
 ## Why this interpretation exists
 
 The original contingent interpreter chooses one continuation under one common
