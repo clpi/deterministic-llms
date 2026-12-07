@@ -32,6 +32,10 @@ jobs:
           echo "$HOME/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
       - name: Cold gate (warnings as errors, no sorry, no custom axiom, escape scan)
         run: bash lean/check.sh
+      - name: Run compiled Idol through the built Lean replay checker
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/idol-replay-deps" numpy==2.5.3 wasmtime==51.0.0
+          PYTHONPATH="$RUNNER_TEMP/idol-replay-deps:harness" python3 harness/test_idol_lean_replay.py -v
       - name: Replay recorded GPT-2 steps through the proved functions
         run: lean/.lake/build/bin/prlm decide tests/fixture.bin --expect 3
       - name: Check fixture identity, exact score radii, and replay boundaries

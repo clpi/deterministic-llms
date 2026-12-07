@@ -10,7 +10,9 @@ the experiment together. Shutdown/export reserves another 60 seconds for smoke
 or 315 seconds for main. The provider timeout must cover both. OUT/experiment is
 the child's fresh directory; OUT/launcher holds source/runtime/termination
 receipts. Content-addressed parts use bounded hf_receipts frames; each checkpoint
-index binds their exact file union. Poll logs at least once per minute::
+index binds their exact file union. Collect at most 320 log lines per call and
+poll at least once per 40 seconds during main execution. Larger payloads can
+exceed the connector transport capacity even below its nominal 2,000-line cap::
 
     python hf_idol_run.py ingest FRAMES SAVED_LOG_1 SAVED_LOG_2
     python hf_idol_run.py assemble FRAMES RECOVERED --index FINAL_ARTIFACT_ID
@@ -109,7 +111,7 @@ def source_member(name):
         raise ValueError("source path escapes checkout")
     return ((name.startswith("harness/") and name.endswith(".py"))
             or (name.startswith("tasks/") and name.endswith(".json"))
-            or name.startswith("native/idol/"))
+            or (name.startswith("native/idol/") and name in REQUIRED))
 
 
 def checkout(source_sha, destination, contract_sha256, deadline, *, download=fetch):
@@ -299,7 +301,7 @@ def transport_scope(receipt):
 
 
 def _pace(cache, deadline):
-    pause = TRANSPORT_PACE_SECONDS - (time.monotonic() - cache.get("last_emit", 0))
+    pause = TRANSPORT_PACE_SECONDS * cache.get("pace_multiplier", 1) - (time.monotonic() - cache.get("last_emit", 0))
     if pause > 0:
         if pause >= remaining(deadline):
             raise DeadlineExceeded("checkpoint transport reached its bounded deadline")
@@ -342,6 +344,11 @@ def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream
     allowance = MAIN_FINAL_EXPORT_SECONDS if final and receipt["phase"] == "main" else EXPORT_SECONDS
     deadline = min(time.monotonic() + allowance, deadline if deadline is not None else float("inf"))
     cache = {"parts": {}} if cache is None else cache
+    # The observed connector carries a bounded 320-line (~4 MiB) tail, while
+    # requesting its nominal 2,000-line maximum can close the transport. Main
+    # frames are spaced 15 seconds apart so a collector has a full minute of
+    # overlap. Smoke keeps the original five-second pace and its shorter cap.
+    cache["pace_multiplier"] = 3 if receipt["phase"] == "main" else 1
     stream = sys.stdout if stream is None else stream
     with alarm(remaining(deadline)), tempfile.TemporaryDirectory(prefix="idol-hf-export-") as directory:
         stage = Path(directory)
@@ -593,7 +600,8 @@ def run(args):
                                                                     "message": str(exc)})
                     next_export = time.monotonic() + args.export_every_seconds
             receipt["child_exit_code"] = child.returncode
-            result = child.returncode if child.returncode >= 0 else 128 - child.returncode
+            # CPython reports signal termination as the negative signal number.
+            result = child.returncode if child.returncode >= 0 else 128 + abs(child.returncode)
             receipt["status"] = "CHILD_COMPLETED" if result == 0 else "CHILD_FAILED"
             if result == 0:
                 receipt["completion"] = worker_completion(output, args.contract_sha256, args.phase)

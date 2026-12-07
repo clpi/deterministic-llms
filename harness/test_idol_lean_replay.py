@@ -3,11 +3,14 @@ from copy import deepcopy
 import gzip
 import json
 from pathlib import Path
+import resource
 import struct
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+
+import numpy as np
 
 import idol_lean_replay as L
 import idol_native as N
@@ -62,6 +65,7 @@ class ReplayExecutionTests(unittest.TestCase):
         self.rows = fixture(self.bundle)
 
     def test_real_idol_and_lean_agree_on_original_and_changed_weights(self):
+        limits = resource.getrlimit(resource.RLIMIT_STACK)
         report = L.replay(self.bundle, self.root / "replay", selector=self.selector)
         self.assertTrue(report["verified"])
         self.assertEqual(report["steps"], 4)
@@ -77,6 +81,32 @@ class ReplayExecutionTests(unittest.TestCase):
         self.assertEqual(records[2]["weights"], [2, 5])
         self.assertEqual(records[2]["delta"], [-2, -5])
         self.assertEqual(report["replay_sha256"], L.file_hash(self.root / "replay" / "steps.bin"))
+        self.assertEqual(resource.getrlimit(resource.RLIMIT_STACK), limits)
+        expected = L.LEAN_STACK_BYTES if limits[1] == resource.RLIM_INFINITY else min(L.LEAN_STACK_BYTES, limits[1])
+        self.assertEqual(report["lean_child_stack"]["effective_soft_bytes"], expected)
+        self.assertFalse(report["lean_child_stack"]["hard_limit_changed"])
+
+    def test_real_qwen_vocabulary_replays_without_changing_caller_stack(self):
+        # Actual Qwen3 vocabulary size overflowed the checker's default 8 MiB
+        # stack even though the original tiny test fixtures succeeded.
+        vocabulary = 151936
+        base = np.zeros(vocabulary, dtype=np.int64)
+        base[0], base[1] = 100, 90
+        features = np.zeros((vocabulary, 2), dtype=np.int64)
+        features[0, 0] = -1
+        original = self.selector.select(base, features, np.array([0, 0], dtype=np.int64))
+        alternate = self.selector.select(base, features, np.array([32, 256], dtype=np.int64))
+        self.assertEqual((original["token"], alternate["token"]), (0, 1))
+        source = self.root / "qwen-vocabulary.bin"
+        source.write_bytes(L.encode_step(base.tolist(), [0, 0], [32, 256], [(0, 0, -1)], 0, 1))
+        limits = resource.getrlimit(resource.RLIMIT_STACK)
+        completed, budget = L.run_checker(self.lean, source, timeout=60)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        tally = L.check_output(completed.stdout, [{"original": original, "alternate": alternate}])
+        self.assertEqual(tally["changed"], 1)
+        self.assertEqual(tally["sparseEq"], 1)
+        self.assertEqual(resource.getrlimit(resource.RLIMIT_STACK), limits)
+        self.assertEqual(budget["inherited_hard_bytes"], None if limits[1] == resource.RLIM_INFINITY else limits[1])
 
     def test_lean_itself_rejects_deliberately_wrong_native_pick(self):
         source = self.root / "wrong.bin"

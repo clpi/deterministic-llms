@@ -76,6 +76,8 @@ class LauncherTests(unittest.TestCase):
                        time.monotonic() + 10, download=download)
 
     def test_source_path_and_missing_native_closure_are_rejected(self):
+        for name in ("native/idol/unrelated.sh", "native/idol/rebuild.py", "native/idol/extra.wasm"):
+            self.assertFalse(L.source_member(name))
         with self.assertRaises(ValueError):
             L.source_member("native/idol/../../credential")
         _, tree, _, download = self.source_fixture()
