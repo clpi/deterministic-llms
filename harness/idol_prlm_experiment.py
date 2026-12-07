@@ -347,6 +347,11 @@ def controls(experiment, question):
         changed_problem = question["problem"] + "\nShow the arithmetic clearly."
         session.edit("problem-source-edit", {"problem": changed_problem})
         stale_context = session.bridge.current(slot).value
+        stale_context_refused = False
+        try:
+            session.prepare(slot, "stale-source-attempt", model_key)
+        except (Refused, R.ContractError):
+            stale_context_refused = True
         changed_question = {**public, "problem": changed_problem}
         changed_prompt = prompt_for(changed_question)
         def refresh(runtime):
@@ -357,6 +362,8 @@ def controls(experiment, question):
         cold = D.Session(root / "cold.sqlite", changed_question, {model_key: model}, changed_prompt, maximum)
         cold, rebuilt = invoke(cold, "cold-reference")
         source_edit = {"stale_context_status": stale_context["status"],
+                       "stale_context_observation_absent": stale_context["observation"] is None,
+                       "stale_context_dispatch_refused": stale_context_refused,
                        "edited_prompt_differs": original["input_ids"] != edited["input_ids"],
                        "warm_equals_cold_tokens": edited["output_ids"] == rebuilt["output_ids"],
                        "edited_new_tokens": len(edited["output_ids"]),
@@ -372,7 +379,8 @@ def controls(experiment, question):
             and reuse["authority_revoked_status"] == "deny" and reuse["stale_policy_status"] == "deny"
             and reuse["new_model_forwards"] == reuse["new_generated_tokens"] == reuse["query_new_expansions"] == 0
             and conditional_reweight["equals_full_integer_reference"] and conditional_reweight["new_model_forwards"] == 0
-            and source_edit["stale_context_status"] == "deny"
+            and source_edit["stale_context_status"] == "missing"
+            and source_edit["stale_context_observation_absent"] and source_edit["stale_context_dispatch_refused"]
             and source_edit["edited_prompt_differs"] and source_edit["warm_equals_cold_tokens"]
             and source_edit["known_settlement_recovered_without_generation"]
             and resources["generated_tokens"]["spent"] == check["expected_spent_tokens"]
