@@ -4,6 +4,36 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Persistent executable answers
+
+PRLM now turns a proposed procedure into a durable executable answer. New input
+values run through the retained program and an independent current-result
+checker. Source changes repair affected expression nodes; task changes can ask
+for a new program. Revocation, restart, failed admission and uncertain provider
+completion share the existing Runtime, Journal and resource accounting.
+
+The SDK accepts the existing LM generation interface and retains exact prompts,
+token IDs and observed charges. The bundled persistent CLI starts with checked
+procurement and scheduling workbooks:
+
+```sh
+python harness/executable_work_cli.py --db /tmp/work.sqlite init --template procurement
+python harness/executable_work_cli.py --db /tmp/work.sqlite answer --fixture
+python harness/executable_work_cli.py --db /tmp/work.sqlite update --values '{"quantity": 250}'
+python harness/executable_work_cli.py --db /tmp/work.sqlite show
+```
+
+`--fixture` is an explicitly authored demonstration program. Across 256 novel
+updates, two such program proposals replace 258 exact-request fixture calls;
+including contract re-admission and lifecycle controls, the count is 3 versus
+261. All 258 main snapshots match independent references and cold evaluation.
+These are **fixture integration measurements**, not neural inference speedups.
+A conventional program supplied from the start needs zero model calls.
+
+- [API, product rationale, real LM adapter and correctness boundaries](docs/live-incremental/EXECUTABLE-WORK.md)
+- [Reproducible workload results](out/executable-work/RESULTS.json)
+- [Validation and source identities](out/executable-work/README.md)
+
 ## Automatic structural specialization
 
 Ordinary finite expression programs now compile automatically into scoped,

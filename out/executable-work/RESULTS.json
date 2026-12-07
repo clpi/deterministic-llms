@@ -1,0 +1,142 @@
+{
+  "accounting": {
+    "actual_resources": {
+      "available": 91,
+      "capacity": 100,
+      "held": 0,
+      "spent": 9
+    },
+    "conventional_program_total_executions": 266,
+    "conventional_program_total_provider_calls": 0,
+    "cost_unit": "fixture_proposal_units",
+    "journal_bytes": 1335296,
+    "matched_request_cache_lifecycle_new_calls": 3,
+    "matched_request_cache_total_calls": 261,
+    "matched_request_cache_total_hits": 7,
+    "total_fixture_provider_calls": 3,
+    "whole_lifecycle_fixture_callback_reduction_factor": 87.0
+  },
+  "claim_boundaries": [
+    "No fresh model outputs or model-quality result.",
+    "A fixture callback reduction is not an LLM speedup or billing reduction.",
+    "A program supplied from the start uses zero providers and can be faster on CPU.",
+    "Every answer is qualified at its current source cut, not proved for all possible inputs.",
+    "The all-input-change control establishes correctness, not work locality."
+  ],
+  "domains": [
+    "procurement",
+    "scheduling"
+  ],
+  "final_answers": {
+    "procurement": {
+      "approved": 0,
+      "headroom": [
+        -567827949,
+        350
+      ],
+      "subtotal": [
+        145024,
+        7
+      ],
+      "total": [
+        568452699,
+        350
+      ]
+    },
+    "scheduling": {
+      "finish": [
+        7309,
+        28
+      ],
+      "first_finish": [
+        1241,
+        7
+      ],
+      "on_time": 0,
+      "second_start": [
+        1255,
+        7
+      ],
+      "slack": [
+        -3193,
+        28
+      ]
+    }
+  },
+  "lifecycle": {
+    "all_input_change": {
+      "changed_input_count": 10,
+      "checked": true,
+      "claim": "correctness under global change; no local-repair speedup claim",
+      "every_task_answer_changed": true,
+      "new_provider_calls": 0
+    },
+    "changed_contract_status": "needs_model",
+    "contract_revision_new_calls": 1,
+    "missing_authority_status": "unknown",
+    "published_current_answers": 2,
+    "removed_source_status": "unknown",
+    "replay_equal": true,
+    "restart_receipts_equal": true,
+    "restored_source_ready": true,
+    "revocation_and_source_recovery_new_calls": 0,
+    "revoked_authority_status": "blocked",
+    "revoked_publication_refused": true,
+    "storage_verified": true,
+    "unrelated_evidence_unchanged": true
+  },
+  "main_workload": {
+    "answer_digest_chain_sha256": "0c37e6d43646bbbc8e717f83dda4a6ff971d6b1835175d76537421c94410c29a",
+    "checked_cold_equal_snapshots": 258,
+    "conventional_program_executions": 258,
+    "conventional_program_provider_calls": 0,
+    "cost_unit": "fixture_proposal_units",
+    "distinct_requests": 258,
+    "fixture_callback_reduction_factor": 129.0,
+    "initial_fixture_charge": 6,
+    "novel_updates": 256,
+    "prlm_fixture_provider_calls": 2,
+    "request_cache_exact_repeat_hits": 2,
+    "request_cache_fixture_provider_calls": 258,
+    "total_fixture_charge": 6
+  },
+  "schema": "prlm.executable-work.examples.v1",
+  "scope": "deterministic fixture integration; no neural provider run",
+  "source_sha256": {
+    "executable_program.py": "2530bc965ec6bf791f122a86df3711e88b542c24ea1b277e6748bd7809bf1f4b",
+    "executable_work.py": "47bb48bc8dda314e5cea7f792cb6f7e051564648c601fa8a4d6ecaf83d260088",
+    "executable_work_examples.py": "d0fa0dc1407fbf50642adfce9299a9412bae19ecfcf959925b89558868e9651c",
+    "incremental_journal.py": "b63a91388169cf3ab5feae5d4ebaecd1e1707053eedbd871867e8e050e8c6666",
+    "incremental_policy.py": "895d7f95cceba83abc168d237e4dd67385edde25a2af6a14613a4319ee1ef07b",
+    "incremental_runtime.py": "7f44eae344788667335c03fedf6a4a792e4ca755ac58ce7cf02614c902c7b3eb",
+    "journal_inference.py": "53d3b6f2c4d6fb604a5cb65275f8cf3246d67ae9b46112cb7d114f229d8aa1ae",
+    "reactive_execution.py": "62807d08adf7ccf48f15c59385b63bab75f9aff60c1900012ce0c098c711cc00",
+    "residual_bounds.py": "2f35e03aa4ac7cc2c58d865d59efcf0fc3ffb9be50ce0fb9659e5b71aa209483",
+    "selective_policy.py": "7b0cdecbcb6fbdaee39d97771898651876a1fa0566e132d574c7208c768cbe61"
+  },
+  "timing": {
+    "conventional_program_only": {
+      "count": 266,
+      "p50_seconds": 2.9946495487820357e-05,
+      "p95_seconds": 7.883799844421446e-05,
+      "total_seconds": 0.011625136918155476
+    },
+    "interpretation": "local CPU wall times; controls omit Journal/audits; no neural latency comparison",
+    "lifecycle_seconds_including_recovery_audit": 27.57199265899544,
+    "prlm_initial_seconds_including_admission_and_audit": 1.014385881004273,
+    "prlm_updates_including_journal_checker_cold_oracle": {
+      "count": 128,
+      "p50_seconds": 0.2294700010024826,
+      "p95_seconds": 0.5318268480041297,
+      "total_seconds": 33.4179674260522
+    },
+    "request_cache_fixture_only": {
+      "count": 266,
+      "p50_seconds": 7.575199560960755e-05,
+      "p95_seconds": 0.0001483979867771268,
+      "total_seconds": 0.023979800840606913
+    },
+    "whole_harness_seconds": 62.30096922200755
+  },
+  "updates_per_domain": 128
+}
