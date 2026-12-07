@@ -1,0 +1,61 @@
+{
+  "files": {
+    "out/structural-search/CURRENT-HISTORICAL-GATE.log.gz": {
+      "bytes": 1793,
+      "sha256": "da1147c17a7d67095249aee38e561bbd76726bda23d0a42bf064e4b6599ec7fa"
+    },
+    "out/structural-search/CURRENT-INTEGRATION-GATE.log.gz": {
+      "bytes": 467,
+      "sha256": "ca5f075b93383cadcd6d687ccdecdde84e247b06fa20c13857d385cd7b92bf3f"
+    },
+    "out/structural-search/CURRENT-LEAN-GATE.log.gz": {
+      "bytes": 2274,
+      "sha256": "9b2a2bd86cbb4f69e2794ac57fa3215c715e721954f27e3216e2b7d4e90d878d"
+    },
+    "out/structural-search/HF-AUTOMATIC-GATE.log.gz": {
+      "bytes": 140,
+      "sha256": "fe7b371e14166fab0cee7e90ed8668a6c2757c0022115a19660f808e3058577d"
+    },
+    "out/structural-search/HISTORICAL-GATE.log.gz": {
+      "bytes": 1285,
+      "sha256": "0959f4078436551e28bd66b3e95159ea9af5c8d56cfe12797558c97d6463a2c1"
+    },
+    "out/structural-search/LEAN-GATE.log.gz": {
+      "bytes": 2274,
+      "sha256": "9b2a2bd86cbb4f69e2794ac57fa3215c715e721954f27e3216e2b7d4e90d878d"
+    },
+    "out/structural-search/MEASUREMENTS.log.gz": {
+      "bytes": 650,
+      "sha256": "9235ce2ee86a167526c0da1296b97aaadda65deb72e1c154355da555a77dd758"
+    },
+    "out/structural-search/ORACLE-GATE.log.gz": {
+      "bytes": 675,
+      "sha256": "1f6466acf533d0c3b9c5825f18e5d461d172d404dd30b68fad5cb8d088e60f1f"
+    },
+    "out/structural-search/PRE-MERGE-QUALIFICATION.json": {
+      "bytes": 47760,
+      "sha256": "5ee5df759d6cdce92ffa0cb89af19b1e8e173240cf1d8b16aebdbf1613275303"
+    },
+    "out/structural-search/PYTHON-GATE.log.gz": {
+      "bytes": 9701,
+      "sha256": "01527fd7aad4ff446853b45cd8699638feee2e6242217f07d7136f1ed84ff2a7"
+    },
+    "out/structural-search/QUALIFICATION.json": {
+      "bytes": 51506,
+      "sha256": "57038376450e7621c1d2cdfc16bc1ac05b1ab8c5e586f22711adb9bddf90e780"
+    },
+    "out/structural-search/README.md": {
+      "bytes": 10883,
+      "sha256": "67cdb266af5905d1f3fc21881fb032df229aff5e9e8dc50f040a85e3ced75298"
+    },
+    "out/structural-search/REVIEWED-GATE.log.gz": {
+      "bytes": 1599,
+      "sha256": "61d2729a0f221ddc98f8ab3588570d0ecc71faace35a3f2ddf688a78f6386248"
+    },
+    "results/structural-search/measurements.json": {
+      "bytes": 243111,
+      "sha256": "b57a1dea8738740b43c68e45f0ca4ffcde67f209d6f0ca049ad80d25c7b9a243"
+    }
+  },
+  "schema": "prlm.structural-bundle.v1"
+}

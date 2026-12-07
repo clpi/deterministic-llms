@@ -29,8 +29,9 @@ import Prlm.Incremental
 import Prlm.Change
 import Prlm.ParetoPolicy
 import Prlm.Frontier
-import Prlm.FactorPolicy
 import Prlm.Search
+import Prlm.FactorPolicy
+import Prlm.FactorPlan
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -177,21 +178,6 @@ open Prlm
 #print axioms Prlm.Frontier.covers_worst
 #print axioms Prlm.Frontier.covers_limits
 #print axioms Prlm.Frontier.replacement_preserves_observers
-#print axioms Prlm.FactorPolicy.covers_refl
-#print axioms Prlm.FactorPolicy.covers_trans
-#print axioms Prlm.FactorPolicy.checkCover_iff
-#print axioms Prlm.FactorPolicy.mem_join
-#print axioms Prlm.FactorPolicy.covers_join
-#print axioms Prlm.FactorPolicy.covers_project
-#print axioms Prlm.FactorPolicy.covers_append
-#print axioms Prlm.FactorPolicy.checkpoint_resume
-#print axioms Prlm.FactorPolicy.checked_join
-#print axioms Prlm.FactorPolicy.preserves_monotone_observer
-#print axioms Prlm.FactorPolicy.cross_separator_pruning_rejected
-#print axioms Prlm.FactorPolicy.subset_join
-#print axioms Prlm.FactorPolicy.refines_join
-#print axioms Prlm.FactorPolicy.subset_project
-#print axioms Prlm.FactorPolicy.refines_project
 #print axioms Prlm.Search.split_coverage
 #print axioms Prlm.Search.split_disjoint
 #print axioms Prlm.Search.checked_cut_coverage
@@ -228,6 +214,60 @@ open Prlm
 #print axioms Prlm.Search.checker_rejects_boundary_split
 #print axioms Prlm.Search.checker_rejects_hidden_ties
 #print axioms Prlm.Search.checker_rejects_infeasible_dominator
+#print axioms Prlm.FactorPolicy.covers_refl
+#print axioms Prlm.FactorPolicy.covers_trans
+#print axioms Prlm.FactorPolicy.checkCover_iff
+#print axioms Prlm.FactorPolicy.mem_join
+#print axioms Prlm.FactorPolicy.covers_join
+#print axioms Prlm.FactorPolicy.covers_project
+#print axioms Prlm.FactorPolicy.covers_append
+#print axioms Prlm.FactorPolicy.checkpoint_resume
+#print axioms Prlm.FactorPolicy.checked_join
+#print axioms Prlm.FactorPolicy.preserves_monotone_observer
+#print axioms Prlm.FactorPolicy.cross_separator_pruning_rejected
+#print axioms Prlm.FactorPolicy.subset_join
+#print axioms Prlm.FactorPolicy.refines_join
+#print axioms Prlm.FactorPolicy.subset_project
+#print axioms Prlm.FactorPolicy.refines_project
+#print axioms Prlm.FactorPlan.observer_refl
+#print axioms Prlm.FactorPlan.observer_trans
+#print axioms Prlm.FactorPlan.observer_add
+#print axioms Prlm.FactorPlan.observer_translate
+#print axioms Prlm.FactorPlan.variables_member
+#print axioms Prlm.FactorPlan.variables_append
+#print axioms Prlm.FactorPlan.boundary_member
+#print axioms Prlm.FactorPlan.shared_in_boundaries
+#print axioms Prlm.FactorPlan.parent_boundary_left
+#print axioms Prlm.FactorPlan.parent_boundary_right
+#print axioms Prlm.FactorPlan.mem_join
+#print axioms Prlm.FactorPlan.covers_trans
+#print axioms Prlm.FactorPlan.checkReduce_iff
+#print axioms Prlm.FactorPlan.covers_join
+#print axioms Prlm.FactorPlan.subset_join
+#print axioms Prlm.FactorPlan.checked_included
+#print axioms Prlm.FactorPlan.checked_nodup
+#print axioms Prlm.FactorPlan.disjoint_of_nodup
+#print axioms Prlm.FactorPlan.checked_plan_refines
+#print axioms Prlm.FactorPlan.checked_factor_partition
+#print axioms Prlm.FactorPlan.checked_root_boundary_empty
+#print axioms Prlm.FactorPlan.add_assoc
+#print axioms Prlm.FactorPlan.zero_add
+#print axioms Prlm.FactorPlan.add_zero
+#print axioms Prlm.FactorPlan.originSum_append
+#print axioms Prlm.FactorPlan.full_witness
+#print axioms Prlm.FactorPlan.checked_witness
+#print axioms Prlm.FactorPlan.full_reconstruct
+#print axioms Prlm.FactorPlan.checked_root_source_cover
+#print axioms Prlm.FactorPlan.observer_feasible
+#print axioms Prlm.FactorPlan.checkChoice_iff
+#print axioms Prlm.FactorPlan.checked_choice_global
+#print axioms Prlm.FactorPlan.hidden_progress_cannot_erase_public_tie
+#print axioms Prlm.FactorPlan.protected_change_rejected
+#print axioms Prlm.FactorPlan.signed_suffix_can_restore_feasibility
+#print axioms Prlm.FactorPlan.duplicate_factor_rejected
+#print axioms Prlm.FactorPlan.omitted_factor_rejected
+#print axioms Prlm.FactorPlan.cross_boundary_reduction_rejected
+#print axioms Prlm.FactorPlan.incompatible_join_empty
 X
 ax=$(lake env lean "$prlm_axioms_file" 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
