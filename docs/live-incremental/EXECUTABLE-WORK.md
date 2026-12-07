@@ -122,6 +122,11 @@ reconciliation. `remove` retracts a named input; `permission --allow` restores
 the local permission fact. These commands neither authenticate an outside
 authority nor publish to a remote service.
 
+`init --token-budget 0` intentionally grants no neural generation budget. The
+fixture path has a separate resource budget and remains usable, as do updates
+to an admitted executable. A positive proposal bound must fit the available
+generated-token capacity before the Actuator will admit model dispatch.
+
 `harness/executable_work_provider.py` exposes
 `LMProvider(lm, max_new=..., context_window=...)` for the existing model adapter.
 On a machine with the adapter's model dependencies and supported GPU, a new

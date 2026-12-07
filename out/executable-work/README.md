@@ -39,10 +39,30 @@ controls. Model-interface tests use a deterministic LM-shaped implementation;
 they exercise the same encode/generate/decode call path and preserve raw token
 evidence, without claiming a neural model produced a successful program.
 
-The source change also runs through the repository-wide Python gate, the cold
-Lean gate, and the immutable historical Hugging Face audits. The final gate
-record and compressed logs are retained with this directory's validation
-receipt. No historical inference results or scoring implementations are edited.
+## Qualified source and gates
+
+The integrated executable source is
+`4fcb828dfba2344a324bf12463a4fa7af57f0343`, including the native Idol/Hugging Face
+integration landed on `master` at `d2d815ddf426d6f0599dff587f6e3e367a1592a0`.
+[GitHub Actions run 47798461080](https://github.com/clpi/deterministic-llms/actions/runs/47798461080)
+passed both jobs on that head: **90/90 Python evaluator scripts**, the immutable
+historical Hugging Face audit and scoring replay, and the cold Lean/replay gates.
+Local focused tests, the cold Lean gate, historical verification and CLI checks
+also passed. The final evidence commit changes only this documentation and
+qualification records; it does not change the qualified executable source.
+
+- [Validation receipt, environment and gate scope](VALIDATION.json)
+- [Source commit/tree and 359 selected SHA-256 identities](SOURCE.json)
+- [Full Python CI log](all_python.log.gz) and [Lean CI log](github_lean.log.gz)
+- [Local cold Lean log](cold_lean.log.gz), [historical/scoring log](historical_and_scoring.log.gz),
+  and [replay controls](replay_controls.log.gz)
+- [Zero-token-budget CLI initialization, fixture answer and storage audit](ZERO_BUDGET_CLI.json)
+
+The receipt binds the compressed and uncompressed log hashes. Historical
+inference results and scoring implementations remain unchanged. Their successful
+audit checks retained evidence; it does not establish a new neural result for
+the executable-work layer. Existing Lean proofs likewise do not constitute a
+complete refinement proof of the new Python product API.
 
 ## Boundaries
 
