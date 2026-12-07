@@ -20,9 +20,9 @@ import residual_bounds as B
 import residual_factor_compiler as C
 import residual_search as S
 
-SCHEMA = "prlm.residual-specialization.v1"
+SCHEMA = "prlm.residual-specialization.v2"
 SELECT_OP = "prlm.specialized-residual-selection"
-VERSION = "1"
+VERSION = "2"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
@@ -55,6 +55,11 @@ def _selection(reader, params):
     P.require(original == {"program": problem["program"], "factors": problem["factors"],
                            "metrics": problem["metrics"], "bounds": bounds},
               "compiled program no longer matches the residual problem/query")
+    guard = reader.evidence(_key(namespace, "source-guard"))
+    P.require(guard is not None
+              and guard["definition"] == C.source_guard_definition(_key(namespace, "plan")).identity
+              and guard["value"] == {"qualified": True, "reason": None},
+              "eager constraint channels require current total-source qualification")
     table = reader.get(F._key(namespace, "tree", "r"))
     P.require(type(table) is dict and table.get("schema") == F.NODE_SCHEMA,
               "compiled root factor table required")
@@ -142,6 +147,8 @@ class SpecializedSearch:
     @property
     def settings_key(self): return _key(self.namespace, "settings")
     @property
+    def source_guard_key(self): return _key(self.namespace, "source-guard")
+    @property
     def factor_policy(self): return F.FactorPolicy(self.runtime, self.namespace)
 
     def _commit(self, before, staged):
@@ -163,7 +170,7 @@ class SpecializedSearch:
         P.require(initial_pair_budget is None or type(initial_pair_budget) is int and initial_pair_budget >= 0,
                   "nonnegative pair budget or null required")
         settings = {"problem_sha256": P.digest(problem.to_record()), "bounds": bounds, "options": options,
-                    "source_sha256": SOURCE_SHA256}
+                    "source_sha256": SOURCE_SHA256, "compiler_pin": C._pin()}
         staged = self.runtime.fork()
         old = before["facts"].get(self.settings_key)
         owned = {k for k in before["facts"] | before["definitions"] if k.startswith(self.namespace + "/")}
@@ -192,6 +199,7 @@ class SpecializedSearch:
         policy = F.FactorPolicy(staged, self.namespace)
         policy.configure(domain, initial_pair_budget=initial_pair_budget)
         definitions = {policy.factor_key(name): C.table_definition(self.plan_key, name) for name in factors}
+        definitions[self.source_guard_key] = C.source_guard_definition(self.plan_key)
         definitions[self.root_key] = _selection_definition(self.namespace, self.search.namespace)
         staged.update({self.plan_key: record, self.settings_key: dict(settings, fallback_reason=None)},
                       remove=sorted(policy.factor_key(name) for name in factors), definitions=definitions)
@@ -205,20 +213,36 @@ class SpecializedSearch:
         problem = self.runtime.demand(S._key(self.search.namespace, "problem")).value
         bounds = self.runtime.demand(S._key(self.search.namespace, "bounds")).value
         if (settings is None or settings.get("source_sha256") != SOURCE_SHA256
+                or settings.get("compiler_pin") != C._pin()
                 or settings.get("problem_sha256") != P.digest(problem) or settings.get("bounds") != bounds):
             self.configure(**({} if settings is None else settings["options"]))
             settings = self.runtime.demand(self.settings_key).value
         return settings
 
+    def _strategy(self, settings):
+        """Check the source guard before any eagerly materialized factor.
+
+        Failure declines this optimization; the original expression evaluator
+        retains ordered reads, uncertainty, and errors from required sources.
+        """
+        if settings["fallback_reason"] is not None:
+            return settings["fallback_reason"], None
+        guard = self.runtime.demand(self.source_guard_key)
+        P.require(guard.definition == C.source_guard_definition(self.plan_key).identity,
+                  "source qualification replaced by another definition or fact")
+        return (None if guard.value["qualified"] else guard.value["reason"]), guard
+
     def solve(self):
         settings = self._ensure()
-        if settings["fallback_reason"] is not None:
-            result = {"schema": SCHEMA, "mode": "residual", "fallback_reason": settings["fallback_reason"],
+        snapshot = self.runtime.export()
+        identity = P.digest(snapshot)
+        fallback, guard = self._strategy(settings)
+        if fallback is not None:
+            result = {"schema": SCHEMA, "mode": "residual", "fallback_reason": fallback,
                       "residual": self.search.select()}
+            P.require(identity == self.runtime.snapshot_sha256, "compiled synthesis crossed runtime revisions")
             self.search._check_head()
             return result
-        snapshot = self.runtime.export()
-        identity = self.runtime.snapshot_sha256
         plan_receipt = self.runtime.demand(self.plan_key)
         plan = C.Plan.from_record(plan_receipt.value)
         factor = self.factor_policy.solve()
@@ -239,6 +263,7 @@ class SpecializedSearch:
                   "search_namespace": self.search.namespace, "scope": self.runtime.scope,
                   "snapshot_sha256": identity, "revision": snapshot["revision"],
                   "plan": plan.to_record(), "plan_receipt": plan_receipt.to_record(),
+                  "source_guard": guard.to_record(),
                   "configuration_receipts": configuration, "factor": factor,
                   "factor_inputs": inputs, "root": root.to_record(), **root.value,
                   "claim_scope": "finite original expression program; complete public metric frontier with one canonical assignment per vector"}
@@ -248,7 +273,8 @@ class SpecializedSearch:
     def advance(self, additional_pairs):
         P.require(type(additional_pairs) is int and additional_pairs >= 0, "nonnegative additional pair work required")
         settings = self._ensure()
-        if settings["fallback_reason"] is not None:
+        fallback, _ = self._strategy(settings)
+        if fallback is not None:
             self.search.advance(additional_pairs)
             return self.solve()
         if additional_pairs:
@@ -291,8 +317,9 @@ class SpecializedSearch:
 
 class _ReplayReader:
     """Replay exact recorded observations without claiming external authenticity."""
-    def __init__(self, receipt):
+    def __init__(self, receipt, evidence_receipts=None):
         self.observations = {(d.kind, d.key, d.observe): d for d in receipt.dependencies}
+        self.evidence_receipts = {} if evidence_receipts is None else evidence_receipts
         self.used = set()
 
     def _observe(self, kind, key):
@@ -306,6 +333,18 @@ class _ReplayReader:
         return item["value"] if item["present"] else default
 
     def exists(self, key): return self._observe("exists", key)
+    def keys(self, prefix=""): return self._observe("keys", prefix)
+    def evidence(self, key):
+        identity = ("read", key, "evidence")
+        P.require(identity in self.observations and key in self.evidence_receipts,
+                  "certificate omits required source evidence")
+        dependency, receipt = self.observations[identity], self.evidence_receipts[key]
+        P.require(dependency.observed_identity == dependency.support_identity == receipt.evidence_identity,
+                  "source evidence differs from its recorded dependency")
+        self.used.add(identity)
+        record = receipt.to_record()
+        return {name: record[name] for name in
+                ("node_id", "value", "definition", "definition_stamp", "dependencies", "evidence_identity")}
     def record_work(self, *_): pass
     def finish(self):
         P.require(self.used == set(self.observations), "certificate contains unexplained observations")
@@ -340,6 +379,13 @@ def verify_certificate(certificate):
 
     plan_receipt = receipt(c["plan_receipt"], _key(namespace, "plan"))
     P.require(plan_receipt.value == c["plan"], "compiler plan receipt differs")
+    guard = receipt(c["source_guard"], _key(namespace, "source-guard"),
+                    C.source_guard_definition(_key(namespace, "plan")))
+    replay = _ReplayReader(guard)
+    qualified = C.evaluate_source_guard(replay, {"plan_key": _key(namespace, "plan")})
+    replay.finish()
+    P.require(qualified == guard.value == {"qualified": True, "reason": None},
+              "specialization lacks total-source qualification")
     P.require(set(c["configuration_receipts"]) == {"problem", "bounds", "preference"}, "missing search configuration")
     for kind, record in c["configuration_receipts"].items():
         receipt(record, S._key(search_namespace, kind))
@@ -367,12 +413,12 @@ def verify_certificate(certificate):
               and spec["context"] == {"compiler_plan_sha256": P.digest(p), "search_namespace": search_namespace},
               "factor decomposition differs from checked program compilation")
     root = receipt(c["root"], _key(namespace, "selection"), _selection_definition(namespace, search_namespace))
-    replay = _ReplayReader(root)
+    replay = _ReplayReader(root, {guard.node_id: guard})
     result = _selection(replay, {"namespace": namespace, "search_namespace": search_namespace})
     replay.finish()
     P.require(root.value == result and all(c.get(k) == v for k, v in result.items()), "incorrect public selection or closure claim")
     expected_fields = {"schema", "mode", "namespace", "search_namespace", "scope", "snapshot_sha256", "revision",
-                       "plan", "plan_receipt", "configuration_receipts", "factor", "factor_inputs", "root", "claim_scope"} | set(result)
+                       "plan", "plan_receipt", "source_guard", "configuration_receipts", "factor", "factor_inputs", "root", "claim_scope"} | set(result)
     P.require(set(c) == expected_fields and c["claim_scope"] == "finite original expression program; complete public metric frontier with one canonical assignment per vector",
               "unsupported specialization claim field")
     S._check_receipt_cut(checked)

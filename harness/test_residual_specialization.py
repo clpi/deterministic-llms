@@ -108,9 +108,10 @@ class SpecializationEvidenceTests(unittest.TestCase):
         compiled.solve()
         search.update_sources(remove=["c0"])
         current = compiled.advance(100)
-        self.assertFalse(current["claim"]["frontier_values_complete"])
-        self.assertFalse(current["claim"]["finite_domain_infeasible_established"])
-        self.assertTrue(Z.verify_certificate(current)["verified"])
+        self.assertEqual(current["mode"], "residual")
+        self.assertFalse(current["residual"]["frontier_complete"])
+        self.assertFalse(current["residual"]["finite_domain_infeasible_established"])
+        self.assertTrue(S.verify_certificate(current["residual"])["verified"])
 
     def test_durable_budget_source_and_cold_restart_share_one_journal(self):
         _, _, registry = fixture()

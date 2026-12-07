@@ -30,9 +30,10 @@ import incremental_runtime as R
 import residual_bounds as B
 
 
-SCHEMA = "prlm.residual-factor-plan.v1"
+SCHEMA = "prlm.residual-factor-plan.v2"
 TABLE_OP = "prlm.residual-factor-table"
-VERSION = "1"
+SOURCE_GUARD_OP = "prlm.residual-factor-source-guard"
+VERSION = "2"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 BOUNDS_SHA256 = hashlib.sha256(Path(B.__file__).read_bytes()).hexdigest()
 
@@ -43,7 +44,7 @@ def _require(value, message):
 
 
 def _pin():
-    return {"table_op": TABLE_OP, "version": VERSION,
+    return {"table_op": TABLE_OP, "source_guard_op": SOURCE_GUARD_OP, "version": VERSION,
             "compiler_sha256": SOURCE_SHA256,
             "bounds_interpreter_sha256": BOUNDS_SHA256}
 
@@ -361,6 +362,81 @@ def table_definition(plan_key, factor_id):
     return R.Definition(TABLE_OP, VERSION, {"plan_key": plan_key, "factor_id": factor_id})
 
 
+def source_guard_definition(plan_key):
+    """Track the total-source premise required before eager constraint lifting."""
+    return R.Definition(SOURCE_GUARD_OP, VERSION, {"plan_key": P.label(plan_key)})
+
+
+def _static_reads(node):
+    if type(node) is not list:
+        return set()
+    if len(node) == 2 and node[0] == "read":
+        return {node[1]}
+    return set().union(*(_static_reads(child) for child in node))
+
+
+def _contains_unknown_boolean(node):
+    if type(node) is not list:
+        return False
+    return node == ["bool", None] or any(_contains_unknown_boolean(child) for child in node)
+
+
+def _partial_predicate_number(node):
+    """Root Kleene predicates are supported; uncertain numeric hulls need care.
+
+    A numeric conditional with an explicitly unknown guard can produce a range
+    even when all external sources are exact. Lifting that range into an exact
+    accumulator would lose predicates that nevertheless resolve to true/false.
+    """
+    if node[0] in ("le", "lt", "eq"):
+        return any(_contains_unknown_boolean(child) for child in node[1:])
+    if node[0] == "bool":
+        return False
+    return any(_partial_predicate_number(child) for child in node[1:])
+
+
+def evaluate_source_guard(reader, parameters):
+    """Qualify eager channels without evaluating speculative source programs.
+
+    Original constraints short-circuit and can suppress metric evaluation.
+    Their lifted channels are safe to evaluate eagerly only when every possible
+    source read is an exact numeric base fact. A failed qualification chooses
+    the original residual interpreter; it is not an unknown scientific result
+    and does not classify any original candidate as infeasible.
+
+    Reader.keys observes base-fact membership. Exact-name prefix queries avoid
+    depending on unrelated input names. Checking all required names before get
+    ensures that a skipped computed source is never invoked here.
+    Only errors parsing completed numeric fact observations are caught.
+    """
+    _require(type(parameters) is dict and set(parameters) == {"plan_key"},
+             "exact compiled source guard parameters required")
+    plan_key = P.label(parameters["plan_key"])
+    plan = Plan.from_record(reader.get(plan_key))
+    program = plan._record["original"]["program"]
+    if not program["constraints"]:
+        return {"qualified": True, "reason": None}
+    if (any(_contains_unknown_boolean(expression) for expression in program["metrics"].values())
+            or any(_partial_predicate_number(predicate) for predicate in program["constraints"])):
+        return {"qualified": False, "reason": "partial-numeric-conditional"}
+    sources = set().union(*(_static_reads(node) for node in
+                           [*program["metrics"].values(), *program["constraints"]]))
+    if not sources:
+        return {"qualified": True, "reason": None}
+    missing = [name for name in sorted(sources) if name not in reader.keys(name)]
+    if missing:
+        return {"qualified": False, "reason": "source-not-direct-fact:" + missing[0]}
+    for name in sorted(sources):
+        value = reader.get(name)
+        try:
+            interval = B._source(value)
+        except ValueError:
+            return {"qualified": False, "reason": "source-invalid-numeric:" + name}
+        if interval is None or interval[0] != interval[1]:
+            return {"qualified": False, "reason": "source-not-exact:" + name}
+    return {"qualified": True, "reason": None}
+
+
 def register(registry):
     def table(reader, parameters):
         _require(type(parameters) is dict and set(parameters) == {"plan_key", "factor_id"},
@@ -378,6 +454,7 @@ def register(registry):
         return materialize_table(plan, parameters["factor_id"], read, record_work=reader.record_work)
 
     registry.register(TABLE_OP, VERSION, table)
+    registry.register(SOURCE_GUARD_OP, VERSION, evaluate_source_guard)
     return registry
 
 

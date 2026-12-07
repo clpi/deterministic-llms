@@ -5,15 +5,20 @@ expression program. Users supply the finite variables, objectives, constraints
 and tracked sources once. The compiler identifies local contributions; the
 existing factor interpreter performs separator-aware elimination; the same
 Runtime and Journal maintain the resulting computations. Unsupported opaque
-evaluators and structurally oversized local expressions retain residual search.
+evaluators, structurally oversized local expressions and constrained programs
+whose sources cannot safely be evaluated eagerly retain residual search.
 
-The distinction matters on the retained Hugging Face experiment. The previous
-general residual search visited a bounded prefix and left more than 55 billion
-assignments unresolved. The new path compiles that **unchanged DEV expression
-program** and establishes its finite optimum across all **114,415,582,592**
-assignments. It reads the existing evidence; it performs no new model inference.
-See the source-pinned [measurement bundle](../../out/structural-search/README.md)
-for current timings, work counts and qualifications.
+The distinction matters on the retained Hugging Face experiment. The PR #20
+measurement compiled the **unchanged DEV expression program** and established
+its finite optimum across all **114,415,582,592** assignments, where the earlier
+general residual run left more than 55 billion assignments unresolved. It read
+existing evidence and performed no new model inference. The source-pinned
+[measurement bundle](../../out/structural-search/README.md) records those timings,
+work counts and qualifications at its original compiler source cut. They are
+historical measurements; they do not qualify the changed implementation of the
+post-#20 short-circuit correction described below.
+The correction's [separate qualification](../../results/integration-followup/validation.json)
+records the complete 81-script evaluator gate and the current HF closure regression.
 
 ## One problem, two lawful execution strategies
 
@@ -30,13 +35,19 @@ result = search.optimize()
 # The original facts, variables and program remain the authority.
 search.update_sources({"measurement/cost": corrected_cost})
 result = search.optimize()
-Z.verify_certificate(result)
+if result["mode"] == "specialized":
+    Z.verify_certificate(result)
+else:
+    S.verify_certificate(result["residual"])
 ```
 
 `optimize()` compiles a supported program automatically and returns a
-`mode: specialized` certificate. A structurally rejected or opaque program
-returns `mode: residual`, its reason, and the existing residual certificate.
-No unvisited assignment becomes infeasible because a compilation limit was hit.
+`mode: specialized` certificate when both compilation and current source
+qualification succeed. A structurally rejected or opaque program, or a
+constrained program with unqualified sources, returns `mode: residual`, its
+reason, and the existing residual certificate. Verify the certificate for the
+returned mode. Declining specialization never makes an original assignment
+infeasible or marks an unvisited assignment complete.
 
 For bounded construction, configure an explicit pair cap:
 
@@ -47,9 +58,11 @@ partial = compiled.solve()
 later = compiled.advance(1000)
 ```
 
-Each call advances one ready join by at most the requested number of **new
-visited pairs**. This is not a wall-clock budget: reference checks, pruning,
-dependency validation, copying and snapshot hashing also cost time. The default
+In specialized mode, each `advance` call advances one ready join by at most the
+requested number of **new visited pairs**. In residual mode, the same allowance
+goes to the original search's split/point-admission steps. Neither is a wall-clock
+budget: reference checks, pruning, dependency validation, copying and snapshot
+hashing also cost time. The default
 Runtime checks repair implementations against reference recomputation; those
 reference visits are included in work counters. Unknown evidence can block a
 join without leaving any budget work ready. In that case `advance` preserves
@@ -74,7 +87,9 @@ unrelated choices happen to be independent.
    full scope.
 3. It packs terms with the same scope into one local factor. A computed table
    interprets each local assignment with the existing rational expression
-   interpreter. Missing, null or nonpoint source values produce unknown rows.
+   interpreter. Missing, null or nonpoint source values can produce unknown
+   rows in unconstrained programs. Original constrained programs first pass
+   the source qualification below, or continue through residual search.
 4. It lowers global comparisons to sums of local accumulator contributions,
    followed by a root predicate. A seven-variable sum constraint therefore
    does not require a seven-variable Cartesian table.
@@ -99,6 +114,38 @@ source pins, original program, options, scopes, expressions, accumulator
 channels, predicates and row limits. Rehashing a modified plan does not make it
 valid. The compiler and expression interpreter remain versioned Python code;
 this check is not a formal refinement proof of their implementations.
+
+## Preserve short-circuit source reads
+
+The post-#20 correction addresses an executable mismatch in eager constraint
+lowering. For example, the original predicate `true OR unused <= 1` succeeds
+without reading `unused`. Compiling both operands into eagerly evaluated
+accumulators could instead block on a missing value or raise on malformed data.
+The same issue applies when a failed original constraint suppresses later
+constraints or metric evaluation.
+
+A tracked `source_guard` now runs before any factor is demanded. For an original
+program with constraints, it qualifies every statically possible source in the
+metrics and constraints as an exact numeric **base fact**: an exact rational or
+a singleton numeric range. It observes base-fact membership before reading
+values. A missing or computed source, malformed numeric value, null, nonpoint
+range, or explicit partial numeric conditional chooses the original residual
+strategy before factor materialization. Unconstrained programs retain their
+existing local-expression evaluation behavior.
+
+Qualification may inspect direct fact data that an original predicate would
+skip. It never invokes a computed-source callback speculatively. The residual
+decision continues to use the original ordered, lazy reads and dependency
+receipts, including uncertainty and errors from sources it actually requires.
+A failed qualification is a choice of execution strategy, not an observation
+that any candidate is unknown or infeasible.
+
+The guard remains part of the same Runtime and Journal. Withdrawing or changing
+a source rechecks qualification; admitting exact base facts automatically allows
+the next solve to return to factor mode. The residual geometry is retained
+through either transition. Every specialized certificate includes the guard
+receipt, and its verifier replays the qualification from recorded observations
+and checks that the guard, factors and root share one coherent evidence cut.
 
 ## Preserve the observer, including canonical choices
 
@@ -142,9 +189,11 @@ marked enumerated or closed by this admission.
 
 Each factor input is a computed Definition. It directly reads the source facts
 used by its local expressions, including tracked absence and conditional reads.
-Source updates invalidate affected local tables and dependent separator
-messages. Other messages remain reusable. Preferences are read only by public
-selection, so changing weights performs no local factor rows or joins.
+The source guard additionally tracks the membership and values needed to admit
+eager reads for constrained programs. Source updates invalidate affected local
+tables, dependent separator messages and the relevant qualification receipt.
+Other messages remain reusable. Preferences are read only by public selection,
+so changing weights performs no local factor rows or joins.
 
 Changing the program, variable domains or bounds requires checking the
 compilation again. The bridge detects those changes before solving. This
@@ -165,9 +214,13 @@ head. Historical certificates remain inspectable but fail current validation.
 
 ## Executable checks and formal scope
 
-`verify_certificate` checks the compiler derivation, every computed local table
-against recorded source observations, the public choice against the original
-program, and one coherent receipt cut. The independent factor checker:
+For `mode: specialized`, `residual_specialization.verify_certificate` checks the
+compiler derivation, independently replays the required source qualification,
+checks every computed local table against recorded source observations, and
+checks the public choice against the original program and one coherent receipt
+cut. It rejects a missing, altered or nonqualifying guard even if certificate
+hashes are recomputed. For `mode: residual`, pass the nested `residual` certificate
+to `residual_search.verify_certificate`. The independent factor checker:
 
 - reconstructs factor ownership and separators from scopes;
 - verifies each original factor occurs exactly once;
@@ -179,8 +232,9 @@ program, and one coherent receipt cut. The independent factor checker:
 
 It does not call the factor solver, join implementation, planner or pruner.
 Its recorded source observations are premises, not external authenticity
-attestations. `validate_current` and `audit_cold` separately check currentness
-and maintenance equivalence in the actual Runtime.
+attestations. `validate_current` checks the returned view against current Runtime
+state. For a specialized certificate, `audit_cold` separately checks maintenance
+equivalence against a cold Runtime.
 
 `Prlm.FactorPlan` proves the corresponding integer relational laws. A checked
 plan consumes the declared factors exactly once, retains every variable read
@@ -194,10 +248,12 @@ lowering is covered by executable checks and independent oracles, not by that
 formal choice theorem.
 
 The Lean model does not prove Python or rational implementation refinement,
-AST scope extraction, tuple-to-positional-rank encoding, persistence, source
-truth or model accuracy. Formal closure is relative to the declared finite
-factor relations. The independent exhaustive and transfer-matrix oracles test
-the executable connection on the recorded cases.
+AST scope extraction, short-circuit evaluation or source-read traces,
+tuple-to-positional-rank encoding, persistence, source truth or model accuracy.
+The source-guard correction therefore changes the executable compiler boundary,
+not the finite-relation theorem statements or proofs. Formal closure is relative
+to the declared finite factor relations. The independent exhaustive and
+transfer-matrix oracles test the executable connection on the recorded cases.
 
 ## Integration and compatibility
 
@@ -209,11 +265,23 @@ analyses run against their unchanged reviewed source cut. The old result
 manifests and failed scientific controls are not regenerated.
 
 The factor interpreter is version 2 because its declared observer affects
-pruning semantics. Existing version-1 snapshots are not silently reinterpreted.
-Reconfigure from the admitted original domain or program under the new
-registry; retain old journals with their original interpreter for historical
-replay. Ordinary legacy factor domains created with the current API use
-`observer=None` and retain their previous metric-frontier behavior.
+pruning semantics. The post-#20 correction also versions the compiler plan and
+specialized certificate as `prlm.residual-factor-plan.v2` and
+`prlm.residual-specialization.v2`; factor-table, source-guard and selection
+operations use version 2. Existing version-1 records are not silently
+reinterpreted or accepted as version-2 certificates. Reconfigure from the
+admitted original domain or program under the current registry. The specialized
+view detects changed compiler/source pins and rebuilds using its stored options.
+Retain old journals and certificates with their original interpreter and source
+cut for historical replay.
+
+Ordinary legacy factor domains created with the current API use `observer=None`
+and retain their previous metric-frontier behavior. An explicit compiled
+observer must have nonempty public coordinates disjoint from protected
+coordinates, so its active pruning vector cannot be empty. Supplying structural
+options to `optimize` applies them through `configure`; omitting options resumes
+the stored configuration. Explicit reconfiguration can reset its initial pair
+budget. These two reviewed behaviors required no corrective code change.
 
 ## Limits and research attribution
 
