@@ -20,7 +20,7 @@ jobs:
       - name: Verify complete Hugging Face archives and frozen policy certificates
         run: |
           python out/value/hf-completion/reproduce_scoring.py --verify-only
-          python out/value/hf-completion/verify.py --audit
+          python harness/verify_hf_reviewed_cut.py --audit
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 30

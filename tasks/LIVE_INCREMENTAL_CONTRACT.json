@@ -21,7 +21,8 @@
     "reactive_validation": "docs/live-incremental/REACTIVE-VALIDATION.md",
     "reference_validation": "docs/live-incremental/VALIDATION.md",
     "compositional_validation": "docs/live-incremental/COMPOSITIONAL-VALIDATION.md",
-    "joint_integration": "docs/live-incremental/JOINT-DECISION-PROGRAM.md"
+    "joint_integration": "docs/live-incremental/JOINT-DECISION-PROGRAM.md",
+    "historical_evidence_boundary": "docs/live-incremental/ARCHIVE-REVIEW.md"
   },
   "decisions": [
     "One versioned dependency runtime, with separately typed context and policy views.",

@@ -40,6 +40,7 @@ or claim of improved future accuracy.
 - [Interacting factor optimizer and incremental search](docs/live-incremental/FACTOR-POLICY.md)
 - [Recorded choices, execution and original continuations](docs/live-incremental/LIVE-DECISION.md)
 - [Current validation and audited-domain reproduction](docs/live-incremental/JOINT-DECISION-VALIDATION.md)
+- [Historical evidence and current scientific dependencies](docs/live-incremental/ARCHIVE-REVIEW.md)
 
 ```sh
 python harness/measure_factor_cascade.py
@@ -123,6 +124,18 @@ benchmark and does not establish fresh external generalization.
 - [Learned escalation results, including its regression](out/value/math-gpu-paired/README.md)
 - [Execute the audited frozen selection](harness/FROZEN-CASCADE.md)
 - [Actual inference, persistent observation reuse and policy edits](harness/LIVE-INFERENCE.md)
+
+The current checkout verifies the original campaign through its exact reviewed
+source cut, while checking every scientific dependency against current bytes:
+
+```sh
+python out/value/hf-completion/reproduce_scoring.py --verify-only
+python harness/verify_hf_reviewed_cut.py --audit
+```
+
+The original manifest, verifier, raw artifacts and scientific results remain
+unchanged. The [archive boundary](docs/live-incremental/ARCHIVE-REVIEW.md) explains
+which source files are historical and which must still match in this checkout.
 
 With `PYTHONPATH=harness`:
 

@@ -19,12 +19,23 @@ throughout the run. See the exact module list, count and command in
 [Python gate log](../../results/joint-decision/python-gate.log).
 
 The full repository gate remains `.github/workflows/check.yml`: it discovers
-every `test_*.py` script (64 at this revision), installs its pinned evaluator
+every `test_*.py` script (65 after the archive-compatibility addition), installs its pinned evaluator
 dependencies, audits the complete HF archives and original policy certificates,
 and runs the cold Lean gate plus historical replay controls. The complete CI
 gate is required before merge. The local interpreter gate and complete CI are
 distinct records; a local standard-library run does not substitute for the
 dependency-heavy empirical archive checks.
+
+A separate supplemental phase passes **13 archive-compatibility controls** and
+the full original saved-artifact audit. Its
+[receipt](../../results/joint-decision/archive-compatibility.json),
+[test log](../../results/joint-decision/archive-compatibility-tests.log) and
+[audit result](../../results/joint-decision/archive-compatibility-audit.json)
+pin the final wrapper and historical source snapshot. The original 498-test
+receipt remains an unchanged record of that earlier phase; its 64-script
+inventory does not claim to include the subsequently added archive test.
+See [ARCHIVE-REVIEW.md](ARCHIVE-REVIEW.md) for the current scientific closure,
+historical source boundary and unchanged negative empirical results.
 
 | New focused suite | Tests | Main independent or adversarial controls |
 | --- | ---: | --- |
@@ -32,6 +43,7 @@ dependency-heavy empirical archive checks.
 | `test_incremental_factor_policy.py` | 22 | 120 full Cartesian interacting-domain oracles, including signed rational and mixed-direction metrics; separator counterexample; multiplicity; early/middle/late edits; pair-cursor continuation; replay/tamper. |
 | `test_factor_cascade.py` | 9 | Full small-archive audit/import, all frozen queries, counterfactual qualification loss, immutable admission pin, incomplete search, source change, definition replacement, cold reconstruction. |
 | `test_live_decision.py` | 21 | Recorded pure/rational/integer choices, no resampling, stale alternatives, revocation/ABA, encoding race, exact intent, original child allocation, known/unknown outcomes, malformed source, atomic accounting, retry/replay and overrun. |
+| `test_verify_hf_reviewed_cut.py` | 13 | Exact historical source inventory; immutable original verifier and manifest; current scientific source/data rejection; missing-file and symlink rejection; independent audit subprocess; unchanged failed scientific controls. |
 
 These counts do not turn finite test populations into universal proofs. The
 production code, independent reference calculations and formal laws have
