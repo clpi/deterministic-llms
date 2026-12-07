@@ -1,0 +1,17 @@
+{
+  "all_restored_files_match": true,
+  "archive": {
+    "bytes": 12193746,
+    "compression_level": 6,
+    "format": "ustar+gzip",
+    "mtime": 0,
+    "sha256": "4d8cb2c147f0be91a320aadb55c206e72db3b438d99cc331e4a681451b1781d7"
+  },
+  "files": 78,
+  "manifest_file_sha256": "ee7920b2a8b2924d436f37f768e53e7323ba337bd4901a99f127b7d9aa7cc1ce",
+  "parts": 12,
+  "provider_bundle_contains_sqlite_sidecars": false,
+  "provider_bundle_files": 66,
+  "raw_bytes": 28607562,
+  "schema": "prlm.idol-evidence.roundtrip.v1"
+}

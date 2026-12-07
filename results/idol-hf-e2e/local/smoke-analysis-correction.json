@@ -1,0 +1,11 @@
+{
+  "controls_regression_tests_passed": 9,
+  "correction": "Copy literal retained database bytes before opening SQLite. Perform all replay against private temporary copies. Recompute smoke analysis from the exact clean66-file provider bundle.",
+  "initial_manifest_sha256": "c0e86151e750f093dd7fd5f0d4e4084a5551c0a872b1d5af2ac5552c7b0d1e71",
+  "issue": "The first offline Journal audit opened retained SQLite files before copying. SQLite created12 WAL/SHM sidecars, which entered the analysis input manifest but were not part of the transported provider evidence. The first analysis is retained for diagnosis and is not the publication authority.",
+  "new_model_calls": 0,
+  "replacement_input_files": 66,
+  "replacement_manifest_sha256": "c489845bae853d1ee3732b63c10f452048cd87133e0bf912c53040ce251f072a",
+  "schema": "prlm.idol-offline-audit-correction.v1",
+  "source_tree_unchanged": true
+}

@@ -7,10 +7,15 @@ Run inside the immutable image named by the frozen contract::
 
 ``seconds`` bounds bootstrap, dependency installation, CUDA qualification and
 the experiment together. Shutdown/export reserves another 60 seconds for smoke
-or 315 seconds for main. The provider timeout must cover both. OUT/experiment is
+or 315 seconds for main. A completed main worker may also use its unused body
+budget for final export, without extending that absolute wall limit. Failed or
+interrupted main runs retain a 300-second final export cap. The provider timeout
+must cover the body and shutdown reserve. OUT/experiment is
 the child's fresh directory; OUT/launcher holds source/runtime/termination
 receipts. Content-addressed parts use bounded hf_receipts frames; each checkpoint
-index binds their exact file union. Poll logs at least once per minute::
+index binds their exact file union. Collect at most 320 log lines per call and
+poll at least once per 40 seconds during main execution. Larger payloads can
+exceed the connector transport capacity even below its nominal 2,000-line cap::
 
     python hf_idol_run.py ingest FRAMES SAVED_LOG_1 SAVED_LOG_2
     python hf_idol_run.py assemble FRAMES RECOVERED --index FINAL_ARTIFACT_ID
@@ -27,6 +32,7 @@ import importlib.metadata
 import importlib.util
 import io
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -109,7 +115,7 @@ def source_member(name):
         raise ValueError("source path escapes checkout")
     return ((name.startswith("harness/") and name.endswith(".py"))
             or (name.startswith("tasks/") and name.endswith(".json"))
-            or name.startswith("native/idol/"))
+            or (name.startswith("native/idol/") and name in REQUIRED))
 
 
 def checkout(source_sha, destination, contract_sha256, deadline, *, download=fetch):
@@ -299,7 +305,7 @@ def transport_scope(receipt):
 
 
 def _pace(cache, deadline):
-    pause = TRANSPORT_PACE_SECONDS - (time.monotonic() - cache.get("last_emit", 0))
+    pause = TRANSPORT_PACE_SECONDS * cache.get("pace_multiplier", 1) - (time.monotonic() - cache.get("last_emit", 0))
     if pause > 0:
         if pause >= remaining(deadline):
             raise DeadlineExceeded("checkpoint transport reached its bounded deadline")
@@ -332,7 +338,15 @@ def _emit_parts(directory, parts, emitter, scope, cache, stream, deadline):
         cache["parts"][digest] = {"artifact_id": manifest["id"], "bytes": size}
 
 
-def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream=None, deadline=None, cache=None):
+def _completed_main(receipt):
+    return (receipt.get("phase") == "main" and receipt.get("status") == "CHILD_COMPLETED"
+            and receipt.get("scope_complete") is True
+            and type(receipt.get("child_exit_code")) is int and receipt["child_exit_code"] == 0
+            and type(receipt.get("launcher_exit_code")) is int and receipt["launcher_exit_code"] == 0)
+
+
+def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream=None, deadline=None, cache=None,
+                      allow_success_headroom=False):
     """Emit reusable parts and an index binding every file of this exact snapshot.
 
     A final index alone is insufficient: the collector requires every referenced
@@ -340,8 +354,22 @@ def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream
     is omitted to make a large experiment fit a single provider log tail.
     """
     allowance = MAIN_FINAL_EXPORT_SECONDS if final and receipt["phase"] == "main" else EXPORT_SECONDS
-    deadline = min(time.monotonic() + allowance, deadline if deadline is not None else float("inf"))
+    if type(allow_success_headroom) is not bool:
+        raise ValueError("explicit Boolean success-headroom mode required")
+    if allow_success_headroom:
+        if (not final or not _completed_main(receipt) or type(deadline) not in (int, float)
+                or not math.isfinite(deadline)):
+            raise ValueError("completed main final export and finite absolute deadline required for headroom")
+        # run() supplies its original absolute launcher deadline. An ordinary
+        # deadline argument alone never bypasses the short checkpoint caps.
+    else:
+        deadline = min(time.monotonic() + allowance, deadline if deadline is not None else float("inf"))
     cache = {"parts": {}} if cache is None else cache
+    # The observed connector carries a bounded 320-line (~4 MiB) tail, while
+    # requesting its nominal 2,000-line maximum can close the transport. Main
+    # frames are spaced 15 seconds apart so a collector has a full minute of
+    # overlap. Smoke keeps the original five-second pace and its shorter cap.
+    cache["pace_multiplier"] = 3 if receipt["phase"] == "main" else 1
     stream = sys.stdout if stream is None else stream
     with alarm(remaining(deadline)), tempfile.TemporaryDirectory(prefix="idol-hf-export-") as directory:
         stage = Path(directory)
@@ -511,6 +539,8 @@ def worker_completion(output, contract_sha256, phase):
 def run(args):
     started = time.monotonic()
     deadline = started + args.seconds
+    shutdown_reserve = TERM_SECONDS + KILL_SECONDS + (MAIN_FINAL_EXPORT_SECONDS if args.phase == "main" else EXPORT_SECONDS)
+    absolute_deadline = deadline + shutdown_reserve
     output = Path(args.outdir).resolve()
     if output.exists() and any(output.iterdir()):
         raise ValueError("fresh output directory required")
@@ -526,8 +556,8 @@ def run(args):
                "contract_sha256": args.contract_sha256, "attempt_id": args.attempt_id,
                "phase": args.phase,
                "declared_image": IMAGE, "provider_image_independently_verified": False,
-               "seconds": args.seconds, "shutdown_export_allowance_seconds":
-                   TERM_SECONDS + KILL_SECONDS + (MAIN_FINAL_EXPORT_SECONDS if args.phase == "main" else EXPORT_SECONDS),
+               "seconds": args.seconds, "shutdown_export_allowance_seconds": shutdown_reserve,
+               "total_wall_seconds_limit": args.seconds + shutdown_reserve,
                "credentials_removed_names": removed, "credentials_injected": False,
                "child_exit_code": None, "status": "STARTING", "scope_complete": False,
                "artifact_export_complete": False}
@@ -593,7 +623,8 @@ def run(args):
                                                                     "message": str(exc)})
                     next_export = time.monotonic() + args.export_every_seconds
             receipt["child_exit_code"] = child.returncode
-            result = child.returncode if child.returncode >= 0 else 128 - child.returncode
+            # CPython reports signal termination as the negative signal number.
+            result = child.returncode if child.returncode >= 0 else 128 + abs(child.returncode)
             receipt["status"] = "CHILD_COMPLETED" if result == 0 else "CHILD_FAILED"
             if result == 0:
                 receipt["completion"] = worker_completion(output, args.contract_sha256, args.phase)
@@ -612,16 +643,39 @@ def run(args):
         receipt.update(launcher_exit_code=result, wall_seconds=time.monotonic() - started)
         if child is not None and receipt["child_exit_code"] is None:
             receipt["child_exit_code"] = child.returncode
+        export_started = time.monotonic()
+        completed_main = _completed_main(receipt)
+        export_allowance = MAIN_FINAL_EXPORT_SECONDS if args.phase == "main" else EXPORT_SECONDS
+        export_deadline = absolute_deadline if completed_main else min(export_started + export_allowance, absolute_deadline)
+        receipt["final_export_budget"] = {
+            "qualified_completed_main": completed_main,
+            "started_at_wall_seconds": export_started - started,
+            "deadline_at_wall_seconds": export_deadline - started,
+            "available_seconds": max(0, export_deadline - export_started),
+            "unused_body_headroom_admitted": completed_main and export_deadline > export_started + export_allowance}
         receipt["artifact_export_status"] = "in_progress"
         atomic_json(meta / "JOB_RECEIPT.json", receipt)
         if emitter is not None:
             try:
-                artifact = export_checkpoint(output, emitter, receipt, sequence + 1, final=True, cache=transport_cache)
+                if completed_main:
+                    # A long successful drain must remain cancelable. Cleanup
+                    # after a failed/interrupted worker keeps its existing cap.
+                    for signum in old_handlers:
+                        signal.signal(signum, stop)
+                artifact = export_checkpoint(output, emitter, receipt, sequence + 1, final=True, cache=transport_cache,
+                                             deadline=export_deadline, allow_success_headroom=completed_main)
                 receipt.update(artifact_export_complete=True, artifact_id=artifact["id"], artifact_export_status="succeeded")
-            except Exception as exc:
+            except (Exception, StopRequested) as exc:
                 receipt["export_failure"] = {"type": type(exc).__name__, "message": str(exc)}
                 receipt["artifact_export_status"] = "failed"
-                result = result or 1
+                if isinstance(exc, StopRequested):
+                    result = 128 + exc.signum
+                    receipt["status"] = "INTERRUPTED"
+                else:
+                    result = result or 1
+            finally:
+                for signum in old_handlers:
+                    signal.signal(signum, signal.SIG_IGN)
         else:
             receipt["export_failure"] = {"type": "Unavailable", "message": "qualified artifact encoder unavailable"}
             receipt["artifact_export_status"] = "unavailable"

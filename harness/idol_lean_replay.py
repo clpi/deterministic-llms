@@ -14,8 +14,10 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import resource
 import struct
 import subprocess
+import sys
 import tempfile
 
 import numpy as np
@@ -27,6 +29,12 @@ import idol_prlm_verify as V
 REPOSITORY = Path(__file__).resolve().parents[1]
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 SCHEMA = "prlm.idol-lean-replay.v1"
+LEAN_STACK_BYTES = 64 * 1024 * 1024
+LEAN_CHILD = """import os, resource, sys
+_, hard = resource.getrlimit(resource.RLIMIT_STACK)
+resource.setrlimit(resource.RLIMIT_STACK, (int(sys.argv[1]), hard))
+os.execv(sys.argv[2], sys.argv[2:])
+"""
 LEAN_SOURCES = ("Main.lean", "Prlm/Core.lean", "Prlm/AlgoSearch.lean", "Prlm/Sparse.lean",
                 "Prlm/Robust.lean", "lakefile.lean", "lean-toolchain")
 TALLY_FIELDS = {"steps", "agree", "agreeRe", "reEqRec", "certified", "boundStable",
@@ -204,6 +212,24 @@ def check_output(stdout, steps):
     return tally
 
 
+def run_checker(lean, source, *, timeout=300):
+    """Give large-vocabulary Lean lists a bounded child stack, preserving hard limits.
+
+    A fresh Python child sets its own limit before exec. No preexec_fn runs
+    after a fork of the host process, which may already have Wasmtime threads.
+    The caller's process limits remain unchanged.
+    """
+    hard = resource.getrlimit(resource.RLIMIT_STACK)[1]
+    effective = LEAN_STACK_BYTES if hard == resource.RLIM_INFINITY else min(LEAN_STACK_BYTES, hard)
+    V.require(effective > 0, "positive child stack budget required")
+    command = [sys.executable, "-c", LEAN_CHILD, str(effective), str(Path(lean).resolve()),
+               "decide", str(Path(source).resolve()), "-v"]
+    completed = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+    return completed, {"requested_soft_bytes": LEAN_STACK_BYTES, "effective_soft_bytes": effective,
+                       "inherited_hard_bytes": None if hard == resource.RLIM_INFINITY else hard,
+                       "hard_limit_changed": False, "scope": "checker child only"}
+
+
 def replay(directory, output, *, lean=None, selector=None, timeout=300):
     """Run the existing compiled checker on an exact, pinned retained source cut."""
     output = Path(output)
@@ -211,8 +237,7 @@ def replay(directory, output, *, lean=None, selector=None, timeout=300):
     V.require(lean.is_file(), "compiled Lean prlm checker required; run lake build prlm first")
     executable_hash = file_hash(lean)
     result = export_replay(directory, output, selector=selector)
-    command = [str(lean), "decide", str((output / "steps.bin").resolve()), "-v"]
-    completed = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+    completed, stack_budget = run_checker(lean, output / "steps.bin", timeout=timeout)
     (output / "lean.stdout.txt").write_text(completed.stdout)
     (output / "lean.stderr.txt").write_text(completed.stderr)
     V.require(completed.returncode == 0, "Lean rejected the recorded replay: " + completed.stderr[:1000])
@@ -222,6 +247,7 @@ def replay(directory, output, *, lean=None, selector=None, timeout=300):
     report = {key: value for key, value in result.items() if key != "steps"}
     report.update({"verified": True, "steps": len(result["steps"]), "lean_tally": tally,
                    "lean_binary_sha256": executable_hash, "lean_command": ["prlm", "decide", "steps.bin", "-v"],
+                   "lean_child_stack": stack_budget,
                    "lean_source_snapshot_sha256": {name: file_hash(REPOSITORY / "lean" / name) for name in LEAN_SOURCES},
                    "lean_source_binary_mapping": "this replay pins the executable; build provenance is separate",
                    "bridge_sha256": SOURCE_SHA256, "independent_verifier_sha256": file_hash(Path(V.__file__)),

@@ -8,15 +8,12 @@ selection is durably frozen before the first evaluation model call.
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict
 from datetime import datetime, timezone
 import gzip
 import hashlib
-import importlib.metadata
 import json
 import os
 from pathlib import Path
-import sys
 import time
 from unittest.mock import patch
 
@@ -28,7 +25,6 @@ import incremental_journal as J
 import incremental_runtime as R
 import journal_inference as I
 import journal_policy as P
-import selective_policy as S
 import context_compiler as X
 from reactive_execution import Refused
 from reactive_examples import commit_edit

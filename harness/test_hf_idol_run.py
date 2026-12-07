@@ -8,6 +8,7 @@ import io
 import json
 import os
 from pathlib import Path
+import signal
 import sqlite3
 import tempfile
 import textwrap
@@ -76,6 +77,8 @@ class LauncherTests(unittest.TestCase):
                        time.monotonic() + 10, download=download)
 
     def test_source_path_and_missing_native_closure_are_rejected(self):
+        for name in ("native/idol/unrelated.sh", "native/idol/rebuild.py", "native/idol/extra.wasm"):
+            self.assertFalse(L.source_member(name))
         with self.assertRaises(ValueError):
             L.source_member("native/idol/../../credential")
         _, tree, _, download = self.source_fixture()
@@ -227,6 +230,156 @@ raise SystemExit(EXIT_CODE)
         code, end, _, _ = self.invoke(self.worker().replace("'phase':a.phase", "'phase':'main'"), self.args())
         self.assertNotEqual(code, 0)
         self.assertFalse(end["scope_complete"])
+
+    def test_completed_main_uses_unused_body_budget_without_extending_total_limit(self):
+        code, end, restored, _ = self.invoke(self.worker(), self.args(seconds=1000, phase="main"))
+        self.assertEqual(code, 0)
+        self.assertEqual(end["total_wall_seconds_limit"], 1315)
+        self.assertEqual(end["shutdown_export_allowance_seconds"], 315)
+        budget = end["final_export_budget"]
+        self.assertTrue(budget["qualified_completed_main"])
+        self.assertTrue(budget["unused_body_headroom_admitted"])
+        self.assertEqual(budget["deadline_at_wall_seconds"], 1315)
+        self.assertGreater(budget["available_seconds"], 300)
+        self.assertEqual(json.loads((restored / "launcher/JOB_RECEIPT.json").read_text())["final_export_budget"], budget)
+
+    def test_failure_incomplete_receipt_and_smoke_keep_existing_export_caps(self):
+        for label, worker, phase, cap, expected in (
+                ("failed", self.worker(complete=False, exit_code=3), "main", 300, 3),
+                ("incomplete", self.worker(complete=False), "main", 300, 1),
+                ("smoke", self.worker(), "smoke", 45, 0)):
+            with self.subTest(case=label):
+                # Each real child gets a fresh output/recovery directory.
+                old_root = self.root
+                self.root = old_root / label
+                self.root.mkdir()
+                try:
+                    code, end, _, _ = self.invoke(worker, self.args(seconds=1000, phase=phase))
+                finally:
+                    self.root = old_root
+                budget = end["final_export_budget"]
+                self.assertEqual(code, expected)
+                self.assertFalse(budget["qualified_completed_main"])
+                self.assertFalse(budget["unused_body_headroom_admitted"])
+                self.assertAlmostEqual(budget["available_seconds"], cap, places=5)
+                self.assertLessEqual(budget["deadline_at_wall_seconds"], end["total_wall_seconds_limit"])
+
+    def test_signal_before_completion_keeps_main_cancellation_cap(self):
+        original_wait = L.subprocess.Popen.wait
+        interrupted = False
+        def cancel_once(process, *args, **kwargs):
+            nonlocal interrupted
+            if not interrupted:
+                interrupted = True
+                signal.raise_signal(signal.SIGTERM)
+            return original_wait(process, *args, **kwargs)
+        with patch.object(L.subprocess.Popen, "wait", cancel_once):
+            code, end, _, _ = self.invoke(self.worker(delay=True), self.args(seconds=1000, phase="main"))
+        self.assertEqual(code, 143)
+        self.assertEqual(end["status"], "INTERRUPTED")
+        self.assertFalse(end["final_export_budget"]["qualified_completed_main"])
+        self.assertLessEqual(end["final_export_budget"]["available_seconds"], 300)
+
+    def test_shutdown_time_counts_against_the_original_absolute_deadline(self):
+        original_stop, original_clock = L.stop_group, time.monotonic
+        elapsed_offset = 0
+        def delayed_shutdown(process):
+            nonlocal elapsed_offset
+            original_stop(process)
+            # Model body-budget exhaustion plus an actual15s teardown. The
+            # final export must not start a fresh315s or extend the body limit.
+            elapsed_offset = 1015
+        with patch.object(L, "stop_group", delayed_shutdown), \
+                patch.object(L.time, "monotonic", side_effect=lambda: original_clock() + elapsed_offset):
+            code, end, _, _ = self.invoke(self.worker(), self.args(seconds=1000, phase="main"))
+        self.assertEqual(code, 0)
+        budget = end["final_export_budget"]
+        self.assertEqual(budget["deadline_at_wall_seconds"], 1315)
+        self.assertLessEqual(budget["available_seconds"], 300)
+        self.assertFalse(budget["unused_body_headroom_admitted"])
+
+    def test_extended_success_export_remains_interruptible(self):
+        original_export = L.export_checkpoint
+        observed = []
+        def cancel_export(*args, **kwargs):
+            observed.append(kwargs)
+            signal.raise_signal(signal.SIGTERM)
+            self.fail("extended export ignored SIGTERM")
+        stream = io.StringIO()
+        versions = {name: None for name in L.PACKAGES}
+        versions.update(self.contract["runtime"]["dependencies"])
+        handlers = {sig: signal.getsignal(sig) for sig in (signal.SIGTERM, signal.SIGINT)}
+        with patch.dict(os.environ, {}), patch.object(L, "checkout", self.fixture_checkout(self.worker())), \
+                patch.object(L, "installed_versions", return_value=versions), \
+                patch.object(L, "export_checkpoint", side_effect=cancel_export), redirect_stdout(stream):
+            code = L.run(self.args(seconds=1000, phase="main"))
+        end = json.loads(next(line[len("PRLM_IDOL_JOB_END "):] for line in stream.getvalue().splitlines()
+                              if line.startswith("PRLM_IDOL_JOB_END ")))
+        self.assertEqual(code, 143)
+        self.assertEqual(end["status"], "INTERRUPTED")
+        self.assertFalse(end["artifact_export_complete"])
+        self.assertEqual(end["artifact_export_status"], "failed")
+        self.assertEqual(end["export_failure"]["type"], "StopRequested")
+        self.assertEqual(len(observed), 1)
+        self.assertTrue(observed[0]["allow_success_headroom"])
+        self.assertEqual({sig: signal.getsignal(sig) for sig in handlers}, handlers)
+        self.assertIs(L.export_checkpoint, original_export)
+
+    def export_fixture(self):
+        output = self.root / "drain"
+        output.mkdir()
+        #22 incompressible512KiB parts need330s at the real15s main pace,
+        # including the final index. The fake clock removes wall-time waiting.
+        (output / "retained.bin").write_bytes(hashlib.shake_256(b"paced-final-drain").digest(11 * 1024 * 1024))
+        return output, {"source_sha": "1" * 40, "contract_sha256": self.contract_sha,
+                        "attempt_id": "headroom-control", "phase": "main", "status": "CHILD_COMPLETED",
+                        "child_exit_code": 0, "launcher_exit_code": 0, "scope_complete": True}
+
+    def paced_export(self, output, receipt, *, deadline_offset, headroom):
+        class Clock:
+            value = 1000.0
+            def now(self): return self.value
+            def sleep(self, seconds): self.value += seconds
+        clock, stream = Clock(), io.StringIO()
+        self.last_clock, self.last_stream = clock, stream
+        with patch.object(L.time, "monotonic", side_effect=clock.now), \
+                patch.object(L.time, "sleep", side_effect=clock.sleep):
+            return L.export_checkpoint(output, H, receipt, 1, final=True, stream=stream,
+                                       deadline=1000 + deadline_offset, allow_success_headroom=headroom)
+
+    def test_explicit_success_mode_really_exports_beyond_the_old300_second_cap(self):
+        output, receipt = self.export_fixture()
+        manifest = self.paced_export(output, receipt, deadline_offset=420, headroom=True)
+        self.assertGreater(self.last_clock.value - 1000, 300)
+        self.assertLess(self.last_clock.value - 1000, 420)
+        frames = self.root / "drain-frames"
+        L.ingest_frames(io.StringIO(self.last_stream.getvalue()), frames)
+        restored = self.root / "drain-restored"
+        L.assemble_frames(frames, restored, index_id=manifest["id"])
+        self.assertEqual((restored / "retained.bin").read_bytes(), (output / "retained.bin").read_bytes())
+
+    def test_absolute_deadline_and_routine_export_cap_are_both_enforced(self):
+        output, receipt = self.export_fixture()
+        for seconds, headroom, maximum in ((60, True, 60), (420, False, 300), (0, True, 0)):
+            with self.subTest(seconds=seconds, headroom=headroom), self.assertRaises(L.DeadlineExceeded):
+                self.paced_export(output, receipt, deadline_offset=seconds, headroom=headroom)
+            self.assertLessEqual(self.last_clock.value - 1000, maximum)
+            self.assertNotIn('"path":"INDEX.json"', self.last_stream.getvalue())
+
+    def test_partial_or_smoke_callers_cannot_opt_into_main_success_headroom(self):
+        _, receipt = self.export_fixture()
+        for change in ({"scope_complete": False}, {"status": "INTERRUPTED"}, {"status": "CHILD_FAILED"},
+                       {"phase": "smoke"}, {"child_exit_code": 3}, {"launcher_exit_code": 124}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "completed main"):
+                L.export_checkpoint("/unused", H, {**receipt, **change}, 1, final=True,
+                                    deadline=time.monotonic() + 1000, allow_success_headroom=True)
+        for deadline in (None, float("inf"), float("nan")):
+            with self.subTest(deadline=deadline), self.assertRaisesRegex(ValueError, "finite absolute"):
+                L.export_checkpoint("/unused", H, receipt, 1, final=True, deadline=deadline,
+                                    allow_success_headroom=True)
+        with self.assertRaisesRegex(ValueError, "completed main"):
+            L.export_checkpoint("/unused", H, receipt, 1, deadline=time.monotonic() + 1000,
+                                allow_success_headroom=True)
 
     def test_large_incompressible_artifact_round_trip_and_incremental_part_reuse(self):
         output = self.root / "large"
