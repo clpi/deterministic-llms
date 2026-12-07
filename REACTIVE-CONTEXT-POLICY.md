@@ -10,6 +10,19 @@ builds on merged `efcc65d6b46aabd9245d76c0d2d79d3761362b9b`: exact context compi
 preference-independent contingent frontiers, rational policy mixtures, bound
 generation requests, and checkpoint/delta persistence.
 
+The retained-search extension builds on the completed HF evidence cut
+`578aab0bb86667ef5bab2351d87747887dd9befb`. It makes unfinished search geometry,
+evaluated proposals, and source-dependent exclusion ordinary graph data. New
+work resumes that cut; revoked witnesses and corrected bounds reopen it.
+Expression programs provide conservative exact-rational bounds over coupled
+choices, while arbitrary registered evaluators retain a complete finite-search
+fallback. Certificates distinguish selected value, canonical candidate identity,
+frontier coverage, and enumeration. The same extension fixes reachable
+contingent compilation, retains revalidated incumbent policy trees across cap
+changes, and supports declared per-outcome resource settlement. See
+[RESIDUAL-SEARCH.md](docs/live-incremental/RESIDUAL-SEARCH.md) for the API,
+proof scope, migration rules, work accounting, and prior art.
+
 ## 1. The architectural ruling
 
 **PRLM should maintain an evidence-bounded model of an evolving situation and a

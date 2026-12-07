@@ -24,6 +24,18 @@ independently of preferences, solves exact rational policy mixtures under
 expected limits, and binds the chosen context/policy to PRLM generation arguments.
 Journal persistence now uses checked state deltas and periodic checkpoints.
 
+The search layer now retains unexplored regions and complete feasible solutions
+across work budgets. Coupled expression programs supply checked exact-rational
+bounds; arbitrary pure evaluators retain an exhaustive finite fallback. Source
+corrections reopen affected regions, and current receipts distinguish exact
+objective value, tied-candidate selection, frontier coverage, and enumeration.
+Contingent compilation follows reachable states, policy-cap changes preserve
+revalidated incumbents, and observed branches can settle resource reservations
+at different actual consumptions.
+
+- [Retained search, checked bounds, retraction, and proof scope](docs/live-incremental/RESIDUAL-SEARCH.md)
+- [Measured examples, HF evidence reuse, and qualification bundle](out/residual-search/README.md)
+
 - [Compiled context, obligations and live selection](docs/live-incremental/CONTEXT-COMPILER.md)
 - [Contingent frontiers and objective-independent reuse](docs/live-incremental/CONTINGENT-FRONTIER.md)
 - [Rational randomized policies and recorded draws](docs/live-incremental/CONTINGENT-MIXTURE.md)
