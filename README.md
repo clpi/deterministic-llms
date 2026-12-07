@@ -24,12 +24,35 @@ independently of preferences, solves exact rational policy mixtures under
 expected limits, and binds the chosen context/policy to PRLM generation arguments.
 Journal persistence now uses checked state deltas and periodic checkpoints.
 
+The [joint decision program](docs/live-incremental/JOINT-DECISION-PROGRAM.md)
+now optimizes context and observation-contingent actions together, including
+rational mixtures across contexts. Its interacting factor interpreter retains
+separator assignments and resumes capped construction through the same Runtime.
+A recorded choice survives execution as its original witness: outcome accounting
+and child advancement commit together. The real retained HF cascade reproduces
+all **418** certified tradeoffs over **38^7** routes using **6,048** pair visits
+plus **266** input-row scans, and reuses unaffected subtrees after factor edits.
+These are exact retained-domain and work-count results, with no new model call
+or claim of improved future accuracy.
+
+- [Joint architecture, scope and worked reasoning](docs/live-incremental/JOINT-DECISION-PROGRAM.md)
+- [Context-conditioned pure and mixed policies](docs/live-incremental/JOINT-DECISION.md)
+- [Interacting factor optimizer and incremental search](docs/live-incremental/FACTOR-POLICY.md)
+- [Recorded choices, execution and original continuations](docs/live-incremental/LIVE-DECISION.md)
+- [Current validation and audited-domain reproduction](docs/live-incremental/JOINT-DECISION-VALIDATION.md)
+
+```sh
+python harness/measure_factor_cascade.py
+python harness/joint_decision_examples.py
+python harness/test_live_decision.py -v
+```
+
 - [Compiled context, obligations and live selection](docs/live-incremental/CONTEXT-COMPILER.md)
 - [Contingent frontiers and objective-independent reuse](docs/live-incremental/CONTINGENT-FRONTIER.md)
 - [Rational randomized policies and recorded draws](docs/live-incremental/CONTINGENT-MIXTURE.md)
 - [Bound model requests and output-token reservation](docs/live-incremental/GENERATION-BINDING.md)
 - [Delta persistence, recovery and measured storage costs](docs/live-incremental/JOURNAL-STORAGE.md)
-- [Current composed validation](docs/live-incremental/COMPOSITIONAL-VALIDATION.md)
+- [Prior compositional validation](docs/live-incremental/COMPOSITIONAL-VALIDATION.md)
 
 ```sh
 python harness/compositional_examples.py

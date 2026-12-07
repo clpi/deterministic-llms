@@ -71,9 +71,19 @@ def _geometry(reader, params):
     F._settings(reader.get(F._key(namespace, "settings")))
     frontier = reader.get(F._key(namespace, "frontier"))
     limits = F.limits_record(reader.get(F._key(namespace, "limits")), meta["metrics"])
+    return mixture_geometry(frontier, meta["metrics"], limits, settings["max_bases"], reader.record_work)
+
+
+def mixture_geometry(frontier, directions, limits, max_bases, record_work=None):
+    """Shared exact rational geometry over any complete-envelope policy view.
+
+    The caller supplies validated metrics, envelopes and monotone limits.
+    This function owns no Runtime, model store, random source or effect.
+    """
+    record_work = (lambda name, amount=1: None) if record_work is None else record_work
     names = sorted(limits)
     policies = sorted(frontier["policies"], key=lambda p: p["id"])
-    sign = {m: 1 if meta["metrics"][m] == "min" else -1 for m in names}
+    sign = {m: 1 if directions[m] == "min" else -1 for m in names}
     # These coordinate extrema are bound coefficients, never reported as an
     # attainable payoff vector. Each limit must hold against all strategies.
     columns = {p["id"]: {m: max(sign[m] * rational(point["metrics"][m]) for point in p["envelope"])
@@ -84,7 +94,7 @@ def _geometry(reader, params):
     processed = 0
     vertices = {}
     singular, infeasible, duplicates = 0, 0, 0
-    budget = settings["max_bases"]
+    budget = max_bases
     for k in range(1, min(n, m + 1) + 1):
         if processed >= budget:
             break
@@ -96,7 +106,7 @@ def _geometry(reader, params):
                 if processed >= budget:
                     break
                 processed += 1
-                reader.record_work("mixture_bases")
+                record_work("mixture_bases")
                 matrix = [[Fraction(1)] * k] + [[columns[pid][metric] for pid in ids] for metric in active]
                 rhs = [Fraction(1)] + [bounds[metric] for metric in active]
                 solution = _solve_square(matrix, rhs)
@@ -132,7 +142,7 @@ def _geometry(reader, params):
     ordered = sorted(vertices.values(), key=lambda v: v["id"])
     return {"state": frontier["state"], "steps": frontier["steps"], "resources": frontier["resources"],
             "frontier_node": frontier["node"], "policies": [p["id"] for p in policies],
-            "directions": meta["metrics"], "limits": limits,
+            "directions": directions, "limits": limits,
             "oriented_limit_coefficients": {pid: {metric: encoded(v) for metric, v in row.items()} for pid, row in columns.items()},
             "vertices": ordered, "total_bases": total, "processed_bases": processed,
             "geometry_complete": geometry_complete, "frontier_complete": frontier["complete"], "complete": complete,
@@ -148,16 +158,25 @@ def _select(reader, params):
     geometry = reader.get(_key(namespace, "geometry"))
     frontier = reader.get(F._key(namespace, "frontier"))
     preference = preference_record(reader.get(C._key(namespace, "preference")), meta["metrics"])
+    return mixture_selection(geometry, frontier, meta["metrics"], preference, reader.record_work)
+
+
+def mixture_selection(geometry, frontier, directions, preference, record_work=None):
+    """Select a revealed mixture using the same actual envelope witnesses.
+
+    Preference changes do not rebuild geometry or contingent policies.
+    """
+    record_work = (lambda name, amount=1: None) if record_work is None else record_work
     policies = {p["id"]: p for p in frontier["policies"]}
     worst = {pid: max(policies[pid]["envelope"], key=lambda point: (
-        C._objective(point["metrics"], meta["metrics"], preference), F._vector(point["metrics"], meta["metrics"]), point["id"]))
+        C._objective(point["metrics"], directions, preference), F._vector(point["metrics"], directions), point["id"]))
         for pid in geometry["policies"]}
     rows = []
     for vertex in geometry["vertices"]:
-        reader.record_work("mixture_vertex_objectives")
+        record_work("mixture_vertex_objectives")
         metrics = {metric: encoded(sum((rational(weight["weight"]) * rational(worst[weight["policy"]]["metrics"][metric])
-            for weight in vertex["weights"]), Fraction(0))) for metric in meta["metrics"]}
-        objective = [encoded(value) for value in C._objective(metrics, meta["metrics"], preference)]
+            for weight in vertex["weights"]), Fraction(0))) for metric in directions}
+        objective = [encoded(value) for value in C._objective(metrics, directions, preference)]
         rows.append({"vertex": vertex, "attainable_metrics": metrics, "objective": objective})
     selected = min(rows, key=lambda row: (tuple(rational(v) for v in row["objective"]), row["vertex"]["id"])) if rows else None
     vertex = None if selected is None else selected["vertex"]

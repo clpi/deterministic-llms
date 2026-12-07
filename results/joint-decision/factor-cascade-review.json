@@ -1,0 +1,504 @@
+{
+  "schema": "prlm.factor-cascade-review.v1",
+  "generated_at": "2026-12-07T02:53:38.684947+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_hashes": {
+    "harness/factor_cascade.py": "52023632562bf0a24c79b4fc618c4a867b31aeda5b05f8c86a036b90c951cac1",
+    "harness/incremental_factor_policy.py": "1ff37b2d03a4deeca7609a7f50c2ee95ecd87a381bf31ba5bf9d688c0c2d9452",
+    "harness/incremental_policy.py": "895d7f95cceba83abc168d237e4dd67385edde25a2af6a14613a4319ee1ef07b",
+    "harness/incremental_runtime.py": "7f44eae344788667335c03fedf6a4a792e4ca755ac58ce7cf02614c902c7b3eb",
+    "harness/frozen_cascade.py": "bb168dcf0317219a7f45f5ef978b63928b0a3a3ebac8e6310bea9d849ccfc51f",
+    "harness/pareto_policy.py": "cf75f3a567a1bdcf3381cb1bb82aaa1c0df6f124c6722dd5e1677a62fe68e4cb",
+    "harness/measure_factor_cascade.py": "74cfae03377045a6ce5fe719f9ca6a9dc11398a0f458cf385c33740c9327f8c9"
+  },
+  "import": {
+    "backend_protocol_equivalence_established": false,
+    "bridge_source_sha256": "bb168dcf0317219a7f45f5ef978b63928b0a3a3ebac8e6310bea9d849ccfc51f",
+    "certificate_sha256": "d3b52e63ab931092db209814deb9a28dded225e4b5e92996e25c35d10ffd2a1d",
+    "designation": "EXPLORATORY_REUSED_BENCHMARK",
+    "disk_changes_require_explicit_reload": true,
+    "domain_sha256": "a6e21163f44a5026ff11407a6efd24dfa159706cac9466f233148e74196a549a",
+    "finite_DEV_optimum_only": true,
+    "future_accuracy_guaranteed": false,
+    "manifest_sha256": "bc6c0a8a789957ed8653c8d1cecbfcdf53d30e21924349d3dd852f85c540f0be",
+    "per_question_budget_by_subject": {
+      "Algebra": 8192,
+      "Counting & Probability": 8192,
+      "Geometry": 8192,
+      "Intermediate Algebra": 8192,
+      "Number Theory": 8192,
+      "Prealgebra": 8192,
+      "Precalculus": 8192
+    },
+    "query_id": "match-strong-calibration",
+    "selected_from": "DEV even indices only",
+    "selection_sha256": "43168adc97f904c05ffa826b49bb1b1d99720d1a76be3ad07e3e0c28ebf22fbe"
+  },
+  "domain_configurations": 114415582592,
+  "variables": 7,
+  "options_per_variable": [
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+  ],
+  "original_prefix_expansions": 21470,
+  "frontier_vectors": 418,
+  "all_vectors_witnesses_and_tie_counts_match": true,
+  "cold_baseline_equality": true,
+  "audited_import_seconds": 16.531224438003846,
+  "initial_solve_seconds": 0.346360701994854,
+  "initial_stats": {
+    "by_node": {
+      "hf-cascade/cascade/qualification": 1,
+      "hf-cascade/factor/selection": 1,
+      "hf-cascade/factor/tree/72": 1,
+      "hf-cascade/factor/tree/7230": 1,
+      "hf-cascade/factor/tree/723030": 1,
+      "hf-cascade/factor/tree/723031": 1,
+      "hf-cascade/factor/tree/72303130": 1,
+      "hf-cascade/factor/tree/72303131": 1,
+      "hf-cascade/factor/tree/7231": 1,
+      "hf-cascade/factor/tree/723130": 1,
+      "hf-cascade/factor/tree/72313030": 1,
+      "hf-cascade/factor/tree/72313031": 1,
+      "hf-cascade/factor/tree/723131": 1,
+      "hf-cascade/factor/tree/72313130": 1,
+      "hf-cascade/factor/tree/72313131": 1
+    },
+    "cache_hits": 13,
+    "early_cutoffs": 0,
+    "evaluator_calls": 15,
+    "input_reads": 38,
+    "membership_reads": 0,
+    "operator_work": {
+      "factor_pair_visits": 6048,
+      "factor_reference_pair_visits": 6048,
+      "factor_rows": 266
+    },
+    "propagated": 0,
+    "repair_calls": 0,
+    "repair_checks": 0,
+    "repair_fallbacks": 0,
+    "repairs_by_node": {},
+    "validations": 0
+  },
+  "frozen_queries": {
+    "match-strong-calibration": {
+      "status": "exact",
+      "selected": {
+        "assignment": {
+          "Algebra": "strong_only",
+          "Counting & Probability": "strong_only",
+          "Geometry": "strong_only",
+          "Intermediate Algebra": "strong_only",
+          "Number Theory": "strong_only",
+          "Prealgebra": "strong_only",
+          "Precalculus": "strong_only"
+        },
+        "equivalent_count": 1,
+        "separator": {},
+        "values": {
+          "abstentions": 9,
+          "errors": 24,
+          "generated_tokens": 321237
+        }
+      },
+      "frontier_size": 418,
+      "eligible_vectors": 2,
+      "complete": true,
+      "recorded_DEV_table": true,
+      "matching_frozen_query_parameters": [
+        "match-strong-calibration"
+      ],
+      "archived_selection_agrees": true,
+      "update_and_solve_seconds": 0.1294896699982928,
+      "stats": {
+        "by_node": {},
+        "cache_hits": 15,
+        "early_cutoffs": 0,
+        "evaluator_calls": 0,
+        "input_reads": 0,
+        "membership_reads": 0,
+        "operator_work": {},
+        "propagated": 0,
+        "repair_calls": 0,
+        "repair_checks": 0,
+        "repair_fallbacks": 0,
+        "repairs_by_node": {},
+        "validations": 0
+      }
+    },
+    "eighty-percent-tokens": {
+      "status": "infeasible",
+      "selected": null,
+      "frontier_size": 418,
+      "eligible_vectors": 0,
+      "complete": true,
+      "recorded_DEV_table": true,
+      "matching_frozen_query_parameters": [
+        "eighty-percent-tokens"
+      ],
+      "archived_selection_agrees": true,
+      "update_and_solve_seconds": 0.09101856900088023,
+      "stats": {
+        "by_node": {
+          "hf-cascade/factor/selection": 1
+        },
+        "cache_hits": 16,
+        "early_cutoffs": 0,
+        "evaluator_calls": 1,
+        "input_reads": 5,
+        "membership_reads": 0,
+        "operator_work": {},
+        "propagated": 3,
+        "repair_calls": 0,
+        "repair_checks": 0,
+        "repair_fallbacks": 0,
+        "repairs_by_node": {},
+        "validations": 1
+      }
+    },
+    "ninety-percent-tokens": {
+      "status": "infeasible",
+      "selected": null,
+      "frontier_size": 418,
+      "eligible_vectors": 0,
+      "complete": true,
+      "recorded_DEV_table": true,
+      "matching_frozen_query_parameters": [
+        "ninety-percent-tokens"
+      ],
+      "archived_selection_agrees": true,
+      "update_and_solve_seconds": 0.11567784199723974,
+      "stats": {
+        "by_node": {
+          "hf-cascade/factor/selection": 1
+        },
+        "cache_hits": 16,
+        "early_cutoffs": 0,
+        "evaluator_calls": 1,
+        "input_reads": 6,
+        "membership_reads": 0,
+        "operator_work": {},
+        "propagated": 2,
+        "repair_calls": 0,
+        "repair_checks": 0,
+        "repair_fallbacks": 0,
+        "repairs_by_node": {},
+        "validations": 1
+      }
+    }
+  },
+  "counterfactual_edits": [
+    {
+      "factor": "Algebra",
+      "position": 0,
+      "change": "strong_only generated_tokens + 1 (hypothetical)",
+      "warm_seconds": 0.3974196449998999,
+      "cold_seconds_including_restore": 0.9750183630094398,
+      "warm_tree_evaluations": 3,
+      "cold_tree_evaluations": 13,
+      "warm_stats": {
+        "by_node": {
+          "hf-cascade/cascade/qualification": 1,
+          "hf-cascade/factor/selection": 1,
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7230": 1,
+          "hf-cascade/factor/tree/723030": 1
+        },
+        "cache_hits": 22,
+        "early_cutoffs": 0,
+        "evaluator_calls": 5,
+        "input_reads": 30,
+        "membership_reads": 0,
+        "operator_work": {
+          "factor_pair_visits": 5422,
+          "factor_reference_pair_visits": 5422,
+          "factor_rows": 38
+        },
+        "propagated": 6,
+        "repair_calls": 3,
+        "repair_checks": 0,
+        "repair_fallbacks": 3,
+        "repairs_by_node": {
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7230": 1,
+          "hf-cascade/factor/tree/723030": 1
+        },
+        "validations": 5
+      },
+      "cold_stats": {
+        "by_node": {
+          "hf-cascade/cascade/qualification": 1,
+          "hf-cascade/factor/selection": 1,
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7230": 1,
+          "hf-cascade/factor/tree/723030": 1,
+          "hf-cascade/factor/tree/723031": 1,
+          "hf-cascade/factor/tree/72303130": 1,
+          "hf-cascade/factor/tree/72303131": 1,
+          "hf-cascade/factor/tree/7231": 1,
+          "hf-cascade/factor/tree/723130": 1,
+          "hf-cascade/factor/tree/72313030": 1,
+          "hf-cascade/factor/tree/72313031": 1,
+          "hf-cascade/factor/tree/723131": 1,
+          "hf-cascade/factor/tree/72313130": 1,
+          "hf-cascade/factor/tree/72313131": 1
+        },
+        "cache_hits": 13,
+        "early_cutoffs": 0,
+        "evaluator_calls": 15,
+        "input_reads": 38,
+        "membership_reads": 0,
+        "operator_work": {
+          "factor_pair_visits": 6048,
+          "factor_reference_pair_visits": 6048,
+          "factor_rows": 266
+        },
+        "propagated": 0,
+        "repair_calls": 0,
+        "repair_checks": 0,
+        "repair_fallbacks": 0,
+        "repairs_by_node": {},
+        "validations": 0
+      },
+      "canonical_cold_equality": true,
+      "recorded_data_qualification_withdrawn": true
+    },
+    {
+      "factor": "Intermediate Algebra",
+      "position": 3,
+      "change": "strong_only generated_tokens + 1 (hypothetical)",
+      "warm_seconds": 0.34593464799399953,
+      "cold_seconds_including_restore": 0.31445086099847686,
+      "warm_tree_evaluations": 4,
+      "cold_tree_evaluations": 13,
+      "warm_stats": {
+        "by_node": {
+          "hf-cascade/cascade/qualification": 1,
+          "hf-cascade/factor/selection": 1,
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7231": 1,
+          "hf-cascade/factor/tree/723130": 1,
+          "hf-cascade/factor/tree/72313030": 1
+        },
+        "cache_hits": 27,
+        "early_cutoffs": 0,
+        "evaluator_calls": 6,
+        "input_reads": 38,
+        "membership_reads": 0,
+        "operator_work": {
+          "factor_pair_visits": 5880,
+          "factor_reference_pair_visits": 5880,
+          "factor_rows": 38
+        },
+        "propagated": 7,
+        "repair_calls": 4,
+        "repair_checks": 0,
+        "repair_fallbacks": 4,
+        "repairs_by_node": {
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7231": 1,
+          "hf-cascade/factor/tree/723130": 1,
+          "hf-cascade/factor/tree/72313030": 1
+        },
+        "validations": 6
+      },
+      "cold_stats": {
+        "by_node": {
+          "hf-cascade/cascade/qualification": 1,
+          "hf-cascade/factor/selection": 1,
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7230": 1,
+          "hf-cascade/factor/tree/723030": 1,
+          "hf-cascade/factor/tree/723031": 1,
+          "hf-cascade/factor/tree/72303130": 1,
+          "hf-cascade/factor/tree/72303131": 1,
+          "hf-cascade/factor/tree/7231": 1,
+          "hf-cascade/factor/tree/723130": 1,
+          "hf-cascade/factor/tree/72313030": 1,
+          "hf-cascade/factor/tree/72313031": 1,
+          "hf-cascade/factor/tree/723131": 1,
+          "hf-cascade/factor/tree/72313130": 1,
+          "hf-cascade/factor/tree/72313131": 1
+        },
+        "cache_hits": 13,
+        "early_cutoffs": 0,
+        "evaluator_calls": 15,
+        "input_reads": 38,
+        "membership_reads": 0,
+        "operator_work": {
+          "factor_pair_visits": 6048,
+          "factor_reference_pair_visits": 6048,
+          "factor_rows": 266
+        },
+        "propagated": 0,
+        "repair_calls": 0,
+        "repair_checks": 0,
+        "repair_fallbacks": 0,
+        "repairs_by_node": {},
+        "validations": 0
+      },
+      "canonical_cold_equality": true,
+      "recorded_data_qualification_withdrawn": true
+    },
+    {
+      "factor": "Precalculus",
+      "position": 6,
+      "change": "strong_only generated_tokens + 1 (hypothetical)",
+      "warm_seconds": 0.36603079999622423,
+      "cold_seconds_including_restore": 0.8445837059989572,
+      "warm_tree_evaluations": 4,
+      "cold_tree_evaluations": 13,
+      "warm_stats": {
+        "by_node": {
+          "hf-cascade/cascade/qualification": 1,
+          "hf-cascade/factor/selection": 1,
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7231": 1,
+          "hf-cascade/factor/tree/723131": 1,
+          "hf-cascade/factor/tree/72313131": 1
+        },
+        "cache_hits": 29,
+        "early_cutoffs": 0,
+        "evaluator_calls": 6,
+        "input_reads": 41,
+        "membership_reads": 0,
+        "operator_work": {
+          "factor_pair_visits": 5904,
+          "factor_reference_pair_visits": 5904,
+          "factor_rows": 38
+        },
+        "propagated": 7,
+        "repair_calls": 4,
+        "repair_checks": 0,
+        "repair_fallbacks": 4,
+        "repairs_by_node": {
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7231": 1,
+          "hf-cascade/factor/tree/723131": 1,
+          "hf-cascade/factor/tree/72313131": 1
+        },
+        "validations": 6
+      },
+      "cold_stats": {
+        "by_node": {
+          "hf-cascade/cascade/qualification": 1,
+          "hf-cascade/factor/selection": 1,
+          "hf-cascade/factor/tree/72": 1,
+          "hf-cascade/factor/tree/7230": 1,
+          "hf-cascade/factor/tree/723030": 1,
+          "hf-cascade/factor/tree/723031": 1,
+          "hf-cascade/factor/tree/72303130": 1,
+          "hf-cascade/factor/tree/72303131": 1,
+          "hf-cascade/factor/tree/7231": 1,
+          "hf-cascade/factor/tree/723130": 1,
+          "hf-cascade/factor/tree/72313030": 1,
+          "hf-cascade/factor/tree/72313031": 1,
+          "hf-cascade/factor/tree/723131": 1,
+          "hf-cascade/factor/tree/72313130": 1,
+          "hf-cascade/factor/tree/72313131": 1
+        },
+        "cache_hits": 13,
+        "early_cutoffs": 0,
+        "evaluator_calls": 15,
+        "input_reads": 38,
+        "membership_reads": 0,
+        "operator_work": {
+          "factor_pair_visits": 6048,
+          "factor_reference_pair_visits": 6048,
+          "factor_rows": 266
+        },
+        "propagated": 0,
+        "repair_calls": 0,
+        "repair_checks": 0,
+        "repair_fallbacks": 0,
+        "repairs_by_node": {},
+        "validations": 0
+      },
+      "canonical_cold_equality": true,
+      "recorded_data_qualification_withdrawn": true
+    }
+  ],
+  "within_join_resume": {
+    "checked": {
+      "processed_pairs": 32,
+      "total_pairs": 5332,
+      "complete": false,
+      "seconds": 0.03626081699621864,
+      "stats": {
+        "by_node": {
+          "hf-cascade/factor/selection": 1,
+          "hf-cascade/factor/tree/72": 1
+        },
+        "cache_hits": 49,
+        "early_cutoffs": 0,
+        "evaluator_calls": 2,
+        "input_reads": 10,
+        "membership_reads": 0,
+        "operator_work": {
+          "factor_pair_visits": 48,
+          "factor_pairs_reused": 16,
+          "factor_reference_pair_visits": 32,
+          "factor_repair_pair_visits": 16
+        },
+        "propagated": 3,
+        "repair_calls": 1,
+        "repair_checks": 1,
+        "repair_fallbacks": 0,
+        "repairs_by_node": {
+          "hf-cascade/factor/tree/72": 1
+        },
+        "validations": 2
+      },
+      "canonical_cold_equality": true,
+      "reference_check_is_additional_work": true
+    },
+    "trusted_versioned_derivative": {
+      "processed_pairs": 32,
+      "total_pairs": 5332,
+      "complete": false,
+      "seconds": 0.057143554993672296,
+      "stats": {
+        "by_node": {
+          "hf-cascade/factor/selection": 1
+        },
+        "cache_hits": 47,
+        "early_cutoffs": 0,
+        "evaluator_calls": 1,
+        "input_reads": 8,
+        "membership_reads": 0,
+        "operator_work": {
+          "factor_pair_visits": 16,
+          "factor_pairs_reused": 16,
+          "factor_repair_pair_visits": 16
+        },
+        "propagated": 3,
+        "repair_calls": 1,
+        "repair_checks": 0,
+        "repair_fallbacks": 0,
+        "repairs_by_node": {
+          "hf-cascade/factor/tree/72": 1
+        },
+        "validations": 2
+      },
+      "canonical_cold_equality": true,
+      "reference_check_is_additional_work": false
+    }
+  },
+  "scope": {
+    "data": "Retained audited DEV counts; frozen TEST reports are unchanged.",
+    "new_model_calls": 0,
+    "new_labels": 0,
+    "paid_jobs": 0,
+    "timing": "One diagnostic process; warm code/OS caches; semantic cold includes restore. No production speedup estimate.",
+    "generalization": "Exactness over the declared finite factorization; no future accuracy or universal optimality guarantee.",
+    "complexity": "Separator and Pareto frontier sizes may grow exponentially; Runtime still copies/hashes whole state.",
+    "derivative": "Default checked repair includes reference recomputation. Trusted mode is explicitly identified and cold-checked here."
+  }
+}

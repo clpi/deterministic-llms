@@ -101,6 +101,26 @@ class Actuator:
         self.journal.commit(self.branch, event_id, expected_head=head.event_id, updates=updates)
         return result
 
+    def _admission(self, facts, admission):
+        """Validate caller-owned facts to publish in the same CAS as an effect.
+
+        This is composition, not authorization. The trusted caller owns its
+        namespace; it cannot use this seam to rewrite any configured actuator's
+        accounting, fence, intent, configuration or idempotency records.
+        """
+        if admission is None:
+            return {}
+        if type(admission) is not dict:
+            raise ContractError("atomic admission must be a fact mapping")
+        reserved = {canonical(self.namespace) + "/"}
+        suffix = 'configuration/""'
+        reserved.update(key[:-len(suffix)] for key in facts if key.endswith("/" + suffix))
+        for key in admission:
+            _name(key)
+            if any(key.startswith(prefix) for prefix in reserved):
+                raise ContractError("atomic admission cannot write an actuator-owned namespace")
+        return clone(admission)
+
     def configure(self, event_id, capacities, *, clock_key=None, expected_head=None):
         """Create a pool. Units and charging meanings are application contracts."""
         _name(event_id)
@@ -179,7 +199,7 @@ class Actuator:
             return None
         return _integer(runtime.demand(configuration["clock_key"]).value)
 
-    def _decision(self, runtime, decision_id, action):
+    def _decision(self, runtime, decision_id, action, intent_id=None):
         receipt = runtime.demand(decision_id)
         if receipt.definition is None:
             raise ContractError("execution decision must be a registered derived computation")
@@ -190,10 +210,12 @@ class Actuator:
             raise ContractError("allow decision must bind an action")
         if value["status"] != "allow" or canonical(value.get("action")) != canonical(action):
             raise Refused("current decision does not allow this exact action")
+        if "intent_id" in value and value["intent_id"] != intent_id:
+            raise Refused("current decision is bound to another execution intent")
         return receipt
 
     def prepare(self, event_id, intent_id, *, action, decision_id, reservation,
-                expires_at=None, expected_head=None):
+                expires_at=None, expected_head=None, admission=None):
         """Reserve all resources and persist one immutable action intent atomically."""
         _name(event_id); _name(intent_id); _name(decision_id)
         action = clone(action)
@@ -203,12 +225,15 @@ class Actuator:
         request = {"kind": "prepare", "namespace": self.namespace, "intent_id": intent_id,
                    "action": action, "decision_id": decision_id, "reservation": reservation,
                    "expires_at": expires_at}
+        if admission is not None:
+            request["admission"] = clone(admission)
         head, runtime = self._cut()
         facts = self._data(runtime)
         configuration = self._configuration(runtime, facts)
         old = self._retry(facts, event_id, request)
         if old is not None:
             return old
+        additions = self._admission(facts, request.get("admission"))
         if expected_head is not None and head.event_id != expected_head:
             raise Conflict("prepare expected a different branch head")
         if self._key("intent", intent_id) in facts:
@@ -218,7 +243,7 @@ class Actuator:
         now = self._clock(runtime, configuration)
         if expires_at is not None and (now is None or expires_at <= now):
             raise Refused("reservation expiry requires a current explicit clock and future deadline")
-        receipt = self._decision(runtime, decision_id, action)
+        receipt = self._decision(runtime, decision_id, action, intent_id)
         totals = self._totals(facts, configuration)
         if any(amount > totals[name]["available"] for name, amount in reservation.items()):
             raise Refused("joint resource reservation would exceed capacity")
@@ -228,7 +253,7 @@ class Actuator:
                   "reservation": reservation, "expires_at": expires_at, "status": "prepared",
                   "prepared_receipt": receipt.to_record(), "fence": None, "worker": None,
                   "actual": None, "observation": None, "claim_receipt": None}
-        return self._commit(head, event_id, request, {self._key("intent", intent_id): intent},
+        return self._commit(head, event_id, request, {**additions, self._key("intent", intent_id): intent},
                             {"status": "prepared", "intent_id": intent_id})
 
     def claim(self, event_id, intent_id, *, worker, expected_head=None):
@@ -257,7 +282,7 @@ class Actuator:
         now = self._clock(runtime, configuration)
         if intent["expires_at"] is not None and now >= intent["expires_at"]:
             raise Refused("prepared intent expired before dispatch")
-        receipt = self._decision(runtime, intent["decision_id"], intent["action"])
+        receipt = self._decision(runtime, intent["decision_id"], intent["action"], intent_id)
         prepared = intent["prepared_receipt"]
         if (receipt.definition != prepared["definition"]
                 or receipt.definition_stamp != prepared["definition_stamp"]):
@@ -274,17 +299,20 @@ class Actuator:
                   "remote_completion": "unobserved"}
         return self._commit(head, event_id, request, {key: intent, self._key("fence"): fence}, result)
 
-    def cancel(self, event_id, intent_id, *, reason, expected_head=None):
+    def cancel(self, event_id, intent_id, *, reason, expected_head=None, admission=None):
         """Release an undispatched intent; claimed/uncertain work needs settlement."""
         _name(event_id); _name(intent_id); _name(reason)
         request = {"kind": "cancel", "namespace": self.namespace, "intent_id": intent_id,
                    "reason": reason}
+        if admission is not None:
+            request["admission"] = clone(admission)
         head, runtime = self._cut()
         facts = self._data(runtime)
         self._configuration(runtime, facts)
         old = self._retry(facts, event_id, request)
         if old is not None:
             return old
+        additions = self._admission(facts, request.get("admission"))
         if expected_head is not None and head.event_id != expected_head:
             raise Conflict("cancel expected a different branch head")
         key = self._key("intent", intent_id)
@@ -294,11 +322,11 @@ class Actuator:
         if intent["status"] != "prepared":
             raise Refused("a dispatched or settled intent cannot release its reservation by canceling")
         intent.update(status="canceled", observation={"reason": reason})
-        return self._commit(head, event_id, request, {key: intent},
+        return self._commit(head, event_id, request, {**additions, key: intent},
                             {"status": "canceled", "intent_id": intent_id})
 
     def settle(self, event_id, intent_id, *, worker, fence, status, observation,
-               actual=None, expected_head=None):
+               actual=None, expected_head=None, admission=None):
         """Record an admitted outcome. Unknown completion holds the full reserve.
 
         An actual overrun is recorded as a breach, never erased to preserve a cap
@@ -315,12 +343,15 @@ class Actuator:
         request = {"kind": "settle", "namespace": self.namespace, "intent_id": intent_id,
                    "worker": worker, "fence": fence, "status": status,
                    "observation": observation, "actual": actual}
+        if admission is not None:
+            request["admission"] = clone(admission)
         head, runtime = self._cut()
         facts = self._data(runtime)
         configuration = self._configuration(runtime, facts)
         old = self._retry(facts, event_id, request)
         if old is not None:
             return old
+        additions = self._admission(facts, request.get("admission"))
         if expected_head is not None and head.event_id != expected_head:
             raise Conflict("settlement expected a different branch head")
         key = self._key("intent", intent_id)
@@ -337,7 +368,7 @@ class Actuator:
         changed = {**facts, key: intent}
         resources = self._totals(changed, configuration)
         overrun = actual is not None and any(actual[n] > cap for n, cap in intent["reservation"].items())
-        return self._commit(head, event_id, request, {key: intent},
+        return self._commit(head, event_id, request, {**additions, key: intent},
                             {"status": status, "intent_id": intent_id, "overrun": overrun,
                              "resources": resources,
                              "within_capacity": all(v["available"] >= 0 for v in resources.values())})

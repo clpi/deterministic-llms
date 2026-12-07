@@ -332,6 +332,28 @@ class RuntimeTests(unittest.TestCase):
             rt.demand("n")
         self.assertEqual(rt.snapshot_identity, before)
 
+    def test_evidence_read_exposes_only_tracked_content_and_expires(self):
+        held = []
+        reg = registry().register("evidence", "1", lambda r, p: held.append(r) or r.evidence(p))
+        rt = I.Runtime({"x": 2}, {"child": I.Definition("read", "1", {"id": "x"}),
+                       "proof": I.Definition("evidence", "1", "child")}, reg)
+        first = rt.demand("proof")
+        self.assertEqual(set(first.value), {"node_id", "value", "definition", "definition_stamp",
+                                           "dependencies", "evidence_identity"})
+        rt.update({"unrelated": 9})
+        self.assertEqual(rt.demand("proof").value, first.value)
+        rt.update(definitions={"child": I.Definition("read", "1", {"id": "x"})})
+        second = rt.demand("proof")
+        self.assertEqual(second.value["value"], first.value["value"])
+        self.assertNotEqual(second.value["evidence_identity"], first.value["evidence_identity"])
+        self.assertEqual(second.to_record(), rt.cold("proof").to_record())
+        with self.assertRaises(I.ContractError):
+            held[0].evidence("x")
+        rt.update(remove_definitions=("child",))
+        self.assertIsNone(rt.demand("proof").value)
+        rt.update({"child": 2})
+        self.assertIsNone(rt.demand("proof").value["definition"])
+
     def test_non_json_and_implicit_type_coercions_refused(self):
         for value in ((1, 2), {1: "x"}, {"x"}, float("inf")):
             with self.assertRaises(I.ContractError):

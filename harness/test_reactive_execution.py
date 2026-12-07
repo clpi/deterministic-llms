@@ -13,7 +13,7 @@ from reactive_execution import Actuator, Refused
 def registry():
     result = Registry()
     def allow(reader, params):
-        return {"status": reader.get("permission"), "action": reader.get("chosen")}
+        return {"status": reader.get("permission"), "action": reader.get("chosen"), **params}
     result.register("decision", "1", allow)
     return result
 
@@ -65,6 +65,74 @@ class ExecutionTests(unittest.TestCase):
             self.prepare(reservation={"tokens": 1, "calls": 3})
         self.assertEqual(self.journal.head("live"), before)
         self.assertEqual(self.actuator.status()["intents"], {})
+
+    def test_atomic_admission_shares_accounting_cas_and_idempotency(self):
+        admission = {"decision-cursor": {"phase": "prepared"}}
+        first = self.prepare(admission=admission)
+        self.assertEqual(self.prepare(admission=admission), first)
+        with self.assertRaises(Conflict):
+            self.prepare(admission={"decision-cursor": {"phase": "ready"}})
+        self.assertEqual(self.journal.checkout("live").demand("decision-cursor").value, admission["decision-cursor"])
+        self.claim()
+        result = self.actuator.settle("done", "a", worker="worker", fence=1, status="completed",
+            actual={"tokens": 2, "calls": 1}, observation="ok", admission={"decision-cursor": "terminal"})
+        self.assertEqual(result["resources"]["tokens"]["spent"], 2)
+        self.assertEqual(self.journal.checkout("live").demand("decision-cursor").value, "terminal")
+        self.assertEqual(canonical(self.journal.replay("live").export()),
+                         canonical(self.journal.checkout("live").export()))
+
+    def test_atomic_admission_cannot_edit_any_configured_actuator_namespace(self):
+        other = Actuator(self.journal, "live", "other")
+        other.configure("other-capacity", {"units": 1})
+        for key in (self.actuator._key("configuration"), self.actuator._key("intent", "a"),
+                    other._key("fence"), other._key("request", "event")):
+            before = self.journal.head("live")
+            with self.assertRaises(ContractError):
+                self.prepare(admission={key: "forged"})
+            self.assertEqual(self.journal.head("live"), before)
+        before = self.journal.head("live")
+        with self.assertRaises(Refused):
+            self.prepare(reservation={"tokens": 100}, admission={"cursor": "advanced"})
+        self.assertEqual(self.journal.head("live"), before)
+        self.assertNotIn("cursor", self.journal.checkout("live").export()["facts"])
+
+    def test_guard_can_bind_one_exact_intent(self):
+        self.journal.commit("live", "bind-intent", expected_head=self.journal.head("live").event_id,
+                            definitions={"decision": Definition("decision", "1", {"intent_id": "only"})})
+        with self.assertRaises(Refused):
+            self.prepare(intent="another")
+        self.prepare(intent="only")
+
+    def test_historical_admission_retries_survive_later_namespace_ownership(self):
+        for operation in ("prepare", "cancel", "settle"):
+            with self.subTest(operation=operation):
+                pool = Actuator(self.journal, "live", "pool/" + operation)
+                pool.configure("pool-" + operation, {"tokens": 10})
+                later = Actuator(self.journal, "live", "later/" + operation)
+                admission = {later._key("cursor", "step"): "original"}
+                initial = {"action": {"op": "inspect"}, "decision_id": "decision",
+                           "reservation": {"tokens": 4}}
+                if operation != "prepare":
+                    pool.prepare("setup-" + operation, "intent", **initial)
+                if operation == "prepare":
+                    invoke, args = pool.prepare, initial
+                elif operation == "cancel":
+                    invoke, args = pool.cancel, {"reason": "finished"}
+                else:
+                    claim = pool.claim("claim-" + operation, "intent", worker="worker")
+                    invoke, args = pool.settle, {"worker": "worker", "fence": claim["fence"],
+                        "status": "completed", "actual": {"tokens": 2}, "observation": "done"}
+                event = "record-" + operation
+                original = invoke(event, "intent", admission=admission, **args)
+                later.configure("own-" + operation, {"units": 1})
+                head = self.journal.head("live")
+                self.assertEqual(invoke(event, "intent", admission=admission, **args), original)
+                self.assertEqual(self.journal.head("live"), head)
+                with self.assertRaises(Conflict):
+                    invoke(event, "intent", admission={later._key("cursor", "step"): "changed"}, **args)
+                with self.assertRaisesRegex(ContractError, "actuator-owned"):
+                    invoke("new-" + operation, "intent", admission=admission, **args)
+                self.assertEqual(self.journal.head("live"), head)
 
     def test_hierarchical_namespace_cannot_enter_another_pool_inventory(self):
         nested = Actuator(self.journal, "live", "execution/intent/nested")

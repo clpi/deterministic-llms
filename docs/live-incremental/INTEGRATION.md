@@ -12,7 +12,12 @@ Its current strengthening additionally implements exact context compilation,
 retained contingent frontiers, rational policy mixtures, bound PRLM generation
 requests and output-token preparation, checkpoint/delta persistence and indexed
 publication routing. [COMPOSITIONAL-VALIDATION.md](COMPOSITIONAL-VALIDATION.md)
-records the current executable gate and measured scope.
+records that compositional layer's executable gate and measured scope.
+The current [joint decision program](JOINT-DECISION-PROGRAM.md) adds joint
+context-conditioned policy selection, scoped interacting factors, resumed search
+cursors, an audited HF-domain adapter, and recorded choices with atomic original
+continuation execution. [JOINT-DECISION-VALIDATION.md](JOINT-DECISION-VALIDATION.md)
+records the current gate.
 
 Status: proposed production integration plan, with an executable reference
 kernel supplied separately. This document does not claim that the production
@@ -47,8 +52,12 @@ then-separate evolving continuation. The continuation through
 `f99fd3f81fc0341332384d82dd677c4f4497c68b` is now integrated, including the
 additive Pareto solver, immutable policy revisions and inference memoization.
 Its specialized `live_context` evidence store and `live_policy` controller still
-operate separately from the general Runtime and Journal; their shared-graph
-adapter remains a convergence obligation, as described in
+operate separately from the general Runtime and Journal. The audited cascade
+metric-domain adapter now lowers the original independently additive domain to
+shared factor nodes, preserving source qualification, all frontier vectors and
+tie counts. Admitting the specialized cache's realized observations while
+preserving logical versus new execution costs remains a convergence obligation,
+as described in
 [the current integration boundary](../../REACTIVE-CONTEXT-POLICY.md#7-prlm-integration).
 
 | Evidence class | Exact pin or observation | Treatment in this design |
