@@ -9,7 +9,10 @@ certified best-first rule and rewritable incrementally.
 Ordinary finite expression programs now compile automatically into scoped,
 evidence-dependent factor computations. The same Runtime derives interacting
 separator messages, preserves public objectives and canonical choices, and
-falls back to retained residual search when a local expression is too dense.
+falls back to retained residual search when a local expression is too dense or
+current sources cannot safely support eager constraint evaluation. A tracked
+qualification guard preserves short-circuit behavior, including skipped missing
+or malformed sources, before factor work begins.
 An independent checker derives global coverage from local evaluations and
 compatible joins. The unchanged Hugging Face DEV program closes all
 **114,415,582,592** assignments with **266** local rows and **6,048** pair visits.

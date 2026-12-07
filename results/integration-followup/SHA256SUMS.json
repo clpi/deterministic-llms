@@ -1,0 +1,14 @@
+{
+  "historical-gate.json": {
+    "bytes": 4424,
+    "sha256": "331bd392fd5b539e4adff6005d502dd2b06a8fe9042f9df5a7c4fadc1973a829"
+  },
+  "python-gate.log.gz": {
+    "bytes": 9810,
+    "sha256": "d1bebe8d216c0d502568f9462d83d01b4077652399599b3323ac5d4406fa5a32"
+  },
+  "validation.json": {
+    "bytes": 43456,
+    "sha256": "c84acf77b1cb18c27d5e2eb798d4c65b32e1975691dd11b7eb37d6ef84b07579"
+  }
+}

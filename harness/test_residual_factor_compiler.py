@@ -219,7 +219,7 @@ class CompilerContractTests(unittest.TestCase):
         bad["plan_receipt"]["value"] = new_plan
         bad["configuration_receipts"]["problem"]["value"]["program"] = new_program
         bad["factor"]["sources"]["spec"]["value"]["context"]["compiler_plan_sha256"] = P.digest(new_plan)
-        records = [bad["plan_receipt"], *bad["configuration_receipts"].values(), *bad["factor_inputs"].values(),
+        records = [bad["plan_receipt"], bad["source_guard"], *bad["configuration_receipts"].values(), *bad["factor_inputs"].values(),
                    *bad["factor"]["sources"].values(), *bad["factor"]["nodes"].values(),
                    bad["factor"]["root"], bad["root"]]
         nodes = {record["node_id"]: record for record in records}
