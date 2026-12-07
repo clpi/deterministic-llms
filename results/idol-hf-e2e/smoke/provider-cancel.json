@@ -1,0 +1,11 @@
+{
+  "operation": "cancel",
+  "outcome": {
+    "kind": "acknowledgement",
+    "resource_id": "6b1680245f905d9800644123",
+    "action": "canceled",
+    "message": "✓ Job 6b1680245f905d9800644123 has been cancelled.\n\nTo verify, call this tool with `{\"operation\": \"inspect\", \"args\": {\"job_id\": \"6b1680245f905d9800644123\"}}`"
+  },
+  "total_results": 1,
+  "results_shared": 1
+}

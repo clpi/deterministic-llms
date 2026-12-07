@@ -3,6 +3,17 @@
   "authorized_aggregate_usd": "30.00",
   "cap_basis": "The prior recorded continuation credit-cap headroom is used as a conservative new-admission cap; no current balance is inferred.",
   "conservative_combined_cap_usd": "27.00",
+  "current_observation": {
+    "actual_new_provider_usage_usd": null,
+    "basis": "Running main and canceled smoke without a provider finish timestamp retain their full reservations. Finished attempts use retained provider-lifetime hardware upper bounds. Unused transport reservations remain reserved and are not submitted jobs.",
+    "combined_hardware_upper_bound_usd": "25.31",
+    "is_invoice": false,
+    "main_job_status": "RUNNING",
+    "new_commitment_upper_bound_usd": "6.40",
+    "observed_at_utc": "2026-12-07T10:42:19.636755+00:00",
+    "unreserved_new_allowance_usd": "1.69",
+    "unused_transport_reservation_usd": "0.10"
+  },
   "historical_liability": {
     "cash_credit_purchase_usd": "25.00",
     "combined_hardware_upper_bound_usd": "18.91",
@@ -45,6 +56,11 @@
   "schema": "prlm.idol-hf.accounting.v1",
   "scope": "New job reservations only; historical commitments remain external and are never recreated as invented provider jobs.",
   "settlement": "Bind each actual returned provider job ID. Tighten only from retained terminal hardware evidence or settle from measured actual charges; a queued/running job retains its full reservation.",
-  "submitted_job_ids": [],
+  "submitted_job_ids": [
+    "6b1680245f905d9800644123",
+    "6b168103dccc34da945cd0e9",
+    "6b1681e35f905d98006442b2",
+    "6b1684a4dccc34da945cd4a6"
+  ],
   "unreserved_new_allowance_usd": "1.99"
 }

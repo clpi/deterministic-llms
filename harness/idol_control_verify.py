@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from contextlib import contextmanager
 import gzip
 import hashlib
 import json
+import multiprocessing
 from pathlib import Path
 import sqlite3
 import struct
@@ -182,17 +184,26 @@ class History:
 
 @contextmanager
 def history(path, models):
-    """Only temporary copies are opened through Journal's writable API."""
+    """Replay literal retained DB bytes; never open its SQLite/WAL namespace."""
     path = Path(path)
-    original_hash = V.sha(path.read_bytes())
-    with tempfile.TemporaryDirectory(prefix="idol-offline-journal-") as temporary:
-        target = Path(temporary) / "copy.sqlite"
-        with sqlite3.connect(path.as_uri() + "?mode=ro", uri=True) as source, sqlite3.connect(target) as destination:
-            V.require(source.execute("PRAGMA integrity_check").fetchone() == ("ok",), "SQLite integrity check failed")
-            source.backup(destination)
-        registry, _ = D.registry(models)
-        yield History(J.Journal(target, registry, cache_limit=256))
-    V.require(V.sha(path.read_bytes()) == original_hash, "verification changed the retained Journal")
+    original = path.read_bytes()
+    original_hash = V.sha(original)
+    try:
+        with tempfile.TemporaryDirectory(prefix="idol-offline-journal-") as temporary:
+            target = Path(temporary) / "copy.sqlite"
+            target.write_bytes(original)
+            # Even mode=ro may create source sidecars or import unbound WAL
+            # transactions. Only the transported main-file bytes are evidence.
+            connection = sqlite3.connect(target)
+            try:
+                V.require(connection.execute("PRAGMA integrity_check").fetchone() == ("ok",),
+                          "SQLite integrity check failed")
+            finally:
+                connection.close()
+            registry, _ = D.registry(models)
+            yield History(J.Journal(target, registry, cache_limit=256))
+    finally:
+        V.require(V.sha(path.read_bytes()) == original_hash, "verification changed the retained Journal")
 
 
 def _control_row(root, row, question, journal):
@@ -396,7 +407,74 @@ def verify_source(bundle, *, source_root=None, expected_source_sha=None):
             "public_hashes_authenticate_provider": False}
 
 
-def verify_journals(directory, *, rows=None, contract=None):
+def _verify_question_journal(root, name, members, models, inputs):
+    with history(V.artifact(root, name), models) as saved:
+        for row in members:
+            saved.settlement(row, inputs[row["model_key"]])
+            publication = saved.publications["publish:selection:" + row["model_key"] + ":" + row["method"]]
+            V.require(publication["receipt"]["value"] == row["decision"],
+                      "reported decision differs from durable historical publication")
+        saved.assert_attempts({row["run_id"] for row in members})
+        final = totals(saved.facts(saved.head))["generated_tokens"]
+        V.require(final["spent"] == sum(len(row["output_ids"]) for row in members) and final["held"] == 0,
+                  "question Journal has unmatched charges or liabilities")
+        V.require(final["capacity"] == members[0]["invocation"]["max_new"] * (len(models) * 4 + 24),
+                  "question resource capacity differs from admitted experiment")
+        V.require(len(saved.publications) == len(members), "question Journal has an undeclared publication")
+        return {"path": name, "runs": len(members), "generated_tokens": final["spent"], "audit": saved.audit}
+
+
+_WORKER_CONTEXT = None
+
+
+def _initialize_journal_worker(root, models, inputs):
+    # Spawned processes receive immutable input data only. SQLite connections,
+    # interpreter caches, and temporary database copies are never inherited.
+    global _WORKER_CONTEXT
+    _WORKER_CONTEXT = (root, models, inputs)
+
+
+def _journal_worker(job):
+    V.require(_WORKER_CONTEXT is not None, "Journal worker was not initialized")
+    root, models, inputs = _WORKER_CONTEXT
+    name, members = job
+    return _verify_question_journal(root, name, members, models, inputs)
+
+
+def _audit_question_jobs(root, jobs, models, inputs, workers):
+    V.require(type(workers) is int and 1 <= workers <= 4, "Journal workers must be an integer from 1 through 4")
+    if workers == 1 or len(jobs) <= 1:
+        return [_verify_question_journal(root, name, members, models, inputs) for name, members in jobs]
+    count = min(workers, len(jobs))
+    results, pending, next_job = [None] * len(jobs), {}, 0
+    executor = ProcessPoolExecutor(max_workers=count, mp_context=multiprocessing.get_context("spawn"),
+                                   initializer=_initialize_journal_worker, initargs=(str(root), models, inputs))
+    try:
+        while next_job < count:
+            pending[executor.submit(_journal_worker, jobs[next_job])] = next_job
+            next_job += 1
+        while pending:
+            completed, _ = wait(pending, return_when=FIRST_COMPLETED)
+            # Observe every completed failure before submitting any more work.
+            # Return order remains the original sorted question order, regardless
+            # of process completion order.
+            for future in sorted(completed, key=lambda item: pending[item]):
+                index = pending.pop(future)
+                results[index] = future.result()
+            while len(pending) < count and next_job < len(jobs):
+                pending[executor.submit(_journal_worker, jobs[next_job])] = next_job
+                next_job += 1
+        return results
+    finally:
+        for future in pending:
+            future.cancel()
+        # At most count workers can already be running; no unbounded queued
+        # population survives an exception or a parent interruption.
+        executor.shutdown(wait=True, cancel_futures=True)
+
+
+def verify_journals(directory, *, rows=None, contract=None, workers=1):
+    V.require(type(workers) is int and 1 <= workers <= 4, "Journal workers must be an integer from 1 through 4")
     root = Path(directory).resolve()
     rows = V.json_lines(V.artifact(root, "records.jsonl")) if rows is None else rows
     contract = read(root, "CONTRACT.json") if contract is None else contract
@@ -424,22 +502,7 @@ def verify_journals(directory, *, rows=None, contract=None):
         expected_path = "journals/" + V.sha(row["question_id"].encode()) + ".sqlite"
         V.require(row["journal"]["path"] == expected_path, "question observation points at another Journal")
         groups[expected_path].append(row)
-    results = []
-    for name, members in sorted(groups.items()):
-        with history(V.artifact(root, name), models) as saved:
-            for row in members:
-                saved.settlement(row, inputs[row["model_key"]])
-                publication = saved.publications["publish:selection:" + row["model_key"] + ":" + row["method"]]
-                V.require(publication["receipt"]["value"] == row["decision"],
-                          "reported decision differs from durable historical publication")
-            saved.assert_attempts({row["run_id"] for row in members})
-            final = totals(saved.facts(saved.head))["generated_tokens"]
-            V.require(final["spent"] == sum(len(row["output_ids"]) for row in members) and final["held"] == 0,
-                      "question Journal has unmatched charges or liabilities")
-            V.require(final["capacity"] == members[0]["invocation"]["max_new"] * (len(models) * 4 + 24),
-                      "question resource capacity differs from admitted experiment")
-            V.require(len(saved.publications) == len(members), "question Journal has an undeclared publication")
-            results.append({"path": name, "runs": len(members), "generated_tokens": final["spent"], "audit": saved.audit})
+    results = _audit_question_jobs(root, sorted(groups.items()), models, inputs, workers)
     return {"verified": True, "journals": results, "attempts": len(rows),
             "tokenizer_independently_reexecuted": False, "provider_execution_independently_authenticated": False}
 
@@ -473,7 +536,7 @@ def verify_counters(directory, rows, controls):
             "counters_externally_authenticated": False}
 
 
-def verify_bundle(directory, *, source_root=None, expected_source_sha=None):
+def verify_bundle(directory, *, source_root=None, expected_source_sha=None, workers=1):
     """Accept one completed transported attempt, with all evidence joins checked."""
     bundle = Path(directory).resolve()
     sources = verify_source(bundle, source_root=source_root, expected_source_sha=expected_source_sha)
@@ -481,7 +544,7 @@ def verify_bundle(directory, *, source_root=None, expected_source_sha=None):
     inference = V.verify(root)
     rows = V.json_lines(V.artifact(root, "records.jsonl"))
     controls = verify_controls(root)
-    journals = verify_journals(root, rows=rows)
+    journals = verify_journals(root, rows=rows, workers=workers)
     counters = verify_counters(root, rows, controls)
     policy = None
     if sources["phase"] == "main":
@@ -503,8 +566,10 @@ def main():
     parser.add_argument("--bundle", action="store_true")
     parser.add_argument("--source-root")
     parser.add_argument("--source-sha")
+    parser.add_argument("--workers", type=int, choices=range(1, 5), default=1,
+                        help="independent primary Journal audit processes (default 1; at most 4)")
     args = parser.parse_args()
-    result = (verify_bundle(args.directory, source_root=args.source_root, expected_source_sha=args.source_sha)
+    result = (verify_bundle(args.directory, source_root=args.source_root, expected_source_sha=args.source_sha, workers=args.workers)
               if args.bundle else verify_controls(args.directory))
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
 

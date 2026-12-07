@@ -1,0 +1,44 @@
+{
+  "operation": "run",
+  "outcome": {
+    "kind": "job",
+    "job": {
+      "id": "6b1684a4dccc34da945cd4a6",
+      "url": "https://huggingface.co/jobs/clpi/6b1684a4dccc34da945cd4a6",
+      "created_at": "2026-12-07T10:04:20.927Z",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "-c",
+        "import hashlib,runpy,sys,urllib.request\nsource=\"ce404c337a6c1f91225ac2da9e8046ef19a68473\"\nurl=\"https://raw.githubusercontent.com/clpi/deterministic-llms/\"+source+\"/harness/hf_idol_run.py\"\ndata=urllib.request.urlopen(url,timeout=45).read()\nassert hashlib.sha256(data).hexdigest()==\"e06c11ed6c8cd0630a4c7755108980f7153b3ab61cfbedd0a174fd4de97dfa1c\",\"launcher hash mismatch\"\npath=\"/tmp/hf_idol_run.py\"\nopen(path,\"wb\").write(data)\nsys.argv=[path,source,\"--contract-sha256\",\"71523a1c73f5d08368b5294b46491f2c132f15be47eac8b19edbd1fd4df551a5\",\"--attempt-id\",\"idol-main-v1\",\"--outdir\",\"/tmp/idol-hf-main\",\"--seconds\",\"9900\",\"--phase\",\"main\"]\nrunpy.run_path(path,run_name=\"__main__\")\n"
+      ],
+      "arguments": [],
+      "environment_variable_names": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS"
+      ],
+      "secret_names": [],
+      "flavor": "l40sx1",
+      "arch": "amd64",
+      "status": {
+        "stage": "SCHEDULING",
+        "message": null
+      },
+      "owner": {
+        "id": "647185a23f8330ec73c7c706",
+        "name": "clpi",
+        "type": "user"
+      },
+      "created_by": {
+        "id": "647185a23f8330ec73c7c706",
+        "name": "clpi"
+      },
+      "labels": {},
+      "timeout_seconds": 10500,
+      "scheduling_timeout_seconds": 3600
+    }
+  },
+  "total_results": 1,
+  "results_shared": 1
+}

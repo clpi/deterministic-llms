@@ -1,6 +1,8 @@
 """Offline grading trust boundaries and phase semantics; no model calls."""
 from copy import deepcopy
+from contextlib import redirect_stdout, redirect_stderr
 import importlib.metadata as metadata
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -100,6 +102,26 @@ class ScoringTests(unittest.TestCase):
 
 
 class PhaseAndInputTests(unittest.TestCase):
+    def test_worker_argument_is_bounded_and_forwarded_with_sequential_default(self):
+        base = ["retained", "--outdir", "analysis", "--source-sha", "a" * 40,
+                "--contract-sha256", "b" * 64, "--source-root", "producer"]
+        def accepted(*args, **kwargs):
+            return {"provenance": {"phase": "main", "execution": {"journal_workers": kwargs["workers"]}}}
+        for options, workers in (([], 1), (["--workers", "4"], 4)):
+            with self.subTest(workers=workers), patch.object(A, "analyze_bundle", side_effect=accepted) as analyze:
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    A.main(base + options)
+                self.assertEqual(analyze.call_args.kwargs["workers"], workers)
+                self.assertEqual(analyze.call_args.kwargs["source_root"], "producer")
+                self.assertEqual(json.loads(output.getvalue())["journal_workers"], workers)
+        for workers in (0, 5, True, 1.0):
+            with self.subTest(invalid=workers), self.assertRaisesRegex(ValueError, "Journal workers"):
+                A.analyze_bundle("missing-input", "unused-output", source_sha="a" * 40,
+                                 contract_sha256="b" * 64, datasets={}, workers=workers)
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            A.main(base + ["--workers", "5"])
+
     def test_smoke_never_calls_accuracy_or_policy_analysis(self):
         with patch.object(V, "analyze", side_effect=AssertionError("smoke accuracy forbidden")), \
              patch.object(V, "audit_policy", side_effect=AssertionError("smoke policy forbidden")), \

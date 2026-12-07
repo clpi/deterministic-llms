@@ -5,6 +5,7 @@ Example (the input is a restored launcher bundle, not its experiment subdir)::
     python harness/analyze_idol_hf.py RESTORED --outdir ANALYSIS \
       --source-sha SOURCE40 --contract-sha256 CONTRACT64 \
       --source-root /path/to/exact/producer/source \
+      --workers 4 \
       --dataset gsm8k=/path/to/gsm8k-test.parquet \
       --dataset math=/path/to/math-test.jsonl
 
@@ -295,7 +296,8 @@ def write_outputs(destination, outputs, provenance):
     return manifest
 
 
-def analyze_bundle(directory, destination, *, source_sha, contract_sha256, datasets, source_root=None):
+def analyze_bundle(directory, destination, *, source_sha, contract_sha256, datasets, source_root=None, workers=1):
+    V.require(type(workers) is int and 1 <= workers <= 4, "Journal workers must be an integer from 1 through 4")
     root, destination = Path(directory).absolute(), Path(destination).absolute()
     V.require(not destination.exists() and not destination.resolve().is_relative_to(root.resolve()),
               "fresh output directory outside retained evidence required")
@@ -311,7 +313,7 @@ def analyze_bundle(directory, destination, *, source_sha, contract_sha256, datas
     dataset_inputs = validate_datasets(questions, contract, datasets)
     models = validate_models(experiment, contract, source)
     from idol_control_verify import verify_bundle
-    bundle_verification = verify_bundle(root, source_root=source_root, expected_source_sha=source_sha)
+    bundle_verification = verify_bundle(root, source_root=source_root, expected_source_sha=source_sha, workers=workers)
     V.require(bundle_verification.get("verified") is True, "durable bundle verification did not pass")
     # The bundle verifier invokes V.verify with the retained frozen contract.
     verified = dict(bundle_verification["inference"])
@@ -336,7 +338,8 @@ def analyze_bundle(directory, destination, *, source_sha, contract_sha256, datas
         "analysis_code": code, "analysis_code_sha256": value_hash(code), "packages": packages,
         "python": {"version": sys.version, "implementation": platform.python_implementation(),
                    "executable_sha256": file_hash(sys.executable)}, "offline": True,
-        "new_model_calls": 0, "provider_authentication_performed": False}
+        "new_model_calls": 0, "provider_authentication_performed": False,
+        "execution": {"journal_workers": workers}}
     verified.update(phase=phase, qualification_only=phase == "smoke", source_sha=source_sha,
                     contract_sha256=contract_sha256, inputs_sha256=provenance["inputs_sha256"],
                     analysis_code_sha256=provenance["analysis_code_sha256"],
@@ -353,6 +356,8 @@ def main(argv=None):
     parser.add_argument("--source-sha", required=True)
     parser.add_argument("--source-root", help="Exact historical producer checkout; loaded interpreter sources must still match.")
     parser.add_argument("--contract-sha256", required=True)
+    parser.add_argument("--workers", type=int, choices=range(1, 5), default=1,
+                        help="Bounded processes for independent per-question Journal audits; default 1.")
     parser.add_argument("--dataset", action="append", default=[], metavar="BENCHMARK=PATH")
     args = parser.parse_args(argv)
     datasets = {}
@@ -362,9 +367,11 @@ def main(argv=None):
                   "unique --dataset gsm8k=PATH or math=PATH required")
         datasets[name] = path
     manifest = analyze_bundle(args.directory, args.outdir, source_sha=args.source_sha,
-                              contract_sha256=args.contract_sha256, datasets=datasets, source_root=args.source_root)
+                              contract_sha256=args.contract_sha256, datasets=datasets, source_root=args.source_root,
+                              workers=args.workers)
     print(V.canonical({"schema": SCHEMA, "phase": manifest["provenance"]["phase"],
-                       "output_files": list(OUTPUTS) + ["MANIFEST.json"], "new_model_calls": 0}))
+                       "output_files": list(OUTPUTS) + ["MANIFEST.json"], "new_model_calls": 0,
+                       "journal_workers": manifest["provenance"]["execution"]["journal_workers"]}))
     return 0
 
 

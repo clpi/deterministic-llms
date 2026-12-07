@@ -128,8 +128,8 @@ class DurableControlTests(unittest.TestCase):
         return target
 
     def test_complete_source_bound_bundle_and_durable_controls_are_replayed_read_only(self):
-        files = [p for p in self.bundle.rglob("*") if p.is_file()]
-        before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+        before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in self.bundle.rglob("*") if p.is_file()}
         result = self.W.verify_bundle(self.bundle, source_root=self.source, expected_source_sha="1" * 40)
         self.assertTrue(result["verified"])
         self.assertEqual(result["inference"]["runs"], 4)
@@ -137,7 +137,38 @@ class DurableControlTests(unittest.TestCase):
         self.assertEqual(result["journals"]["attempts"], 4)
         self.assertEqual(result["counters"]["models"]["tiny"]["generated_tokens"], 28)
         self.assertFalse(result["controls"]["controlled_storage_fault_independently_observed"])
-        self.assertEqual(before, {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
+        self.assertEqual(before, {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                                  for p in self.bundle.rglob("*") if p.is_file()})
+
+    def test_unbound_live_wal_cannot_override_retained_main_database_bytes(self):
+        bundle = self.copied()
+        root = bundle / "experiment"
+        rows = self.W.V.json_lines(root / "records.jsonl")
+        metadata = self.W.read(root, "models/tiny.json")
+        models = {"tiny": self.W.RetainedEncoder(metadata, rows)}
+        path = root / rows[0]["journal"]["path"]
+        original = path.read_bytes()
+        connection = sqlite3.connect(path)
+        try:
+            connection.execute("PRAGMA journal_mode=WAL")
+            connection.execute("PRAGMA wal_autocheckpoint=0")
+            event, body = connection.execute("SELECT event_id,body FROM events LIMIT 1").fetchone()
+            expected = json.loads(body)
+            # Keep a committed, invalid transaction only in the adjacent WAL.
+            # The main file still contains the exact transported evidence.
+            connection.execute("UPDATE events SET body='{}' WHERE event_id=?", (event,))
+            connection.commit()
+            self.assertEqual(path.read_bytes(), original)
+            self.assertTrue(path.with_name(path.name + "-wal").is_file())
+            before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in bundle.rglob("*") if p.is_file()}
+            with self.W.history(path, models) as saved:
+                self.assertEqual(saved.events[event]["request"], expected["request"])
+                self.assertEqual(saved.audit["events"], len(saved.events))
+            self.assertEqual(before, {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                                      for p in bundle.rglob("*") if p.is_file()})
+        finally:
+            connection.close()
 
     def test_claimed_success_cannot_hide_relabelled_row_recovery_or_charge(self):
         for mutation in ("answer", "recovery", "charge", "reweight"):
@@ -177,10 +208,17 @@ class DurableControlTests(unittest.TestCase):
         bundle = self.copied()
         root = bundle / "experiment"
         path = root / "controls/tiny/live.sqlite"
-        with sqlite3.connect(path) as db:
+        db = sqlite3.connect(path)
+        try:
             body = json.loads(db.execute("SELECT body FROM events WHERE event_id='revoke'").fetchone()[0])
             body["request"]["updates"]["allow"] = True
             db.execute("UPDATE events SET body=? WHERE event_id='revoke'", (json.dumps(body),))
+            db.commit()
+            # This case tampers the transported main file, unlike the
+            # separate adversarial WAL-only test above.
+            db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        finally:
+            db.close()
         with self.assertRaises(ValueError):
             self.W.verify_controls(root)
 
@@ -208,6 +246,33 @@ class DurableControlTests(unittest.TestCase):
         path.write_text(json.dumps(value))
         with self.assertRaisesRegex(ValueError, "unaccounted model"):
             self.W.verify_counters(root, rows, controls)
+
+    def test_real_spawned_audits_match_sequential_and_propagate_tampering(self):
+        root = self.bundle / "experiment"
+        rows = self.W.V.json_lines(root / "records.jsonl")
+        metadata = self.W.read(root, "models/tiny.json")
+        retained = rows + [self.W.read(root, "controls/tiny/" + label + ".json")
+                           for label in ("initial", "edited", "cold-reference")]
+        models = {"tiny": self.W.RetainedEncoder(metadata, retained)}
+        inputs = {"tiny": metadata}
+        name = rows[0]["journal"]["path"]
+        before = hashlib.sha256((root / name).read_bytes()).hexdigest()
+        # Five cold copies exercise four real processes and bounded queue
+        # refill. The HF smoke benchmark also compares distinct question DBs.
+        jobs = [(name, deepcopy(rows)) for _ in range(5)]
+        sequential = self.W._audit_question_jobs(root, jobs, models, inputs, 1)
+        parallel = self.W._audit_question_jobs(root, jobs, models, inputs, 4)
+        self.assertEqual(parallel, sequential)
+        bad = deepcopy(rows)
+        bad[0]["text"] += " forged result"
+        with self.assertRaisesRegex(ValueError, "durable observation"):
+            self.W._audit_question_jobs(root, [(name, rows), (name, bad)], models, inputs, 2)
+        self.assertEqual(before, hashlib.sha256((root / name).read_bytes()).hexdigest())
+
+    def test_worker_count_cannot_exceed_bound_or_be_coerced(self):
+        for workers in (0, -1, 5, True, 2.0, "2", None):
+            with self.subTest(workers=workers), self.assertRaisesRegex(ValueError, "workers"):
+                self.W.verify_journals("/not-read-for-invalid-worker-count", workers=workers)
 
 
 if __name__ == "__main__":

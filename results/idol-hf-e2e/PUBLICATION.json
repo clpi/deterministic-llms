@@ -1,0 +1,23 @@
+{
+  "datasets": {
+    "gsm8k": {
+      "path": "results/idol-hf-e2e/datasets/gsm8k-test.parquet",
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    "math": {
+      "path": "results/idol-hf-e2e/datasets/math-test.jsonl",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    }
+  },
+  "runs": [
+    {
+      "contract_sha256": "71523a1c73f5d08368b5294b46491f2c132f15be47eac8b19edbd1fd4df551a5",
+      "evidence_path": "results/idol-hf-e2e/smoke-v3/evidence",
+      "id": "smoke-v3",
+      "manifest_sha256": "ee7920b2a8b2924d436f37f768e53e7323ba337bd4901a99f127b7d9aa7cc1ce",
+      "phase": "smoke",
+      "source_sha": "01316facc448341f18f22365a2775c7a33c35d8f"
+    }
+  ],
+  "schema": "prlm.idol-hf-publication.v1"
+}

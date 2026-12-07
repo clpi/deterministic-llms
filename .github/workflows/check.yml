@@ -14,12 +14,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - name: Install pinned evaluator dependencies
-        run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu transformers==5.24.1 numpy==2.5.3 huggingface_hub==2.6.0 safetensors==0.8.0 pyarrow==26.0.1 sympy==1.14.0 math-verify==0.8.0 wasmtime==51.0.0
+        run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu transformers==5.24.1 numpy==2.5.3 huggingface_hub==2.6.0 safetensors==0.8.0 pyarrow==26.0.1 sympy==1.14.0 math-verify==0.8.0 latex2sympy2-extended==1.10.2 antlr4-python3-runtime==4.13.2 mpmath==1.3.0 wasmtime==51.0.0
       - name: Run every evaluator test script, including negative controls
         run: python harness/check_python.py
       - name: Verify complete Hugging Face evidence at its immutable historical code cut
         run: |
           python harness/verify_historical_cut.py --audit --scoring
+      - name: Reconstruct published Idol evidence and recompute scoring and policy reports
+        run: python harness/verify_idol_publication.py --mode python
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -36,6 +38,8 @@ jobs:
         run: |
           python3 -m pip install --target "$RUNNER_TEMP/idol-replay-deps" numpy==2.5.3 wasmtime==51.0.0
           PYTHONPATH="$RUNNER_TEMP/idol-replay-deps:harness" python3 harness/test_idol_lean_replay.py -v
+      - name: Replay published Hugging Face vectors through compiled Idol and Lean
+        run: PYTHONPATH="$RUNNER_TEMP/idol-replay-deps:harness" python3 harness/verify_idol_publication.py --mode lean --lean lean/.lake/build/bin/prlm
       - name: Replay recorded GPT-2 steps through the proved functions
         run: lean/.lake/build/bin/prlm decide tests/fixture.bin --expect 3
       - name: Check fixture identity, exact score radii, and replay boundaries
