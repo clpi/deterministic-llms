@@ -96,7 +96,10 @@ class Model:
     def __init__(self, model, tokenizer, metadata, selector, device="cuda"):
         import torch
         self.torch, self.m, self.tok = torch, model, tokenizer
-        self.inputs, self.selector, self.device = metadata, selector, device
+        # Framework versions can be str subclasses (TorchVersion). The Journal
+        # intentionally accepts only exact JSON types, so normalize once at the
+        # model boundary before any metadata enters an admitted identity.
+        self.inputs, self.selector, self.device = json.loads(canonical(metadata)), selector, device
         self.forward_calls = self.generated_tokens = 0
         self.eos = tuple(metadata.get("eos_ids", (151643, 151645)))
 
@@ -121,8 +124,8 @@ class Model:
                     trust_remote_code=False, torch_dtype=torch.float32,
                     attn_implementation="sdpa").to("cuda").eval()
         metadata = {"repo": spec["repo"], "revision": spec["revision"], "dtype": "float32",
-                    "files_sha256": hashes, "torch": torch.__version__,
-                    "transformers": transformers.__version__, "device": torch.cuda.get_device_name(0),
+                    "files_sha256": hashes, "torch": str(torch.__version__),
+                    "transformers": str(transformers.__version__), "device": torch.cuda.get_device_name(0),
                     "attention": "sdpa", "tf32": False, "eos_ids": [151643, 151645],
                     "adapter_sha256": SOURCE_SHA256, "native": selector.identity,
                     "max_context_tokens": int(model.config.max_position_embeddings)}

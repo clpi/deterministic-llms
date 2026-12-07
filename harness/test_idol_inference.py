@@ -102,6 +102,21 @@ class IdolInferenceTests(unittest.TestCase):
         settled = session.settle(slot, attempt, prepared, claim, row)
         return prepared, claim, row, settled
 
+    def test_framework_metadata_is_normalized_before_journal_admission(self):
+        class FrameworkVersion(str):
+            pass
+        metadata = {**self.model.inputs, "torch": torch.__version__,
+                    "transformers": FrameworkVersion("4.57.6")}
+        with self.assertRaises(R.ContractError):
+            R.clone(metadata)
+        model = H.Model(self.neural, TinyTokenizer(), metadata, self.selector, device="cpu")
+        self.assertIs(type(model.inputs["torch"]), str)
+        self.assertIs(type(model.inputs["transformers"]), str)
+        self.assertEqual(R.clone(model.inputs), model.inputs)
+        session = H.Session(self.root / "framework-metadata.sqlite",
+            {"question_id": "framework-metadata", "problem": "a"}, {"tiny": model}, "a", 4)
+        self.assertEqual(session.packet("tiny")["input_ids"], model.encode("a"))
+
     def test_four_modes_execute_neural_forward_and_native_full_vocabulary_traces(self):
         requests = [self.request(method) for method in H.METHODS]
         results = self.model.generate(requests, self.root)
