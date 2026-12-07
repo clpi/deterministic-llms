@@ -1,0 +1,284 @@
+"""Local launcher controls: no provider operation, model download or inference."""
+from __future__ import annotations
+
+import argparse
+from contextlib import redirect_stdout
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+import textwrap
+import time
+import unittest
+from unittest.mock import patch
+
+import hf_idol_run as L
+import hf_receipts as H
+
+
+class LauncherTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="idol-launcher-test-", dir="/tmp")
+        self.root = Path(self.temporary.name)
+        self.contract = {"runtime": {"image": L.IMAGE,
+                                    "dependencies": {"wasmtime": "51.0.0", "pyarrow": "26.0.1"}}}
+        self.contract_bytes = (json.dumps(self.contract, sort_keys=True) + "\n").encode()
+        self.contract_sha = L.sha(self.contract_bytes)
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def source_fixture(self):
+        data = {name: (name + "\n").encode() for name in L.REQUIRED}
+        data[L.CONTRACT] = self.contract_bytes
+        data["out/large-history.bin"] = b"historical outputs must not be downloaded"
+        entries = [{"path": name, "mode": "100644", "type": "blob", "size": len(value),
+                    "sha": hashlib.sha1(b"blob " + str(len(value)).encode() + b"\0" + value).hexdigest()}
+                   for name, value in data.items()]
+        tree = {"sha": "2" * 40, "truncated": False, "tree": entries}
+        requested = []
+        def download(url, limit, deadline):
+            requested.append(url)
+            if "api.github.com" in url:
+                return json.dumps(tree).encode()
+            return data[url.split("/" + "1" * 40 + "/", 1)[1]]
+        return data, tree, requested, download
+
+    def test_checkout_preserves_native_bytes_and_excludes_historical_outputs(self):
+        data, _, requested, download = self.source_fixture()
+        manifest = L.checkout("1" * 40, self.root / "source", self.contract_sha,
+                              time.monotonic() + 10, download=download)
+        self.assertEqual((self.root / "source/native/idol/select.wasm").read_bytes(), data["native/idol/select.wasm"])
+        self.assertEqual(manifest["files"][L.CONTRACT]["sha256"], self.contract_sha)
+        self.assertFalse(any("large-history" in url for url in requested))
+        self.assertEqual(set(manifest["files"]), L.REQUIRED)
+
+    def test_checkout_rejects_mutated_native_blob(self):
+        data, _, _, download = self.source_fixture()
+        data["native/idol/select.wasm"] += b"mutation"
+        with self.assertRaisesRegex(ValueError, "Git blob"):
+            L.checkout("1" * 40, self.root / "source", self.contract_sha,
+                       time.monotonic() + 10, download=download)
+
+    def test_checkout_rejects_native_symlink_and_contract_relabel(self):
+        _, tree, _, download = self.source_fixture()
+        native = next(row for row in tree["tree"] if row["path"] == "native/idol/select.wasm")
+        native["mode"] = "120000"
+        with self.assertRaisesRegex(ValueError, "regular"):
+            L.checkout("1" * 40, self.root / "bad-link", self.contract_sha,
+                       time.monotonic() + 10, download=download)
+        native["mode"] = "100644"
+        with self.assertRaisesRegex(ValueError, "contract differs"):
+            L.checkout("1" * 40, self.root / "bad-contract", "0" * 64,
+                       time.monotonic() + 10, download=download)
+
+    def test_source_path_and_missing_native_closure_are_rejected(self):
+        with self.assertRaises(ValueError):
+            L.source_member("native/idol/../../credential")
+        _, tree, _, download = self.source_fixture()
+        tree["tree"] = [row for row in tree["tree"] if row["path"] != "native/idol/select.wasm"]
+        with self.assertRaisesRegex(ValueError, "closure"):
+            L.checkout("1" * 40, self.root / "missing", self.contract_sha,
+                       time.monotonic() + 10, download=download)
+
+    def test_runtime_pins_cannot_replace_torch_or_image(self):
+        self.assertEqual(L.runtime_dependencies(self.contract)["wasmtime"], "51.0.0")
+        self.contract["runtime"]["dependencies"]["torch"] = "2.10.0"
+        with self.assertRaises(ValueError):
+            L.runtime_dependencies(self.contract)
+        del self.contract["runtime"]["dependencies"]["torch"]
+        self.contract["runtime"]["image"] = "vllm/vllm-openai:latest"
+        with self.assertRaises(ValueError):
+            L.runtime_dependencies(self.contract)
+
+    def test_model_environment_has_no_hf_token_or_prior_credential_lookup(self):
+        env, removed = L.clean_environment({"HF_TOKEN": "fixture-secret", "HUGGING_FACE_HUB_TOKEN": "another",
+            "HF_TOKEN_PATH": "/prior/token", "HF_HOME": "/prior", "PYTHONPATH": "/prior/python",
+            "PATH": "/bin", "LD_LIBRARY_PATH": "/driver"}, self.root / "anonymous")
+        self.assertNotIn("HF_TOKEN", env)
+        self.assertNotIn("HUGGING_FACE_HUB_TOKEN", env)
+        self.assertNotIn("PYTHONPATH", env)
+        self.assertEqual(env["PATH"], "/bin")
+        self.assertEqual(env["HF_HUB_DISABLE_IMPLICIT_TOKEN"], "1")
+        self.assertEqual(env["HF_TOKEN_PATH"], str(self.root / "anonymous/no-token"))
+        self.assertIn("HF_TOKEN", removed)
+        self.assertNotIn("fixture-secret", json.dumps([env, removed]))
+
+    def test_active_sqlite_is_exported_as_a_readable_checkpoint(self):
+        output = self.root / "out"
+        output.mkdir()
+        db = sqlite3.connect(output / "journal.sqlite")
+        try:
+            db.execute("pragma journal_mode=wal")
+            db.execute("create table observations (id text, cost integer)")
+            db.execute("insert into observations values ('original',7)")
+            db.commit()
+            (output / "partial.tmp").write_text("not a committed record")
+            target = self.root / "snapshot"
+            target.mkdir()
+            files, skipped = L.snapshot(output, target, final=False, deadline=time.monotonic() + 5)
+            self.assertTrue(files["journal.sqlite"]["sqlite_backup"])
+            with sqlite3.connect(target / "journal.sqlite") as restored:
+                self.assertEqual(restored.execute("select * from observations").fetchall(), [("original", 7)])
+            self.assertIn("partial.tmp", skipped)
+            self.assertFalse((target / "partial.tmp").exists())
+        finally:
+            db.close()
+
+    def test_snapshot_rejects_symlinks(self):
+        output = self.root / "out"
+        output.mkdir()
+        (self.root / "outside").write_text("outside")
+        (output / "link").symlink_to(self.root / "outside")
+        with self.assertRaisesRegex(ValueError, "symbolic"):
+            L.snapshot(output, self.root / "snapshot", final=True, deadline=time.monotonic() + 5)
+
+    def args(self, *, seconds=10, phase="smoke"):
+        return argparse.Namespace(source_sha="1" * 40, contract_sha256=self.contract_sha,
+            attempt_id="local-fixture", outdir=self.root / "out", seconds=seconds,
+            phase=phase, export_every_seconds=60)
+
+    def fixture_checkout(self, worker):
+        def checkout(source_sha, destination, contract_sha256, deadline):
+            root = Path(destination)
+            (root / "harness").mkdir(parents=True, exist_ok=True)
+            (root / "tasks").mkdir()
+            (root / L.CONTRACT).write_bytes(self.contract_bytes)
+            (root / L.WORKER).write_text(worker)
+            (root / "harness/hf_receipts.py").write_bytes(Path(H.__file__).read_bytes())
+            (root / "harness/cuda_driver_probe.py").write_text(
+                "def diagnose(*args):\n    return {'host_first_working':False,'default_working':True}\n")
+            return {"source_sha": source_sha, "contract_sha256": contract_sha256,
+                    "files": {L.SELF: {"sha256": L.sha(Path(L.__file__).read_bytes())}}}
+        return checkout
+
+    def worker(self, *, complete=True, delay=False, exit_code=0):
+        code = '''
+import argparse,hashlib,json,os,pathlib,time
+p=argparse.ArgumentParser()
+p.add_argument('--outdir');p.add_argument('--contract');p.add_argument('--seconds');p.add_argument('--phase')
+a=p.parse_args();out=pathlib.Path(a.outdir);out.mkdir(parents=True)
+(out/'records.jsonl').write_text('{"answer":"42","cost":7}\\n')
+(out/'ENV.json').write_text(json.dumps({'token_present':'HF_TOKEN' in os.environ,'implicit_token':os.environ.get('HF_HUB_DISABLE_IMPLICIT_TOKEN')}))
+record={'schema':'prlm.idol-hf.run.v1','completed':COMPLETE,'controls_completed':COMPLETE,
+ 'expected_runs':1,'completed_runs':1,'contract_sha256':hashlib.sha256(pathlib.Path(a.contract).read_bytes()).hexdigest(),'phase':a.phase}
+(out/'RUN.json').write_text(json.dumps(record))
+if DELAY: time.sleep(30)
+raise SystemExit(EXIT_CODE)
+'''
+        return textwrap.dedent(code).replace("COMPLETE", repr(complete)).replace("DELAY", repr(delay)).replace("EXIT_CODE", str(exit_code))
+
+    def invoke(self, worker, args):
+        stream = io.StringIO()
+        versions = {name: None for name in L.PACKAGES}
+        versions.update(self.contract["runtime"]["dependencies"])
+        with patch.dict(os.environ, {"HF_TOKEN": "fixture-secret"}), patch.object(L, "checkout", self.fixture_checkout(worker)), \
+                patch.object(L, "installed_versions", return_value=versions), \
+                patch.object(L, "TRANSPORT_PACE_SECONDS", 0), redirect_stdout(stream):
+            result = L.run(args)
+        lines = stream.getvalue().splitlines()
+        terminal = json.loads(next(line[len("PRLM_IDOL_JOB_END "):] for line in reversed(lines)
+                                   if line.startswith("PRLM_IDOL_JOB_END ")))
+        restored = self.root / "recovered"
+        frames = self.root / "frames"
+        L.ingest_frames(io.StringIO(stream.getvalue()), frames)
+        transport = L.assemble_frames(frames, restored, index_id=terminal["artifact_id"])
+        return result, terminal, restored, transport
+
+    def test_success_requires_phase_receipt_and_round_trips_exact_outputs(self):
+        code, end, restored, transport = self.invoke(self.worker(), self.args())
+        self.assertEqual(code, 0)
+        self.assertTrue(end["scope_complete"])
+        self.assertTrue(end["artifact_export_complete"])
+        self.assertEqual(end["artifact_id"], transport["index_artifact_id"])
+        self.assertEqual((restored / "experiment/records.jsonl").read_bytes(), b'{"answer":"42","cost":7}\n')
+        self.assertFalse(json.loads((restored / "experiment/ENV.json").read_text())["token_present"])
+        self.assertTrue(json.loads((restored / "TRANSPORT.json").read_text())["final"])
+        self.assertEqual(end["completion"]["completed_runs"], 1)
+
+    def test_clean_child_exit_cannot_relabel_incomplete_experiment(self):
+        code, end, restored, _ = self.invoke(self.worker(complete=False), self.args())
+        self.assertNotEqual(code, 0)
+        self.assertFalse(end["scope_complete"])
+        self.assertTrue(end["artifact_export_complete"])
+        self.assertTrue((restored / "experiment/records.jsonl").is_file())
+
+    def test_deadline_stops_child_and_salvages_partial_rows(self):
+        began = time.monotonic()
+        code, end, restored, _ = self.invoke(self.worker(complete=False, delay=True), self.args(seconds=1))
+        self.assertEqual(code, 124)
+        self.assertLess(time.monotonic() - began, 6)
+        self.assertFalse(end["scope_complete"])
+        self.assertIsNotNone(end["child_exit_code"])
+        self.assertTrue(end["artifact_export_complete"])
+        self.assertEqual((restored / "experiment/records.jsonl").read_bytes(), b'{"answer":"42","cost":7}\n')
+
+    def test_failure_preserves_partial_outputs_without_completion_claim(self):
+        code, end, restored, _ = self.invoke(self.worker(complete=False, exit_code=3), self.args())
+        self.assertEqual(code, 3)
+        self.assertFalse(end["scope_complete"])
+        self.assertEqual(end["status"], "CHILD_FAILED")
+        self.assertTrue((restored / "experiment/RUN.json").is_file())
+
+    def test_wrong_phase_receipt_is_rejected(self):
+        code, end, _, _ = self.invoke(self.worker().replace("'phase':a.phase", "'phase':'main'"), self.args())
+        self.assertNotEqual(code, 0)
+        self.assertFalse(end["scope_complete"])
+
+    def test_large_incompressible_artifact_round_trip_and_incremental_part_reuse(self):
+        output = self.root / "large"
+        output.mkdir()
+        # Larger than the inherited single-artifact 16MiB compressed ceiling.
+        original = hashlib.shake_256(b"owned-idol-audit-witness").digest(20 * 1024 * 1024)
+        (output / "native.i32.gz").write_bytes(original)
+        receipt = {"source_sha": "1" * 40, "contract_sha256": self.contract_sha,
+                   "attempt_id": "large-control", "phase": "main", "child_exit_code": 0}
+        first, second, cache = io.StringIO(), io.StringIO(), {"parts": {}}
+        with patch.object(L, "TRANSPORT_PACE_SECONDS", 0):
+            L.export_checkpoint(output, H, receipt, 1, stream=first, cache=cache)
+            first_parts = dict(cache["parts"])
+            with (output / "native.i32.gz").open("ab") as stream:
+                stream.write(b"new exact tail")
+            final = L.export_checkpoint(output, H, receipt, 2, final=True, stream=second, cache=cache)
+        self.assertGreater(len(first_parts), 1)
+        self.assertEqual({key: cache["parts"][key] for key in first_parts}, first_parts)
+        self.assertEqual(len(cache["parts"]) - len(first_parts), 1)
+        self.assertLess(len(second.getvalue()), 30000)
+        frames = self.root / "large-frames"
+        L.ingest_frames(io.StringIO(first.getvalue()), frames)
+        self.assertEqual(L.ingest_frames(io.StringIO(first.getvalue()), frames), [])
+        L.ingest_frames(io.StringIO(second.getvalue()), frames)
+        destination = self.root / "large-restored"
+        result = L.assemble_frames(frames, destination, index_id=final["id"])
+        self.assertTrue(result["final"])
+        self.assertEqual((destination / "native.i32.gz").read_bytes(), original + b"new exact tail")
+
+    def test_missing_or_changed_part_never_yields_a_complete_reconstruction(self):
+        output = self.root / "source"
+        output.mkdir()
+        (output / "trace.jsonl").write_bytes(b"raw observed evidence\n")
+        receipt = {"source_sha": "1" * 40, "contract_sha256": self.contract_sha,
+                   "attempt_id": "transport-control", "phase": "smoke", "child_exit_code": 0}
+        stream = io.StringIO()
+        with patch.object(L, "TRANSPORT_PACE_SECONDS", 0):
+            final = L.export_checkpoint(output, H, receipt, 1, final=True, stream=stream)
+        frames = self.root / "parts"
+        L.ingest_frames(io.StringIO(stream.getvalue()), frames)
+        index = json.loads((frames / final["id"] / "INDEX.json").read_text())
+        part_sha, part = next(iter(index["parts"].items()))
+        payload = frames / part["artifact_id"] / "parts" / (part_sha + ".bin")
+        payload.write_bytes(b"changed raw evidence\n")
+        with self.assertRaisesRegex(ValueError, "artifact bytes changed"):
+            L.assemble_frames(frames, self.root / "bad", index_id=final["id"])
+        self.assertFalse((self.root / "bad").exists())
+        payload.unlink()
+        with self.assertRaises(ValueError):
+            L.assemble_frames(frames, self.root / "missing", index_id=final["id"])
+        self.assertFalse((self.root / "missing").exists())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

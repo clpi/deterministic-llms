@@ -1,0 +1,50 @@
+{
+  "actual_new_provider_usage_usd": null,
+  "authorized_aggregate_usd": "30.00",
+  "cap_basis": "The prior recorded continuation credit-cap headroom is used as a conservative new-admission cap; no current balance is inferred.",
+  "conservative_combined_cap_usd": "27.00",
+  "historical_liability": {
+    "cash_credit_purchase_usd": "25.00",
+    "combined_hardware_upper_bound_usd": "18.91",
+    "continuation_hardware_upper_bound_usd": "16.62",
+    "is_current_account_balance": false,
+    "is_final_invoice": false,
+    "observation_utc": "2026-12-06T22:35:18.517348+00:00",
+    "prior_observed_usage_usd": "2.29",
+    "source": "out/value/hf-completion/BUDGET.json",
+    "source_sha256": "ef735afa110979b4afbe92e2f9723bb4804c496863c263205ffe6340b6f49b1f"
+  },
+  "launch_windows": {
+    "idol-main-v1": {
+      "flavor": "l40sx1",
+      "launcher_seconds_recommended": 9900,
+      "provider_timeout_seconds_max": 10500,
+      "shutdown_export_seconds": 315,
+      "startup_allowance_seconds": 300
+    },
+    "idol-smoke-v1": {
+      "flavor": "l40sx1",
+      "launcher_seconds_recommended": 840,
+      "provider_timeout_seconds_max": 900,
+      "shutdown_export_seconds": 60,
+      "startup_allowance_seconds": 300
+    },
+    "idol-transport-01..10": {
+      "flavor": "cpu-basic",
+      "provider_timeout_seconds_max": 300,
+      "purpose": "Reserved contingencies only; unused reservations do not imply submitted jobs.",
+      "startup_allowance_seconds": 300
+    }
+  },
+  "new_cap_usd": "8.09",
+  "new_credit_purchases_usd": "0.00",
+  "new_ledger": "BUDGET.json",
+  "planned_combined_hardware_upper_bound_usd": "25.01",
+  "planned_new_reserved_usd": "6.10",
+  "provider_price_scope": "Rates are prior recorded rates; live provider price and availability must be checked before submission. No port/server charges are included.",
+  "schema": "prlm.idol-hf.accounting.v1",
+  "scope": "New job reservations only; historical commitments remain external and are never recreated as invented provider jobs.",
+  "settlement": "Bind each actual returned provider job ID. Tighten only from retained terminal hardware evidence or settle from measured actual charges; a queued/running job retains its full reservation.",
+  "submitted_job_ids": [],
+  "unreserved_new_allowance_usd": "1.99"
+}
