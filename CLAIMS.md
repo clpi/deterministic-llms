@@ -1,5 +1,53 @@
 # PRLM claims ledger
 
+## Joined session integration — 2026-12-06
+
+The joint context-policy branch and retained-search branch now share current
+reachable compilation, original retained witnesses and observed resource
+settlement. Legacy inference observations and exact policy revisions have an
+explicit admission path into the existing Journal and Actuator.
+
+| Claim | Scope | Evidence |
+| --- | --- | --- |
+| Both session branches are validated together | Full current evaluator inventory and combined Lean gate on one source cut | `results/integration-land/validation.json` |
+| Original continuations remain executable after cap/dominance changes | Revalidated retained children are preserved; no child reoptimization | `harness/test_joint_runtime_convergence.py` |
+| Observed branch charges justify the next modeled resource state | Explicit resource bindings, vector reservations, exact branch-charge checks; mismatches settle but do not advance | `harness/test_joint_runtime_convergence.py` |
+| Joint pure/mixed selection agrees with an independent resource-tree oracle | 80 comparisons across 80 literal source models, exact expected-token constraint | `harness/test_joint_settlement_oracle.py` |
+| Legacy observations preserve identity and distinct logical/physical cost | Current interpretation/source/authority checks; one shared execution ledger | `harness/test_journal_inference.py`, `harness/test_journal_inference_adversarial.py` |
+| Legacy policy revisions continue through one Journal | Original encoding and independent certificate verification; current query/domain/authority; explicit rollback | `harness/test_journal_policy.py` |
+| Historical scientific evidence remains fixed across implementation changes | Current scientific closure and all pinned campaign contracts; isolated unchanged original verifier and scorer bundles | `harness/test_historical_cut.py`, `harness/test_verify_hf_reviewed_cut.py` |
+
+The [integration landing](docs/live-incremental/INTEGRATION-LANDING.md) records
+the conflict cause, executable corrections, schema migration and scope. These
+changes do not assert new model accuracy, authenticated external sources,
+provider-enforced fencing, or complete Python-to-Lean refinement.
+
+## Retained search qualification — 2026-12-06
+
+This extension uses the completed Hugging Face results as frozen evidence,
+not as a new measurement of the current implementation. The old cut remains at
+`578aab0bb86667ef5bab2351d87747887dd9befb`; current immutable evidence and its
+original 469-file verifier still pass under `harness/verify_historical_cut.py`.
+
+| Claim | Status and exact scope | Evidence |
+|---|---|---|
+| Search can represent and certify an implicit coupled domain without enumerating every assignment | VERIFIED synthetic case: 40 binary factors, 2^40 assignments, 40 splits, 1 evaluated assignment, remaining 2^40-1 strictly covered | `harness/test_residual_search.py` |
+| Additional search work resumes the retained partition | VERIFIED fixed-premise 3 + 2 versus 5 state equality; Journal restart and replay; nominated incumbents evaluated under current semantics | `harness/test_residual_search.py` |
+| A corrected source or revoked dominator can reopen a covered region | VERIFIED, including nonmonotone query bounds and unknown/absent sources | `harness/test_residual_search.py` |
+| Exact scalar value implies complete tied-candidate identity | NOT CLAIMED; zero-gap partial certificates explicitly distinguish the two | `harness/test_residual_search.py`, `lean/Prlm/Search.lean` |
+| The resource inventory no longer consumes the compilation cap before reachable successors | VERIFIED reproduced model: 2 compiled reachable nodes out of 4,000,004 theoretical tuples, exact solution with cap 16 | `harness/test_contingent_resumption.py` |
+| Increasing a contingent enumeration cap preserves a revalidated feasible incumbent | VERIFIED cap 2 → 3 regression retains cost 0 instead of returning cost 25; enumeration itself still restarts | `harness/test_contingent_resumption.py` |
+| Declared actual consumption is consistent across scalar and frontier planning | VERIFIED independent exhaustive oracle: 80 finite models and 160 comparisons, including chance/adversarial branches and two resource dimensions | `harness/test_contingent_settlement_oracle.py` |
+| Closed search cuts preserve the exact candidate Pareto frontier, including equal-metric identities | PROVED for the concrete signed-integer Lean expression/checker semantics; Python/rational refinement is not claimed | `Prlm.Search.checked_frontier_exact` |
+
+The general engine supports arbitrary pure complete evaluators over finite
+domains. Efficient pruning requires sound usable bounds. It makes no universal
+runtime, world-model accuracy, or new held-out language-model quality claim.
+The current implementation, architecture, and proof boundaries are detailed in
+[`RESIDUAL-SEARCH.md`](docs/live-incremental/RESIDUAL-SEARCH.md).
+
+## Original GPT-2 experiment baseline
+
 2026-11-20. One 4-vCPU container, GPT-2 small (124M) LM-head ONNX on
 onnxruntime 1.29.0 CPU, Lean 4.19.0. Every number below is rebuilt from
 `out/log.jsonl` by `harness/report.py` (output: `out/REPORT.md`). Verdicts:

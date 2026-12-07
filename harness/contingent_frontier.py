@@ -32,7 +32,8 @@ SETTINGS_SCHEMA = "prlm.contingent-frontier-settings.v1"
 VALUE_OP = "prlm.contingent-frontier-value"
 FRONTIER_OP = "prlm.contingent-frontier-root"
 SELECT_OP = "prlm.contingent-frontier-selection"
-VERSION = "1"
+VERSION = "2"
+RETAINED_SCHEMA = "prlm.contingent-retained-policies.v1"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 ORDER = "upper-envelope componentwise order after orienting every metric to minimization"
 
@@ -43,6 +44,10 @@ def _key(namespace, kind, item=None):
 
 def value_key(namespace, state, steps, resources):
     return _key(namespace, "value", [state, steps, resources])
+
+
+def retained_key(namespace, state, steps, resources):
+    return _key(namespace, "retained", [state, steps, resources])
 
 
 def limits_record(limits, metrics):
@@ -134,12 +139,102 @@ def _policy(params, action, branches, points):
     return {"id": C.digest(description), **description, "envelope": points}
 
 
+def _description(policy):
+    return {k: clone(policy[k]) for k in ("id", "state", "steps", "resources", "action", "continuations")}
+
+
+def _retained(record, params):
+    """Stored trees are candidate descriptions, never trusted payoff caches."""
+    if record is None:
+        return {}
+    C.require(type(record) is dict and set(record) == {"schema", "policies"}
+              and record["schema"] == RETAINED_SCHEMA and type(record["policies"]) is dict,
+              "malformed retained policy inventory")
+    for identity, policy in record["policies"].items():
+        C.require(type(policy) is dict and set(policy) ==
+                  {"id", "state", "steps", "resources", "action", "continuations"}
+                  and identity == policy["id"] == C.digest({k: v for k, v in policy.items() if k != "id"})
+                  and all(canonical(policy[k]) == canonical(params[k]) for k in ("state", "steps", "resources"))
+                  and (policy["action"] is None or type(policy["action"]) is str)
+                  and type(policy["continuations"]) is list,
+                  "retained policy identity or information state differs")
+        for branch in policy["continuations"]:
+            C.require(type(branch) is dict and {"observation", "next", "node", "policy", "probability", "metrics"} <= set(branch)
+                      and set(branch) <= {"observation", "next", "node", "policy", "probability", "metrics", "actual_consume"}
+                      and all(type(branch[k]) is str and branch[k] for k in ("observation", "next", "node", "policy")),
+                      "malformed retained continuation")
+    return record["policies"]
+
+
+def _available(value):
+    return {p["id"]: p for p in value["policies"] + value["retained_policies"]}
+
+
+def _point_count(kind, chosen):
+    return (math.prod(len(p["envelope"]) for p in chosen) if kind == "chance"
+            else sum(len(p["envelope"]) for p in chosen))
+
+
+def _compose(params, action_id, action, branches, chosen, directions):
+    continuation = []
+    for (outcome, key, _), policy in zip(branches, chosen):
+        branch = {"observation": outcome["observation"], "next": outcome["next"], "node": key,
+                  "policy": policy["id"], "probability": outcome["probability"], "metrics": outcome["metrics"]}
+        if "actual_consume" in outcome:
+            branch["actual_consume"] = clone(outcome["actual_consume"])
+        continuation.append(branch)
+    points = []
+    if action["kind"] == "chance":
+        for environment in itertools.product(*(p["envelope"] for p in chosen)):
+            metrics = {m: encoded(sum((rational(outcome["probability"]) *
+                (rational(outcome["metrics"][m]) + rational(point["metrics"][m]))
+                for (outcome, _, _), point in zip(branches, environment)), Fraction(0))) for m in directions}
+            witness = {"kind": "chance", "branches": [{"observation": outcome["observation"],
+                "point": point["id"]} for (outcome, _, _), point in zip(branches, environment)]}
+            points.append(_point(metrics, witness))
+    else:
+        for (outcome, _, _), policy in zip(branches, chosen):
+            for point in policy["envelope"]:
+                metrics = {m: encoded(rational(outcome["metrics"][m]) + rational(point["metrics"][m]))
+                           for m in directions}
+                points.append(_point(metrics, {"kind": "adversarial", "observation": outcome["observation"],
+                                              "point": point["id"]}))
+    return _policy(params, action_id, continuation, _maximal_points(points, directions))
+
+
+def _rebind(saved, branches):
+    """Resolve every saved child through its freshly revalidated witness.
+
+    Changed probabilities/metrics are recomputed by _compose. Changed observed
+    branch structure or resource configurations reject the saved tree. Child
+    witnesses remain available even when a new policy now dominates them.
+    """
+    old = saved["continuations"]
+    if len(old) != len(branches) or len({b["observation"] for b in old}) != len(old):
+        return None
+    by_observation = {b["observation"]: b for b in old}
+    selected = []
+    for outcome, key, child in branches:
+        prior = by_observation.get(outcome["observation"])
+        if prior is None or prior["next"] != outcome["next"] or prior["node"] != key or child is None:
+            return None
+        identity = child["policy_rebindings"].get(prior["policy"], prior["policy"])
+        policy = _available(child).get(identity)
+        if policy is None:
+            return None
+        selected.append(policy)
+    return selected
+
+
 def _empty(params, status, reason, *, complete=False):
     return {"state": params["state"], "steps": params["steps"], "resources": clone(params["resources"]),
             "status": status, "complete": complete, "policies": [], "alternatives": [],
             "residuals": [] if complete else [{"kind": reason}], "reasons": [reason],
             "dominance_witnesses": {}, "order": ORDER,
-            "work": {"policy_combinations": 0, "envelope_combinations": 0}}
+            "retained_policies": [], "policy_rebindings": {},
+            "retention": {"candidates": 0, "revalidated": 0, "enumeration_resumed": False},
+            "work": {"policy_combinations": 0, "envelope_combinations": 0,
+                     "retained_policy_combinations": 0, "retained_envelope_combinations": 0}}
 
 
 def _value(reader, params):
@@ -168,6 +263,8 @@ def _value(reader, params):
     result["reasons"] = []
     if current["unresolved"]:
         result["residuals"].append({"kind": "state_alternatives_unknown"})
+    retained = _retained(reader.get(retained_key(namespace, state, steps, resources)), params)
+    result["retention"]["candidates"] = len(retained)
     candidates = []
     budget = settings["max_combinations"]
     for action_id in current["actions"]:
@@ -192,11 +289,11 @@ def _value(reader, params):
             row["reasons"] = ["outcome_coverage_unknown"]
             result["residuals"].append({"kind": "outcome_coverage_unknown", "action": action_id})
             continue
-        remaining = {r: resources[r] - action["consume"][r] for r in resources}
         branches = []
         for outcome in action["outcomes"]:
             if action["kind"] == "chance" and rational(outcome["probability"]) == 0:
                 continue
+            remaining = C.remaining_resources(resources, action, outcome)
             key = value_key(namespace, outcome["next"], steps - 1, remaining)
             child = reader.get(key) if reader.exists(key) else None
             branches.append((outcome, key, child))
@@ -225,43 +322,49 @@ def _value(reader, params):
             budget -= 1
             result["work"]["policy_combinations"] += 1
             reader.record_work("frontier_policy_combinations")
-            continuation = [{"observation": outcome["observation"], "next": outcome["next"], "node": key,
-                             "policy": policy["id"], "probability": outcome["probability"], "metrics": outcome["metrics"]}
-                            for (outcome, key, _), policy in zip(branches, chosen)]
             # An incomplete adversarial payoff envelope is NOT a feasible
             # candidate: omitted environment strategies could make it unsafe
             # under root limits or change its minimax value.
-            point_count = (math.prod(len(p["envelope"]) for p in chosen) if action["kind"] == "chance"
-                           else sum(len(p["envelope"]) for p in chosen))
+            point_count = _point_count(action["kind"], chosen)
             if point_count > settings["max_envelope_points"]:
                 incomplete = True
                 result["residuals"].append({"kind": "envelope_cap", "action": action_id,
-                    "continuation": C.digest(continuation), "required_combinations": point_count})
+                    "continuation": C.digest([p["id"] for p in chosen]), "required_combinations": point_count})
                 continue
-            points = []
-            if action["kind"] == "chance":
-                for environment in itertools.product(*(p["envelope"] for p in chosen)):
-                    metrics = {m: encoded(sum((rational(outcome["probability"]) *
-                        (rational(outcome["metrics"][m]) + rational(point["metrics"][m]))
-                        for (outcome, _, _), point in zip(branches, environment)), Fraction(0))) for m in directions}
-                    witness = {"kind": "chance", "branches": [{"observation": outcome["observation"],
-                        "point": point["id"]} for (outcome, _, _), point in zip(branches, environment)]}
-                    points.append(_point(metrics, witness))
-            else:
-                for (outcome, _, _), policy in zip(branches, chosen):
-                    for point in policy["envelope"]:
-                        metrics = {m: encoded(rational(outcome["metrics"][m]) + rational(point["metrics"][m]))
-                                   for m in directions}
-                        points.append(_point(metrics, {"kind": "adversarial", "observation": outcome["observation"],
-                                                      "point": point["id"]}))
             result["work"]["envelope_combinations"] += point_count
             reader.record_work("frontier_envelope_combinations", point_count)
-            policy = _policy(params, action_id, continuation, _maximal_points(points, directions))
+            policy = _compose(params, action_id, action, branches, chosen, directions)
             candidates.append(policy)
             row["policies"].append(policy["id"])
+        for old_id, saved in sorted(retained.items()):
+            if saved["action"] != action_id:
+                continue
+            chosen = _rebind(saved, branches)
+            if chosen is None:
+                continue
+            point_count = _point_count(action["kind"], chosen)
+            if point_count > settings["max_envelope_points"]:
+                continue
+            policy = _compose(params, action_id, action, branches, chosen, directions)
+            candidates.append(policy)
+            result["retained_policies"].append(policy)
+            result["policy_rebindings"][old_id] = policy["id"]
+            row["policies"].append(policy["id"])
+            result["work"]["retained_policy_combinations"] += 1
+            result["work"]["retained_envelope_combinations"] += point_count
+            reader.record_work("frontier_retained_policy_combinations")
+            reader.record_work("frontier_retained_envelope_combinations", point_count)
+        row["policies"] = sorted(set(row["policies"]))
         row["status"] = "partial" if incomplete and row["policies"] else "unknown" if incomplete else "exact"
         row["reasons"] = ["unresolved_policy_combinations"] if incomplete else []
-    result["policies"], result["dominance_witnesses"] = _prune(candidates, directions)
+    unique = {}
+    for policy in candidates:
+        C.require(policy["id"] not in unique or canonical(unique[policy["id"]]) == canonical(policy),
+                  "same concrete policy has inconsistent fresh payoffs")
+        unique[policy["id"]] = policy
+    result["retained_policies"] = sorted({p["id"]: p for p in result["retained_policies"]}.values(), key=lambda p: p["id"])
+    result["retention"]["revalidated"] = len(result["policy_rebindings"])
+    result["policies"], result["dominance_witnesses"] = _prune(list(unique.values()), directions)
     result["complete"] = not result["residuals"]
     result["status"] = ("exact" if result["complete"] else "partial") if result["policies"] else (
         "infeasible" if result["complete"] else "unknown")
@@ -346,6 +449,59 @@ class Frontier:
     def node_key(self, state, steps, resources):
         return value_key(self.namespace, state, steps, resources)
 
+    def _value_definitions(self, before):
+        meta = before["facts"].get(C._key(self.namespace, "model"))
+        _model_record(meta)
+        definitions = {}
+        for key, raw in before["definitions"].items():
+            definition = Definition.from_record(raw)
+            params = definition.params
+            if definition.op != C.VALUE_OP or definition.version != C.VERSION or type(params) is not dict or params.get("namespace") != self.namespace:
+                continue
+            C.require(set(params) == {"namespace", "state", "steps", "resources"}
+                      and key == C.value_key(self.namespace, params["state"], params["steps"], params["resources"]),
+                      "malformed declared contingent computation")
+            C._validate_query({k: params[k] for k in ("state", "steps", "resources")}, meta)
+            definitions[self.node_key(params["state"], params["steps"], params["resources"])] = Definition(VALUE_OP, VERSION, params)
+        return definitions
+
+    def _retained_updates(self, plan, before):
+        C.require(plan["snapshot_sha256"] == self.runtime.snapshot_sha256
+                  and plan["revision"] == before["revision"], "retention requires the current coherent plan")
+        updates = {}
+        for receipt in plan["nodes"].values():
+            value = receipt["value"]
+            params = {k: value[k] for k in ("state", "steps", "resources")}
+            key = retained_key(self.namespace, **params)
+            previous = before["facts"].get(key)
+            policies = clone(_retained(previous, params))
+            for policy in _available(value).values():
+                policies[policy["id"]] = _description(policy)
+            if not policies:
+                continue
+            record = {"schema": RETAINED_SCHEMA, "policies": policies}
+            if canonical(record) != canonical(previous):
+                updates[key] = record
+        return updates
+
+    def retention_updates(self, plan):
+        """Return ordinary fact updates that a caller may atomically journal.
+
+        No payoff value is persisted. Every stored action/observation tree is
+        interpreted again against the current state, model, guards and budget.
+        """
+        self.validate_current(plan)
+        return self._retained_updates(plan, self.runtime.export())
+
+    def checkpoint(self, plan=None):
+        """Retain complete discovered trees; this does not resume enumeration."""
+        plan = self.solve() if plan is None else plan
+        updates = self.retention_updates(plan)
+        if updates:
+            self.runtime.update(updates, expected_revision=plan["revision"])
+        return {"updated_nodes": len(updates), "snapshot_sha256": self.runtime.snapshot_sha256,
+                "enumeration_resumed": False}
+
     def attach(self, *, max_combinations=10000, max_envelope_points=10000, limits=None):
         settings = _settings({"schema": SETTINGS_SCHEMA,
             "interpreter": {"op": VALUE_OP, "version": VERSION, "source_sha256": SOURCE_SHA256},
@@ -358,19 +514,21 @@ class Frontier:
         previous = before["facts"].get(_key(self.namespace, "settings"))
         C.require(not owned or type(previous) is dict and previous.get("schema") == SETTINGS_SCHEMA,
                   "frontier namespace contains another owner")
+        retained_updates = {}
+        if previous is not None and previous.get("interpreter") == settings["interpreter"]:
+            # Take the old feasible cut before changing enumeration order/caps.
+            # Capture occurs in the same final update as the new settings.
+            plan = self.solve()
+            before = self.runtime.export()
+            meta = before["facts"].get(C._key(self.namespace, "model"))
+            owned = {k for k in before["facts"] | before["definitions"] if k.startswith(prefix)}
+            retained_updates = self._retained_updates(plan, before)
         definitions = {self.root_key: Definition(SELECT_OP, VERSION, {"namespace": self.namespace}),
                        self.frontier_key: Definition(FRONTIER_OP, VERSION, {"namespace": self.namespace})}
-        for key, raw in before["definitions"].items():
-            definition = Definition.from_record(raw)
-            params = definition.params
-            if definition.op != C.VALUE_OP or definition.version != C.VERSION or type(params) is not dict or params.get("namespace") != self.namespace:
-                continue
-            C.require(set(params) == {"namespace", "state", "steps", "resources"}
-                      and key == C.value_key(self.namespace, params["state"], params["steps"], params["resources"]),
-                      "malformed declared contingent computation")
-            C._validate_query({k: params[k] for k in ("state", "steps", "resources")}, meta)
-            definitions[self.node_key(params["state"], params["steps"], params["resources"])] = Definition(VALUE_OP, VERSION, params)
+        definitions.update(self._value_definitions(before))
         facts = {_key(self.namespace, "settings"): settings, self.limits_key: limits_record(limits, meta["metrics"])}
+        facts.update({k: v for k, v in before["facts"].items() if k.startswith(_key(self.namespace, "retained") + "/")})
+        facts.update(retained_updates)
         return self.runtime.update(facts, definitions=definitions,
             remove=sorted(k for k in owned & before["facts"].keys() if k not in facts),
             remove_definitions=sorted(k for k in owned & before["definitions"].keys() if k not in definitions),
@@ -384,21 +542,24 @@ class Frontier:
         return self.planner.reweight(preference)
 
     def _query(self, start, resources, steps):
-        if start is None and resources is None and steps is None:
-            return
-        query = self.runtime.demand(C._key(self.namespace, "query"))
-        updated = query.value
-        if start is not None:
-            updated["state"] = start
-        if resources is not None:
-            updated["resources"] = clone(resources)
-        if steps is not None:
-            updated["steps"] = steps
-        meta = self.planner._meta()
-        C.require(meta.revision == query.revision, "context changed while preparing frontier query")
-        C._validate_query(updated, meta.value)
-        if canonical(updated) != canonical(query.value):
-            self.runtime.update({C._key(self.namespace, "query"): updated}, expected_revision=query.revision)
+        self.planner.prepare_query(start, resources=resources, steps=steps)
+        before = self.runtime.export()
+        if _key(self.namespace, "settings") not in before["facts"]:
+            return  # solve reports the explicit reattachment requirement.
+        wanted = self._value_definitions(before)
+        definitions = {}
+        for key, definition in wanted.items():
+            C.require(key not in before["facts"], "frontier computation was replaced by an input")
+            existing = before["definitions"].get(key)
+            C.require(existing is None or canonical(existing) == canonical(definition.to_record()),
+                      "frontier computation was replaced by another evaluator")
+            if existing is None:
+                definitions[key] = definition
+        removed = sorted(k for k in before["definitions"]
+                         if k.startswith(self.namespace + "/pareto/value/") and k not in wanted)
+        if definitions or removed:
+            self.runtime.update(definitions=definitions, remove_definitions=removed,
+                                expected_revision=before["revision"])
 
     def solve(self, start=None, *, resources=None, steps=None):
         self._query(start, resources, steps)
@@ -459,11 +620,11 @@ class Frontier:
             node = plan["root"]["value"]["frontier_node"]
             policy_id = plan["root"]["value"]["selected_policy"] if policy_id is None else policy_id
         C.require(node in plan["nodes"] and policy_id is not None, "no selected contingent policy")
-        policy = next((p for p in plan["nodes"][node]["value"]["policies"] if p["id"] == policy_id), None)
+        policy = _available(plan["nodes"][node]["value"]).get(policy_id)
         C.require(policy is not None, "continuation policy is not in the checked plan")
         branch = next((b for b in policy["continuations"] if b["observation"] == observation), None)
         C.require(branch is not None, "observation is not a declared continuation")
-        child = next((p for p in plan["nodes"][branch["node"]]["value"]["policies"] if p["id"] == branch["policy"]), None)
+        child = _available(plan["nodes"][branch["node"]]["value"]).get(branch["policy"])
         C.require(child is not None, "continuation witness is absent")
         return {"node": branch["node"], "policy": clone(child)}
 

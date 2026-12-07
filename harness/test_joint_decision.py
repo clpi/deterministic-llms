@@ -356,7 +356,7 @@ class JointTests(unittest.TestCase):
         key = chosen["continuations"][0]["node"]
         value = runtime.demand(key).value
         runtime.update({key: value}, remove_definitions=[key])
-        with self.assertRaisesRegex(R.ContractError, "source frontier child"):
+        with self.assertRaisesRegex(R.ContractError, "source frontier child|frontier computation was replaced"):
             joint.solve()
 
     def test_same_value_forged_joint_roots_and_case_are_rejected(self):

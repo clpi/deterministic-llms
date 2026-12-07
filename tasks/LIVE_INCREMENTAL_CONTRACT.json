@@ -22,7 +22,9 @@
     "reference_validation": "docs/live-incremental/VALIDATION.md",
     "compositional_validation": "docs/live-incremental/COMPOSITIONAL-VALIDATION.md",
     "joint_integration": "docs/live-incremental/JOINT-DECISION-PROGRAM.md",
-    "historical_evidence_boundary": "docs/live-incremental/ARCHIVE-REVIEW.md"
+    "historical_evidence_boundary": "docs/live-incremental/ARCHIVE-REVIEW.md",
+    "integration_landing": "docs/live-incremental/INTEGRATION-LANDING.md",
+    "journal_admission": "docs/live-incremental/JOURNAL-INFERENCE.md"
   },
   "decisions": [
     "One versioned dependency runtime, with separately typed context and policy views.",
@@ -980,7 +982,7 @@
     ],
     "companion_convergence": {
       "pin": "f99fd3f81fc0341332384d82dd677c4f4497c68b",
-      "status": "merged in PR17; audited finite metric-domain shared-Runtime adapter integrated in the joint decision extension",
+      "status": "merged in PR17; exact finite metric-domain adapter and explicit Journal observation/policy admission integrated",
       "retain": [
         "additive specialization and residual bounds",
         "all tied choice classes",
@@ -990,7 +992,11 @@
       ],
       "integration_condition": "explicit separability for additive solver, full selective-action dependency reconciliation, shared current Journal authority",
       "merged_baseline": "578aab0bb86667ef5bab2351d87747887dd9befb",
-      "remaining_convergence": "Specialized live_context realized-observation cache still needs an explicit Journal admission adapter preserving logical versus newly executed costs and verifier identities."
+      "journal_adapters": [
+        "harness/journal_inference.py",
+        "harness/journal_policy.py"
+      ],
+      "current_authority": "One existing Journal and Actuator; original observation/revision identities retained; current source, interpretation, query and permission bindings qualify reuse/publication."
     }
   },
   "joint_decision_framework": {
@@ -1072,7 +1078,13 @@
       "unknown_completion": "Retain full liability; do not advance the semantic path.",
       "request_scope": "One exact context packet throughout the recorded rollout; a changed packet/model requires a new qualified choice.",
       "randomization": "Draw is supplied/recorded, not authenticated; selective cancellation or retry requires new distributional qualification.",
-      "effect_scope": "Local claim/fence only; provider idempotency/revocation and driver observations require their own contract."
+      "effect_scope": "Local claim/fence only; provider idempotency/revocation and driver observations require their own contract.",
+      "recorded_schema": "prlm.live-decision.v2 / prlm.recorded-decision-contract.v2",
+      "resource_binding": "Explicit injective modeled-resource to configured Actuator-resource mapping; variable actual_consume requires usable bindings.",
+      "resource_settlement": "Reserve bound action ceilings together with generation ceiling; only equal observed branch charges advance the original witness. Mismatches retain real charges and require reconciliation.",
+      "retained_continuations": "Original child may be in policies or revalidated retained_policies; never replace it by a locally reoptimized child.",
+      "durable_preparation": "Joint.prepare installs version-2 reachable definitions; source/query/preparation edits must be admitted atomically to the Journal.",
+      "migration": "Version-1 recorded choices are not silently reinterpreted; reconstruct and qualify an explicit version-2 choice from ordinary current inputs."
     },
     "independent_controls": {
       "joint_model_families": 24,
@@ -1105,12 +1117,36 @@
       "Authenticated production source and namespace admission",
       "Structural in-memory storage and incremental commitments",
       "Qualified per-step context changes and policy repair",
-      "Specialized inference observation cache convergence",
       "Provider-enforced execution and revocation",
       "Distributed consistent cuts",
       "Richer cyclic/risk interpreters and residual proofs",
       "Statistically qualified adaptive model/policy promotion",
       "Executable formal refinement"
     ]
+  },
+  "session_convergence": {
+    "base_pr18": "a026f57c72a7d74ab65b1009a43ca5012a34dbbb",
+    "base_master_after_pr19": "cb0391e1fff738cb417905259a98aa605e81da47",
+    "common_ancestor": "578aab0bb86667ef5bab2351d87747887dd9befb",
+    "implementation": [
+      "harness/journal_inference.py",
+      "harness/journal_policy.py"
+    ],
+    "tests": [
+      "harness/test_joint_runtime_convergence.py",
+      "harness/test_joint_settlement_oracle.py",
+      "harness/test_historical_cut.py",
+      "harness/test_journal_inference.py",
+      "harness/test_journal_inference_adversarial.py",
+      "harness/test_journal_policy.py"
+    ],
+    "qualification": "results/integration-land/validation.json",
+    "historical_evidence": "Current scientific closure and all original tasks contracts checked before/after isolated original audit; historical manifest, verifier and scientific outcomes unchanged.",
+    "not_claimed": [
+      "Python refinement of all Lean theorems",
+      "Provider-enforced fencing or authenticated historical observation truth",
+      "New model accuracy or fresh held-out evaluation"
+    ],
+    "example": "harness/journal_inference_example.py"
   }
 }

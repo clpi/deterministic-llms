@@ -17,7 +17,9 @@ The current [joint decision program](JOINT-DECISION-PROGRAM.md) adds joint
 context-conditioned policy selection, scoped interacting factors, resumed search
 cursors, an audited HF-domain adapter, and recorded choices with atomic original
 continuation execution. [JOINT-DECISION-VALIDATION.md](JOINT-DECISION-VALIDATION.md)
-records the current gate.
+records that extension's gate. [INTEGRATION-LANDING.md](INTEGRATION-LANDING.md)
+records its convergence with retained search, observed resource settlement,
+and the shared Journal bridge for legacy observations and policy revisions.
 
 Status: proposed production integration plan, with an executable reference
 kernel supplied separately. This document does not claim that the production
@@ -51,12 +53,15 @@ the merge of PR #12. The table below preserves the historical inspection of a
 then-separate evolving continuation. The continuation through
 `f99fd3f81fc0341332384d82dd677c4f4497c68b` is now integrated, including the
 additive Pareto solver, immutable policy revisions and inference memoization.
-Its specialized `live_context` evidence store and `live_policy` controller still
-operate separately from the general Runtime and Journal. The audited cascade
+The original `live_context` evidence store and `live_policy` controller remain
+available for historical compatibility. The explicit
+[Journal admission bridge](JOURNAL-INFERENCE.md) now admits their exact
+observations and policy revisions into the general Runtime and Journal. The audited cascade
 metric-domain adapter now lowers the original independently additive domain to
 shared factor nodes, preserving source qualification, all frontier vectors and
-tie counts. Admitting the specialized cache's realized observations while
-preserving logical versus new execution costs remains a convergence obligation,
+tie counts. The bridge preserves original realized-observation IDs,
+canonicalizer/verifier identities and logical versus newly executed costs;
+current permission, source and interpretation bindings gate reuse and dispatch,
 as described in
 [the current integration boundary](../../REACTIVE-CONTEXT-POLICY.md#7-prlm-integration).
 

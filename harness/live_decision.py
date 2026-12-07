@@ -22,10 +22,10 @@ import live_generation as G
 from incremental_journal import Conflict
 from reactive_execution import Actuator, Refused
 
-SCHEMA = "prlm.live-decision.v1"
-CONTRACT_SCHEMA = "prlm.recorded-decision-contract.v1"
+SCHEMA = "prlm.live-decision.v2"
+CONTRACT_SCHEMA = "prlm.recorded-decision-contract.v2"
 OP = "prlm.recorded-decision-generation"
-VERSION = "1"
+VERSION = "2"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
@@ -64,7 +64,10 @@ def _original(nodes, namespace, node, policy_id):
     _require(receipt.node_id == node == F.value_key(namespace, value["state"], value["steps"], value["resources"])
              and receipt.definition == R.Definition(F.VALUE_OP, F.VERSION, params).identity,
              "chosen continuation is not the registered source interpreter")
-    policy = next((p for p in value["policies"] if p["id"] == policy_id), None)
+    # Revalidated parent witnesses can still refer to an original child that
+    # a newer alternative dominates. Such children remain explicitly retained
+    # by the version-2 frontier and must not be replaced by local optimization.
+    policy = F._available(value).get(policy_id)
     _require(policy is not None, "original selected pure-policy witness is absent")
     return policy
 
@@ -84,8 +87,16 @@ def _cursor(contract, path):
     return {"node": node, "policy": R.clone(policy), "step": len(path)}
 
 
+def _resource_bindings(value, resources):
+    _require(type(value) is dict and set(value) <= set(resources)
+             and all(type(k) is str and k and type(v) is str and v for k, v in value.items())
+             and len(set(value.values())) == len(value),
+             "distinct modeled-resource to execution-resource bindings required")
+    return R.clone(value)
+
+
 def _validate_contract(contract):
-    _fields(contract, "schema joint_namespace mode origin chosen draw nodes routes guards", "exact recorded decision contract required")
+    _fields(contract, "schema joint_namespace mode origin chosen draw nodes routes guards resource_bindings", "exact recorded decision contract required")
     _require(contract["schema"] == CONTRACT_SCHEMA and contract["mode"] in ("pure", "mixture"),
              "unsupported recorded decision contract")
     namespace = R._label(contract["joint_namespace"])
@@ -143,6 +154,7 @@ def _validate_contract(contract):
     _require(type(contract["nodes"]) is dict and bool(contract["nodes"]), "selected original witness tree required")
     initial = _cursor(contract, [])
     _require(_same(initial["policy"], chosen["source_policy"]), "joint witness changed its original pure policy")
+    bindings = _resource_bindings(contract["resource_bindings"], initial["policy"]["resources"])
     _require(type(contract["routes"]) is dict, "route binding map required")
     for action, binding in contract["routes"].items():
         R._label(action)
@@ -152,6 +164,13 @@ def _validate_contract(contract):
         _require(all(_same(route[k], chosen["context"][k]) for k in ("model", "tokenizer"))
                  and route["max_new"] <= chosen["context"]["output_reserve"],
                  "route is incompatible with the chosen exact context packet")
+        modeled = route["policy_action"]
+        variable = {name for outcome in modeled["outcomes"]
+                    if modeled["kind"] != "chance" or P.rational(outcome["probability"]) > 0
+                    for name, amount in outcome.get("actual_consume", {}).items()
+                    if amount != modeled["consume"][name]}
+        _require(variable <= set(bindings),
+                 "variable actual consumption requires explicit execution resource bindings")
     _require(type(contract["guards"]) is dict, "authority evidence map required")
     for key, record in contract["guards"].items():
         proof = _receipt(record)
@@ -291,7 +310,8 @@ class Session:
         choice = self._state(runtime, choice_id)
         return {"head": head.event_id, **R.clone(choice), "cursor": _cursor(choice["contract"], choice["path"])}
 
-    def admit(self, event_id, choice_id, joint_namespace, plan, *, routes, guards=(), draw=None, draw_index=None):
+    def admit(self, event_id, choice_id, joint_namespace, plan, *, routes, guards=(), draw=None, draw_index=None,
+              resource_bindings=None):
         """Record exactly one current deterministic selection or supplied draw."""
         R._label(event_id); R._label(choice_id); R._label(joint_namespace)
         _require(type(routes) is dict and all(type(k) is str and k and type(v) is str and v for k, v in routes.items()),
@@ -301,7 +321,8 @@ class Session:
         _require(draw is None or draw_index is None, "record only one draw observation")
         request = {"kind": "admit", "choice_id": choice_id, "joint_namespace": joint_namespace,
             "plan": R.clone(plan), "routes": R.clone(routes), "guards": list(guards),
-            "draw": None if draw is None else P.encoded(P.rational(draw)), "draw_index": draw_index}
+            "draw": None if draw is None else P.encoded(P.rational(draw)), "draw_index": draw_index,
+            "resource_bindings": {} if resource_bindings is None else R.clone(resource_bindings)}
         head, runtime, facts = self._cut()
         old = self._retry(facts, event_id, request)
         if old is not None:
@@ -348,8 +369,12 @@ class Session:
         contract = {"schema": CONTRACT_SCHEMA, "joint_namespace": joint_namespace, "mode": plan["mode"],
             "origin": {k: R.clone(plan[k]) for k in ("root", "frontier", "geometry")}, "chosen": chosen,
             "draw": recorded_draw, "nodes": nodes, "routes": route_records,
-            "guards": {key: runtime.demand(key).to_record() for key in guards}}
+            "guards": {key: runtime.demand(key).to_record() for key in guards},
+            "resource_bindings": _resource_bindings(request["resource_bindings"], chosen["resources"])}
         _validate_contract(contract)
+        configuration = self.actuator._configuration(runtime, facts)
+        _require(set(contract["resource_bindings"].values()) <= set(configuration["capacities"]),
+                 "resource binding names an unconfigured execution resource")
         choice = {"schema": SCHEMA, "choice_id": choice_id, "branch": self.branch, "scope": runtime.scope,
             "contract": contract, "contract_sha256": _digest(contract), "path": [], "phase": "ready",
             "intent_id": None, "observations": [], "reconciliation": []}
@@ -360,7 +385,7 @@ class Session:
                   "policy_id": chosen["id"], "draw": recorded_draw, "contract_sha256": choice["contract_sha256"]}
         updates = {self.choice_key(choice_id): choice,
             _key(self.namespace, "request", event_id): {"request": request, "result": result}}
-        self.actuator._admission(facts, updates)
+        updates = self.actuator._admission(facts, updates)
         staged = runtime.fork()
         staged.update(updates, definitions={self.guard_key(choice_id): definition})
         value = staged.demand(self.guard_key(choice_id)).value
@@ -380,14 +405,21 @@ class Session:
         choice = self._state(runtime, choice_id)
         if choice["phase"] != "ready":
             raise Refused("only a ready recorded choice can prepare")
-        receipt = runtime.demand(self.guard_key(choice_id))
+        receipt, args = G.generation_arguments(runtime, self.guard_key(choice_id), lm)
         _require(receipt.definition == R.Definition(OP, VERSION,
             _params(self.namespace, self.actuator_namespace, choice)).identity,
             "recorded choice generation guard was replaced")
         intent_id = receipt.value["intent_id"]
+        policy = _cursor(choice["contract"], choice["path"])["policy"]
+        route = G._route(choice["contract"]["routes"][policy["action"]]["value"])
+        reservation = {target: route["policy_action"]["consume"][source]
+                       for source, target in choice["contract"]["resource_bindings"].items()}
+        _require(token_resource not in reservation or reservation[token_resource] >= args["max_new"],
+                 "modeled token reservation is smaller than the generation ceiling")
+        reservation.setdefault(token_resource, args["max_new"])
         choice.update(phase="prepared", intent_id=intent_id)
-        return G.prepare_current_generation(self.actuator, event_id, intent_id, lm=lm,
-            decision_id=self.guard_key(choice_id), token_resource=token_resource,
+        return self.actuator.prepare(event_id, intent_id, action=receipt.value["action"],
+            decision_id=self.guard_key(choice_id), reservation=reservation,
             expires_at=expires_at, expected_head=head.event_id, admission=self._addition(event_id, request, choice))
 
     def claim(self, event_id, choice_id, *, worker):
@@ -466,6 +498,12 @@ class Session:
             branch = next((b for b in cursor["policy"]["continuations"] if b["observation"] == outcome), None)
             if type(outcome) is not str or branch is None:
                 reasons.append("observation-not-in-selected-witness")
+            elif choice["contract"]["resource_bindings"]:
+                route = G._route(choice["contract"]["routes"][cursor["policy"]["action"]]["value"])
+                modeled = branch.get("actual_consume", route["policy_action"]["consume"])
+                for source, target in choice["contract"]["resource_bindings"].items():
+                    if type(actual) is not dict or actual.get(target) != modeled[source]:
+                        reasons.append("observed-resource-consumption-mismatch:" + source + "->" + target)
             if reasons:
                 choice.update(phase="reconciliation-needed", reconciliation=reasons)
             else:

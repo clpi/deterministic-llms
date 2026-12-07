@@ -238,7 +238,12 @@ class _SnapshotReader:
             raise
 
     def evidence(self, key):
-        receipt = self.runtime.demand(key).to_record()
+        try:
+            receipt = self.runtime.demand(key).to_record()
+        except KeyError as error:
+            if error.args == (key,):
+                return None
+            raise
         return {k: receipt[k] for k in ("node_id", "value", "definition", "definition_stamp", "dependencies", "evidence_identity")}
 
 
@@ -553,7 +558,20 @@ class Joint:
                 settings[key] = value
         return self.runtime.update({_key(self.namespace, "settings"): _settings(settings)}, expected_revision=receipt.revision)
 
+    def prepare(self):
+        """Synchronize the reachable source programs before capturing a cut.
+
+        The version-2 contingent compiler installs only reachable definitions.
+        Structural edits and query changes can therefore require definitions
+        that were absent in the old query. Durable callers must include this
+        preparation in the same Journal edit as those source changes.
+        """
+        spec = _spec(self.runtime.demand(_key(self.namespace, "spec")).value)
+        for namespace in sorted({case["policy_namespace"] for case in spec["cases"].values()}):
+            F.Frontier(C.Planner(self.runtime, namespace))._query(None, None, None)
+
     def solve(self, *, mode="pure"):
+        self.prepare()
         cut = self.runtime.snapshot_sha256
         root = self.runtime.demand(self.root_key(mode))
         expected = R.Definition(SELECT_OP if mode == "pure" else MIXTURE_OP, VERSION, {"namespace": self.namespace})

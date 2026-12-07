@@ -1,0 +1,86 @@
+{
+  "callback_calls": 1,
+  "first_decision": {
+    "consumed_prefix": [
+      {
+        "record_sha256": "d48489a0e723f222e9f3047249b4a66786839a57de5f0862885f412da70cac97",
+        "slot": "answer"
+      }
+    ],
+    "decision": {
+      "action_ids": [
+        "solve"
+      ],
+      "answer": "42",
+      "answer_key": "42",
+      "consumed_cost": 2,
+      "cost_unit": "tokens",
+      "evidence_ids": [
+        "original-example-observation"
+      ],
+      "margin": 1,
+      "policy_id": "one",
+      "policy_sha256": "ea3c4aa24c16f2daee8c5b5dc5e8bfcb847fac4e480d24a20c1d3a489766eba6",
+      "reason": "threshold",
+      "status": "accepted",
+      "support": 1,
+      "valid_observations": 1
+    },
+    "independent_sample": false,
+    "logical_consumed_cost": 2,
+    "new_consumed_cost": 0,
+    "status": "current"
+  },
+  "journal_audit": {
+    "events": 11,
+    "heads": 1,
+    "publications": 2,
+    "schema": "prlm.journal-storage-audit.v1",
+    "states": 11,
+    "verified": true
+  },
+  "logical_decisions_equal": true,
+  "policy_query_new_expansions": 0,
+  "policy_revision_preserved": true,
+  "replayed_decision": {
+    "consumed_prefix": [
+      {
+        "record_sha256": "d48489a0e723f222e9f3047249b4a66786839a57de5f0862885f412da70cac97",
+        "slot": "answer"
+      }
+    ],
+    "decision": {
+      "action_ids": [
+        "solve"
+      ],
+      "answer": "42",
+      "answer_key": "42",
+      "consumed_cost": 2,
+      "cost_unit": "tokens",
+      "evidence_ids": [
+        "original-example-observation"
+      ],
+      "margin": 1,
+      "policy_id": "one",
+      "policy_sha256": "ea3c4aa24c16f2daee8c5b5dc5e8bfcb847fac4e480d24a20c1d3a489766eba6",
+      "reason": "threshold",
+      "status": "accepted",
+      "support": 1,
+      "valid_observations": 1
+    },
+    "independent_sample": false,
+    "logical_consumed_cost": 2,
+    "new_consumed_cost": 0,
+    "status": "current"
+  },
+  "resources": {
+    "tokens": {
+      "available": 8,
+      "capacity": 10,
+      "held": 0,
+      "spent": 2
+    }
+  },
+  "schema": "prlm.journal-inference-example.v1",
+  "stale_policy_withdraws_observation": true
+}

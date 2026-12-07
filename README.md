@@ -24,6 +24,13 @@ independently of preferences, solves exact rational policy mixtures under
 expected limits, and binds the chosen context/policy to PRLM generation arguments.
 Journal persistence now uses checked state deltas and periodic checkpoints.
 
+The [integration landing](docs/live-incremental/INTEGRATION-LANDING.md) combines
+joint decisions with retained search and observed branch resource settlement.
+The [Journal admission bridge](docs/live-incremental/JOURNAL-INFERENCE.md) brings
+legacy realized observations and exact policy revisions onto the same durable
+authority, with original evidence identities, logical replay costs and physical
+execution charges kept explicit.
+
 The [joint decision program](docs/live-incremental/JOINT-DECISION-PROGRAM.md)
 now optimizes context and observation-contingent actions together, including
 rational mixtures across contexts. Its interacting factor interpreter retains
@@ -47,6 +54,17 @@ python harness/measure_factor_cascade.py
 python harness/joint_decision_examples.py
 python harness/test_live_decision.py -v
 ```
+The search layer now retains unexplored regions and complete feasible solutions
+across work budgets. Coupled expression programs supply checked exact-rational
+bounds; arbitrary pure evaluators retain an exhaustive finite fallback. Source
+corrections reopen affected regions, and current receipts distinguish exact
+objective value, tied-candidate selection, frontier coverage, and enumeration.
+Contingent compilation follows reachable states, policy-cap changes preserve
+revalidated incumbents, and observed branches can settle resource reservations
+at different actual consumptions.
+
+- [Retained search, checked bounds, retraction, and proof scope](docs/live-incremental/RESIDUAL-SEARCH.md)
+- [Measured examples, HF evidence reuse, and qualification bundle](out/residual-search/README.md)
 
 - [Compiled context, obligations and live selection](docs/live-incremental/CONTEXT-COMPILER.md)
 - [Contingent frontiers and objective-independent reuse](docs/live-incremental/CONTINGENT-FRONTIER.md)

@@ -15,6 +15,19 @@ context-conditioned policy optimization, interacting factor elimination,
 incremental search cursors, the audited HF-domain adapter, and durable original
 policy witnesses through execution and continuation.
 
+The retained-search extension builds on the completed HF evidence cut
+`578aab0bb86667ef5bab2351d87747887dd9befb`. It makes unfinished search geometry,
+evaluated proposals, and source-dependent exclusion ordinary graph data. New
+work resumes that cut; revoked witnesses and corrected bounds reopen it.
+Expression programs provide conservative exact-rational bounds over coupled
+choices, while arbitrary registered evaluators retain a complete finite-search
+fallback. Certificates distinguish selected value, canonical candidate identity,
+frontier coverage, and enumeration. The same extension fixes reachable
+contingent compilation, retains revalidated incumbent policy trees across cap
+changes, and supports declared per-outcome resource settlement. See
+[RESIDUAL-SEARCH.md](docs/live-incremental/RESIDUAL-SEARCH.md) for the API,
+proof scope, migration rules, work accounting, and prior art.
+
 ## 1. The architectural ruling
 
 **PRLM should maintain an evidence-bounded model of an evolving situation and a
@@ -588,6 +601,7 @@ automatically inherit the original mixture's expected guarantee.
 | Factor policy view | Arbitrary finite scoped interactions, separator-preserving elimination and resumable construction on Runtime nodes. |
 | Audited cascade adapter | Original DEV domain and source qualification admitted into the shared factor graph; hypothetical edits withdraw retained-data qualification. |
 | Recorded decision Session | Immutable chosen witness, no resampling, original child continuation and atomic outcome/accounting composition. |
+| Journal inference and policy adapters | Exact legacy observation/revision admission, current source/interpretation/authority qualification, lazy selective replay and shared physical accounting. |
 | New live Knowledge | Versioned evidence, source coverage, contradiction and temporal projections used by any interpreter. |
 | New change-algebra operators | Exact maintenance of candidate relations, context joins, aggregates, exclusions and rankings. |
 | Journal, watcher and actuator | Coherent persistence, observer publication, local effect intent, reservation and feedback. |
@@ -608,17 +622,21 @@ money ledger.
 The continuation through `f99fd3f81fc0341332384d82dd677c4f4497c68b` is now
 integrated, including its additive Pareto specialization, immutable policy
 revisions and selective-observation memoization. Its `live_context` inference
-evidence store and `live_policy` controller remain specialized implementations;
-integration in this repository does not unify them with the general Runtime and
-Journal. Their contracts include completion bounds, tied-choice classes,
+evidence store and `live_policy` controller remain available for historical
+compatibility. The [Journal bridge](docs/live-incremental/JOURNAL-INFERENCE.md)
+admits those observations and revisions into the shared Runtime and Journal.
+Their contracts include completion bounds, tied-choice classes,
 retained evidence identities, and distinct logical versus newly executed costs.
 The audited cascade factor adapter now imports the original finite measured
 domain into the shared Runtime, checks all retained tradeoffs against its original
 certificate, and binds the complete admitted source identity. Its first, middle
-and last factor edits reuse unaffected subtrees. An inference-observation adapter
-still must preserve the specialized cache's logical/new-cost distinction and
-canonical/verifier identities when admitting its observations to the shared
-Journal. Arbitrary context
+and last factor edits reuse unaffected subtrees. The observation bridge preserves
+the specialized cache's logical/new-cost distinction and canonical/verifier
+identities, tracks current dependency and authority changes, and uses the
+existing Actuator for physical reservations and atomic settlement. Historical
+imports record prior work without charging that work to a new pool. Policy
+revisions retain the original exact solver and certificate, with current
+domain/query/authority checks and explicit rollback. Arbitrary context
 layouts cannot use additive pruning until separability is established for their
 tokenizer, rendering and constraints.
 

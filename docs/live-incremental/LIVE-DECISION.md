@@ -50,17 +50,18 @@ definition generation, dependencies and evidence identity. Absence is tracked.
 | Operation | Admitted transition | Resource behavior |
 |---|---|---|
 | `admit` | New identity → ready, or terminal for a terminal witness | No reservation or effect |
-| `prepare` | Ready → prepared | Exact `max_new` generated-token reservation and choice update share one Journal CAS |
+| `prepare` | Ready → prepared | Generation ceiling, every explicitly bound modeled reservation, and choice update share one Journal CAS |
 | `claim` | Prepared intent → claimed intent | Current guard is rechecked; one stable intent and dispatch fence |
 | `cancel` | Undispatched prepared → aborted | Releases reserve and records abort in the same CAS |
 | `settle(uncertain)` | Claimed → uncertain | Full reserve remains held; no semantic advancement |
 | Known outcome with current interpretation | Prepared/uncertain choice → original child or terminal | Actual cost and observed path advance share one CAS |
 | Known outcome without a justified continuation | Prepared/uncertain choice → reconciliation-needed | Actual cost is still recorded in the same CAS; no invented child |
 
-`Session.prepare` uses the existing generated-token reservation helper and its
-model/tokenizer preflight. The helper verifies the model's exact `inputs`, checks
-the complete prompt encoding, then reserves the exact generation ceiling under
-the captured head lease. An edit during encoding causes a conflict and publishes
+`Session.prepare` uses the existing generation-argument model/tokenizer preflight
+and the same Actuator reservation protocol. Preflight verifies the model's exact
+`inputs` and the complete prompt encoding. Preparation reserves at least the
+generation ceiling under the captured head lease, together with every bound
+modeled resource. An edit during encoding causes a conflict and publishes
 neither the prepared cursor nor a hold. The guard binds a stable intent identity
 for its current choice and observed path, preventing a differently named intent
 from dispatching that same selected step.
@@ -110,6 +111,46 @@ completion is different: it retains liability until a known outcome is supplied.
 An actual overrun is recorded and blocks further dispatch according to existing
 Actuator accounting. Exact duplicate outcomes return their historical result;
 different events cannot settle an already completed step again.
+
+## Observed resource settlement and version migration
+
+Version-2 contingent outcomes can declare `actual_consume`, releasing unused
+reservation before their selected continuation. Recorded execution requires an
+explicit `resource_bindings` map for every resource whose declared consumption
+can differ from its action reservation. For example, admission can bind the
+model's `budget` coordinate to the Actuator's `work` coordinate:
+
+```python
+session.admit("choose-1", "choice-1", "joint", plan, routes=routes,
+              resource_bindings={"budget": "work", "calls": "calls"})
+```
+
+Bindings must name modeled and configured execution resources, and distinct
+modeled coordinates must have distinct execution coordinates. The caller
+qualifies the unit correspondence; matching names do not infer it. Fixed
+unbound coordinates remain abstract logical budgets. Every mapped action bound
+is reserved before dispatch, together with generated tokens. If a modeled bound
+maps to the generated-token dimension, it must cover the exact generation
+ceiling. Settlement must report all reserved coordinates, and each mapped
+observed charge must equal that branch's declared consumption. A mismatch
+records the actual work and enters `reconciliation-needed` without advancing
+the original path; unknown completion retains the complete reserve.
+
+Retained original children remain available even after another policy dominates
+them. They are read from the frontier's revalidated witness inventory. This does
+not allow a partial frontier to masquerade as a complete admission certificate.
+
+The recorded choice and contract schemas are now `prlm.live-decision.v2` and
+`prlm.recorded-decision-contract.v2`; the generation guard interpreter is version
+`2`. Existing version-1 records require explicit reconstruction and qualified
+readmission under a new choice identity. They are not silently relabeled.
+
+`Joint.prepare()` synchronizes version-2 reachable definitions without choosing
+a policy. `Joint.solve()` performs that preparation before capturing its cut.
+Durable structural model/query edits must include `Joint.prepare()` in the same
+Journal transaction. A plan generated from an unjournaled preparation cannot be
+admitted against the old durable head. Replay and a fresh Journal restart must
+recover the same prepared definitions and original continuation.
 
 ## Minimal driver flow
 
@@ -166,3 +207,9 @@ encoding races, originally selected continuation preservation, uncertain and
 unmapped outcomes, revised model interpretation, abort, accounting overrun,
 atomic failure, exact retries, replay and cold evaluation. Fixture loss/cost
 values are declared model values, not measured language-model quality.
+
+`python harness/test_joint_runtime_convergence.py -v` exercises the cross-version
+boundaries: newly reachable successors and durable replay, missing evidence,
+retained dominated children, explicit resource bindings, exact retries,
+observed mismatches/overruns, uncertain liability, generation ceilings, and the
+detached value returned by atomic admission validation.

@@ -137,6 +137,16 @@ def current_scientific_closure(root, manifest, original):
         "current_source_paths": sorted(name for name in required if not name.startswith(("out/", "replay/")))}
 
 
+def current_experiment_contracts(root, manifest, original):
+    """Preserve every campaign contract/document pinned by the original cut."""
+    names = {name for name in manifest["files"] if name.startswith("tasks/")}
+    for name in names:
+        _regular(root, name)
+    files = {name: manifest["files"][name] for name in names}
+    size = original._verify_files(files, files)
+    return {"files": len(names), "bytes": size, "paths": sorted(names)}
+
+
 @contextmanager
 def historical_view(root, manifest, sources):
     """Only exact archived source members replace current paths; no fallback."""
@@ -154,11 +164,13 @@ def historical_view(root, manifest, sources):
         yield view
 
 
-def verify(*, audit=False, root=None):
+def verify(*, audit=False, scoring=False, root=None):
     require(type(audit) is bool, "audit must be Boolean")
+    require(type(scoring) is bool, "scoring must be Boolean")
     root = ROOT if root is None else Path(root).resolve()
     manifest, descriptor, sources, original = load_reviewed(root)
     required, current = current_scientific_closure(root, manifest, original)
+    contracts = current_experiment_contracts(root, manifest, original)
     with historical_view(root, manifest, sources) as view:
         command = [sys.executable, "-I", "-B", str(view / VERIFIER_PATH)]
         if audit:
@@ -168,18 +180,28 @@ def verify(*, audit=False, root=None):
                 + completed.stderr[-12000:] + completed.stdout[-12000:])
         historical = json.loads(completed.stdout)
         require(historical.get("verified") is True, "original verifier did not establish the retained evidence cut")
+        if scoring:
+            scored = subprocess.run(
+                [sys.executable, "-I", "-B", str(view / "out/value/hf-completion/reproduce_scoring.py"), "--verify-only"],
+                cwd=view, check=False, capture_output=True, text=True,
+            )
+            require(scored.returncode == 0, "unchanged original scoring verifier rejected historical view:\n"
+                    + scored.stderr[-12000:] + scored.stdout[-12000:])
         # Report a current closure, not one that changed while replay was running.
         after_required, after = current_scientific_closure(root, manifest, original)
         require(required == after_required and current == after, "current scientific closure changed during verification")
+        require(contracts == current_experiment_contracts(root, manifest, original),
+                "current experiment contracts changed during verification")
         require(sha256(_regular(root, MANIFEST_PATH).read_bytes()) == MANIFEST_SHA256,
                 "original HF manifest changed during verification")
     return {"schema": "prlm.hf-reviewed-cut-verification.v1", "verified": True,
         "reviewed_commit": REVIEWED_COMMIT, "reviewed_tree": REVIEWED_TREE,
         "original_manifest_sha256": MANIFEST_SHA256,
         "current_scientific_closure": current,
+        "current_experiment_contracts": contracts,
         "historical_source_members": len(sources), "historical_source_snapshot": descriptor["snapshot"]["path"],
         "historical_source_sha256": descriptor["snapshot"]["sha256"],
-        "original_verification": historical, "audit": audit,
+        "original_verification": historical, "audit": audit, "scoring_bundle_verified": scoring,
         "new_model_calls": 0, "network_calls": 0,
         "scope": "Current scientific closure plus unchanged historical HF evidence cut; mutable project sources are reviewed historical bytes, not current-source attestation."}
 
@@ -187,8 +209,9 @@ def verify(*, audit=False, root=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true", help="also replay original saved cascade and learned-policy audits")
+    parser.add_argument("--scoring", action="store_true", help="also verify the original frozen scorer bundles")
     args = parser.parse_args()
-    print(json.dumps(verify(audit=args.audit), sort_keys=True, indent=2))
+    print(json.dumps(verify(audit=args.audit, scoring=args.scoring), sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":
