@@ -1,5 +1,17 @@
 # PRLM claims ledger
 
+## Persistent executable work — 2026-12-07
+
+| Claim | Verdict | Evidence and boundary |
+| --- | --- | --- |
+| New input values can execute one retained parametric program without another proposal | **IMPLEMENTED AND TESTED** | Runtime DAG over the existing residual grammar, tracked reads and lazy branches; no provider-authored Python. `harness/executable_program.py`, `harness/executable_work.py` |
+| Ready answers agree with the admitted independent task checker at their current source cut | **TESTED, CONDITIONAL ON CHECKER** | Overfit programs lose readiness on changed inputs; checker internals are excluded from provider requests. Trusted checker/source semantics remain application obligations. `harness/test_executable_work.py` |
+| Parameterized execution avoids repeated exact-request fixture calls | **OBSERVED FIXTURE RESULT** | 258 independently checked main snapshots: two program proposals versus 258 exact-cache calls (129x); full lifecycle three versus 261 (87x). Initial admission and re-admission included. `out/executable-work/RESULTS.json` |
+| A correct conventional program supplied upfront needs model calls | **FALSE** | The direct imperative control uses zero provider calls and is faster on this local arithmetic workload. The product addresses discovering/admitting/maintaining executable work, not replacing an available correct algorithm. |
+| Restart, concurrent dispatch and rejected proposals preserve execution accounting | **TESTED LOCAL PROTOCOL** | One winning claim, no automatic repeat of uncertain execution, settled-proposal recovery after admission failure, exact outcome recovery after settlement conflict, charged malformed/overrun outputs. No remote exactly-once theorem. `harness/test_executable_work.py` |
+| Existing LM adapters can propose through the same admission path | **IMPLEMENTED, PROTOCOL-TESTED** | Exact prompt/token/statistics sidecars, greedy generation binding, observed token counts and invalid output controls. Tests use an LM-shaped deterministic control. `harness/executable_work_provider.py` |
+| This landing establishes orders-of-magnitude neural speedup, superior model accuracy or priority over reasoning compilation | **NOT ESTABLISHED** | No fresh neural experiment in this qualification. Fixture call ratios are not model latency/token/billing results. Prior art and supported exact-expression scope are documented in `docs/live-incremental/EXECUTABLE-WORK.md`. |
+
 ## Joined session integration — 2026-12-06
 
 The joint context-policy branch and retained-search branch now share current
