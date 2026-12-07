@@ -310,8 +310,10 @@ later one.
 
 `python harness/verify_historical_cut.py --audit --scoring` checks the current
 immutable evidence bytes and replays the original complete verification from
-that exact Git cut. It archives only the manifest's dependency closure, keeping
-the process offline and independent of unrelated historical checkpoints. The
+that exact reviewed source cut. It now delegates to the shared
+`verify_hf_reviewed_cut` adapter, preserving both the current scientific closure
+and every pinned campaign contract. Exact historical source bytes and current
+regular evidence files form an isolated offline view without a Git fetch. The
 469-file original cut and all four scoring bundles still verify. New runtime
 tests qualify the new implementation separately; they do not turn historical
 HF accuracy into a claim about a new optimizer or fresh generalization.

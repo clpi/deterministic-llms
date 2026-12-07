@@ -19,7 +19,6 @@ jobs:
         run: python harness/check_python.py
       - name: Verify complete Hugging Face evidence at its immutable historical code cut
         run: |
-          git fetch --no-tags --depth=1 origin 578aab0bb86667ef5bab2351d87747887dd9befb
           python harness/verify_historical_cut.py --audit --scoring
   lean:
     runs-on: ubuntu-latest

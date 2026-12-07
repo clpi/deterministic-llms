@@ -385,6 +385,20 @@ class Reader:
                 kind, key, observe, present, canonical(value))
         return value, present
 
+    def evidence(self, key):
+        """Read evidence-bound content without exposing an untracked current cut.
+
+        Absence is tracked and returns None. Revision, scope and snapshot are
+        deliberately absent: those are not dependencies of a node's evidence.
+        Every returned field is covered by the observed support identity.
+        """
+        _, present = self._read("read", key, "evidence")
+        if not present:
+            return None
+        receipt = self._runtime.demand(key).to_record()
+        return {name: receipt[name] for name in
+                ("node_id", "value", "definition", "definition_stamp", "dependencies", "evidence_identity")}
+
     def get(self, key, default=None, *, observe="value"):
         value, present = self._read("read", key, observe)
         return value if present else clone(default)

@@ -24,6 +24,36 @@ independently of preferences, solves exact rational policy mixtures under
 expected limits, and binds the chosen context/policy to PRLM generation arguments.
 Journal persistence now uses checked state deltas and periodic checkpoints.
 
+The [integration landing](docs/live-incremental/INTEGRATION-LANDING.md) combines
+joint decisions with retained search and observed branch resource settlement.
+The [Journal admission bridge](docs/live-incremental/JOURNAL-INFERENCE.md) brings
+legacy realized observations and exact policy revisions onto the same durable
+authority, with original evidence identities, logical replay costs and physical
+execution charges kept explicit.
+
+The [joint decision program](docs/live-incremental/JOINT-DECISION-PROGRAM.md)
+now optimizes context and observation-contingent actions together, including
+rational mixtures across contexts. Its interacting factor interpreter retains
+separator assignments and resumes capped construction through the same Runtime.
+A recorded choice survives execution as its original witness: outcome accounting
+and child advancement commit together. The real retained HF cascade reproduces
+all **418** certified tradeoffs over **38^7** routes using **6,048** pair visits
+plus **266** input-row scans, and reuses unaffected subtrees after factor edits.
+These are exact retained-domain and work-count results, with no new model call
+or claim of improved future accuracy.
+
+- [Joint architecture, scope and worked reasoning](docs/live-incremental/JOINT-DECISION-PROGRAM.md)
+- [Context-conditioned pure and mixed policies](docs/live-incremental/JOINT-DECISION.md)
+- [Interacting factor optimizer and incremental search](docs/live-incremental/FACTOR-POLICY.md)
+- [Recorded choices, execution and original continuations](docs/live-incremental/LIVE-DECISION.md)
+- [Current validation and audited-domain reproduction](docs/live-incremental/JOINT-DECISION-VALIDATION.md)
+- [Historical evidence and current scientific dependencies](docs/live-incremental/ARCHIVE-REVIEW.md)
+
+```sh
+python harness/measure_factor_cascade.py
+python harness/joint_decision_examples.py
+python harness/test_live_decision.py -v
+```
 The search layer now retains unexplored regions and complete feasible solutions
 across work budgets. Coupled expression programs supply checked exact-rational
 bounds; arbitrary pure evaluators retain an exhaustive finite fallback. Source
@@ -41,7 +71,7 @@ at different actual consumptions.
 - [Rational randomized policies and recorded draws](docs/live-incremental/CONTINGENT-MIXTURE.md)
 - [Bound model requests and output-token reservation](docs/live-incremental/GENERATION-BINDING.md)
 - [Delta persistence, recovery and measured storage costs](docs/live-incremental/JOURNAL-STORAGE.md)
-- [Current composed validation](docs/live-incremental/COMPOSITIONAL-VALIDATION.md)
+- [Prior compositional validation](docs/live-incremental/COMPOSITIONAL-VALIDATION.md)
 
 ```sh
 python harness/compositional_examples.py
@@ -112,6 +142,18 @@ benchmark and does not establish fresh external generalization.
 - [Learned escalation results, including its regression](out/value/math-gpu-paired/README.md)
 - [Execute the audited frozen selection](harness/FROZEN-CASCADE.md)
 - [Actual inference, persistent observation reuse and policy edits](harness/LIVE-INFERENCE.md)
+
+The current checkout verifies the original campaign through its exact reviewed
+source cut, while checking every scientific dependency against current bytes:
+
+```sh
+python out/value/hf-completion/reproduce_scoring.py --verify-only
+python harness/verify_hf_reviewed_cut.py --audit
+```
+
+The original manifest, verifier, raw artifacts and scientific results remain
+unchanged. The [archive boundary](docs/live-incremental/ARCHIVE-REVIEW.md) explains
+which source files are historical and which must still match in this checkout.
 
 With `PYTHONPATH=harness`:
 

@@ -9,6 +9,11 @@ baseline for the source/contingent layer is
 builds on merged `efcc65d6b46aabd9245d76c0d2d79d3761362b9b`: exact context compilation,
 preference-independent contingent frontiers, rational policy mixtures, bound
 generation requests, and checkpoint/delta persistence.
+The current [joint decision program](docs/live-incremental/JOINT-DECISION-PROGRAM.md)
+extends the post-campaign baseline `578aab0bb86667ef5bab2351d87747887dd9befb`:
+context-conditioned policy optimization, interacting factor elimination,
+incremental search cursors, the audited HF-domain adapter, and durable original
+policy witnesses through execution and continuation.
 
 The retained-search extension builds on the completed HF evidence cut
 `578aab0bb86667ef5bab2351d87747887dd9befb`. It makes unfinished search geometry,
@@ -246,6 +251,22 @@ their omitted counts. The compiler establishes optimality only over the stated
 layout domain and its declared utility measurements. Learned summarization,
 embedding storage and native KV reuse still need separate semantic contracts.
 
+### 3.5 Context and policy are optimized together
+
+The [joint decision interpreter](docs/live-incremental/JOINT-DECISION.md) evaluates
+eligible context layouts directly, including a layout rejected by standalone
+context utility. Each layout has a qualified context-conditioned policy model.
+It composes the context's metrics with the policy's attainable payoff envelope,
+then selects complete context-policy alternatives or a rational mixture over
+them. The source metric maps preserve the order under which those policies were
+pruned; a reversed objective cannot silently reuse a lossy source frontier.
+
+The premise binds exact prompt/token IDs, model, tokenizer and predictive model
+meaning. Changed evidence that alters these semantics invalidates the premise.
+Missing layouts or models, unknown qualifications and exhausted construction
+budgets remain explicit unresolved work. A complete search over qualified cases
+does not establish that its predictive model is empirically correct.
+
 ## 4. Real incremental computation
 
 The runtime now has three execution paths under the same node identity:
@@ -303,6 +324,23 @@ every checkpoint/delta record used to reconstruct the requested state before
 warm reuse. Less relational arithmetic and
 fewer durable state bytes are separate improvements; neither establishes
 O(changes) total update time.
+
+### 4.1 Interacting factors and resumable construction
+
+The [factor interpreter](docs/live-incremental/FACTOR-POLICY.md) adds finite scoped
+interactions under an explicit sum-of-factors law. Its balanced Runtime tree
+retains a Pareto table for each assignment of the variables shared with outside
+factors. Only rows under an identical separator assignment may dominate one
+another. This preserves interactions that invalidate independent component
+optimization.
+
+An early, middle or late factor edit repairs its ancestor cone. Compatible
+preference and limit changes reevaluate selection only. Raising a pair budget
+resumes a previous join cursor when its children and interpretation are unchanged;
+changed children invalidate that cursor. Checked derivative work, new pair visits
+and reused pairs are counted separately. Unknown rows and unfinished construction
+do not establish global infeasibility. Cold replay reconstructs the same result;
+persisted physical search skipping is not claimed.
 
 ## 5. Live Incremental Policy framework
 
@@ -530,6 +568,23 @@ one event advances the live policy and blocks the completed request. Local
 reoptimization under an old global expected limit is not a replacement for
 following its selected continuation allocation.
 
+### Recorded joint rollouts
+
+The [recorded decision Session](docs/live-incremental/LIVE-DECISION.md) now makes
+this continuation rule executable. It persists a current pure choice or supplied
+rational/integer mixture draw, the exact context, source evidence, routes and
+original witness tree. One identity cannot be resampled. Preparation atomically
+records its cursor and output-token reservation; known settlement atomically
+records actual cost and advances the original child.
+
+An unmapped observation, revised model or unavailable interpretation still
+settles known incurred cost and records reconciliation without inventing a
+continuation. Uncertain completion retains its reservation. Revocation or a
+changed unselected alternative can invalidate an old choice before dispatch.
+The currently implemented rollout retains one context packet; a changed prompt
+requires a newly qualified choice. Cancellation and selective retry do not
+automatically inherit the original mixture's expected guarantee.
+
 ## 7. PRLM integration
 
 | Existing PRLM mechanism | Role in the stronger architecture |
@@ -542,6 +597,11 @@ following its selected continuation allocation.
 | New contingent Planner | Multi-stage action/observation programs over shared state/resource value nodes. |
 | Contingent Frontier and Mixture views | Retained pure-policy payoff envelopes, reusable tradeoff selection, and exact finite-input rational randomization. |
 | Context compiler and generation binding | Required-content/layout constraints, exact model-input packets, live winning alternative and route contracts. |
+| Joint decision view | Context-conditioned full policies, admissible metric composition, retained joint tradeoffs and rational mixtures. |
+| Factor policy view | Arbitrary finite scoped interactions, separator-preserving elimination and resumable construction on Runtime nodes. |
+| Audited cascade adapter | Original DEV domain and source qualification admitted into the shared factor graph; hypothetical edits withdraw retained-data qualification. |
+| Recorded decision Session | Immutable chosen witness, no resampling, original child continuation and atomic outcome/accounting composition. |
+| Journal inference and policy adapters | Exact legacy observation/revision admission, current source/interpretation/authority qualification, lazy selective replay and shared physical accounting. |
 | New live Knowledge | Versioned evidence, source coverage, contradiction and temporal projections used by any interpreter. |
 | New change-algebra operators | Exact maintenance of candidate relations, context joins, aggregates, exclusions and rankings. |
 | Journal, watcher and actuator | Coherent persistence, observer publication, local effect intent, reservation and feedback. |
@@ -562,12 +622,21 @@ money ledger.
 The continuation through `f99fd3f81fc0341332384d82dd677c4f4497c68b` is now
 integrated, including its additive Pareto specialization, immutable policy
 revisions and selective-observation memoization. Its `live_context` inference
-evidence store and `live_policy` controller remain specialized implementations;
-integration in this repository does not unify them with the general Runtime and
-Journal. Their contracts include completion bounds, tied-choice classes,
+evidence store and `live_policy` controller remain available for historical
+compatibility. The [Journal bridge](docs/live-incremental/JOURNAL-INFERENCE.md)
+admits those observations and revisions into the shared Runtime and Journal.
+Their contracts include completion bounds, tied-choice classes,
 retained evidence identities, and distinct logical versus newly executed costs.
-A future Journal adapter must preserve those contracts and canonical/verifier
-identities while admitting observations into the shared graph. Arbitrary context
+The audited cascade factor adapter now imports the original finite measured
+domain into the shared Runtime, checks all retained tradeoffs against its original
+certificate, and binds the complete admitted source identity. Its first, middle
+and last factor edits reuse unaffected subtrees. The observation bridge preserves
+the specialized cache's logical/new-cost distinction and canonical/verifier
+identities, tracks current dependency and authority changes, and uses the
+existing Actuator for physical reservations and atomic settlement. Historical
+imports record prior work without charging that work to a new pool. Policy
+revisions retain the original exact solver and certificate, with current
+domain/query/authority checks and explicit rollback. Arbitrary context
 layouts cannot use additive pruning until separability is established for their
 tokenizer, rendering and constraints.
 
@@ -627,13 +696,18 @@ not a proof of a distributed deployment.
 
 ## 10. Acceptance and remaining work
 
-Implemented code, tests, measurements and source hashes are recorded in
+The current implemented code, tests, measurements and source hashes are recorded
+in [JOINT-DECISION-VALIDATION.md](docs/live-incremental/JOINT-DECISION-VALIDATION.md).
 [COMPOSITIONAL-VALIDATION.md](docs/live-incremental/COMPOSITIONAL-VALIDATION.md)
-and its JSON receipt. The prior reactive-layer gate remains in
+retains the prior exact-context/frontier/mixture/storage gate. The earlier reactive-layer gate remains in
 [REACTIVE-VALIDATION.md](docs/live-incremental/REACTIVE-VALIDATION.md). The current
 reference additionally exercises exact context packing, retained contingent
 tradeoffs, rational mixtures, actual PRLM invocation arguments and a durable
 completion that advances the live continuation and disables the completed request.
+The current gate additionally checks joint context-policy selection against
+exhaustive policies, interacting factor elimination against Cartesian oracles,
+all 418 tradeoffs of the actual audited HF cascade, resumable pair construction,
+and atomic execution of a recorded original witness.
 
 | Remaining work package | Concrete acceptance gate |
 | --- | --- |

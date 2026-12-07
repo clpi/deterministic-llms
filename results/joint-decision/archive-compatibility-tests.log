@@ -1,0 +1,18 @@
+test_audit_isolated_from_parent_cached_modules_and_pythonpath (test_verify_hf_reviewed_cut.ReviewedCutTests.test_audit_isolated_from_parent_cached_modules_and_pythonpath) ... ok
+test_changed_original_manifest_or_verifier_cannot_be_executed (test_verify_hf_reviewed_cut.ReviewedCutTests.test_changed_original_manifest_or_verifier_cannot_be_executed) ... ok
+test_current_scientific_data_tamper_rejected_before_staging (test_verify_hf_reviewed_cut.ReviewedCutTests.test_current_scientific_data_tamper_rejected_before_staging) ... ok
+test_current_scientific_sources_and_contracts_checked_before_staging (test_verify_hf_reviewed_cut.ReviewedCutTests.test_current_scientific_sources_and_contracts_checked_before_staging) ... ok
+test_evidence_cannot_be_added_to_historical_source_inventory (test_verify_hf_reviewed_cut.ReviewedCutTests.test_evidence_cannot_be_added_to_historical_source_inventory) ... ok
+test_historical_sources_are_regular_and_evidence_uses_current_inodes (test_verify_hf_reviewed_cut.ReviewedCutTests.test_historical_sources_are_regular_and_evidence_uses_current_inodes) ... ok
+test_missing_current_data_has_no_git_or_archive_fallback (test_verify_hf_reviewed_cut.ReviewedCutTests.test_missing_current_data_has_no_git_or_archive_fallback) ... ok
+test_missing_inventory_rejected_even_with_recomputed_snapshot_metadata (test_verify_hf_reviewed_cut.ReviewedCutTests.test_missing_inventory_rejected_even_with_recomputed_snapshot_metadata) ... ok
+test_mutable_current_document_changes_are_only_historical_view (test_verify_hf_reviewed_cut.ReviewedCutTests.test_mutable_current_document_changes_are_only_historical_view) ... ok
+test_non_source_files_outside_required_closure_still_checked_current (test_verify_hf_reviewed_cut.ReviewedCutTests.test_non_source_files_outside_required_closure_still_checked_current) ... ok
+test_self_consistent_snapshot_hash_cannot_change_an_original_member (test_verify_hf_reviewed_cut.ReviewedCutTests.test_self_consistent_snapshot_hash_cannot_change_an_original_member) ... ok
+test_source_snapshot_tamper_is_rejected (test_verify_hf_reviewed_cut.ReviewedCutTests.test_source_snapshot_tamper_is_rejected) ... ok
+test_symlink_to_matching_current_scientific_source_rejected (test_verify_hf_reviewed_cut.ReviewedCutTests.test_symlink_to_matching_current_scientific_source_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 25.511s
+
+OK

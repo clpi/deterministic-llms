@@ -1,5 +1,27 @@
 # PRLM claims ledger
 
+## Joined session integration — 2026-12-06
+
+The joint context-policy branch and retained-search branch now share current
+reachable compilation, original retained witnesses and observed resource
+settlement. Legacy inference observations and exact policy revisions have an
+explicit admission path into the existing Journal and Actuator.
+
+| Claim | Scope | Evidence |
+| --- | --- | --- |
+| Both session branches are validated together | Full current evaluator inventory and combined Lean gate on one source cut | `results/integration-land/validation.json` |
+| Original continuations remain executable after cap/dominance changes | Revalidated retained children are preserved; no child reoptimization | `harness/test_joint_runtime_convergence.py` |
+| Observed branch charges justify the next modeled resource state | Explicit resource bindings, vector reservations, exact branch-charge checks; mismatches settle but do not advance | `harness/test_joint_runtime_convergence.py` |
+| Joint pure/mixed selection agrees with an independent resource-tree oracle | 80 comparisons across 80 literal source models, exact expected-token constraint | `harness/test_joint_settlement_oracle.py` |
+| Legacy observations preserve identity and distinct logical/physical cost | Current interpretation/source/authority checks; one shared execution ledger | `harness/test_journal_inference.py`, `harness/test_journal_inference_adversarial.py` |
+| Legacy policy revisions continue through one Journal | Original encoding and independent certificate verification; current query/domain/authority; explicit rollback | `harness/test_journal_policy.py` |
+| Historical scientific evidence remains fixed across implementation changes | Current scientific closure and all pinned campaign contracts; isolated unchanged original verifier and scorer bundles | `harness/test_historical_cut.py`, `harness/test_verify_hf_reviewed_cut.py` |
+
+The [integration landing](docs/live-incremental/INTEGRATION-LANDING.md) records
+the conflict cause, executable corrections, schema migration and scope. These
+changes do not assert new model accuracy, authenticated external sources,
+provider-enforced fencing, or complete Python-to-Lean refinement.
+
 ## Retained search qualification — 2026-12-06
 
 This extension uses the completed Hugging Face results as frozen evidence,

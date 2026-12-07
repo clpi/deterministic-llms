@@ -29,6 +29,7 @@ import Prlm.Incremental
 import Prlm.Change
 import Prlm.ParetoPolicy
 import Prlm.Frontier
+import Prlm.FactorPolicy
 import Prlm.Search
 open Prlm
 #print axioms best_perm
@@ -176,6 +177,21 @@ open Prlm
 #print axioms Prlm.Frontier.covers_worst
 #print axioms Prlm.Frontier.covers_limits
 #print axioms Prlm.Frontier.replacement_preserves_observers
+#print axioms Prlm.FactorPolicy.covers_refl
+#print axioms Prlm.FactorPolicy.covers_trans
+#print axioms Prlm.FactorPolicy.checkCover_iff
+#print axioms Prlm.FactorPolicy.mem_join
+#print axioms Prlm.FactorPolicy.covers_join
+#print axioms Prlm.FactorPolicy.covers_project
+#print axioms Prlm.FactorPolicy.covers_append
+#print axioms Prlm.FactorPolicy.checkpoint_resume
+#print axioms Prlm.FactorPolicy.checked_join
+#print axioms Prlm.FactorPolicy.preserves_monotone_observer
+#print axioms Prlm.FactorPolicy.cross_separator_pruning_rejected
+#print axioms Prlm.FactorPolicy.subset_join
+#print axioms Prlm.FactorPolicy.refines_join
+#print axioms Prlm.FactorPolicy.subset_project
+#print axioms Prlm.FactorPolicy.refines_project
 #print axioms Prlm.Search.split_coverage
 #print axioms Prlm.Search.split_disjoint
 #print axioms Prlm.Search.checked_cut_coverage

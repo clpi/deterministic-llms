@@ -1,6 +1,6 @@
 {
   "schema": "prlm.live-incremental.design-contract.v1",
-  "status": "compositional-context-frontier-mixture-generation-and-delta-storage-integrated",
+  "status": "joint-context-contingent-policy-factor-optimization-and-recorded-execution-integrated",
   "date": "2026-12-06",
   "timezone": "America/Los_Angeles",
   "declaration_scope": "Implementation acceptance specification, authored with the reference prototype. Not a preregistered empirical experiment or production qualification.",
@@ -14,12 +14,17 @@
     "architecture": "REACTIVE-CONTEXT-POLICY.md",
     "integration": "docs/live-incremental/INTEGRATION.md",
     "reference": "docs/live-incremental/REFERENCE.md",
-    "validation": "docs/live-incremental/COMPOSITIONAL-VALIDATION.md",
+    "validation": "docs/live-incremental/JOINT-DECISION-VALIDATION.md",
     "general_runtime": "docs/live-incremental/GENERAL-RUNTIME.md",
     "general_validation": "docs/live-incremental/GENERAL-VALIDATION.md",
     "previous_architecture": "LIVE-INCREMENTAL.md",
     "reactive_validation": "docs/live-incremental/REACTIVE-VALIDATION.md",
-    "reference_validation": "docs/live-incremental/VALIDATION.md"
+    "reference_validation": "docs/live-incremental/VALIDATION.md",
+    "compositional_validation": "docs/live-incremental/COMPOSITIONAL-VALIDATION.md",
+    "joint_integration": "docs/live-incremental/JOINT-DECISION-PROGRAM.md",
+    "historical_evidence_boundary": "docs/live-incremental/ARCHIVE-REVIEW.md",
+    "integration_landing": "docs/live-incremental/INTEGRATION-LANDING.md",
+    "journal_admission": "docs/live-incremental/JOURNAL-INFERENCE.md"
   },
   "decisions": [
     "One versioned dependency runtime, with separately typed context and policy views.",
@@ -35,7 +40,12 @@
     "Duplicate delivery of one attempt is idempotent; a new execution attempt needs a new reservation.",
     "Require an adapter-supported fence at the external effect boundary for strong revocation claims.",
     "Policy adaptation creates qualified epochs; fixed-family calibration is not silently reused online.",
-    "Finite joint Pareto scope includes interactions; independent_sum applies only under checked separability."
+    "Finite joint Pareto scope includes interactions; independent_sum applies only under checked separability.",
+    "Optimize exact context and its qualified contingent policy jointly; standalone context utility cannot discard downstream-relevant alternatives.",
+    "Prune interacting factor assignments only within identical remaining separators; compatible future composition must preserve both coverage and attainability.",
+    "Persist the chosen pure witness or recorded mixture member; observed continuation follows that original witness rather than reoptimizing under an unconditional bound.",
+    "A completed external action retains its actual charge even when its model or observation cannot justify semantic advancement.",
+    "Audited empirical input qualification is pinned to the complete admitted binding; changed metric tables cannot relabel their own expected sources."
   ],
   "reference": {
     "implementation": "harness/live_incremental.py",
@@ -972,7 +982,7 @@
     ],
     "companion_convergence": {
       "pin": "f99fd3f81fc0341332384d82dd677c4f4497c68b",
-      "status": "reviewed read-only; not merged here",
+      "status": "merged in PR17; exact finite metric-domain adapter and explicit Journal observation/policy admission integrated",
       "retain": [
         "additive specialization and residual bounds",
         "all tied choice classes",
@@ -980,7 +990,163 @@
         "logical versus new execution cost",
         "original verifier/canonical encoding identities"
       ],
-      "integration_condition": "explicit separability for additive solver, full selective-action dependency reconciliation, shared current Journal authority"
+      "integration_condition": "explicit separability for additive solver, full selective-action dependency reconciliation, shared current Journal authority",
+      "merged_baseline": "578aab0bb86667ef5bab2351d87747887dd9befb",
+      "journal_adapters": [
+        "harness/journal_inference.py",
+        "harness/journal_policy.py"
+      ],
+      "current_authority": "One existing Journal and Actuator; original observation/revision identities retained; current source, interpretation, query and permission bindings qualify reuse/publication."
     }
+  },
+  "joint_decision_framework": {
+    "baseline": "578aab0bb86667ef5bab2351d87747887dd9befb",
+    "architecture": "docs/live-incremental/JOINT-DECISION-PROGRAM.md",
+    "implementation": [
+      "harness/joint_decision.py",
+      "harness/incremental_factor_policy.py",
+      "harness/factor_cascade.py",
+      "harness/live_decision.py"
+    ],
+    "tests": [
+      "harness/test_joint_decision.py",
+      "harness/test_incremental_factor_policy.py",
+      "harness/test_factor_cascade.py",
+      "harness/test_live_decision.py"
+    ],
+    "shared_extensions": [
+      "harness/incremental_runtime.py:Reader.evidence",
+      "harness/contingent_mixture.py:pure geometry/selection helpers",
+      "harness/reactive_execution.py:atomic caller-owned admission",
+      "harness/live_generation.py:recorded-choice preflight and coherent-head reservation"
+    ],
+    "joint": {
+      "domain": "Explicit exact context layouts and their qualified finite observation-contingent policy models.",
+      "source_binding": "Exact request/model/tokenizer plus canonical predictive model semantics; live admissibility, query and construction inputs tracked separately.",
+      "mapping": "Nonnegative rational metric aggregation/projection preserving every contributing source direction.",
+      "uncertainty": "Chance expectation and attainable adversarial payoff envelopes remain distinct.",
+      "selection": [
+        "pure monotone weighted or lexicographic objective",
+        "exact rational mixtures with environment observing sampled policy"
+      ],
+      "closure": "Missing layouts/models, stale qualification, unresolved source domains, policy caps and basis caps remain explicit residuals.",
+      "reuse": "Compatible preference edits reuse context encoding, source frontiers, joint envelopes and mixture geometry."
+    },
+    "factors": {
+      "domain": "Finite variables with arbitrary scoped factors; exact signed rational vector contributions under an explicit sum law.",
+      "separator_rule": "Rows compare only within identical assignments of variables still observable outside the subtree.",
+      "witness": "One canonical sorted-variable assignment per full metric vector and its exact assignment count; not all objective-tied behaviors.",
+      "updates": "Balanced tree ancestor cone for factor edits; root-only preference/compatible-limit changes.",
+      "progress": "Per-join pair cursor resumes only under unchanged child tables and interpretation; changed children or smaller cap rebuild.",
+      "verification": "Checked repair includes reference work by default; trusted versioned mode is explicit and separately measured.",
+      "recovery": "Ordinary Runtime/Journal state only; warm caches reuse construction, cold restart reconstructs it.",
+      "bounds": "Pair caps do not bound parsing, pruning, copying, hashing, or wall time; separator/frontier size may be exponential."
+    },
+    "audited_cascade": {
+      "import": "Complete original archive/receipt/judgment/certificate/source audit before admitted conversion.",
+      "binding": "Full canonical expected-source binding pinned in qualification Definition; audited reimport required to change it.",
+      "domain_configurations": 114415582592,
+      "variables": 7,
+      "options_per_variable": 38,
+      "frontier_vectors": 418,
+      "initial_pair_visits": 6048,
+      "input_factor_rows": 266,
+      "original_prefix_expansions": 21470,
+      "equivalence": "All frontier vectors, canonical witnesses and equal-vector counts; all three frozen queries.",
+      "edits": {
+        "first_middle_last_tree_evaluations": [
+          3,
+          4,
+          4
+        ],
+        "cold_tree_evaluations": 13,
+        "canonical_cold_equality": true
+      },
+      "qualification": "Retained observed DEV table only; hypothetical edits lose recorded-data qualification.",
+      "future_accuracy_guaranteed": false,
+      "new_model_calls": 0,
+      "new_labels": 0,
+      "new_paid_jobs": 0,
+      "receipt": "results/joint-decision/factor-cascade-review.json"
+    },
+    "execution": {
+      "contract": "Current complete joint selection, original context/policy tree, mixture geometry/draw, routes and authority evidence.",
+      "choice_identity": "No resampling under an existing choice; exact event retries return historical result; different bytes conflict.",
+      "continuation": "Original node/policy witness; no conditional reoptimization under the original unconditional expected limit.",
+      "atomicity": "Prepare plus cursor admission; known settlement plus original child advancement or reconciliation use one Journal CAS.",
+      "known_mismatch": "Known actual work settles even when model/source/observation cannot justify continuation.",
+      "unknown_completion": "Retain full liability; do not advance the semantic path.",
+      "request_scope": "One exact context packet throughout the recorded rollout; a changed packet/model requires a new qualified choice.",
+      "randomization": "Draw is supplied/recorded, not authenticated; selective cancellation or retry requires new distributional qualification.",
+      "effect_scope": "Local claim/fence only; provider idempotency/revocation and driver observations require their own contract.",
+      "recorded_schema": "prlm.live-decision.v2 / prlm.recorded-decision-contract.v2",
+      "resource_binding": "Explicit injective modeled-resource to configured Actuator-resource mapping; variable actual_consume requires usable bindings.",
+      "resource_settlement": "Reserve bound action ceilings together with generation ceiling; only equal observed branch charges advance the original witness. Mismatches retain real charges and require reconciliation.",
+      "retained_continuations": "Original child may be in policies or revalidated retained_policies; never replace it by a locally reoptimized child.",
+      "durable_preparation": "Joint.prepare installs version-2 reachable definitions; source/query/preparation edits must be admitted atomically to the Journal.",
+      "migration": "Version-1 recorded choices are not silently reinterpreted; reconstruct and qualify an explicit version-2 choice from ordinary current inputs."
+    },
+    "independent_controls": {
+      "joint_model_families": 24,
+      "joint_exhaustive_objective_comparisons": 72,
+      "factor_cartesian_models": 120,
+      "numerical_lp_models": 160,
+      "cascade_frontier_vectors": 418
+    },
+    "formal": {
+      "module": "lean/Prlm/FactorPolicy.lean",
+      "theorems": 15,
+      "scope": "Abstract signed integer separator/vector coverage, attainability, compatible composition, boundary projection, monotone observers and prefix extension.",
+      "not_claimed": [
+        "Python refinement",
+        "rational implementation theorem",
+        "multiplicity theorem",
+        "provider atomicity",
+        "empirical prediction truth"
+      ]
+    },
+    "validation": "docs/live-incremental/JOINT-DECISION-VALIDATION.md",
+    "review_fixes": [
+      "Mutable expected-source repinning could reclaim original empirical qualification; complete admitted binding is now pinned.",
+      "Whole Receipt access would expose untracked snapshot/revision; Reader.evidence exposes only support-bound fields.",
+      "Known completion under malformed/revised source interpretation must still settle cost and record reconciliation.",
+      "Joint configuration validates source definitions without prematurely constructing source frontiers.",
+      "Exact historical effect retries return the original result even after namespace ownership changes; changed bytes conflict and new writes still require current ownership."
+    ],
+    "remaining": [
+      "Authenticated production source and namespace admission",
+      "Structural in-memory storage and incremental commitments",
+      "Qualified per-step context changes and policy repair",
+      "Provider-enforced execution and revocation",
+      "Distributed consistent cuts",
+      "Richer cyclic/risk interpreters and residual proofs",
+      "Statistically qualified adaptive model/policy promotion",
+      "Executable formal refinement"
+    ]
+  },
+  "session_convergence": {
+    "base_pr18": "a026f57c72a7d74ab65b1009a43ca5012a34dbbb",
+    "base_master_after_pr19": "cb0391e1fff738cb417905259a98aa605e81da47",
+    "common_ancestor": "578aab0bb86667ef5bab2351d87747887dd9befb",
+    "implementation": [
+      "harness/journal_inference.py",
+      "harness/journal_policy.py"
+    ],
+    "tests": [
+      "harness/test_joint_runtime_convergence.py",
+      "harness/test_joint_settlement_oracle.py",
+      "harness/test_historical_cut.py",
+      "harness/test_journal_inference.py",
+      "harness/test_journal_inference_adversarial.py",
+      "harness/test_journal_policy.py"
+    ],
+    "qualification": "results/integration-land/validation.json",
+    "historical_evidence": "Current scientific closure and all original tasks contracts checked before/after isolated original audit; historical manifest, verifier and scientific outcomes unchanged.",
+    "not_claimed": [
+      "Python refinement of all Lean theorems",
+      "Provider-enforced fencing or authenticated historical observation truth",
+      "New model accuracy or fresh held-out evaluation"
+    ],
+    "example": "harness/journal_inference_example.py"
   }
 }

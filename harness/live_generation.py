@@ -206,7 +206,10 @@ def generation_arguments(runtime, node_id, lm):
     receipt = runtime.demand(node_id)
     require(receipt.definition is not None, "generation requires a derived guard")
     definition = R.Definition.from_record(json.loads(receipt.definition))
-    require(definition.op == OP and definition.version == VERSION,
+    # The recorded joint-decision guard is a second checked interpretation of
+    # the same exact generation action. A matching generic payload is not one.
+    import live_decision as D
+    require((definition.op, definition.version) in ((OP, VERSION), (D.OP, D.VERSION)),
             "generation guard has a different interpreter")
     value = receipt.value
     require(value["status"] == "allow", "current generation guard does not allow dispatch")
@@ -226,7 +229,8 @@ def generation_arguments(runtime, node_id, lm):
 
 
 def prepare_current_generation(actuator, event_id, intent_id, *, decision_id, lm,
-                               token_resource="generated_tokens", expires_at=None):
+                               token_resource="generated_tokens", expires_at=None,
+                               expected_head=None, admission=None):
     """Prepare a currently valid invocation with its exact output-token ceiling.
 
     This convenience path always performs fresh model/context preflight before
@@ -241,6 +245,10 @@ def prepare_current_generation(actuator, event_id, intent_id, *, decision_id, lm
     runtime = actuator.journal.checkout(actuator.branch)
     if runtime.snapshot_sha256 != head.state_id:
         raise R.RevisionConflict("branch advanced during generation preflight")
+    if expected_head is not None and head.event_id != expected_head:
+        from incremental_journal import Conflict
+        raise Conflict("generation expected a different branch head")
     receipt, args = generation_arguments(runtime, decision_id, lm)
     return actuator.prepare(event_id, intent_id, action=receipt.value["action"], decision_id=decision_id,
-        reservation={token_resource: args["max_new"]}, expires_at=expires_at, expected_head=head.event_id)
+        reservation={token_resource: args["max_new"]}, expires_at=expires_at, expected_head=head.event_id,
+        admission=admission)
