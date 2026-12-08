@@ -718,7 +718,14 @@ def _source_binding(root, source, contract_bytes, *, launcher=None, source_root=
                                               cwd=tree_repository, stderr=subprocess.DEVNULL, timeout=15)
         except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
             raise ValueError("declared producer commit/tree is unavailable for independent Git membership verification") from error
-        require(tree == manifest.get("git_tree"), "launcher Git tree differs from the declared source commit")
+        # hf_idol_run records the GitHub tree endpoint's response.sha. When
+        # queried with a commit treeish, that response can echo the commit.
+        # Accept only this exact, already-pinned alias or the independently
+        # resolved root. Every file below still needs membership in that root;
+        # the alias cannot choose another tree or relax a path/blob check.
+        recorded_treeish = manifest.get("git_tree")
+        require(recorded_treeish in (tree, manifest["source_sha"]),
+                "launcher Git tree differs from the declared source commit")
         members = {}
         for item in listing.split(b"\0"):
             if item:
@@ -744,7 +751,9 @@ def _source_binding(root, source, contract_bytes, *, launcher=None, source_root=
             require(sha(data) == value and len(data) == entry["bytes"]
                     and hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == entry["git_blob"],
                     "retained producer source does not match its Git blob: " + name)
-        result.update(launcher_binding=True, git_tree=manifest.get("git_tree"),
+        result.update(launcher_binding=True, git_tree=recorded_treeish,
+                      recorded_git_treeish=recorded_treeish, resolved_root_tree=tree,
+                      tree_field_kind="root_tree" if recorded_treeish == tree else "pinned_source_commit_treeish",
                       producer_mapping="historical source files" if historical is not None else "immutable Git blobs")
     else:
         location = historical if historical is not None else repository

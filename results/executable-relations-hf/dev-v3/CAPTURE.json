@@ -1,0 +1,96 @@
+{
+  "artifact_export_complete": true,
+  "checkpoint_indices": 1,
+  "frames_total": 38,
+  "latest_final": true,
+  "latest_index": "cf8468efcaa44ff81c588e4c7a5cd97e66ba0524ad93e9c4bf400c0dc75841d6",
+  "latest_sequence": 4,
+  "launcher_status": "CHILD_COMPLETED",
+  "new_frames": 0,
+  "reconstruction": "/workspace/scratch/823830d00f4d/hf-relations-dev-v3/recovered",
+  "record_counts": {
+    "attempt": 11,
+    "lifecycle": 6,
+    "state": 12
+  },
+  "scope_complete": true,
+  "terminal_receipt": true,
+  "worker": {
+    "cases": [
+      "orders-0",
+      "access-0",
+      "events-0",
+      "reconciliation-0",
+      "ranking-0",
+      "eligibility-0"
+    ],
+    "contract_sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646",
+    "deadline_interrupted": false,
+    "deadline_reached": false,
+    "deadline_scope": "monotonic worker-body deadline includes model load; provider checks every token; enclosing job timeout is the outer bound",
+    "evaluated_population_sha256": "e5a08ddbad95790ae58e7b14a8e27176d4681ca7b119ca732f393f8762b2a1cf",
+    "initial_attempts": 2,
+    "job_id": "6b178714ee3e16bc21b4bb31",
+    "known_provider_attempts": 11,
+    "load_seconds": 46.72366986200018,
+    "methods": [
+      "retained_repair"
+    ],
+    "model": {
+      "attention": "sdpa",
+      "decoder": {
+        "batch": 1,
+        "method": "prlm_zero",
+        "repetition_window": 64,
+        "scale": 256,
+        "seed": null,
+        "stops": [],
+        "weights": [
+          0,
+          0
+        ]
+      },
+      "dtype": "bfloat16",
+      "max_new_direct": 768,
+      "max_new_program": 1536,
+      "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "weights_sha256": {
+        "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+        "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+        "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+        "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+      }
+    },
+    "model_counters": {
+      "forward_calls": 4405,
+      "generated_tokens": 4405
+    },
+    "model_metadata_sha256": "2816bcd9817431f352b82445ad1481f69f40a964f0e21f356ab57fac6ca42691",
+    "phase": "dev",
+    "population": {
+      "contracts": 24,
+      "dev_sha256": "67d7c9c393467f434720c8bb1560eed4bbd73e3b9258d936072b22a02efb48e7",
+      "eval_sha256": "5bae09ace95d90665d8296194ca9779e3bae793e27e243f9aae9f15c7bb8019c",
+      "population_sha256": "02b44ec6223df7762c438228b02f0d606a0b88d1664e63198d16e0cece933149",
+      "schema": "prlm.executable-relations-benchmark.v1",
+      "states": 192
+    },
+    "repair_attempts": 3,
+    "results_sha256": "b2c85a587717d85ffa97581a49b493b3aa1d545beebe823642bfd645f1d0d585",
+    "schema": "prlm.executable-relations-hf.v1",
+    "seconds": 500.0,
+    "source_manifest_sha256": "3a97936dd3a1cf5b920a50c374c26b25c070dd731ec4134ea0460c183a4a8ce0",
+    "states_per_case": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "status": "completed",
+    "wall_seconds": 294.55881415600015
+  },
+  "worker_log_tail": "/s]\u001b[A\n\nmodel-00001-of-00004.safetensors:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 4.79G/4.88G [00:28<00:00, 206MB/s]\u001b[A\nmodel-00001-of-00004.safetensors: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4.88G/4.88G [00:28<00:00, 170MB/s]\n\n\nFetching 11 files:  36%|\u2588\u2588\u2588\u258b      | 4/11 [00:28<00:50,  7.21s/it]\u001b[A\nFetching 11 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:28<00:00,  2.62s/it]\n`torch_dtype` is deprecated! Use `dtype` instead!\n\n\nLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]\u001b[A\nLoading checkpoint shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:00<00:00, 123.80it/s]\n{\"model_counters\": {\"forward_calls\": 4405, \"generated_tokens\": 4405}, \"phase\": \"dev\", \"status\": \"completed\", \"summary\": {\"methods\": {\"handwritten\": {\"cold_audit_seconds\": 0, \"complete_trajectories\": 6, \"cost_units\": [], \"end_to_end_seconds\": 0.0008184699993307731, \"known_consumed_cost\": 0, \"known_cost_by_unit\": {}, \"model_wall_seconds\": 0, \"not_run_states\": 0, \"provider_calls\": 0, \"retained_generated_tokens\": 0, \"retained_input_tokens\": 0, \"states_correct\": 6, \"states_total\": 6, \"trajectories\": [{\"case\": \"orders-0\", \"complete\": true, \"family\": \"orders\"}, {\"case\": \"access-0\", \"complete\": true, \"family\": \"access\"}, {\"case\": \"events-0\", \"complete\": true, \"family\": \"events\"}, {\"case\": \"reconciliation-0\", \"complete\": true, \"family\": \"reconciliation\"}, {\"case\": \"ranking-0\", \"complete\": true, \"family\": \"ranking\"}, {\"case\": \"eligibility-0\", \"complete\": true, \"family\": \"eligibility\"}], \"trajectories_total\": 6, \"unknown_cost_calls\": 0, \"unqualified_answers\": 0, \"unsafe_ready_answers\": 0}, \"retained_repair\": {\"cold_audit_seconds\": 0.4770544520006297, \"complete_trajectories\": 1, \"cost_units\": [\"generated_tokens\"], \"end_to_end_seconds\": 200.93621230999952, \"known_consumed_cost\": 4405, \"known_cost_by_unit\": {\"generated_tokens\": 4405}, \"model_wall_seconds\": 125.66321620400026, \"not_run_states\": 0, \"provider_calls\": 11, \"retained_generated_tokens\": 4405, \"retained_input_tokens\": 23369, \"states_correct\": 1, \"states_total\": 6, \"trajectories\": [{\"case\": \"orders-0\", \"complete\": false, \"family\": \"orders\"}, {\"case\": \"access-0\", \"complete\": false, \"family\": \"access\"}, {\"case\": \"events-0\", \"complete\": false, \"family\": \"events\"}, {\"case\": \"reconciliation-0\", \"complete\": false, \"family\": \"reconciliation\"}, {\"case\": \"ranking-0\", \"complete\": true, \"family\": \"ranking\"}, {\"case\": \"eligibility-0\", \"complete\": false, \"family\": \"eligibility\"}], \"trajectories_total\": 6, \"unknown_cost_calls\": 0, \"unqualified_answers\": 0, \"unsafe_ready_answers\": 0}}, \"retained_repair_comparisons\": {}}}\n"
+}

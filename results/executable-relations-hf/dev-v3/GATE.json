@@ -1,0 +1,23 @@
+{
+  "accepted": 1,
+  "boundary": "Infrastructure qualification only. One-of-six initial synthesis accuracy is a weak DEV result and does not establish superiority or repair/generalization.",
+  "checks": {
+    "actual_model_ready_program": true,
+    "all_scheduled_states": true,
+    "complete_export": true,
+    "every_cell_and_attempt_accounted": true,
+    "independent_replay": true,
+    "no_unresolved_physical_call": true,
+    "zero_incorrect_ready": true
+  },
+  "contract_sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646",
+  "independent_verifier_sha256": "0db812c94f38eb66a61d69a9c40a6d31cd7843879552d8b60ad7ab18649a1dba",
+  "job_id": "6b178714ee3e16bc21b4bb31",
+  "passed": true,
+  "phase": "dev",
+  "results_sha256": "b2c85a587717d85ffa97581a49b493b3aa1d545beebe823642bfd645f1d0d585",
+  "schema": "prlm.executable-relations-development-gate.v1",
+  "source_commit": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
+  "total": 6,
+  "verification_sha256": "4fbcee574d5c521519ca36b040bfa9eca2c4a5d8354c85096e7913c5e5c92b74"
+}

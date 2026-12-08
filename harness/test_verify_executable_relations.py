@@ -444,11 +444,35 @@ class SourceClosureControls(unittest.TestCase):
         blob = subprocess.check_output(["git", "hash-object", "-w", "--stdin"], input=data,
                                        cwd=self.historical).decode().strip()
         manifest = V.load(self.launcher / "SOURCE.json")
+        manifest["git_tree"] = manifest["source_sha"]
         manifest["files"][name] = {"sha256": V.sha(data), "bytes": len(data), "git_blob": blob}
         (self.launcher / "SOURCE.json").write_text(json.dumps(manifest))
         self.source["files_sha256"][name] = V.sha(data)
         (self.historical / name).write_bytes(data)
         with self.assertRaisesRegex(ValueError, "declared path in the pinned commit"):
+            V._source_binding(self.root, self.source, self.contract,
+                              launcher=self.launcher, source_root=self.historical)
+
+    def test_recorded_commit_treeish_alias_is_resolved_without_rewriting_evidence(self):
+        path = self.launcher / "SOURCE.json"
+        manifest = V.load(path)
+        actual_root = manifest["git_tree"]
+        manifest["git_tree"] = manifest["source_sha"]
+        path.write_text(json.dumps(manifest))
+        original = path.read_bytes()
+        checked = V._source_binding(self.root, self.source, self.contract,
+                                    launcher=self.launcher, source_root=self.historical)
+        self.assertEqual(checked["recorded_git_treeish"], manifest["source_sha"])
+        self.assertEqual(checked["resolved_root_tree"], actual_root)
+        self.assertEqual(checked["tree_field_kind"], "pinned_source_commit_treeish")
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_arbitrary_treeish_still_fails_even_when_all_file_bytes_match(self):
+        path = self.launcher / "SOURCE.json"
+        manifest = V.load(path)
+        manifest["git_tree"] = "f" * 40
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "Git tree differs"):
             V._source_binding(self.root, self.source, self.contract,
                               launcher=self.launcher, source_root=self.historical)
 

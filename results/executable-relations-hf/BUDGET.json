@@ -48,29 +48,41 @@
       "worker_completed": true
     },
     "relations-dev-v3": {
-      "job_id": null,
+      "complete_export": true,
+      "contract_sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646",
+      "job_id": "6b178714ee3e16bc21b4bb31",
       "launcher_seconds": 540,
       "phase": "dev",
       "protocol": "DEV-informed syntax-only amendment; exact same population/model/attempt and output ceilings.",
+      "provider_start": "dev-v3/PROVIDER_START.json",
+      "provider_terminal": "dev-v3/PROVIDER_TERMINAL.json",
       "provider_timeout_seconds": 600,
       "reserved_usd": "0.45",
+      "settlement_basis": "Created-to-finished lifetime plus120seconds, rounded upward by minute; not an invoice.",
       "shutdown_export_seconds": 60,
+      "source_commit": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
       "starting_allowance_seconds": 300,
-      "status": "not_submitted"
+      "status": "COMPLETED",
+      "terminal_upper_bound_usd": "0.27",
+      "worker_completed": true
     },
     "relations-eval-v1": {
-      "job_id": null,
+      "contract_sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646",
+      "development_gate": "dev-v3/GATE.json",
+      "job_id": "6b17899ad4e4160c762050b4",
       "launcher_seconds": 4485,
       "phase": "eval",
+      "provider_start": "eval-v1/PROVIDER_START.json",
       "provider_timeout_seconds": 4800,
       "reserved_usd": "2.55",
       "shutdown_export_seconds": 315,
+      "source_commit": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
       "starting_allowance_seconds": 300,
-      "status": "not_submitted"
+      "status": "SCHEDULING"
     }
   },
-  "planned_combined_upper_bound_usd": "27.73",
-  "planned_new_reservation_usd": "3.48",
+  "planned_combined_upper_bound_usd": "27.55",
+  "planned_new_reservation_usd": "3.30",
   "prior_accounting_sha256": "3bad07d8a8a77301ee3701b73922234438be3510325ac063e2edc356c57d73b5",
   "prior_provider_evidence": "PRIOR_PROVIDER_JOBS.json",
   "prior_provider_evidence_sha256": "d9d287a948c420237b9d03e7c6714707bab0eb396e78e01d9df1f6ce93d84d04",

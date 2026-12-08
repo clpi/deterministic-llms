@@ -4,10 +4,15 @@
 
 PRLM retains an executable artifact together with the obligations that qualified
 it. A proposed repair must satisfy the current independent checker and every
-retained case under the same contract. An accepted result becomes another
-obligation; a known rejection records a counterexample; unavailable evidence
+retained case under the same contract. Observation through `answer`, `observe`,
+or `publish` records a checked source cut as another obligation; a known rejection
+records a counterexample; unavailable evidence
 cannot admit or refute a candidate. The model proposes programs. The application
 owns source facts, checker meaning, authority, and publication.
+
+`Work.current()` and direct Runtime demands are read-only inspection: they check
+the current answer without adding a regression obligation. Applications that
+intend an observation to constrain later repair must use the capture APIs above.
 
 This is an extensible admission interface: an evaluator returns a result, a
 separate checker judges it, and a frozen case supplies its observation context.

@@ -97,6 +97,12 @@ Publication first retains the currently checked case. Reopening a journal
 preserves the obligations and charges, and retrying promotion of an already
 settled observation does not repeat the provider call.
 
+Observation capture is explicit. `answer()`, `observe()`, and `publish()` record
+checked source cuts as obligations. `current()` and direct Runtime demands are
+read-only inspections; seeing a ready result through those inspection APIs alone
+does not add that input to the history. Product flows that promise nonregression
+for an observed result must use a capture API.
+
 This is learning through constrained program revision. It changes the external
 capability state; it does not update neural weights or prove that the generator
 will eventually find a good program. The finite-pool theorem does not bound an
