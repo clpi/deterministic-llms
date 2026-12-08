@@ -20,6 +20,8 @@ exceed the connector transport capacity even below its nominal 2,000-line cap::
     python hf_idol_run.py ingest FRAMES SAVED_LOG_1 SAVED_LOG_2
     python hf_idol_run.py assemble FRAMES RECOVERED --index FINAL_ARTIFACT_ID
 
+Recovery catalogs precede bulk parts; the recover subcommand accepts an exact
+catalog ID and repeated --file names, even if no final index was emitted.
 The final ID comes from PRLM_IDOL_JOB_END. Missing parts remain errors. Neither
 a partial checkpoint nor provider log retention proves experiment completion.
 """
@@ -356,6 +358,54 @@ def _emit_parts(directory, parts, emitter, scope, cache, stream, deadline):
         cache["parts"][digest] = {"artifact_id": manifest["id"], "bytes": size}
 
 
+
+def _emit_recovery_catalog(directory, emitter, scope, sequence, final, files, cache, stream, deadline, *, small=True):
+    """Publish exact file commitments before any bulk transfer.
+
+    This is a recovery projection, not a complete checkpoint or worker verdict.
+    Large catalogs are split into bounded batches; the legacy final index is
+    still authoritative for complete reconstruction.
+    """
+    if not files:
+        return
+    remaining(deadline)
+    record = {"schema": "prlm.idol-hf.recovery.v1", **scope, "sequence": sequence,
+              "final_snapshot": final, "files": files,
+              "scope_complete": False, "independent_scientific_validation_required": True}
+    atomic_json(directory / "RECOVERY.json", record)
+    buffer = io.StringIO()
+    try:
+        emitter.emit_artifact(directory, files=["RECOVERY.json"], stream=buffer,
+                              max_lines=80, chunk_bytes=9 * 1024)
+    except emitter.ReceiptError:
+        if len(files) == 1:
+            # An unusually large single-file catalog may still be represented
+            # by the ordinary index. Never silently call this file recoverable.
+            stream.write("PRLM_IDOL_RECOVERY_CATALOG_SKIPPED " + json.dumps(
+                {"sequence": sequence, "file": next(iter(files)), "reason": "frame-bound"},
+                sort_keys=True) + "\n")
+            stream.flush()
+            return
+        entries = list(files.items())
+        middle = len(entries) // 2
+        for batch in (entries[:middle], entries[middle:]):
+            _emit_recovery_catalog(directory, emitter, scope, sequence, final, dict(batch),
+                                   cache, stream, deadline, small=False)
+        return
+    encoded = buffer.getvalue()
+    # A single short metadata frame is allowed adjacent to a bulk frame. It
+    # adds at most 16 lines to a collector's 320-line overlap window without
+    # consuming a 5/15-second bulk pacing slot. Split catalogs are paced.
+    paced = not small or len(encoded.splitlines()) > 16
+    if paced:
+        _pace(cache, deadline)
+    remaining(deadline)
+    stream.write(encoded)
+    stream.flush()
+    if paced:
+        cache["last_emit"] = time.monotonic()
+
+
 def _completed_worker(receipt):
     return (receipt.get("phase") in ("smoke", "main") and receipt.get("status") == "CHILD_COMPLETED"
             and receipt.get("scope_complete") is True
@@ -364,7 +414,7 @@ def _completed_worker(receipt):
 
 
 def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream=None, deadline=None, cache=None,
-                      allow_success_headroom=False):
+                      allow_success_headroom=False, priority_paths=()):
     """Emit reusable parts and an index binding every file of this exact snapshot.
 
     A final index alone is insufficient: the collector requires every referenced
@@ -396,8 +446,11 @@ def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream
         snapshot_root.mkdir()
         (transport_root / "parts").mkdir(parents=True)
         files, skipped = snapshot(output, snapshot_root, final=final, deadline=deadline)
-        pending, pending_bytes, referenced = [], 0, set()
-        for name, record in files.items():
+        pending_all, referenced = [], set()
+        priority = {name: i for i, name in enumerate(priority_paths)}
+        ordered = sorted(files, key=lambda name: (priority.get(name, len(priority)), files[name]["bytes"], name))
+        for name in ordered:
+            record = files[name]
             record["parts"] = []
             with (snapshot_root / name).open("rb") as source:
                 while True:
@@ -413,12 +466,20 @@ def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream
                     if digest in cache["parts"]:
                         continue
                     (transport_root / "parts" / (digest + ".bin")).write_bytes(data)
-                    pending.append((digest, len(data)))
-                    pending_bytes += len(data)
-                    if pending_bytes >= GROUP_RAW_BYTES:
-                        _emit_parts(transport_root, pending, emitter, transport_scope(receipt), cache, stream, deadline)
-                        pending, pending_bytes = [], 0
-        _emit_parts(transport_root, pending, emitter, transport_scope(receipt), cache, stream, deadline)
+                    pending_all.append((digest, len(data)))
+        # Commit to the exact snapshot's ordered file parts before transport.
+        # A later timeout can no longer hide the meaning of emitted bytes.
+        scope = transport_scope(receipt)
+        _emit_recovery_catalog(transport_root, emitter, scope, sequence, final, files,
+                               cache, stream, deadline)
+        pending, pending_bytes = [], 0
+        for part in pending_all:
+            pending.append(part)
+            pending_bytes += part[1]
+            if pending_bytes >= GROUP_RAW_BYTES:
+                _emit_parts(transport_root, pending, emitter, scope, cache, stream, deadline)
+                pending, pending_bytes = [], 0
+        _emit_parts(transport_root, pending, emitter, scope, cache, stream, deadline)
         checkpoint = {"schema": "prlm.idol-hf.checkpoint.v1", "source_sha": receipt["source_sha"],
                       "contract_sha256": receipt["contract_sha256"], "attempt_id": receipt["attempt_id"],
                       "sequence": sequence, "phase": receipt["phase"], "final": final, "files": files, "skipped": skipped,
@@ -539,6 +600,100 @@ def assemble_frames(frames, destination, *, index_id=None, allow_partial=False):
             "parts": len(index["parts"]), "independent_scientific_validation_required": True}
 
 
+
+def recover_files(frames, destination, *, catalog_id, names):
+    """Recover selected original files without implying any completed experiment.
+
+    The caller pins one catalog and names the requested files. A same-scope
+    part may come from any retained bundle, including an interrupted export.
+    Every selected file must match its exact ordered parts, size and digest;
+    missing data refuses the entire requested recovery without publishing it.
+    """
+    import hf_receipts as emitter
+    frames, destination = Path(frames), Path(destination)
+    if destination.exists():
+        raise ValueError("fresh reconstruction directory required")
+    if not isinstance(catalog_id, str) or not re.fullmatch(r"[0-9a-f]{64}", catalog_id):
+        raise ValueError("exact recovery catalog identity required")
+    directory = _verified_frame(frames / catalog_id)
+    catalog = json.loads((directory / "RECOVERY.json").read_text())
+    if (catalog.get("schema") != "prlm.idol-hf.recovery.v1"
+            or catalog.get("scope_complete") is not False
+            or catalog.get("independent_scientific_validation_required") is not True
+            or type(catalog.get("final_snapshot")) is not bool
+            or type(catalog.get("sequence")) is not int or catalog["sequence"] < 0
+            or not isinstance(catalog.get("files"), dict)):
+        raise ValueError("invalid recovery catalog")
+    scope = transport_scope(catalog)
+    if (not re.fullmatch(r"[0-9a-f]{40}", scope["source_sha"])
+            or not re.fullmatch(r"[0-9a-f]{64}", scope["contract_sha256"])
+            or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", scope["attempt_id"])
+            or scope["phase"] not in ("main", "smoke")):
+        raise ValueError("invalid recovery scope")
+    names = list(names)
+    if not names or len(names) != len(set(names)):
+        raise ValueError("nonempty distinct recovery files required")
+    requested, needed = {}, set()
+    for name in names:
+        safe = emitter._name(name)
+        if name not in catalog["files"]:
+            raise ValueError("file not committed by this recovery catalog: " + name)
+        record = catalog["files"][name]
+        if (not isinstance(record, dict) or type(record.get("bytes")) is not int or record["bytes"] < 0
+                or not isinstance(record.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", record["sha256"])
+                or not isinstance(record.get("parts"), list)
+                or any(not isinstance(p, str) or not re.fullmatch(r"[0-9a-f]{64}", p) for p in record["parts"])):
+            raise ValueError("invalid recovery file commitment")
+        requested[safe] = record
+        needed.update(record["parts"])
+    available = {}
+    for candidate in sorted(frames.iterdir()):
+        if needed.issubset(available):
+            break
+        meta_path = candidate / "PARTS.json"
+        if candidate.is_symlink() or not meta_path.is_file() or meta_path.is_symlink():
+            continue
+        metadata = json.loads(meta_path.read_text())
+        if metadata.get("schema") != "prlm.idol-hf.parts.v1" or transport_scope(metadata) != scope:
+            continue
+        matches = needed.intersection(metadata["parts"]).difference(available)
+        if not matches:
+            continue
+        bundle = _verified_frame(candidate)
+        for digest in sorted(matches):
+            part = bundle / "parts" / (digest + ".bin")
+            data = part.read_bytes()
+            if (not 0 < len(data) <= PART_BYTES or sha(data) != digest
+                    or metadata["parts"][digest] != {"bytes": len(data)}):
+                raise ValueError("recovery part identity or size differs")
+            available[digest] = part
+    missing = needed.difference(available)
+    if missing:
+        raise ValueError("missing recovery parts: " + ", ".join(sorted(missing)))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".idol-hf-recovery-", dir=destination.parent) as directory:
+        stage = Path(directory) / "restored"
+        stage.mkdir()
+        for name, record in requested.items():
+            target = stage / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            digest, length = hashlib.sha256(), 0
+            with target.open("wb") as output:
+                for part_sha in record["parts"]:
+                    data = available[part_sha].read_bytes()
+                    if sha(data) != part_sha:
+                        raise ValueError("recovery part changed after verification")
+                    output.write(data)
+                    digest.update(data)
+                    length += len(data)
+            if length != record["bytes"] or digest.hexdigest() != record["sha256"]:
+                raise ValueError("recovered file differs from catalog")
+        os.rename(stage, destination)
+    return {"catalog_artifact_id": catalog_id, **scope, "sequence": catalog["sequence"],
+            "files": sorted(names), "scope_complete": False,
+            "independent_scientific_validation_required": True}
+
+
 def worker_completion(output, contract_sha256, phase):
     path = Path(output) / "experiment/RUN.json"
     if not path.is_file() or path.is_symlink():
@@ -556,7 +711,7 @@ def worker_completion(output, contract_sha256, phase):
 
 
 def run(args, *, contract_path=CONTRACT, worker_path=WORKER, self_path=SELF,
-        checkout_fn=None, completion_fn=None, command_fn=None):
+        checkout_fn=None, completion_fn=None, command_fn=None, recovery_priority=()):
     started = time.monotonic()
     deadline = started + args.seconds
     shutdown_reserve = TERM_SECONDS + KILL_SECONDS + (MAIN_FINAL_EXPORT_SECONDS if args.phase == "main" else EXPORT_SECONDS)
@@ -641,7 +796,8 @@ def run(args, *, contract_path=CONTRACT, worker_path=WORKER, self_path=SELF,
                 if time.monotonic() >= next_export and child.poll() is None:
                     sequence += 1
                     try:
-                        artifact = export_checkpoint(output, emitter, receipt, sequence, deadline=deadline, cache=transport_cache)
+                        artifact = export_checkpoint(output, emitter, receipt, sequence, deadline=deadline, cache=transport_cache,
+                                                     priority_paths=recovery_priority)
                         print("PRLM_IDOL_CHECKPOINT " + json.dumps({"sequence": sequence, "id": artifact["id"]}), flush=True)
                     except Exception as exc:
                         atomic_json(meta / "CHECKPOINT_ERROR.json", {"sequence": sequence, "error_type": type(exc).__name__,
@@ -689,7 +845,8 @@ def run(args, *, contract_path=CONTRACT, worker_path=WORKER, self_path=SELF,
                     for signum in old_handlers:
                         signal.signal(signum, stop)
                 artifact = export_checkpoint(output, emitter, receipt, sequence + 1, final=True, cache=transport_cache,
-                                             deadline=export_deadline, allow_success_headroom=completed_worker)
+                                             deadline=export_deadline, allow_success_headroom=completed_worker,
+                                             priority_paths=recovery_priority)
                 receipt.update(artifact_export_complete=True, artifact_id=artifact["id"], artifact_export_status="succeeded")
             except (Exception, StopRequested) as exc:
                 receipt["export_failure"] = {"type": type(exc).__name__, "message": str(exc)}
@@ -723,6 +880,16 @@ def main(argv=None):
         parser.add_argument("logs", type=Path, nargs="+")
         args = parser.parse_args(argv[1:])
         print(json.dumps({"added": [identity for log in args.logs for identity in ingest_frames(log, args.frames)]}, sort_keys=True))
+        return 0
+    if argv and argv[0] == "recover":
+        parser = argparse.ArgumentParser(description="Recover exact selected files from one catalog, never a completion claim")
+        parser.add_argument("frames", type=Path)
+        parser.add_argument("destination", type=Path)
+        parser.add_argument("--catalog", required=True)
+        parser.add_argument("--file", action="append", required=True)
+        args = parser.parse_args(argv[1:])
+        print(json.dumps(recover_files(args.frames, args.destination, catalog_id=args.catalog,
+                                       names=args.file), sort_keys=True))
         return 0
     if argv and argv[0] == "assemble":
         parser = argparse.ArgumentParser(description="Reconstruct one exact file union from its checked index and parts")

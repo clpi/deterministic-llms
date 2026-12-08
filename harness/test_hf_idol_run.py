@@ -476,5 +476,74 @@ raise SystemExit(EXIT_CODE)
         self.assertFalse((self.root / "missing").exists())
 
 
+
+    def test_interrupted_export_preserves_catalog_and_priority_file_without_final_index(self):
+        output = self.root / "recovery-source"
+        output.mkdir()
+        (output / "small.json").write_bytes(b'{"observed":true}\n')
+        (output / "bulk.bin").write_bytes(hashlib.shake_256(b"recovery-bulk").digest(3 * 1024 * 1024))
+        receipt = {"source_sha": "1" * 40, "contract_sha256": self.contract_sha,
+                   "attempt_id": "recovery-deadline", "phase": "main", "child_exit_code": -15}
+        class Clock:
+            value = 1000.0
+            def now(self): return self.value
+            def sleep(self, seconds): self.value += seconds
+        clock, stream = Clock(), io.StringIO()
+        with patch.object(L.time, "monotonic", side_effect=clock.now), \
+                patch.object(L.time, "sleep", side_effect=clock.sleep), \
+                patch.object(L, "GROUP_RAW_BYTES", L.PART_BYTES):
+            with self.assertRaises(L.DeadlineExceeded):
+                L.export_checkpoint(output, H, receipt, 1, final=True, stream=stream,
+                                    deadline=1031, priority_paths=("small.json",))
+        frames = self.root / "recovery-frames"
+        L.ingest_frames(io.StringIO(stream.getvalue()), frames)
+        catalogs = [p for p in frames.iterdir() if (p / "RECOVERY.json").is_file()]
+        self.assertEqual(len(catalogs), 1)
+        self.assertFalse(any((p / "INDEX.json").exists() for p in frames.iterdir()))
+        target = self.root / "recovered"
+        result = L.recover_files(frames, target, catalog_id=catalogs[0].name, names=["small.json"])
+        self.assertFalse(result["scope_complete"])
+        self.assertTrue(result["independent_scientific_validation_required"])
+        self.assertEqual((target / "small.json").read_bytes(), (output / "small.json").read_bytes())
+        absent = self.root / "absent"
+        with self.assertRaisesRegex(ValueError, "missing recovery parts"):
+            L.recover_files(frames, absent, catalog_id=catalogs[0].name, names=["bulk.bin"])
+        self.assertFalse(absent.exists())
+        with self.assertRaisesRegex(ValueError, "file not committed"):
+            L.recover_files(frames, absent, catalog_id=catalogs[0].name, names=["missing"])
+        self.assertFalse(absent.exists())
+        # The catalog's final_snapshot flag must not weaken the complete-index gate.
+        with self.assertRaisesRegex(ValueError, "no qualifying checkpoint"):
+            L.assemble_frames(frames, absent)
+
+    def test_recovery_cannot_borrow_parts_from_another_attempt_or_tampered_catalog(self):
+        output = self.root / "recovery-other"
+        output.mkdir()
+        (output / "value").write_bytes(b"same physical bytes")
+        frames = self.root / "mixed-frames"
+        scope = {"source_sha": "1" * 40, "contract_sha256": self.contract_sha, "phase": "smoke"}
+        for attempt in ("one", "two"):
+            stream = io.StringIO()
+            with patch.object(L, "TRANSPORT_PACE_SECONDS", 0):
+                L.export_checkpoint(output, H, {**scope, "attempt_id": attempt}, 1, stream=stream)
+            L.ingest_frames(io.StringIO(stream.getvalue()), frames)
+        catalog = next(p for p in frames.iterdir() if (p / "RECOVERY.json").is_file()
+                       and json.loads((p / "RECOVERY.json").read_text())["attempt_id"] == "one")
+        import shutil
+        for p in list(frames.iterdir()):
+            if (p / "PARTS.json").is_file() and json.loads((p / "PARTS.json").read_text())["attempt_id"] == "one":
+                shutil.rmtree(p)
+        target = self.root / "mixed-recovered"
+        with self.assertRaisesRegex(ValueError, "missing recovery parts"):
+            L.recover_files(frames, target, catalog_id=catalog.name, names=["value"])
+        self.assertFalse(target.exists())
+        original = json.loads((catalog / "RECOVERY.json").read_text())
+        original["files"]["value"]["bytes"] += 1
+        (catalog / "RECOVERY.json").write_text(json.dumps(original))
+        with self.assertRaisesRegex(ValueError, "artifact bytes changed"):
+            L.recover_files(frames, target, catalog_id=catalog.name, names=["value"])
+        self.assertFalse(target.exists())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -6,9 +6,9 @@ obligations improves repair beyond equally budgeted current-only repair.
 
 The development result is weak: the amended protocol admits one of six initial
 model-generated programs. The independent replay succeeds, but it verifies that
-weak result; it does not turn it into a product advantage. The full held-out
-comparison is running under the same immutable producer and model. Results from
-that comparison will be reported here once its terminal artifacts are available.
+weak result; it does not turn it into a product advantage. The held-out comparison ran under the same immutable producer and model, but
+its launcher terminated at the deadline and failed final artifact export. No
+held-out result is admitted from the incomplete transport.
 
 ## Development observations
 
@@ -78,12 +78,35 @@ establish the cost of the normal answer path.
 
 <!-- EVAL_RESULTS_START -->
 
-The held-out job is [relations-eval-v1](https://huggingface.co/jobs/clpi/6b17899ad4e4160c762050b4).
-It uses producer `97cbc219c347a1391e72ef439aaef3a9ef7b9e7d`, contract SHA-256
-`daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646`, and the
-predeclared 18-contract EVAL population. No EVAL scores are available for a final
-claim yet. The run has an explicit deadline; unexecuted or interrupted cells
-remain in their full-population denominators.
+The held-out job [relations-eval-v1](https://huggingface.co/jobs/clpi/6b17899ad4e4160c762050b4)
+is terminal, not running. It used producer `97cbc219c347a1391e72ef439aaef3a9ef7b9e7d`, contract
+SHA-256 `daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646`, and the predeclared 18-contract EVAL
+population (144 states per method).
+
+The [provider terminal](eval-v1/PROVIDER_TERMINAL.json) reports ERROR with exit
+124. The original [launcher terminal receipt](eval-v1/JOB_END.json) records
+child exit -15, launcher exit 124,
+`scope_complete=false`, and `artifact_export_complete=false`. Both the body
+and final export reached bounded deadlines.
+
+The [observed log tail](eval-v1/LOG_TAIL.json) has 2000 lines,
+35 structurally complete artifact envelopes and 0 visible index
+envelopes. Structural completeness counts observed begin/chunk/end markers; it
+does not establish decoded payload identity, full log coverage, recovered rows,
+or independent scientific replay. These are transport observations, not model
+scores. No completed, interrupted, or unvisited EVAL cell is inferred from the
+absence of a retained row. The full frozen denominator remains 18 contracts /
+144 states per model method. No EVAL archive is promoted into the publication
+catalog without independent validation.
+
+The settled hardware-only campaign upper bound is USD 27.46
+under the USD 30 authorization (not an invoice). No new neural generation was
+submitted to produce this disposition.
+
+The transport now emits bounded recovery catalogs before bulk parts and
+supports exact selected-file recovery without a terminal index. This changes
+future launchers only; it cannot manufacture missing catalogs for this
+historical run. See [recovery contract](eval-v1/RECOVERY.md).
 
 <!-- EVAL_RESULTS_END -->
 

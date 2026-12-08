@@ -87,7 +87,9 @@ def main(argv=None):
         parser.error("immutable pins, bounded execution, and absolute output path required")
     args.phase = "smoke" if args.phase == "dev" else "main"
     return L.run(args, contract_path=CONTRACT, worker_path=WORKER, self_path=SELF,
-        checkout_fn=checkout, completion_fn=worker_completion, command_fn=worker_command)
+        checkout_fn=checkout, completion_fn=worker_completion, command_fn=worker_command,
+        recovery_priority=("experiment/RUN.json", "experiment/SUMMARY.json",
+                           "experiment/records.jsonl", "experiment/inference.jsonl"))
 
 
 if __name__ == "__main__":

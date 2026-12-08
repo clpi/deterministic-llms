@@ -78,7 +78,13 @@
       "shutdown_export_seconds": 315,
       "source_commit": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
       "starting_allowance_seconds": 300,
-      "status": "SCHEDULING"
+      "status": "ERROR",
+      "provider_terminal": "eval-v1/PROVIDER_TERMINAL.json",
+      "launcher_terminal": "eval-v1/JOB_END.json",
+      "terminal_upper_bound_usd": "2.46",
+      "settlement_basis": "Created-to-finished lifetime plus120seconds, rounded upward by minute; not an invoice.",
+      "complete_export": false,
+      "worker_completed": false
     }
   },
   "planned_combined_upper_bound_usd": "27.55",
@@ -100,5 +106,6 @@
   "resource_amendment": "tasks/EXECUTABLE_RELATIONS_PROTOCOL_AMENDMENT.json",
   "schema": "prlm.executable-relations-accounting.v1",
   "settlement": "Every returned provider job ID is retained. Active or finish-timestamp-missing jobs retain full reservations. Tighten only from terminal provider evidence; do not infer invoice or available credit balance. Starting allowance is a conservative scheduling budget, not a provider guarantee; monitor and stop before aggregate bound is breached.",
-  "standing_authorization_usd": "30.00"
+  "standing_authorization_usd": "30.00",
+  "terminal_combined_upper_bound_usd": "27.46"
 }
