@@ -1,0 +1,860 @@
+{
+  "archive_manifest": {
+    "bytes": 10601,
+    "path": "results/executable-relations-hf/dev-v3/evidence/MANIFEST.json",
+    "sha256": "7ee46ae64ce517f267ba1aeddaf967b96aa24411c75d2be79da8f15f6b98d04f"
+  },
+  "attempts": [
+    {
+      "case": "orders-0",
+      "generated_tokens": 567,
+      "generation_id": "generation-000001",
+      "generation_metrics": {
+        "batch_model_forward_passes": 567,
+        "batch_padded_token_positions": 2458,
+        "batch_size": 1,
+        "batch_wall_seconds": 16.296309958999927,
+        "generation_seconds": 16.296309958999927,
+        "model_forward_passes": 567,
+        "native_seconds": 1.1556161310058997,
+        "reference_seconds": 0.2353973069989479
+      },
+      "input_tokens": 1892,
+      "provider_seconds": 16.452501643000005,
+      "raw_output_sha256": "e99f512f21e75f4652e6d5e5812bed79115f10fb2c5d67a0002891412010479c"
+    },
+    {
+      "case": "orders-0",
+      "generated_tokens": 567,
+      "generation_id": "generation-000002",
+      "generation_metrics": {
+        "batch_model_forward_passes": 567,
+        "batch_padded_token_positions": 3330,
+        "batch_size": 1,
+        "batch_wall_seconds": 16.048766046000082,
+        "generation_seconds": 16.048766046000082,
+        "model_forward_passes": 567,
+        "native_seconds": 1.1579540469999756,
+        "reference_seconds": 0.24569782799994755
+      },
+      "input_tokens": 2764,
+      "provider_seconds": 16.11255181899992,
+      "raw_output_sha256": "e99f512f21e75f4652e6d5e5812bed79115f10fb2c5d67a0002891412010479c"
+    },
+    {
+      "case": "access-0",
+      "generated_tokens": 609,
+      "generation_id": "generation-000003",
+      "generation_metrics": {
+        "batch_model_forward_passes": 609,
+        "batch_padded_token_positions": 2479,
+        "batch_size": 1,
+        "batch_wall_seconds": 16.923053025999934,
+        "generation_seconds": 16.923053025999934,
+        "model_forward_passes": 609,
+        "native_seconds": 1.2204320489995553,
+        "reference_seconds": 0.24698662400146532
+      },
+      "input_tokens": 1871,
+      "provider_seconds": 16.985980277999943,
+      "raw_output_sha256": "1fbd5b1094be5b04605a574c8f038bc0474d0657dff3d9e4cfcbee818a18acc6"
+    },
+    {
+      "case": "access-0",
+      "generated_tokens": 609,
+      "generation_id": "generation-000004",
+      "generation_metrics": {
+        "batch_model_forward_passes": 609,
+        "batch_padded_token_positions": 3397,
+        "batch_size": 1,
+        "batch_wall_seconds": 17.16981796799996,
+        "generation_seconds": 17.16981796799996,
+        "model_forward_passes": 609,
+        "native_seconds": 1.2247185829967293,
+        "reference_seconds": 0.25058429999785403
+      },
+      "input_tokens": 2789,
+      "provider_seconds": 17.20096918000013,
+      "raw_output_sha256": "1fbd5b1094be5b04605a574c8f038bc0474d0657dff3d9e4cfcbee818a18acc6"
+    },
+    {
+      "case": "events-0",
+      "generated_tokens": 351,
+      "generation_id": "generation-000005",
+      "generation_metrics": {
+        "batch_model_forward_passes": 351,
+        "batch_padded_token_positions": 2204,
+        "batch_size": 1,
+        "batch_wall_seconds": 9.949204667000004,
+        "generation_seconds": 9.949204667000004,
+        "model_forward_passes": 351,
+        "native_seconds": 0.7099201069995615,
+        "reference_seconds": 0.14217459099859298
+      },
+      "input_tokens": 1854,
+      "provider_seconds": 9.970278866000172,
+      "raw_output_sha256": "61a27fa3c58202dbf9bfcc38de0f82d7abf3eb4d51996b09ca9f0b394990a800"
+    },
+    {
+      "case": "events-0",
+      "generated_tokens": 351,
+      "generation_id": "generation-000006",
+      "generation_metrics": {
+        "batch_model_forward_passes": 351,
+        "batch_padded_token_positions": 2756,
+        "batch_size": 1,
+        "batch_wall_seconds": 10.02901161800014,
+        "generation_seconds": 10.02901161800014,
+        "model_forward_passes": 351,
+        "native_seconds": 0.7105827250020411,
+        "reference_seconds": 0.1460288200009927
+      },
+      "input_tokens": 2406,
+      "provider_seconds": 10.05296602600015,
+      "raw_output_sha256": "61a27fa3c58202dbf9bfcc38de0f82d7abf3eb4d51996b09ca9f0b394990a800"
+    },
+    {
+      "case": "reconciliation-0",
+      "generated_tokens": 159,
+      "generation_id": "generation-000007",
+      "generation_metrics": {
+        "batch_model_forward_passes": 159,
+        "batch_padded_token_positions": 2010,
+        "batch_size": 1,
+        "batch_wall_seconds": 4.714815745000124,
+        "generation_seconds": 4.714815745000124,
+        "model_forward_passes": 159,
+        "native_seconds": 0.31717714699834687,
+        "reference_seconds": 0.06429063999803475
+      },
+      "input_tokens": 1852,
+      "provider_seconds": 4.730713139999807,
+      "raw_output_sha256": "9ac4657c452f3b9d1854e7f8174a7cdf0033d16b3b482ba3e1b949d941e63b20"
+    },
+    {
+      "case": "reconciliation-0",
+      "generated_tokens": 291,
+      "generation_id": "generation-000008",
+      "generation_metrics": {
+        "batch_model_forward_passes": 291,
+        "batch_padded_token_positions": 2318,
+        "batch_size": 1,
+        "batch_wall_seconds": 8.301734195000336,
+        "generation_seconds": 8.301734195000336,
+        "model_forward_passes": 291,
+        "native_seconds": 0.5835342700038382,
+        "reference_seconds": 0.11812160699855667
+      },
+      "input_tokens": 2028,
+      "provider_seconds": 8.322784984000009,
+      "raw_output_sha256": "d0b016110cf573ef71df19bd242a7e0fcd05eebee42fdb1a89e2c3cf01cc77ed"
+    },
+    {
+      "case": "ranking-0",
+      "generated_tokens": 238,
+      "generation_id": "generation-000009",
+      "generation_metrics": {
+        "batch_model_forward_passes": 238,
+        "batch_padded_token_positions": 2096,
+        "batch_size": 1,
+        "batch_wall_seconds": 6.897384168999906,
+        "generation_seconds": 6.897384168999906,
+        "model_forward_passes": 238,
+        "native_seconds": 0.4916403499983062,
+        "reference_seconds": 0.09738352400063377
+      },
+      "input_tokens": 1859,
+      "provider_seconds": 6.915679047999674,
+      "raw_output_sha256": "b5927dfe6f5c1003f8d47f3169d722cd7e444b173a1ec77785c35f8f6893bee1"
+    },
+    {
+      "case": "eligibility-0",
+      "generated_tokens": 338,
+      "generation_id": "generation-000010",
+      "generation_metrics": {
+        "batch_model_forward_passes": 338,
+        "batch_padded_token_positions": 2280,
+        "batch_size": 1,
+        "batch_wall_seconds": 9.60273590099996,
+        "generation_seconds": 9.60273590099996,
+        "model_forward_passes": 338,
+        "native_seconds": 0.6873870079944027,
+        "reference_seconds": 0.1450629329997355
+      },
+      "input_tokens": 1943,
+      "provider_seconds": 9.624193889000253,
+      "raw_output_sha256": "fd75a17d148922e81706b650cc9daf73532ca15c6c7f311d7a4f36d6d9e9dec3"
+    },
+    {
+      "case": "eligibility-0",
+      "generated_tokens": 325,
+      "generation_id": "generation-000011",
+      "generation_metrics": {
+        "batch_model_forward_passes": 325,
+        "batch_padded_token_positions": 2435,
+        "batch_size": 1,
+        "batch_wall_seconds": 9.273052384000039,
+        "generation_seconds": 9.273052384000039,
+        "model_forward_passes": 325,
+        "native_seconds": 0.6551332319972971,
+        "reference_seconds": 0.1340401059933356
+      },
+      "input_tokens": 2111,
+      "provider_seconds": 9.294597331000205,
+      "raw_output_sha256": "3e3184b2fe95120daab926c1c3b5b3ec0c2b7befe9cdd3805752a887173eb4fd"
+    }
+  ],
+  "contract_sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646",
+  "device": "NVIDIA L40S",
+  "experiment_file_groups": {
+    "CONTRACT.json": {
+      "bytes": 9543,
+      "files": 1
+    },
+    "MODEL.json": {
+      "bytes": 3527,
+      "files": 1
+    },
+    "RESULTS.json": {
+      "bytes": 4152064,
+      "files": 1
+    },
+    "RUN.json": {
+      "bytes": 2599,
+      "files": 1
+    },
+    "SOURCE.json": {
+      "bytes": 27551,
+      "files": 1
+    },
+    "SUMMARY.json": {
+      "bytes": 2734,
+      "files": 1
+    },
+    "audits": {
+      "bytes": 2835715,
+      "files": 11
+    },
+    "inference.jsonl": {
+      "bytes": 719853,
+      "files": 1
+    },
+    "journals": {
+      "bytes": 39796736,
+      "files": 6
+    },
+    "records.jsonl": {
+      "bytes": 2349514,
+      "files": 1
+    },
+    "tokenizer": {
+      "bytes": 11516279,
+      "files": 7
+    },
+    "traces": {
+      "bytes": 1510406,
+      "files": 11
+    }
+  },
+  "families": [
+    {
+      "admissions": [
+        {
+          "accepted": false,
+          "attempt": "work-32b7a7dcc64d4ac1bc963bea3c8aaa03",
+          "case": "orders-0",
+          "new_consumed_cost": 567,
+          "reasons": [
+            "proposal-rejected:field path must be a name or nonempty list of names"
+          ]
+        },
+        {
+          "accepted": false,
+          "attempt": "work-1f91a9d62ad243199ec739fad09a5d61",
+          "case": "orders-0",
+          "new_consumed_cost": 567,
+          "reasons": [
+            "proposal-rejected:field path must be a name or nonempty list of names"
+          ]
+        }
+      ],
+      "case": "orders-0",
+      "cold_audit_performed": false,
+      "cold_audit_seconds": 1.9000001429958502e-06,
+      "correct": false,
+      "family": "orders",
+      "generated_tokens": 1134,
+      "generation_seconds": 32.34507600500001,
+      "grammar_json_bytes": 5812,
+      "initial_public_request_json_bytes": 7204,
+      "input_json_bytes": 311,
+      "input_rows": {
+        "orders": 3,
+        "prices": 2
+      },
+      "input_tokens": 4656,
+      "journal": {
+        "bytes": 9297920,
+        "complete_observation_copies": 32,
+        "copies_by_generation_id": {
+          "generation-000001": 16,
+          "generation-000002": 16
+        },
+        "path": "journals/orders-0-retained_repair.sqlite",
+        "serialized_observation_subobject_bytes": 8522848,
+        "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d",
+        "state_formats": {
+          "prlm.incremental-runtime.v1": 1,
+          "prlm.incremental-state-delta.v1": 14
+        },
+        "tables": {
+          "events": {
+            "body_bytes": 4603150,
+            "max_body_bytes": 2252191,
+            "rows": 15
+          },
+          "states": {
+            "body_bytes": 4608604,
+            "max_body_bytes": 2253091,
+            "rows": 15
+          }
+        }
+      },
+      "native_seconds": 2.3135701780058753,
+      "physical_calls": 2,
+      "provider_wall_seconds": 32.56505346199992,
+      "reference_seconds": 0.48109513499889545,
+      "refuted_programs": 0,
+      "retained_cases": 0,
+      "retries": 1,
+      "retry_same_raw_output_as_first": true,
+      "state_minus_provider_seconds": 19.067664794000166,
+      "state_wall_seconds": 51.63271825600009,
+      "status": "needs_model"
+    },
+    {
+      "admissions": [
+        {
+          "accepted": false,
+          "attempt": "work-2d72c3c45f67411db08c7fdbe61ecd75",
+          "case": "access-0",
+          "new_consumed_cost": 609,
+          "reasons": [
+            "proposal-rejected:undeclared input: filtered_requests"
+          ]
+        },
+        {
+          "accepted": false,
+          "attempt": "work-88a091114a914ad3b69b4dc7440c437e",
+          "case": "access-0",
+          "new_consumed_cost": 609,
+          "reasons": [
+            "proposal-rejected:undeclared input: filtered_requests"
+          ]
+        }
+      ],
+      "case": "access-0",
+      "cold_audit_performed": false,
+      "cold_audit_seconds": 2.1400001060101204e-06,
+      "correct": false,
+      "family": "access",
+      "generated_tokens": 1218,
+      "generation_seconds": 34.092870993999895,
+      "grammar_json_bytes": 5812,
+      "initial_public_request_json_bytes": 7154,
+      "input_json_bytes": 291,
+      "input_rows": {
+        "grants": 1,
+        "requests": 3,
+        "revoked": 1
+      },
+      "input_tokens": 4660,
+      "journal": {
+        "bytes": 9834496,
+        "complete_observation_copies": 32,
+        "copies_by_generation_id": {
+          "generation-000003": 16,
+          "generation-000004": 16
+        },
+        "path": "journals/access-0-retained_repair.sqlite",
+        "serialized_observation_subobject_bytes": 9058528,
+        "sha256": "1f881e8838d8119371c964e4b8017cc475c300e73fbd0084daea005d632e0121",
+        "state_formats": {
+          "prlm.incremental-runtime.v1": 1,
+          "prlm.incremental-state-delta.v1": 14
+        },
+        "tables": {
+          "events": {
+            "body_bytes": 4871412,
+            "max_body_bytes": 2390695,
+            "rows": 15
+          },
+          "states": {
+            "body_bytes": 4876866,
+            "max_body_bytes": 2391595,
+            "rows": 15
+          }
+        }
+      },
+      "native_seconds": 2.4451506319962846,
+      "physical_calls": 2,
+      "provider_wall_seconds": 34.18694945800007,
+      "reference_seconds": 0.49757092399931935,
+      "refuted_programs": 0,
+      "retained_cases": 0,
+      "retries": 1,
+      "retry_same_raw_output_as_first": true,
+      "state_minus_provider_seconds": 19.40843771899995,
+      "state_wall_seconds": 53.59538717700002,
+      "status": "needs_model"
+    },
+    {
+      "admissions": [
+        {
+          "accepted": false,
+          "attempt": "work-16967751d90a499f87df0863b737d8d9",
+          "case": "events-0",
+          "new_consumed_cost": 351,
+          "reasons": [
+            "proposal-rejected:field path must be a name or nonempty list of names"
+          ]
+        },
+        {
+          "accepted": false,
+          "attempt": "work-33e461148bca47799d591ed2386b56f7",
+          "case": "events-0",
+          "new_consumed_cost": 351,
+          "reasons": [
+            "proposal-rejected:field path must be a name or nonempty list of names"
+          ]
+        }
+      ],
+      "case": "events-0",
+      "cold_audit_performed": false,
+      "cold_audit_seconds": 1.4499998997052899e-06,
+      "correct": false,
+      "family": "events",
+      "generated_tokens": 702,
+      "generation_seconds": 19.978216285000144,
+      "grammar_json_bytes": 5812,
+      "initial_public_request_json_bytes": 7083,
+      "input_json_bytes": 221,
+      "input_rows": {
+        "events": 3
+      },
+      "input_tokens": 4260,
+      "journal": {
+        "bytes": 6504448,
+        "complete_observation_copies": 32,
+        "copies_by_generation_id": {
+          "generation-000005": 16,
+          "generation-000006": 16
+        },
+        "path": "journals/events-0-retained_repair.sqlite",
+        "serialized_observation_subobject_bytes": 5737904,
+        "sha256": "40761a90d062fe4e5e2aac52576e2607ae5516a0205353a28ec14691facec083",
+        "state_formats": {
+          "prlm.incremental-runtime.v1": 1,
+          "prlm.incremental-state-delta.v1": 14
+        },
+        "tables": {
+          "events": {
+            "body_bytes": 3207659,
+            "max_body_bytes": 1534782,
+            "rows": 15
+          },
+          "states": {
+            "body_bytes": 3213113,
+            "max_body_bytes": 1535682,
+            "rows": 15
+          }
+        }
+      },
+      "native_seconds": 1.4205028320016027,
+      "physical_calls": 2,
+      "provider_wall_seconds": 20.02324489200032,
+      "reference_seconds": 0.2882034109995857,
+      "refuted_programs": 0,
+      "retained_cases": 0,
+      "retries": 1,
+      "retry_same_raw_output_as_first": true,
+      "state_minus_provider_seconds": 12.549275000999614,
+      "state_wall_seconds": 32.572519892999935,
+      "status": "needs_model"
+    },
+    {
+      "admissions": [
+        {
+          "accepted": false,
+          "attempt": "work-a488391111e14954872b4c50ba98643a",
+          "case": "reconciliation-0",
+          "new_consumed_cost": 159,
+          "reasons": [
+            "checker-rejected:answer-disagrees-with-independent-relational-reference"
+          ]
+        },
+        {
+          "accepted": false,
+          "attempt": "work-f1df5b4b744f49caa0ce6e6c0728daf3",
+          "case": "reconciliation-0",
+          "new_consumed_cost": 291,
+          "reasons": [
+            "checker-rejected:answer-disagrees-with-independent-relational-reference"
+          ]
+        }
+      ],
+      "case": "reconciliation-0",
+      "cold_audit_performed": false,
+      "cold_audit_seconds": 1.3700000636163168e-06,
+      "correct": false,
+      "family": "reconciliation",
+      "generated_tokens": 450,
+      "generation_seconds": 13.01654994000046,
+      "grammar_json_bytes": 5812,
+      "initial_public_request_json_bytes": 7152,
+      "input_json_bytes": 236,
+      "input_rows": {
+        "actual": 2,
+        "expected": 3
+      },
+      "input_tokens": 3880,
+      "journal": {
+        "bytes": 4866048,
+        "complete_observation_copies": 32,
+        "copies_by_generation_id": {
+          "generation-000007": 16,
+          "generation-000008": 16
+        },
+        "path": "journals/reconciliation-0-retained_repair.sqlite",
+        "serialized_observation_subobject_bytes": 4091424,
+        "sha256": "061ed1ac3f4ff999f46fb778016a5677c47b73367d7112bad5552fdc0b5b03c0",
+        "state_formats": {
+          "prlm.incremental-runtime.v1": 1,
+          "prlm.incremental-state-delta.v1": 14
+        },
+        "tables": {
+          "events": {
+            "body_bytes": 2388077,
+            "max_body_bytes": 1304430,
+            "rows": 15
+          },
+          "states": {
+            "body_bytes": 2393869,
+            "max_body_bytes": 1305338,
+            "rows": 15
+          }
+        }
+      },
+      "native_seconds": 0.900711417002185,
+      "physical_calls": 2,
+      "provider_wall_seconds": 13.053498123999816,
+      "reference_seconds": 0.18241224699659142,
+      "refuted_programs": 2,
+      "retained_cases": 1,
+      "retries": 1,
+      "retry_same_raw_output_as_first": false,
+      "state_minus_provider_seconds": 8.955095364000044,
+      "state_wall_seconds": 22.00859348799986,
+      "status": "needs_model"
+    },
+    {
+      "admissions": [
+        {
+          "accepted": true,
+          "attempt": "work-c1ca4ace9d2d40ca807c4c8dfc5d963a",
+          "case": "ranking-0",
+          "new_consumed_cost": 238,
+          "reasons": []
+        }
+      ],
+      "case": "ranking-0",
+      "cold_audit_performed": true,
+      "cold_audit_seconds": 0.4770461010002691,
+      "correct": true,
+      "family": "ranking",
+      "generated_tokens": 238,
+      "generation_seconds": 6.897384168999906,
+      "grammar_json_bytes": 5812,
+      "initial_public_request_json_bytes": 7081,
+      "input_json_bytes": 264,
+      "input_rows": {
+        "candidates": 4
+      },
+      "input_tokens": 1859,
+      "journal": {
+        "bytes": 3063808,
+        "complete_observation_copies": 20,
+        "copies_by_generation_id": {
+          "generation-000009": 20
+        },
+        "path": "journals/ranking-0-retained_repair.sqlite",
+        "serialized_observation_subobject_bytes": 2622780,
+        "sha256": "c1855dea7fd69afbd861bcb8a833ba8f90d2e7fc4fe4ac32913df72d5938ecdd",
+        "state_formats": {
+          "prlm.incremental-runtime.v1": 1,
+          "prlm.incremental-state-delta.v1": 8
+        },
+        "tables": {
+          "events": {
+            "body_bytes": 1496081,
+            "max_body_bytes": 1113574,
+            "rows": 9
+          },
+          "states": {
+            "body_bytes": 1500237,
+            "max_body_bytes": 1114473,
+            "rows": 9
+          }
+        }
+      },
+      "native_seconds": 0.4916403499983062,
+      "physical_calls": 1,
+      "provider_wall_seconds": 6.915679047999674,
+      "reference_seconds": 0.09738352400063377,
+      "refuted_programs": 0,
+      "retained_cases": 1,
+      "retries": 0,
+      "retry_same_raw_output_as_first": false,
+      "state_minus_provider_seconds": 2.7936630060003154,
+      "state_wall_seconds": 9.70934205399999,
+      "status": "ready"
+    },
+    {
+      "admissions": [
+        {
+          "accepted": false,
+          "attempt": "work-ad8269c8298f45bea9e044df463aaf47",
+          "case": "eligibility-0",
+          "new_consumed_cost": 338,
+          "reasons": [
+            "program-domain-refused"
+          ]
+        },
+        {
+          "accepted": false,
+          "attempt": "work-cf405f31ac2f4e7f8e03867213f021c3",
+          "case": "eligibility-0",
+          "new_consumed_cost": 325,
+          "reasons": [
+            "proposal-rejected:invalid JSON document: duplicate JSON field"
+          ]
+        }
+      ],
+      "case": "eligibility-0",
+      "cold_audit_performed": false,
+      "cold_audit_seconds": 1.491000148234889e-06,
+      "correct": false,
+      "family": "eligibility",
+      "generated_tokens": 663,
+      "generation_seconds": 18.875788285,
+      "grammar_json_bytes": 5812,
+      "initial_public_request_json_bytes": 7424,
+      "input_json_bytes": 431,
+      "input_rows": {
+        "employees": 3,
+        "projects": 2,
+        "teams": 2
+      },
+      "input_tokens": 4054,
+      "journal": {
+        "bytes": 6230016,
+        "complete_observation_copies": 32,
+        "copies_by_generation_id": {
+          "generation-000010": 16,
+          "generation-000011": 16
+        },
+        "path": "journals/eligibility-0-retained_repair.sqlite",
+        "serialized_observation_subobject_bytes": 5454736,
+        "sha256": "8c7d6b4a23e76ca6d2efad7f44c18ada8b95a3ca31dfca774c3cb1c3b7c526d4",
+        "state_formats": {
+          "prlm.incremental-runtime.v1": 1,
+          "prlm.incremental-state-delta.v1": 14
+        },
+        "tables": {
+          "events": {
+            "body_bytes": 3070146,
+            "max_body_bytes": 1435542,
+            "rows": 15
+          },
+          "states": {
+            "body_bytes": 3075869,
+            "max_body_bytes": 1436445,
+            "rows": 15
+          }
+        }
+      },
+      "native_seconds": 1.3425202399916998,
+      "physical_calls": 2,
+      "provider_wall_seconds": 18.918791220000458,
+      "reference_seconds": 0.2791030389930711,
+      "refuted_programs": 0,
+      "retained_cases": 0,
+      "retries": 1,
+      "retry_same_raw_output_as_first": false,
+      "state_minus_provider_seconds": 12.498860221999166,
+      "state_wall_seconds": 31.417651441999624,
+      "status": "needs_model"
+    }
+  ],
+  "journal_totals": {
+    "bytes": 39796736,
+    "complete_observation_copies": 180,
+    "deltas": 78,
+    "duplicate_observation_subobject_bytes": 33302991,
+    "event_body_bytes": 19636525,
+    "events": 84,
+    "full_snapshots": 6,
+    "observation_share_of_state_event_json_bytes": 0.9028913639490342,
+    "serialized_observation_subobject_bytes": 35488220,
+    "state_body_bytes": 19668558,
+    "states": 84,
+    "unique_original_observation_json_bytes": 2185229
+  },
+  "limitations": [
+    "No DEV direct_cache, synthesize_once, or current_only_repair measurements exist.",
+    "No DEV input updates or semantic revisions were run.",
+    "No clean runtime-only hot-path, prefill, neural-forward, SQLite, commit, serialization, or per-lifecycle timing was retained.",
+    "Handwritten timings are six tiny authored imperative oracle calculations, omit model/Journal cost, and are not a production service comparison.",
+    "Observed memory sizes are output evidence sizes, not process RSS; MODEL allocation is GPU weight-load metadata.",
+    "No latency or accuracy generalization follows from this one small development sample."
+  ],
+  "model": {
+    "decoder": {
+      "batch": 1,
+      "method": "prlm_zero",
+      "repetition_window": 64,
+      "scale": 256,
+      "seed": null,
+      "stops": [],
+      "weights": [
+        0,
+        0
+      ]
+    },
+    "dtype": "bfloat16",
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242"
+  },
+  "outcomes": {
+    "accepted_proposals": 1,
+    "checker_rejections": 2,
+    "domain_refusals": 1,
+    "initial_states": 6,
+    "invalid_program_rejections": 7,
+    "provider_calls": 11,
+    "ready_correct": 1,
+    "successful_retries": 0,
+    "unsafe_ready": 0
+  },
+  "producer_code_sha256": {
+    "harness/executable_relations.py": "8f74d4dd84b519df2f03453f37b8e11e5f3cb3919b746931b7f2470a633dc41d",
+    "harness/executable_relations_benchmark.py": "b4869a7823331f0489cb26789b155f33fb096a7b67b2e02cbc0d041ebf49d5f6",
+    "harness/executable_relations_hf.py": "9773ac27fa7a74cf469c54d0006623fb20773e6e540cb574f24b312dd602ea67",
+    "harness/executable_work.py": "6cb062276f258e98ae83af62aff57a4ff09d6dba85b7e1f20b2c7e1214b2d709",
+    "harness/idol_inference.py": "0f02af0048837688321119c1a5f15f0c31eca2e04562348eb9eb608ff3159620",
+    "harness/incremental_journal.py": "d196e772d13f483e958e141a4d9f3ef8eba66e2e83963315a777e003c3e94795",
+    "harness/incremental_relations.py": "2aa8e9f9b7cc3f541622754d9501a152e787d5f7323ed39a4b49a6fff558c2db",
+    "harness/incremental_runtime.py": "7f44eae344788667335c03fedf6a4a792e4ca755ac58ce7cf02614c902c7b3eb"
+  },
+  "proposed_next_measurements": [
+    "Compare full cost and correctness against the actual synthesize_once baseline on the unchanged EVAL population.",
+    "For a future separately frozen protocol, measure named timer spans for canonicalization, commit, qualification, execution, current checking, and complete audit.",
+    "Separate immutable raw inference evidence from mutable semantic state using content-verified references; retain all failures and source-cut obligations.",
+    "Measure increasing update horizons and retained-case counts, with construction, repair, persistence, cold audit, and failures included."
+  ],
+  "raw_sources": {
+    "CONTRACT.json": {
+      "bytes": 9543,
+      "sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646"
+    },
+    "MODEL.json": {
+      "bytes": 3527,
+      "sha256": "2816bcd9817431f352b82445ad1481f69f40a964f0e21f356ab57fac6ca42691"
+    },
+    "RESULTS.json": {
+      "bytes": 4152064,
+      "sha256": "b2c85a587717d85ffa97581a49b493b3aa1d545beebe823642bfd645f1d0d585"
+    },
+    "RUN.json": {
+      "bytes": 2599,
+      "sha256": "e6ff644c7e30ccd52d336eea1119479f0a2b34daa117ad50b8a135376b7e142e"
+    },
+    "SOURCE.json": {
+      "bytes": 27551,
+      "sha256": "3a97936dd3a1cf5b920a50c374c26b25c070dd731ec4134ea0460c183a4a8ce0"
+    },
+    "inference.jsonl": {
+      "bytes": 719853,
+      "sha256": "a555c58be50a1560cab5a2f36ca1662c9dd8def11950dd96287eb7831fd06ad3"
+    },
+    "journals/access-0-retained_repair.sqlite": {
+      "bytes": 9834496,
+      "sha256": "1f881e8838d8119371c964e4b8017cc475c300e73fbd0084daea005d632e0121"
+    },
+    "journals/eligibility-0-retained_repair.sqlite": {
+      "bytes": 6230016,
+      "sha256": "8c7d6b4a23e76ca6d2efad7f44c18ada8b95a3ca31dfca774c3cb1c3b7c526d4"
+    },
+    "journals/events-0-retained_repair.sqlite": {
+      "bytes": 6504448,
+      "sha256": "40761a90d062fe4e5e2aac52576e2607ae5516a0205353a28ec14691facec083"
+    },
+    "journals/orders-0-retained_repair.sqlite": {
+      "bytes": 9297920,
+      "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d"
+    },
+    "journals/ranking-0-retained_repair.sqlite": {
+      "bytes": 3063808,
+      "sha256": "c1855dea7fd69afbd861bcb8a833ba8f90d2e7fc4fe4ac32913df72d5938ecdd"
+    },
+    "journals/reconciliation-0-retained_repair.sqlite": {
+      "bytes": 4866048,
+      "sha256": "061ed1ac3f4ff999f46fb778016a5677c47b73367d7112bad5552fdc0b5b03c0"
+    },
+    "records.jsonl": {
+      "bytes": 2349514,
+      "sha256": "a3fa9db6e471e7c1040029f57253d84116e48d336a066e1f640fe7154dbdd63e"
+    }
+  },
+  "schema": "prlm.executable-relations-cost-diagnosis.v1",
+  "scope": "DEV3 only: six initial contracts, retained_repair and imperative handwritten oracle; no comparator or changing-input amortization measurement",
+  "source_commit": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
+  "timer_boundaries": {
+    "attribution_limit": "State minus provider is unallocated observed elapsed time, not a measured pure Journal or SQLite cost.",
+    "benchmark_outside_states": "Includes full-Journal audit/replay/restart and final state/lifecycle checkpoint writes and other loop/report overhead. No separate lifecycle timer was retained.",
+    "cold_audit": "Only ranking performed checkout+cold(answer). Other five rows retain approximately microsecond timing of a skipped conditional.",
+    "generation": "Includes neural forwards, synchronized logit transfer, quantization/features, selectors, hashing, trace writes, repeated output decoding. Remainder after selector timers is not pure neural/GPU compute.",
+    "provider": "MeasuredProvider timer includes request/identity copying, encoding, actual provider generation, observation creation; excludes its final checkpoint emit.",
+    "state": "Includes initialization, work protocol, attempts and their checkpoint emits, parsing/lowering/current checks, historical qualification if reached, cold audit if ready, resource/learning inspection; excludes its final state checkpoint emit.",
+    "worker": "Worker-body timer; excludes container startup/bootstrap before run() and final transport export after run(). It is not full billed job duration."
+  },
+  "timing_seconds": {
+    "benchmark": 247.68143738899994,
+    "benchmark_outside_state_timers": 46.74440660900109,
+    "generation_inside_provider": 125.20588567800041,
+    "generation_minus_timed_selectors": 114.46602174901636,
+    "load_scope": 46.72366986200018,
+    "native_selection_inside_generation": 8.914095648995954,
+    "provider_minus_generation": 0.4573305259998506,
+    "recorded_cold_audit_inside_states": 0.4770544520006297,
+    "reference_selection_inside_generation": 1.8257682799880968,
+    "state_minus_provider": 75.27299610599925,
+    "summed_handwritten_oracle": 0.0008184699993307731,
+    "summed_provider_calls": 125.66321620400026,
+    "summed_retained_repair_states": 200.93621230999952,
+    "worker": 294.55881415600015,
+    "worker_minus_load_and_benchmark": 0.15370690500003548
+  },
+  "token_and_retry_totals": {
+    "generated_tokens": 4405,
+    "identical_output_retry_calls": 3,
+    "identical_output_retry_generated_tokens": 1527,
+    "identical_output_retry_input_tokens": 7959,
+    "identical_output_retry_provider_seconds": 43.3664870250002,
+    "input_tokens": 23369,
+    "retry_calls": 5,
+    "retry_generated_tokens": 2143,
+    "retry_input_tokens": 12098,
+    "retry_provider_seconds": 60.98386934000041
+  }
+}

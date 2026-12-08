@@ -1,0 +1,1302 @@
+{
+  "codec_sha256": "c3cce8dd3103af67b5d547ed6a76847283862f067ee49560290bcc01322c3160",
+  "decoded_records_and_schema_exact": true,
+  "experimental_only": true,
+  "journals": [
+    {
+      "journal": "access-0-retained_repair.sqlite",
+      "materialization": {
+        "body_encode_seconds": 7.890987035352737e-06,
+        "copy": {
+          "bytes": 9834496,
+          "sha256": "156b1364af79996bb7609596041add0463e7fed8c1c517d89e64ab3c078a7362"
+        },
+        "copy_seconds": 0.10407926799962297,
+        "encoded_bodies": 0,
+        "literal_bodies": 30,
+        "mode": "legacy",
+        "original": {
+          "bytes": 602112,
+          "sha256": "cdf48ba8843b876bd395ca9a18f12e2fd5bf502e15af4727901905f03eff7f4d"
+        },
+        "source_body_decode_seconds": 0.05618041301204357,
+        "unique_fragments": {
+          "count": 0,
+          "raw_bytes": 0,
+          "stored_bytes": 0
+        }
+      },
+      "materialized_identity": {
+        "decode_only_seconds": 0.0023083560008672066,
+        "decoded_body_bytes": 9748278,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.04379442900244612,
+        "sha256": "4edf076891f24d2f829d796c47e6899ca60a8fd2663989e48629c847a6598d30"
+      },
+      "modes": {
+        "cas": {
+          "body_encode_seconds": 1.5860794690161129,
+          "copy": {
+            "bytes": 602112,
+            "sha256": "cdf48ba8843b876bd395ca9a18f12e2fd5bf502e15af4727901905f03eff7f4d"
+          },
+          "copy_seconds": 1.6325156979946769,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "cas",
+          "original": {
+            "bytes": 9834496,
+            "sha256": "1f881e8838d8119371c964e4b8017cc475c300e73fbd0084daea005d632e0121"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.05929271298373351,
+              "decoded_body_bytes": 9748278,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.10492505699949106,
+              "sha256": "4edf076891f24d2f829d796c47e6899ca60a8fd2663989e48629c847a6598d30"
+            },
+            {
+              "decode_only_seconds": 0.06374549299653154,
+              "decoded_body_bytes": 9748278,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.1093914590019267,
+              "sha256": "4edf076891f24d2f829d796c47e6899ca60a8fd2663989e48629c847a6598d30"
+            }
+          ],
+          "source_body_decode_seconds": 0.0029690640076296404,
+          "unique_fragments": {
+            "count": 91,
+            "raw_bytes": 1676361,
+            "stored_bytes": 424542
+          }
+        },
+        "inline-zlib": {
+          "body_encode_seconds": 0.17795088700950146,
+          "copy": {
+            "bytes": 2531328,
+            "sha256": "8270e934d3ca842e73861b25ef80773e8df19023681996de7280ea68105ac7cc"
+          },
+          "copy_seconds": 0.21774098400055664,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "inline-zlib",
+          "original": {
+            "bytes": 9834496,
+            "sha256": "1f881e8838d8119371c964e4b8017cc475c300e73fbd0084daea005d632e0121"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.042245066979376134,
+              "decoded_body_bytes": 9748278,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.08829977099958342,
+              "sha256": "4edf076891f24d2f829d796c47e6899ca60a8fd2663989e48629c847a6598d30"
+            },
+            {
+              "decode_only_seconds": 0.033277448994340375,
+              "decoded_body_bytes": 9748278,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.07265782200556714,
+              "sha256": "4edf076891f24d2f829d796c47e6899ca60a8fd2663989e48629c847a6598d30"
+            }
+          ],
+          "source_body_decode_seconds": 0.0012347070151008666,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        },
+        "legacy": {
+          "body_encode_seconds": 6.598012987524271e-06,
+          "copy": {
+            "bytes": 9834496,
+            "sha256": "156b1364af79996bb7609596041add0463e7fed8c1c517d89e64ab3c078a7362"
+          },
+          "copy_seconds": 0.08803761599847348,
+          "encoded_bodies": 0,
+          "literal_bodies": 30,
+          "mode": "legacy",
+          "original": {
+            "bytes": 9834496,
+            "sha256": "1f881e8838d8119371c964e4b8017cc475c300e73fbd0084daea005d632e0121"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.00048066399904200807,
+              "decoded_body_bytes": 9748278,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.04058671300299466,
+              "sha256": "4edf076891f24d2f829d796c47e6899ca60a8fd2663989e48629c847a6598d30"
+            },
+            {
+              "decode_only_seconds": 0.0003859659846057184,
+              "decoded_body_bytes": 9748278,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.039454812998883426,
+              "sha256": "4edf076891f24d2f829d796c47e6899ca60a8fd2663989e48629c847a6598d30"
+            }
+          ],
+          "source_body_decode_seconds": 0.006525981007143855,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        }
+      },
+      "original_scan": {
+        "decode_only_seconds": 0.002068833004159387,
+        "decoded_body_bytes": 9748278,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.07951193600456463,
+        "sha256": "4edf076891f24d2f829d796c47e6899ca60a8fd2663989e48629c847a6598d30"
+      },
+      "source": {
+        "bytes": 9834496,
+        "sha256": "1f881e8838d8119371c964e4b8017cc475c300e73fbd0084daea005d632e0121"
+      },
+      "unchanged_journal_checks": {
+        "branch_replay_equal": true,
+        "current_answer_sha256": "2f0fd0abe3cbdbe3408db8e297b45c54f7035b8045024c55b029b9117a5f9e3f",
+        "seconds": 10.04496304699569,
+        "status": "needs_model",
+        "storage_audit": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "schema": "prlm.journal-storage-audit.v1",
+          "states": 15,
+          "verified": true
+        }
+      }
+    },
+    {
+      "journal": "eligibility-0-retained_repair.sqlite",
+      "materialization": {
+        "body_encode_seconds": 7.39598908694461e-06,
+        "copy": {
+          "bytes": 6230016,
+          "sha256": "01217e95dab3bb3247b3074a7231a6146f5808021cabdcb86649569a8888f14b"
+        },
+        "copy_seconds": 0.06793652399937855,
+        "encoded_bodies": 0,
+        "literal_bodies": 30,
+        "mode": "legacy",
+        "original": {
+          "bytes": 442368,
+          "sha256": "5c5954655b4532bbe7a1afc366f427610f481af7ec3893e25aa1c9ae082ffbd1"
+        },
+        "source_body_decode_seconds": 0.03647553300106665,
+        "unique_fragments": {
+          "count": 0,
+          "raw_bytes": 0,
+          "stored_bytes": 0
+        }
+      },
+      "materialized_identity": {
+        "decode_only_seconds": 0.000505343996337615,
+        "decoded_body_bytes": 6146015,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.03637178600183688,
+        "sha256": "e7b9b5ed734af3ec3bf57f3462e4857f3c7ae99d1e02ea924570d0f705e924bf"
+      },
+      "modes": {
+        "cas": {
+          "body_encode_seconds": 0.9685160949811689,
+          "copy": {
+            "bytes": 442368,
+            "sha256": "5c5954655b4532bbe7a1afc366f427610f481af7ec3893e25aa1c9ae082ffbd1"
+          },
+          "copy_seconds": 1.0001429160038242,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "cas",
+          "original": {
+            "bytes": 6230016,
+            "sha256": "8c7d6b4a23e76ca6d2efad7f44c18ada8b95a3ca31dfca774c3cb1c3b7c526d4"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.03490267798770219,
+              "decoded_body_bytes": 6146015,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.05461563500284683,
+              "sha256": "e7b9b5ed734af3ec3bf57f3462e4857f3c7ae99d1e02ea924570d0f705e924bf"
+            },
+            {
+              "decode_only_seconds": 0.034637647950148676,
+              "decoded_body_bytes": 6146015,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.0541225420020055,
+              "sha256": "e7b9b5ed734af3ec3bf57f3462e4857f3c7ae99d1e02ea924570d0f705e924bf"
+            }
+          ],
+          "source_body_decode_seconds": 0.0006364589935401455,
+          "unique_fragments": {
+            "count": 89,
+            "raw_bytes": 940568,
+            "stored_bytes": 274399
+          }
+        },
+        "inline-zlib": {
+          "body_encode_seconds": 0.11056500500853872,
+          "copy": {
+            "bytes": 1626112,
+            "sha256": "4617a2da711837e62a32e5d02362dbe83b1ec36efcb34d155f003d8d29aef6a6"
+          },
+          "copy_seconds": 0.1435996510044788,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "inline-zlib",
+          "original": {
+            "bytes": 6230016,
+            "sha256": "8c7d6b4a23e76ca6d2efad7f44c18ada8b95a3ca31dfca774c3cb1c3b7c526d4"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.01919682002335321,
+              "decoded_body_bytes": 6146015,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.039678911001828965,
+              "sha256": "e7b9b5ed734af3ec3bf57f3462e4857f3c7ae99d1e02ea924570d0f705e924bf"
+            },
+            {
+              "decode_only_seconds": 0.020118810993153602,
+              "decoded_body_bytes": 6146015,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.040303745001438074,
+              "sha256": "e7b9b5ed734af3ec3bf57f3462e4857f3c7ae99d1e02ea924570d0f705e924bf"
+            }
+          ],
+          "source_body_decode_seconds": 0.00037098998291185126,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        },
+        "legacy": {
+          "body_encode_seconds": 4.322981112636626e-06,
+          "copy": {
+            "bytes": 6230016,
+            "sha256": "01217e95dab3bb3247b3074a7231a6146f5808021cabdcb86649569a8888f14b"
+          },
+          "copy_seconds": 0.04022533800161909,
+          "encoded_bodies": 0,
+          "literal_bodies": 30,
+          "mode": "legacy",
+          "original": {
+            "bytes": 6230016,
+            "sha256": "8c7d6b4a23e76ca6d2efad7f44c18ada8b95a3ca31dfca774c3cb1c3b7c526d4"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.00037259301461745054,
+              "decoded_body_bytes": 6146015,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.022243542000069283,
+              "sha256": "e7b9b5ed734af3ec3bf57f3462e4857f3c7ae99d1e02ea924570d0f705e924bf"
+            },
+            {
+              "decode_only_seconds": 0.0001845110091380775,
+              "decoded_body_bytes": 6146015,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.0215594900000724,
+              "sha256": "e7b9b5ed734af3ec3bf57f3462e4857f3c7ae99d1e02ea924570d0f705e924bf"
+            }
+          ],
+          "source_body_decode_seconds": 0.00023247401259141043,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        }
+      },
+      "original_scan": {
+        "decode_only_seconds": 0.00036086700129089877,
+        "decoded_body_bytes": 6146015,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.030337629999849014,
+        "sha256": "e7b9b5ed734af3ec3bf57f3462e4857f3c7ae99d1e02ea924570d0f705e924bf"
+      },
+      "source": {
+        "bytes": 6230016,
+        "sha256": "8c7d6b4a23e76ca6d2efad7f44c18ada8b95a3ca31dfca774c3cb1c3b7c526d4"
+      },
+      "unchanged_journal_checks": {
+        "branch_replay_equal": true,
+        "current_answer_sha256": "2f0fd0abe3cbdbe3408db8e297b45c54f7035b8045024c55b029b9117a5f9e3f",
+        "seconds": 6.135887378004554,
+        "status": "needs_model",
+        "storage_audit": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "schema": "prlm.journal-storage-audit.v1",
+          "states": 15,
+          "verified": true
+        }
+      }
+    },
+    {
+      "journal": "events-0-retained_repair.sqlite",
+      "materialization": {
+        "body_encode_seconds": 8.632036042399704e-06,
+        "copy": {
+          "bytes": 6504448,
+          "sha256": "6f5271add490a66cd97cb356fd023f83fdc5ef518df60816c14341fe71c56083"
+        },
+        "copy_seconds": 0.07764139999926556,
+        "encoded_bodies": 0,
+        "literal_bodies": 30,
+        "mode": "legacy",
+        "original": {
+          "bytes": 540672,
+          "sha256": "076e13d470367df3dca7741a3107a72a0df3679037a4b79503035dba1b1a288d"
+        },
+        "source_body_decode_seconds": 0.035517021009582095,
+        "unique_fragments": {
+          "count": 0,
+          "raw_bytes": 0,
+          "stored_bytes": 0
+        }
+      },
+      "materialized_identity": {
+        "decode_only_seconds": 0.0002727159662754275,
+        "decoded_body_bytes": 6420772,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.023040915999445133,
+        "sha256": "a425ed41fc22f48fc7a1bbd097318f2a923c36fffde707eecf7a74c425f85b9b"
+      },
+      "modes": {
+        "cas": {
+          "body_encode_seconds": 1.0512819289724575,
+          "copy": {
+            "bytes": 540672,
+            "sha256": "076e13d470367df3dca7741a3107a72a0df3679037a4b79503035dba1b1a288d"
+          },
+          "copy_seconds": 1.0840131790027954,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "cas",
+          "original": {
+            "bytes": 6504448,
+            "sha256": "40761a90d062fe4e5e2aac52576e2607ae5516a0205353a28ec14691facec083"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.03441402901080437,
+              "decoded_body_bytes": 6420772,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.05534370499663055,
+              "sha256": "a425ed41fc22f48fc7a1bbd097318f2a923c36fffde707eecf7a74c425f85b9b"
+            },
+            {
+              "decode_only_seconds": 0.034897716977866367,
+              "decoded_body_bytes": 6420772,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.05572232700069435,
+              "sha256": "a425ed41fc22f48fc7a1bbd097318f2a923c36fffde707eecf7a74c425f85b9b"
+            }
+          ],
+          "source_body_decode_seconds": 0.00043186400580452755,
+          "unique_fragments": {
+            "count": 85,
+            "raw_bytes": 1337190,
+            "stored_bytes": 360389
+          }
+        },
+        "inline-zlib": {
+          "body_encode_seconds": 0.11682597696926678,
+          "copy": {
+            "bytes": 1691648,
+            "sha256": "aea7aa4b67264c3954f56a43c82c58ada45fabcac8de2803ac089cf78771149c"
+          },
+          "copy_seconds": 0.15526636999857146,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "inline-zlib",
+          "original": {
+            "bytes": 6504448,
+            "sha256": "40761a90d062fe4e5e2aac52576e2607ae5516a0205353a28ec14691facec083"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.020116975974815432,
+              "decoded_body_bytes": 6420772,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.040696957999898586,
+              "sha256": "a425ed41fc22f48fc7a1bbd097318f2a923c36fffde707eecf7a74c425f85b9b"
+            },
+            {
+              "decode_only_seconds": 0.01935418700304581,
+              "decoded_body_bytes": 6420772,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.0403921690012794,
+              "sha256": "a425ed41fc22f48fc7a1bbd097318f2a923c36fffde707eecf7a74c425f85b9b"
+            }
+          ],
+          "source_body_decode_seconds": 0.0003045560297323391,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        },
+        "legacy": {
+          "body_encode_seconds": 4.857967724092305e-06,
+          "copy": {
+            "bytes": 6504448,
+            "sha256": "6f5271add490a66cd97cb356fd023f83fdc5ef518df60816c14341fe71c56083"
+          },
+          "copy_seconds": 0.09579454300546786,
+          "encoded_bodies": 0,
+          "literal_bodies": 30,
+          "mode": "legacy",
+          "original": {
+            "bytes": 6504448,
+            "sha256": "40761a90d062fe4e5e2aac52576e2607ae5516a0205353a28ec14691facec083"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.0030949789797887206,
+              "decoded_body_bytes": 6420772,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.059571261997916736,
+              "sha256": "a425ed41fc22f48fc7a1bbd097318f2a923c36fffde707eecf7a74c425f85b9b"
+            },
+            {
+              "decode_only_seconds": 0.0002479949835105799,
+              "decoded_body_bytes": 6420772,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.024714529994525947,
+              "sha256": "a425ed41fc22f48fc7a1bbd097318f2a923c36fffde707eecf7a74c425f85b9b"
+            }
+          ],
+          "source_body_decode_seconds": 0.0002875809877878055,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        }
+      },
+      "original_scan": {
+        "decode_only_seconds": 0.0003319070237921551,
+        "decoded_body_bytes": 6420772,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.02661651800008258,
+        "sha256": "a425ed41fc22f48fc7a1bbd097318f2a923c36fffde707eecf7a74c425f85b9b"
+      },
+      "source": {
+        "bytes": 6504448,
+        "sha256": "40761a90d062fe4e5e2aac52576e2607ae5516a0205353a28ec14691facec083"
+      },
+      "unchanged_journal_checks": {
+        "branch_replay_equal": true,
+        "current_answer_sha256": "2f0fd0abe3cbdbe3408db8e297b45c54f7035b8045024c55b029b9117a5f9e3f",
+        "seconds": 6.28333289600414,
+        "status": "needs_model",
+        "storage_audit": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "schema": "prlm.journal-storage-audit.v1",
+          "states": 15,
+          "verified": true
+        }
+      }
+    },
+    {
+      "journal": "orders-0-retained_repair.sqlite",
+      "materialization": {
+        "body_encode_seconds": 9.032970410771668e-06,
+        "copy": {
+          "bytes": 9297920,
+          "sha256": "52b1389c9cac761ec6848543030892e3b77c1001808f086c1402e45cfd35e98b"
+        },
+        "copy_seconds": 0.10283185300067998,
+        "encoded_bodies": 0,
+        "literal_bodies": 30,
+        "mode": "legacy",
+        "original": {
+          "bytes": 659456,
+          "sha256": "8577d464aaf8ca7050f6c90384813b0897af83770eeacaa13442649cff17ff38"
+        },
+        "source_body_decode_seconds": 0.048547092999797314,
+        "unique_fragments": {
+          "count": 0,
+          "raw_bytes": 0,
+          "stored_bytes": 0
+        }
+      },
+      "materialized_identity": {
+        "decode_only_seconds": 0.00045141898590372875,
+        "decoded_body_bytes": 9211754,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.032100162003189325,
+        "sha256": "ebb47a0fbc94e5010d947db13c26eb6911fe59a0baa70b7afc09a78e442ff212"
+      },
+      "modes": {
+        "cas": {
+          "body_encode_seconds": 1.4549463620132883,
+          "copy": {
+            "bytes": 659456,
+            "sha256": "8577d464aaf8ca7050f6c90384813b0897af83770eeacaa13442649cff17ff38"
+          },
+          "copy_seconds": 1.49485352600459,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "cas",
+          "original": {
+            "bytes": 9297920,
+            "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.05172130998107605,
+              "decoded_body_bytes": 9211754,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.0847132220005733,
+              "sha256": "ebb47a0fbc94e5010d947db13c26eb6911fe59a0baa70b7afc09a78e442ff212"
+            },
+            {
+              "decode_only_seconds": 0.0487429110071389,
+              "decoded_body_bytes": 9211754,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.07785211699956562,
+              "sha256": "ebb47a0fbc94e5010d947db13c26eb6911fe59a0baa70b7afc09a78e442ff212"
+            }
+          ],
+          "source_body_decode_seconds": 0.0007009380060480908,
+          "unique_fragments": {
+            "count": 99,
+            "raw_bytes": 1660172,
+            "stored_bytes": 462506
+          }
+        },
+        "inline-zlib": {
+          "body_encode_seconds": 0.18970381400868064,
+          "copy": {
+            "bytes": 2404352,
+            "sha256": "cc8a272139bc300371a0bb3fe9a75cd4096a381e5aebf351e3d1c5e8fe6444f5"
+          },
+          "copy_seconds": 0.2669287690005149,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "inline-zlib",
+          "original": {
+            "bytes": 9297920,
+            "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.03324156799499178,
+              "decoded_body_bytes": 9211754,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.0671543870048481,
+              "sha256": "ebb47a0fbc94e5010d947db13c26eb6911fe59a0baa70b7afc09a78e442ff212"
+            },
+            {
+              "decode_only_seconds": 0.028686186000413727,
+              "decoded_body_bytes": 9211754,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.058104165000258945,
+              "sha256": "ebb47a0fbc94e5010d947db13c26eb6911fe59a0baa70b7afc09a78e442ff212"
+            }
+          ],
+          "source_body_decode_seconds": 0.0008526280071237125,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        },
+        "legacy": {
+          "body_encode_seconds": 9.51197580434382e-06,
+          "copy": {
+            "bytes": 9297920,
+            "sha256": "52b1389c9cac761ec6848543030892e3b77c1001808f086c1402e45cfd35e98b"
+          },
+          "copy_seconds": 0.08942892500635935,
+          "encoded_bodies": 0,
+          "literal_bodies": 30,
+          "mode": "legacy",
+          "original": {
+            "bytes": 9297920,
+            "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.00041946097917389125,
+              "decoded_body_bytes": 9211754,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.03280573800293496,
+              "sha256": "ebb47a0fbc94e5010d947db13c26eb6911fe59a0baa70b7afc09a78e442ff212"
+            },
+            {
+              "decode_only_seconds": 0.00036900003760820255,
+              "decoded_body_bytes": 9211754,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.03152833800413646,
+              "sha256": "ebb47a0fbc94e5010d947db13c26eb6911fe59a0baa70b7afc09a78e442ff212"
+            }
+          ],
+          "source_body_decode_seconds": 0.0007317359850276262,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        }
+      },
+      "original_scan": {
+        "decode_only_seconds": 0.0003709699885803275,
+        "decoded_body_bytes": 9211754,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.038395251001929864,
+        "sha256": "ebb47a0fbc94e5010d947db13c26eb6911fe59a0baa70b7afc09a78e442ff212"
+      },
+      "source": {
+        "bytes": 9297920,
+        "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d"
+      },
+      "unchanged_journal_checks": {
+        "branch_replay_equal": true,
+        "current_answer_sha256": "2f0fd0abe3cbdbe3408db8e297b45c54f7035b8045024c55b029b9117a5f9e3f",
+        "seconds": 9.072385137995298,
+        "status": "needs_model",
+        "storage_audit": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "schema": "prlm.journal-storage-audit.v1",
+          "states": 15,
+          "verified": true
+        }
+      }
+    },
+    {
+      "journal": "ranking-0-retained_repair.sqlite",
+      "materialization": {
+        "body_encode_seconds": 6.20003993390128e-06,
+        "copy": {
+          "bytes": 3063808,
+          "sha256": "59ccb7123e188ca65462e1cfd72e7673737c18607a5ef430ded8c101da35a83a"
+        },
+        "copy_seconds": 0.039388577999488916,
+        "encoded_bodies": 0,
+        "literal_bodies": 18,
+        "mode": "legacy",
+        "original": {
+          "bytes": 471040,
+          "sha256": "6c755de6e8e8cc9b628f657de06ad9d0b2610e81894697f372f841d0be309ff5"
+        },
+        "source_body_decode_seconds": 0.016452499978186097,
+        "unique_fragments": {
+          "count": 0,
+          "raw_bytes": 0,
+          "stored_bytes": 0
+        }
+      },
+      "materialized_identity": {
+        "decode_only_seconds": 0.00010561099770711735,
+        "decoded_body_bytes": 2996318,
+        "records": {
+          "events": 9,
+          "heads": 1,
+          "publications": 0,
+          "states": 9
+        },
+        "scan_decode_and_identity_seconds": 0.011965083998802584,
+        "sha256": "2731020f69180f69ba79041f72cd0c52438b05c22d917210b2957c329a4c47d9"
+      },
+      "modes": {
+        "cas": {
+          "body_encode_seconds": 0.4988945330042043,
+          "copy": {
+            "bytes": 471040,
+            "sha256": "6c755de6e8e8cc9b628f657de06ad9d0b2610e81894697f372f841d0be309ff5"
+          },
+          "copy_seconds": 0.5207422729945392,
+          "encoded_bodies": 18,
+          "literal_bodies": 0,
+          "mode": "cas",
+          "original": {
+            "bytes": 3063808,
+            "sha256": "c1855dea7fd69afbd861bcb8a833ba8f90d2e7fc4fe4ac32913df72d5938ecdd"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.017133237997768447,
+              "decoded_body_bytes": 2996318,
+              "records": {
+                "events": 9,
+                "heads": 1,
+                "publications": 0,
+                "states": 9
+              },
+              "scan_decode_and_identity_seconds": 0.027168148997589014,
+              "sha256": "2731020f69180f69ba79041f72cd0c52438b05c22d917210b2957c329a4c47d9"
+            },
+            {
+              "decode_only_seconds": 0.01691028699860908,
+              "decoded_body_bytes": 2996318,
+              "records": {
+                "events": 9,
+                "heads": 1,
+                "publications": 0,
+                "states": 9
+              },
+              "scan_decode_and_identity_seconds": 0.027067320996138733,
+              "sha256": "2731020f69180f69ba79041f72cd0c52438b05c22d917210b2957c329a4c47d9"
+            }
+          ],
+          "source_body_decode_seconds": 0.0001831639965530485,
+          "unique_fragments": {
+            "count": 57,
+            "raw_bytes": 1296589,
+            "stored_bytes": 344562
+          }
+        },
+        "inline-zlib": {
+          "body_encode_seconds": 0.06246635501156561,
+          "copy": {
+            "bytes": 831488,
+            "sha256": "236e1c9e1f4228f868e9881b19dbc91c8522dd7bda766c700d7b4953ee6a07f2"
+          },
+          "copy_seconds": 0.08442505800485378,
+          "encoded_bodies": 18,
+          "literal_bodies": 0,
+          "mode": "inline-zlib",
+          "original": {
+            "bytes": 3063808,
+            "sha256": "c1855dea7fd69afbd861bcb8a833ba8f90d2e7fc4fe4ac32913df72d5938ecdd"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.009519941013422795,
+              "decoded_body_bytes": 2996318,
+              "records": {
+                "events": 9,
+                "heads": 1,
+                "publications": 0,
+                "states": 9
+              },
+              "scan_decode_and_identity_seconds": 0.019427795996307395,
+              "sha256": "2731020f69180f69ba79041f72cd0c52438b05c22d917210b2957c329a4c47d9"
+            },
+            {
+              "decode_only_seconds": 0.009599620010703802,
+              "decoded_body_bytes": 2996318,
+              "records": {
+                "events": 9,
+                "heads": 1,
+                "publications": 0,
+                "states": 9
+              },
+              "scan_decode_and_identity_seconds": 0.01977924800303299,
+              "sha256": "2731020f69180f69ba79041f72cd0c52438b05c22d917210b2957c329a4c47d9"
+            }
+          ],
+          "source_body_decode_seconds": 0.00018636000459082425,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        },
+        "legacy": {
+          "body_encode_seconds": 2.714012225624174e-06,
+          "copy": {
+            "bytes": 3063808,
+            "sha256": "59ccb7123e188ca65462e1cfd72e7673737c18607a5ef430ded8c101da35a83a"
+          },
+          "copy_seconds": 0.024896066999644972,
+          "encoded_bodies": 0,
+          "literal_bodies": 18,
+          "mode": "legacy",
+          "original": {
+            "bytes": 3063808,
+            "sha256": "c1855dea7fd69afbd861bcb8a833ba8f90d2e7fc4fe4ac32913df72d5938ecdd"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.00010620900866342708,
+              "decoded_body_bytes": 2996318,
+              "records": {
+                "events": 9,
+                "heads": 1,
+                "publications": 0,
+                "states": 9
+              },
+              "scan_decode_and_identity_seconds": 0.011001068000041414,
+              "sha256": "2731020f69180f69ba79041f72cd0c52438b05c22d917210b2957c329a4c47d9"
+            },
+            {
+              "decode_only_seconds": 0.00010201200348092243,
+              "decoded_body_bytes": 2996318,
+              "records": {
+                "events": 9,
+                "heads": 1,
+                "publications": 0,
+                "states": 9
+              },
+              "scan_decode_and_identity_seconds": 0.011658390001684893,
+              "sha256": "2731020f69180f69ba79041f72cd0c52438b05c22d917210b2957c329a4c47d9"
+            }
+          ],
+          "source_body_decode_seconds": 9.934999252436683e-05,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        }
+      },
+      "original_scan": {
+        "decode_only_seconds": 0.00013193200720706955,
+        "decoded_body_bytes": 2996318,
+        "records": {
+          "events": 9,
+          "heads": 1,
+          "publications": 0,
+          "states": 9
+        },
+        "scan_decode_and_identity_seconds": 0.012573558000440244,
+        "sha256": "2731020f69180f69ba79041f72cd0c52438b05c22d917210b2957c329a4c47d9"
+      },
+      "source": {
+        "bytes": 3063808,
+        "sha256": "c1855dea7fd69afbd861bcb8a833ba8f90d2e7fc4fe4ac32913df72d5938ecdd"
+      },
+      "unchanged_journal_checks": {
+        "branch_replay_equal": true,
+        "current_answer_sha256": "0bd71b35017c09dcd693fe19e4013520a679f7ad236062225c5b265d224236bb",
+        "seconds": 1.497885930002667,
+        "status": "ready",
+        "storage_audit": {
+          "events": 9,
+          "heads": 1,
+          "publications": 0,
+          "schema": "prlm.journal-storage-audit.v1",
+          "states": 9,
+          "verified": true
+        }
+      }
+    },
+    {
+      "journal": "reconciliation-0-retained_repair.sqlite",
+      "materialization": {
+        "body_encode_seconds": 7.993992767296731e-06,
+        "copy": {
+          "bytes": 4866048,
+          "sha256": "c2dafaed62918cbee66aa3e03c6aed6170d718101bd5c67e99ce5032e195bede"
+        },
+        "copy_seconds": 0.06034687600185862,
+        "encoded_bodies": 0,
+        "literal_bodies": 30,
+        "mode": "legacy",
+        "original": {
+          "bytes": 524288,
+          "sha256": "474ad8cb99e4f5fe19399f44cda1ebff423833e9d02b934006faf5e76a2b329e"
+        },
+        "source_body_decode_seconds": 0.02791192097356543,
+        "unique_fragments": {
+          "count": 0,
+          "raw_bytes": 0,
+          "stored_bytes": 0
+        }
+      },
+      "materialized_identity": {
+        "decode_only_seconds": 0.00018437699327478185,
+        "decoded_body_bytes": 4781946,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.016339803994924296,
+        "sha256": "0b859a2cbc9b8e6481b45fcb2aa4922b547c809ef7ef7782a471f8a495094853"
+      },
+      "modes": {
+        "cas": {
+          "body_encode_seconds": 0.7807320389838424,
+          "copy": {
+            "bytes": 524288,
+            "sha256": "474ad8cb99e4f5fe19399f44cda1ebff423833e9d02b934006faf5e76a2b329e"
+          },
+          "copy_seconds": 0.8110987870022655,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "cas",
+          "original": {
+            "bytes": 4866048,
+            "sha256": "061ed1ac3f4ff999f46fb778016a5677c47b73367d7112bad5552fdc0b5b03c0"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.02652215398120461,
+              "decoded_body_bytes": 4781946,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.04467248400032986,
+              "sha256": "0b859a2cbc9b8e6481b45fcb2aa4922b547c809ef7ef7782a471f8a495094853"
+            },
+            {
+              "decode_only_seconds": 0.03650340199965285,
+              "decoded_body_bytes": 4781946,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.06053082899597939,
+              "sha256": "0b859a2cbc9b8e6481b45fcb2aa4922b547c809ef7ef7782a471f8a495094853"
+            }
+          ],
+          "source_body_decode_seconds": 0.0003506670400383882,
+          "unique_fragments": {
+            "count": 74,
+            "raw_bytes": 1438979,
+            "stored_bytes": 369615
+          }
+        },
+        "inline-zlib": {
+          "body_encode_seconds": 0.08391636797750834,
+          "copy": {
+            "bytes": 1265664,
+            "sha256": "0a77dfa01349192ffe1b4329e8b6bab7a09829aeb1e689b6a9316964aa8a308c"
+          },
+          "copy_seconds": 0.1120636560008279,
+          "encoded_bodies": 30,
+          "literal_bodies": 0,
+          "mode": "inline-zlib",
+          "original": {
+            "bytes": 4866048,
+            "sha256": "061ed1ac3f4ff999f46fb778016a5677c47b73367d7112bad5552fdc0b5b03c0"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.014439033016969915,
+              "decoded_body_bytes": 4781946,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.030314320996694732,
+              "sha256": "0b859a2cbc9b8e6481b45fcb2aa4922b547c809ef7ef7782a471f8a495094853"
+            },
+            {
+              "decode_only_seconds": 0.014359549997607246,
+              "decoded_body_bytes": 4781946,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.029972304997500032,
+              "sha256": "0b859a2cbc9b8e6481b45fcb2aa4922b547c809ef7ef7782a471f8a495094853"
+            }
+          ],
+          "source_body_decode_seconds": 0.0002161450029234402,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        },
+        "legacy": {
+          "body_encode_seconds": 4.394991265144199e-06,
+          "copy": {
+            "bytes": 4866048,
+            "sha256": "c2dafaed62918cbee66aa3e03c6aed6170d718101bd5c67e99ce5032e195bede"
+          },
+          "copy_seconds": 0.0364077849953901,
+          "encoded_bodies": 0,
+          "literal_bodies": 30,
+          "mode": "legacy",
+          "original": {
+            "bytes": 4866048,
+            "sha256": "061ed1ac3f4ff999f46fb778016a5677c47b73367d7112bad5552fdc0b5b03c0"
+          },
+          "readback_scans": [
+            {
+              "decode_only_seconds": 0.0001739519866532646,
+              "decoded_body_bytes": 4781946,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.017469888996856753,
+              "sha256": "0b859a2cbc9b8e6481b45fcb2aa4922b547c809ef7ef7782a471f8a495094853"
+            },
+            {
+              "decode_only_seconds": 0.00015593903663102537,
+              "decoded_body_bytes": 4781946,
+              "records": {
+                "events": 15,
+                "heads": 1,
+                "publications": 0,
+                "states": 15
+              },
+              "scan_decode_and_identity_seconds": 0.01918311700137565,
+              "sha256": "0b859a2cbc9b8e6481b45fcb2aa4922b547c809ef7ef7782a471f8a495094853"
+            }
+          ],
+          "source_body_decode_seconds": 0.00017727902013575658,
+          "unique_fragments": {
+            "count": 0,
+            "raw_bytes": 0,
+            "stored_bytes": 0
+          }
+        }
+      },
+      "original_scan": {
+        "decode_only_seconds": 0.00022225999418878928,
+        "decoded_body_bytes": 4781946,
+        "records": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "states": 15
+        },
+        "scan_decode_and_identity_seconds": 0.02206416400440503,
+        "sha256": "0b859a2cbc9b8e6481b45fcb2aa4922b547c809ef7ef7782a471f8a495094853"
+      },
+      "source": {
+        "bytes": 4866048,
+        "sha256": "061ed1ac3f4ff999f46fb778016a5677c47b73367d7112bad5552fdc0b5b03c0"
+      },
+      "unchanged_journal_checks": {
+        "branch_replay_equal": true,
+        "current_answer_sha256": "2f0fd0abe3cbdbe3408db8e297b45c54f7035b8045024c55b029b9117a5f9e3f",
+        "seconds": 4.075541113001236,
+        "status": "needs_model",
+        "storage_audit": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "schema": "prlm.journal-storage-audit.v1",
+          "states": 15,
+          "verified": true
+        }
+      }
+    }
+  ],
+  "limits": {
+    "body_bytes": 67108864,
+    "chunk_bytes": 32768,
+    "parts": 32768,
+    "recipe_bytes": 4194304
+  },
+  "measure_source_sha256": "11bd65b68ebfe3629702c80168dde1504b1a6b961fd0d0c63a4f817a29628925",
+  "new_model_calls": 0,
+  "schema": "prlm.journal-payload-experiment.v1",
+  "scope": "Offline compaction of copies, exact record/schema/rowid identities, two sequential full readbacks and optional unchanged-Journal checks after legacy materialization. No end-to-end service latency, concurrency, crash-recovery, universal scaling, or live compatibility claim.",
+  "source_directory": "/workspace/scratch/823830d00f4d/hf-relations-dev-v3/recovered/experiment/journals",
+  "source_identity_scope": "Main SQLite files only; WAL sidecars are not covered by file SHA. All copy and identity reads hold one explicit read transaction.",
+  "source_main_files_unchanged": true,
+  "totals": {
+    "cas": {
+      "body_encode_seconds": 6.340450426971074,
+      "bytes": 3239936,
+      "copy_seconds": 6.543366379002691,
+      "first_full_scan_seconds": 0.3714382519974606,
+      "second_decode_only_seconds": 0.2354374579299474,
+      "second_full_scan_seconds": 0.3846865949963103
+    },
+    "inline-zlib": {
+      "body_encode_seconds": 0.7414284059850615,
+      "bytes": 10350592,
+      "copy_seconds": 0.9800244880098035,
+      "first_full_scan_seconds": 0.2855721439991612,
+      "second_decode_only_seconds": 0.12539580299926456,
+      "second_full_scan_seconds": 0.2612094540090766
+    },
+    "legacy": {
+      "body_encode_seconds": 3.2399941119365394e-05,
+      "bytes": 39796736,
+      "copy_seconds": 0.37479027400695486,
+      "first_full_scan_seconds": 0.1836782120008138,
+      "second_decode_only_seconds": 0.0014454230549745262,
+      "second_full_scan_seconds": 0.14809867800067877
+    },
+    "original_bytes": 39796736
+  },
+  "unchanged_journal_checks_run": true
+}

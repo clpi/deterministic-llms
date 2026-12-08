@@ -88,12 +88,68 @@ blocks. Retained examples cannot be transferred between different contracts
 without an explicit compatibility argument. A proof or certificate may discharge
 some obligations; its premises remain tracked dependencies.
 
+Keep implementation identity, behavioral identity, and an invocation's authority
+distinct. Two callers may share executable bytes while requiring different
+qualification and permissions. A matching graph digest is a content-identity
+check under the hash assumptions and verified semantic-version binding; it does
+not prove equivalent intent, input truth, or permission. Cached evidence can be
+reused only for the proposition and
+premises that produced it; sharing a program does not transfer a caller's authority.
+
 This follows the project's world-transition principle: reusable knowledge includes
 the observations and assumptions under which it remains valid. A semantic change
 invalidates the affected claims. The ambitious product is an accumulating library
 of procedures with inspectable, revocable evidence. Breadth comes from a common
 interface for proposing, checking, composing, and invalidating capabilities;
 it does not mean every task has a decidable checker or a discoverable finite program.
+
+## The broader product and its generalization tests
+
+The proposed product promise is: **describe an outcome once; maintain a result
+and its evidence as inputs change, expose invalidation or unresolved work when
+qualification is unavailable, and let successful procedures become reusable
+capability.** For example, a continuously maintained release-readiness
+view could combine dependency queries, test evidence, resource constraints, and
+an authorized publication. A changed dependency should identify which claims
+need rechecking; a changed policy should requalify the affected decision. Actual
+external effects still pass through the existing effect boundary. This example
+is a product target, not a delivered connector or a result of the relational
+benchmark.
+
+This requires several different forms of generalization. Test them separately:
+
+| Generalization | Evidence needed | Present scope |
+|---|---|---|
+| New values under one contract | Correct outputs across unseen values and updates, with all maintenance costs included | Covered by the frozen EVAL design; its outcomes must be reported without extrapolation |
+| New parameterized contract instances | One implementation reused across independently held-out parameter bindings with checked compatibility | Proposed; current retention uses exact contract identity |
+| New compositions | Previously learned operators/capabilities combined in held-out dependency structures | Proposed; authored family variants do not establish this |
+| New domains | A domain adds an evaluator/checker contract while preserving the same admission, provenance, and effect rules | Numeric and relational interfaces exist; broad domain transfer remains unmeasured |
+| New generators | The same contract and checking path works with independently pinned model families at matched budgets | Proposed; the fresh experiment uses one pinned 7B model |
+
+Each level should reduce *additional* synthesis or maintenance effort at matched
+correctness, rather than merely increasing the number of stored artifacts.
+Measure the fraction of new tasks served by an already qualified implementation,
+new model calls per accepted capability, affected computations per source change,
+and total cost per successfully maintained trajectory. A growing library whose
+lookup and requalification costs exceed fresh construction has failed the product
+hypothesis even if its code inventory is impressive.
+
+The most ambitious extension is active capability improvement within the same
+graph: identify an unresolved contract obligation, choose a permitted experiment
+or a distinguishing input, retain the observation, propose a local repair, and
+recheck its affected dependency cone. Existing resource policies can govern experiment choice.
+This is a proposal for active experimental design, not a new source of truth:
+the model may propose a test but cannot make its own expected answer authoritative.
+A finite candidate pool can sometimes be reduced quickly by distinguishing tests;
+the current finite-pool theorem supplies no such split-quality or unrestricted
+model-efficiency guarantee. A separate experiment must measure whether selected
+tests outperform passive case accumulation after their acquisition costs.
+
+An architecture can offer this common interface across domains while its useful
+competence remains uneven. The route to breadth is shared semantics and explicit
+compatibility evidence, followed by held-out transfer measurements. A universal
+wrapper, an expressive language, or a large collection of examples is insufficient
+evidence by itself.
 
 ## Full cost and guarantee limits
 
@@ -139,6 +195,23 @@ theorem does not bound an unrestricted model's calls or imply convergence. New
 contracts incur new synthesis/qualification costs until cross-contract reuse is
 implemented and justified.
 
+The [DEV cost diagnosis](../results/executable-relations-hf/dev-v3/COST_DIAGNOSIS.md)
+now identifies an additional concrete problem: repeated raw inference observations
+dominate stored event/state JSON. A separate
+[offline codec experiment](../results/executable-relations-hf/dev-v3/payload-spike/README.md)
+preserves exact records while reducing six journals from 39,796,736 to 3,239,936
+bytes, versus 10,350,592 with ordinary per-body compression. Its construction and
+readback costs increased. The codec operates after full serialization and does
+not remove runtime snapshot cloning, canonicalization, or hashing. Therefore it
+does not justify inserting compression into the serving path as a speed fix.
+A [bounded local profile](../results/executable-relations-hf/dev-v3/offline-profile/README.md)
+subsequently found about 81% of instrumented audit/replay time inside canonical
+JSON validation/encoding for each of two copied journals. It identifies repeated
+whole-state processing as a concrete target without attributing the original
+worker's unallocated time or measuring normal answer latency. A future structural
+sharing design must preserve source cuts, original observations, and publication
+identity while showing lower complete maintenance cost on the serving path.
+
 ## Frozen comparison and failure criteria
 
 Run no additional model calls for this proposal. After the current EVAL, freeze a
@@ -165,6 +238,12 @@ per completed trajectory with unsuccessful work included. Include unseen paramet
 values, duplicate multiplicities, semantic revisions, and held-out compositions;
 claim new-family transfer only after evaluating genuinely held-out families.
 Resample whole trajectories, not correlated states, for uncertainty estimates.
+Predeclare allocation across families and methods and test the worst-case retry
+budget before the next full run. Report exposure by family whenever a deadline
+cuts evaluation short: a score over all planned cells retains honest accounting
+but does not correct order-dependent missing evidence. Do not interpret an
+unvisited family as an observed model failure or an early-family result as
+domain-wide generalization.
 
 Falsify the immediate hypothesis if better lowering does not improve correct
 completion or the cost/coverage frontier. Falsify the retained-learning advantage

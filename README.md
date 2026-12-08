@@ -55,6 +55,7 @@ and current-only repair is running under the unchanged producer and model.
 - [Architecture and economic hypothesis](docs/EXECUTABLE_INTELLIGENCE.md)
 - [Exact proof guarantees and implementation boundary](docs/EXECUTABLE_LEARNING_PROOFS.md)
 - [Proposed next compiler experiment and falsification criteria](docs/EXECUTABLE_INTELLIGENCE_NEXT.md)
+- [Measured development costs](results/executable-relations-hf/dev-v3/COST_DIAGNOSIS.md), [exact offline storage tradeoff](results/executable-relations-hf/dev-v3/payload-spike/README.md), and [local audit/replay profile](results/executable-relations-hf/dev-v3/offline-profile/README.md)
 
 ## Automatic structural specialization
 
