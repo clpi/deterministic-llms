@@ -1,6 +1,6 @@
 {
   "actual_provider_usage_usd": null,
-  "conservative_combined_cap_usd": "27.00",
+  "conservative_combined_cap_usd": "28.00",
   "historical_components": {
     "old_cancelled_smoke_full_reservation_usd": "0.60",
     "old_main_terminal_lifetime_plus_120_seconds_usd": "4.44",
@@ -11,12 +11,47 @@
   "historical_upper_bound_usd": "24.25",
   "is_invoice": false,
   "new_credit_purchases_usd": "0.00",
-  "new_experiment_ceiling_usd": "3.00",
+  "new_experiment_ceiling_usd": "3.75",
   "new_jobs": {
     "relations-dev-v1": {
+      "job_id": "6b177f56d4e4160c7620081e",
+      "launcher_seconds": 540,
+      "phase": "dev",
+      "provider_start": "dev-v1/PROVIDER_START.json",
+      "provider_terminal": "dev-v1/PROVIDER_TERMINAL.json",
+      "provider_timeout_seconds": 600,
+      "reserved_usd": "0.45",
+      "settlement_basis": "Complete created-to-finished lifetime plus120seconds, rounded upward by minute; includes unbilled scheduling and is not an invoice.",
+      "shutdown_export_seconds": 60,
+      "source_commit": "6b37cd69f79c86ec653c734b4474f54cabf3fcd8",
+      "starting_allowance_seconds": 300,
+      "status": "ERROR",
+      "terminal_upper_bound_usd": "0.15",
+      "worker_started": false
+    },
+    "relations-dev-v2": {
+      "bootstrap_change": "Use previously qualified /usr/bin/python3 in the same immutable image; unchanged producer source and model protocol.",
+      "complete_export": false,
+      "job_id": "6b178097d4e4160c76201157",
+      "launcher_seconds": 540,
+      "phase": "dev",
+      "provider_start": "dev-v2/PROVIDER_START.json",
+      "provider_terminal": "dev-v2/PROVIDER_TERMINAL.json",
+      "provider_timeout_seconds": 600,
+      "reserved_usd": "0.45",
+      "settlement_basis": "Created-to-finished lifetime plus120seconds, rounded upward by minute; not an invoice.",
+      "shutdown_export_seconds": 60,
+      "source_commit": "6b37cd69f79c86ec653c734b4474f54cabf3fcd8",
+      "starting_allowance_seconds": 300,
+      "status": "ERROR",
+      "terminal_upper_bound_usd": "0.33",
+      "worker_completed": true
+    },
+    "relations-dev-v3": {
       "job_id": null,
       "launcher_seconds": 540,
       "phase": "dev",
+      "protocol": "DEV-informed syntax-only amendment; exact same population/model/attempt and output ceilings.",
       "provider_timeout_seconds": 600,
       "reserved_usd": "0.45",
       "shutdown_export_seconds": 60,
@@ -25,17 +60,17 @@
     },
     "relations-eval-v1": {
       "job_id": null,
-      "launcher_seconds": 3885,
+      "launcher_seconds": 4485,
       "phase": "eval",
-      "provider_timeout_seconds": 4200,
-      "reserved_usd": "2.25",
+      "provider_timeout_seconds": 4800,
+      "reserved_usd": "2.55",
       "shutdown_export_seconds": 315,
       "starting_allowance_seconds": 300,
       "status": "not_submitted"
     }
   },
-  "planned_combined_upper_bound_usd": "26.95",
-  "planned_new_reservation_usd": "2.70",
+  "planned_combined_upper_bound_usd": "27.73",
+  "planned_new_reservation_usd": "3.48",
   "prior_accounting_sha256": "3bad07d8a8a77301ee3701b73922234438be3510325ac063e2edc356c57d73b5",
   "prior_provider_evidence": "PRIOR_PROVIDER_JOBS.json",
   "prior_provider_evidence_sha256": "d9d287a948c420237b9d03e7c6714707bab0eb396e78e01d9df1f6ce93d84d04",
@@ -50,6 +85,7 @@
     "basis": "Ten old CPU transport contingencies were unsubmitted. They are closed here and are not provider charges. No active or completed job is canceled or removed.",
     "usd": "0.10"
   },
+  "resource_amendment": "tasks/EXECUTABLE_RELATIONS_PROTOCOL_AMENDMENT.json",
   "schema": "prlm.executable-relations-accounting.v1",
   "settlement": "Every returned provider job ID is retained. Active or finish-timestamp-missing jobs retain full reservations. Tighten only from terminal provider evidence; do not infer invoice or available credit balance. Starting allowance is a conservative scheduling budget, not a provider guarantee; monitor and stop before aggregate bound is breached.",
   "standing_authorization_usd": "30.00"

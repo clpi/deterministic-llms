@@ -1,0 +1,13 @@
+{
+  "complete_export_recovered": false,
+  "contract_sha256": "06c07ce5fe5212d875828c1d55c2fb07b0d3835bf143b70a1454d142c40603dc",
+  "decoded_frames": 0,
+  "job_id": "6b177f56d4e4160c7620081e",
+  "log_lines": 0,
+  "message": "OCI runtime could not execute python: executable file not found in PATH",
+  "provider_status": "ERROR",
+  "recovery_scope": "No launcher or worker logs exist; terminal provider evidence retained. No empirical results.",
+  "source_sha": "6b37cd69f79c86ec653c734b4474f54cabf3fcd8",
+  "stage": "container_initialization",
+  "worker_started": false
+}

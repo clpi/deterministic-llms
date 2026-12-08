@@ -28,10 +28,11 @@ from reactive_execution import Refused
 
 
 SCHEMA = "prlm.executable-work.v1"
-VERSION = "1"
 ANSWER = "prlm.executable-work-answer"
 REQUEST = "prlm.executable-work-request"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+VERSION = "2:" + hashlib.sha256(R.canonical({"work": SOURCE_SHA256,
+    "numeric": E.VERSION, "relations": ER.VERSION}).encode()).hexdigest()
 MAX_PROPOSAL_BYTES = 262144
 MAX_FAILURES = 256
 PROGRAM_GUIDE = {
@@ -230,19 +231,41 @@ def register_checker(registry, op, version, fn):
     return registry.register(op, version, evaluate)
 
 
-def parse_program(text, contract, kind=None):
-    require(type(text) is str and len(text.encode()) <= MAX_PROPOSAL_BYTES,
-            "bounded UTF-8 JSON program response required")
+def parse_json_document(text, *, max_bytes=MAX_PROPOSAL_BYTES):
+    """Decode one exact JSON document with an optional single transport fence.
+
+    This never searches prose for a promising object or repairs JSON values.
+    Original provider bytes remain in the settled observation. Direct-answer
+    comparators use this same envelope rule.
+    """
+    require(type(max_bytes) is int and 0 < max_bytes <= 1 << 20, "bounded JSON envelope size required")
+    require(type(text) is str and len(text.encode()) <= max_bytes,
+            "bounded UTF-8 JSON response required")
+    document = text.strip()
+    if document.startswith("```"):
+        lines = document.splitlines()
+        require(len(lines) >= 3 and lines[0].lower() in ("```", "```json")
+                and lines[-1] == "```", "one complete JSON fence with no surrounding prose required")
+        document = "\n".join(lines[1:-1])
     def object_pairs(pairs):
         result = {}
         for key, value in pairs:
-            require(key not in result, "duplicate JSON field in program")
+            require(key not in result, "duplicate JSON field")
             result[key] = value
         return result
     try:
-        program = json.loads(text, object_pairs_hook=object_pairs)
+        return json.loads(document, object_pairs_hook=object_pairs,
+                          parse_constant=lambda value: (_ for _ in ()).throw(ValueError("nonfinite JSON constant")))
     except (ValueError, RecursionError) as exc:
-        raise R.ContractError("invalid JSON program: " + str(exc)) from exc
+        raise R.ContractError("invalid JSON document: " + str(exc)) from exc
+
+
+def parse_program(text, contract, kind=None):
+    program = parse_json_document(text)
+    # The admitted interface supplies this constant discriminator. No operation,
+    # data value, expression, reference, or declared output is inferred.
+    if kind == "relations" and type(program) is dict and set(program) == {"nodes", "metrics"}:
+        program = {"kind": "relations", **program}
     # lower validates all syntax and reads, including dead code. It also enforces
     # the same compiler limits used on the actual installation path.
     lower_program(program, contract["inputs"], "proposal-validation", kind)
@@ -378,9 +401,13 @@ class Work:
                 raise Refused("retained obligation capacity exhausted; history is not silently discarded")
             corpus["cases"].append(case)
 
-    def _failure(self, corpus, program, case, category):
+    def _failure(self, corpus, program, case, category, *, diagnostic=None):
         feedback = {"kind": category, "program": program,
                     "inputs": case["inputs"] if case is not None else {}}
+        if diagnostic is not None:
+            require(category == "invalid-program" and type(diagnostic) is str,
+                    "only public compiler syntax diagnostics may accompany program failure")
+            feedback["diagnostic"] = diagnostic[:1024]
         if corpus["retain_counterexamples"] and category == "counterexample":
             self._remember_case(corpus, case)
             identity = _digest(program)
@@ -532,7 +559,7 @@ class Work:
                 reasons.append("proposal-rejected:" + str(exc))
                 text = origin.get("answer")
                 self._failure(corpus, text[:8192] if type(text) is str else None,
-                              {"inputs": request["inputs"]}, "invalid-program")
+                              {"inputs": request["inputs"]}, "invalid-program", diagnostic=str(exc))
                 active, definitions = None, {}
             if active is not None:
                 staged = runtime.fork()

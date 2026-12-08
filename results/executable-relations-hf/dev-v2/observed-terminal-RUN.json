@@ -1,0 +1,77 @@
+{
+  "cases": [
+    "orders-0",
+    "access-0",
+    "events-0",
+    "reconciliation-0",
+    "ranking-0",
+    "eligibility-0"
+  ],
+  "contract_sha256": "06c07ce5fe5212d875828c1d55c2fb07b0d3835bf143b70a1454d142c40603dc",
+  "deadline_interrupted": false,
+  "deadline_reached": false,
+  "deadline_scope": "monotonic worker-body deadline includes model load; provider checks every token; enclosing job timeout is the outer bound",
+  "evaluated_population_sha256": "e5a08ddbad95790ae58e7b14a8e27176d4681ca7b119ca732f393f8762b2a1cf",
+  "initial_attempts": 2,
+  "job_id": "6b178097d4e4160c76201157",
+  "known_provider_attempts": 12,
+  "load_seconds": 85.03178924399998,
+  "methods": [
+    "retained_repair"
+  ],
+  "model": {
+    "attention": "sdpa",
+    "decoder": {
+      "batch": 1,
+      "method": "prlm_zero",
+      "repetition_window": 64,
+      "scale": 256,
+      "seed": null,
+      "stops": [],
+      "weights": [
+        0,
+        0
+      ]
+    },
+    "dtype": "bfloat16",
+    "max_new_direct": 768,
+    "max_new_program": 1536,
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "weights_sha256": {
+      "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+      "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+      "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+      "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+    }
+  },
+  "model_counters": {
+    "forward_calls": 4556,
+    "generated_tokens": 4556
+  },
+  "model_metadata_sha256": "2816bcd9817431f352b82445ad1481f69f40a964f0e21f356ab57fac6ca42691",
+  "phase": "dev",
+  "population": {
+    "contracts": 24,
+    "dev_sha256": "67d7c9c393467f434720c8bb1560eed4bbd73e3b9258d936072b22a02efb48e7",
+    "eval_sha256": "5bae09ace95d90665d8296194ca9779e3bae793e27e243f9aae9f15c7bb8019c",
+    "population_sha256": "02b44ec6223df7762c438228b02f0d606a0b88d1664e63198d16e0cece933149",
+    "schema": "prlm.executable-relations-benchmark.v1",
+    "states": 192
+  },
+  "repair_attempts": 3,
+  "results_sha256": "b74b7d8e28dd96f258ed682b4e4ba01d33fd5423c755096b7df4543991a3caa8",
+  "schema": "prlm.executable-relations-hf.v1",
+  "seconds": 499.0,
+  "source_manifest_sha256": "c1f41d3304fdfe855f9585fb500a6cbf92521974b576f7d1188412d7f8779466",
+  "states_per_case": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "status": "completed",
+  "wall_seconds": 335.28595372099994
+}

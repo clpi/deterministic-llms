@@ -82,6 +82,55 @@ def reference(orders, customers):
 
 
 class RelationalPrograms(unittest.TestCase):
+    def test_public_operator_examples_have_exact_executable_schemas(self):
+        guide = G.PROGRAM_GUIDE
+        self.assertEqual(set(guide["root_required_fields"]), {"kind", "nodes", "metrics"})
+        self.assertEqual(set(guide["operations"]), G.OPERATIONS)
+        values = {"rows": bag([{"id": "a", "value": 3, "bucket": "x", "meta": {"tag": "blue"}}]),
+                  "lookup": bag([{"ref_id": "a", "value": 7}]), "more_rows": [], "limit": 1}
+        for op, description in guide["operations"].items():
+            with self.subTest(op=op):
+                example = copy.deepcopy(description["example"])
+                self.assertEqual(example["op"], op)
+                self.assertEqual(set(example), set(description["required_fields"]))
+                nodes = {"example": example}
+                if op == "take":
+                    nodes["ordered"] = copy.deepcopy(guide["operations"]["arrange"]["example"])
+                plan = program(nodes, result=node("example"))
+                self.assertEqual(G.validated_program(plan, values, ["result"]), plan)
+                rt, lowered = runtime(plan, values)
+                self.assertEqual(rt.demand(lowered["root"]).value["status"], "eligible")
+                if op == "take":
+                    example.pop("limit")
+                    example["limit_key"] = source("limit")
+                    self.assertEqual(set(example), set(description["alternative_required_fields"]))
+                    G.validated_program(program(nodes, result=node("example")), values, ["result"])
+
+    def test_public_shape_examples_preserve_nested_paths_and_weighted_counts(self):
+        guide = G.PROGRAM_GUIDE
+        a = {"id": "a", "value": 4, "bucket": "blue", "meta": {"tag": "x"}}
+        b = {"id": "b", "value": -1, "bucket": "red", "meta": {"tag": "y"}}
+        values = {"rows": bag([a, a, b]), "lookup": bag([{"ref_id": "a", "value": 3}])}
+        nodes = {"joined": copy.deepcopy(guide["operations"]["join"]["example"]),
+                 "grouped": copy.deepcopy(guide["operations"]["group"]["example"]),
+                 "missing": copy.deepcopy(guide["operations"]["anti"]["example"]),
+                 "mapped": copy.deepcopy(guide["operations"]["map"]["example"]),
+                 "join_columns": copy.deepcopy(guide["projection_snippets"]["after_join"]),
+                 "group_columns": copy.deepcopy(guide["projection_snippets"]["after_group"])}
+        plan = program(nodes, joined=node("join_columns"), grouped=node("group_columns"),
+                       missing=node("missing"), mapped=node("mapped"))
+        rt, lowered = runtime(plan, values)
+        value = rt.demand(lowered["root"]).value
+        self.assertEqual(value["status"], "eligible")
+        self.assertEqual(value["metrics"], {
+            "joined": bag([{"id": "a", "linked_value": 3}, {"id": "a", "linked_value": 3}]),
+            "grouped": bag([{"bucket": "blue", "n": 2, "total": 8},
+                            {"bucket": "red", "n": 1, "total": -1}]),
+            "missing": bag([b]),
+            "mapped": bag([{"id": "a", "doubled": 8}, {"id": "a", "doubled": 8},
+                           {"id": "b", "doubled": -2}]),
+        })
+
     def test_composed_plan_matches_independent_loop_reference(self):
         orders = [{"customer": 1, "amount": 7}, {"customer": 1, "amount": 7},
                   {"customer": 2, "amount": 4}, {"customer": 3, "amount": 9}]

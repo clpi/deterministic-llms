@@ -9,6 +9,18 @@
   ],
   "date": "2026-12-07",
   "declaration_scope": "Authored evaluation protocol and population frozen before fresh model execution. No claim of external preregistration or independent task discovery.",
+  "development_qualification": {
+    "accuracy_reporting": "All six authored DEV cases remain reported, including failures; no requirement or claim of six-of-six model accuracy.",
+    "purpose": "Qualify runtime and evidence before EVAL; not a model-accuracy selection threshold",
+    "required": [
+      "Complete exported DEV artifact",
+      "Independent verifier success",
+      "At least one actual model-authored ready program",
+      "Zero incorrect ready outputs",
+      "All scheduled cells and physical attempts accounted for",
+      "No unresolved physical invocation"
+    ]
+  },
   "evidence": {
     "acceptance": "Exact bag equality under independent imperative oracle; output ordering irrelevant, row values/multiplicities exact.",
     "cost_floor": "Retain direct handwritten runtime and zero-model-call result.",
@@ -116,10 +128,18 @@
     "https://arxiv.org/abs/2606.11521",
     "https://huggingface.co/docs/hub/en/jobs-pricing"
   ],
+  "protocol_amendment": {
+    "development_source": "DEV-v2 only; before EVAL model execution",
+    "historical_results": "Original DEV-v2 remains 0/6 accepted under its original protocol; no retroactive credit or cross-protocol pooling.",
+    "path": "tasks/EXECUTABLE_RELATIONS_PROTOCOL_AMENDMENT.json",
+    "sha256": "16cec47acb8639b4d2a2b2b9cf1796936a74d4680da50ddb2e8f3091c0e4d22a"
+  },
+  "protocol_revision": 2,
   "resource_policy": {
+    "conservative_combined_campaign_cap_usd": 28,
     "deadline_behavior": "Check between every invocation; host enforces generation and whole-job timeout. Preserve not-run states as failures in full-population metrics.",
-    "effective_ceiling": "Minimum of 3 USD and remaining documented standing authorization; include prior active job liabilities.",
-    "new_job_hardware_cost_ceiling_usd": 3,
+    "effective_ceiling": "The smallest of 3.75 USD for the experiment, remaining headroom under the conservative combined campaign cap of 28 USD, and remaining documented user authorization of 30 USD. Include active liabilities and every startup/export/failed-job charge.",
+    "new_job_hardware_cost_ceiling_usd": 3.75,
     "paid_execution_owner": "root only",
     "standing_total_authorization_usd": 30
   },

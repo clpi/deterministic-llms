@@ -7,9 +7,9 @@ Run inside the immutable image named by the frozen contract::
 
 ``seconds`` bounds bootstrap, dependency installation, CUDA qualification and
 the experiment together. Shutdown/export reserves another 60 seconds for smoke
-or 315 seconds for main. A completed main worker may also use its unused body
+or 315 seconds for main. A completed worker in either phase may use its unused body
 budget for final export, without extending that absolute wall limit. Failed or
-interrupted main runs retain a 300-second final export cap. The provider timeout
+interrupted runs retain their 45-second smoke or 300-second main final export cap. The provider timeout
 must cover the body and shutdown reserve. OUT/experiment is
 the child's fresh directory; OUT/launcher holds source/runtime/termination
 receipts. Content-addressed parts use bounded hf_receipts frames; each checkpoint
@@ -356,8 +356,8 @@ def _emit_parts(directory, parts, emitter, scope, cache, stream, deadline):
         cache["parts"][digest] = {"artifact_id": manifest["id"], "bytes": size}
 
 
-def _completed_main(receipt):
-    return (receipt.get("phase") == "main" and receipt.get("status") == "CHILD_COMPLETED"
+def _completed_worker(receipt):
+    return (receipt.get("phase") in ("smoke", "main") and receipt.get("status") == "CHILD_COMPLETED"
             and receipt.get("scope_complete") is True
             and type(receipt.get("child_exit_code")) is int and receipt["child_exit_code"] == 0
             and type(receipt.get("launcher_exit_code")) is int and receipt["launcher_exit_code"] == 0)
@@ -375,9 +375,9 @@ def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream
     if type(allow_success_headroom) is not bool:
         raise ValueError("explicit Boolean success-headroom mode required")
     if allow_success_headroom:
-        if (not final or not _completed_main(receipt) or type(deadline) not in (int, float)
+        if (not final or not _completed_worker(receipt) or type(deadline) not in (int, float)
                 or not math.isfinite(deadline)):
-            raise ValueError("completed main final export and finite absolute deadline required for headroom")
+            raise ValueError("completed worker final export and finite absolute deadline required for headroom")
         # run() supplies its original absolute launcher deadline. An ordinary
         # deadline argument alone never bypasses the short checkpoint caps.
     else:
@@ -386,7 +386,8 @@ def export_checkpoint(output, emitter, receipt, sequence, *, final=False, stream
     # The observed connector carries a bounded 320-line (~4 MiB) tail, while
     # requesting its nominal 2,000-line maximum can close the transport. Main
     # frames are spaced 15 seconds apart so a collector has a full minute of
-    # overlap. Smoke keeps the original five-second pace and its shorter cap.
+    # overlap. Smoke keeps the original five-second pace; routine checkpoints
+    # and failed/interrupted smoke exports retain their shorter cap.
     cache["pace_multiplier"] = 3 if receipt["phase"] == "main" else 1
     stream = sys.stdout if stream is None else stream
     with alarm(remaining(deadline)), tempfile.TemporaryDirectory(prefix="idol-hf-export-") as directory:
@@ -668,26 +669,27 @@ def run(args, *, contract_path=CONTRACT, worker_path=WORKER, self_path=SELF,
         if child is not None and receipt["child_exit_code"] is None:
             receipt["child_exit_code"] = child.returncode
         export_started = time.monotonic()
-        completed_main = _completed_main(receipt)
+        completed_worker = _completed_worker(receipt)
         export_allowance = MAIN_FINAL_EXPORT_SECONDS if args.phase == "main" else EXPORT_SECONDS
-        export_deadline = absolute_deadline if completed_main else min(export_started + export_allowance, absolute_deadline)
+        export_deadline = absolute_deadline if completed_worker else min(export_started + export_allowance, absolute_deadline)
         receipt["final_export_budget"] = {
-            "qualified_completed_main": completed_main,
+            "qualified_completed_main": completed_worker and args.phase == "main",
+            "qualified_completed_worker": completed_worker,
             "started_at_wall_seconds": export_started - started,
             "deadline_at_wall_seconds": export_deadline - started,
             "available_seconds": max(0, export_deadline - export_started),
-            "unused_body_headroom_admitted": completed_main and export_deadline > export_started + export_allowance}
+            "unused_body_headroom_admitted": completed_worker and export_deadline > export_started + export_allowance}
         receipt["artifact_export_status"] = "in_progress"
         atomic_json(meta / "JOB_RECEIPT.json", receipt)
         if emitter is not None:
             try:
-                if completed_main:
+                if completed_worker:
                     # A long successful drain must remain cancelable. Cleanup
                     # after a failed/interrupted worker keeps its existing cap.
                     for signum in old_handlers:
                         signal.signal(signum, stop)
                 artifact = export_checkpoint(output, emitter, receipt, sequence + 1, final=True, cache=transport_cache,
-                                             deadline=export_deadline, allow_success_headroom=completed_main)
+                                             deadline=export_deadline, allow_success_headroom=completed_worker)
                 receipt.update(artifact_export_complete=True, artifact_id=artifact["id"], artifact_export_status="succeeded")
             except (Exception, StopRequested) as exc:
                 receipt["export_failure"] = {"type": type(exc).__name__, "message": str(exc)}

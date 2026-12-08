@@ -238,16 +238,31 @@ raise SystemExit(EXIT_CODE)
         self.assertEqual(end["shutdown_export_allowance_seconds"], 315)
         budget = end["final_export_budget"]
         self.assertTrue(budget["qualified_completed_main"])
+        self.assertTrue(budget["qualified_completed_worker"])
         self.assertTrue(budget["unused_body_headroom_admitted"])
         self.assertEqual(budget["deadline_at_wall_seconds"], 1315)
         self.assertGreater(budget["available_seconds"], 300)
         self.assertEqual(json.loads((restored / "launcher/JOB_RECEIPT.json").read_text())["final_export_budget"], budget)
 
-    def test_failure_incomplete_receipt_and_smoke_keep_existing_export_caps(self):
+    def test_completed_smoke_uses_unused_body_budget_without_extending_total_limit(self):
+        code, end, restored, _ = self.invoke(self.worker(), self.args(seconds=300, phase="smoke"))
+        self.assertEqual(code, 0)
+        self.assertEqual(end["total_wall_seconds_limit"], 360)
+        self.assertEqual(end["shutdown_export_allowance_seconds"], 60)
+        budget = end["final_export_budget"]
+        self.assertTrue(budget["qualified_completed_worker"])
+        self.assertFalse(budget["qualified_completed_main"])
+        self.assertTrue(budget["unused_body_headroom_admitted"])
+        self.assertEqual(budget["deadline_at_wall_seconds"], 360)
+        self.assertGreater(budget["available_seconds"], 45)
+        self.assertEqual(json.loads((restored / "launcher/JOB_RECEIPT.json").read_text())["final_export_budget"], budget)
+
+    def test_failed_and_incomplete_phases_keep_existing_export_caps(self):
         for label, worker, phase, cap, expected in (
                 ("failed", self.worker(complete=False, exit_code=3), "main", 300, 3),
                 ("incomplete", self.worker(complete=False), "main", 300, 1),
-                ("smoke", self.worker(), "smoke", 45, 0)):
+                ("failed-smoke", self.worker(complete=False, exit_code=3), "smoke", 45, 3),
+                ("incomplete-smoke", self.worker(complete=False), "smoke", 45, 1)):
             with self.subTest(case=label):
                 # Each real child gets a fresh output/recovery directory.
                 old_root = self.root
@@ -260,6 +275,7 @@ raise SystemExit(EXIT_CODE)
                 budget = end["final_export_budget"]
                 self.assertEqual(code, expected)
                 self.assertFalse(budget["qualified_completed_main"])
+                self.assertFalse(budget["qualified_completed_worker"])
                 self.assertFalse(budget["unused_body_headroom_admitted"])
                 self.assertAlmostEqual(budget["available_seconds"], cap, places=5)
                 self.assertLessEqual(budget["deadline_at_wall_seconds"], end["total_wall_seconds_limit"])
@@ -298,7 +314,7 @@ raise SystemExit(EXIT_CODE)
         self.assertLessEqual(budget["available_seconds"], 300)
         self.assertFalse(budget["unused_body_headroom_admitted"])
 
-    def test_extended_success_export_remains_interruptible(self):
+    def _assert_extended_success_export_remains_interruptible(self, phase):
         original_export = L.export_checkpoint
         observed = []
         def cancel_export(*args, **kwargs):
@@ -312,7 +328,7 @@ raise SystemExit(EXIT_CODE)
         with patch.dict(os.environ, {}), patch.object(L, "checkout", self.fixture_checkout(self.worker())), \
                 patch.object(L, "installed_versions", return_value=versions), \
                 patch.object(L, "export_checkpoint", side_effect=cancel_export), redirect_stdout(stream):
-            code = L.run(self.args(seconds=1000, phase="main"))
+            code = L.run(self.args(seconds=300, phase=phase))
         end = json.loads(next(line[len("PRLM_IDOL_JOB_END "):] for line in stream.getvalue().splitlines()
                               if line.startswith("PRLM_IDOL_JOB_END ")))
         self.assertEqual(code, 143)
@@ -324,6 +340,12 @@ raise SystemExit(EXIT_CODE)
         self.assertTrue(observed[0]["allow_success_headroom"])
         self.assertEqual({sig: signal.getsignal(sig) for sig in handlers}, handlers)
         self.assertIs(L.export_checkpoint, original_export)
+
+    def test_extended_main_success_export_remains_interruptible(self):
+        self._assert_extended_success_export_remains_interruptible("main")
+
+    def test_extended_smoke_success_export_remains_interruptible(self):
+        self._assert_extended_success_export_remains_interruptible("smoke")
 
     def export_fixture(self):
         output = self.root / "drain"
@@ -358,6 +380,18 @@ raise SystemExit(EXIT_CODE)
         L.assemble_frames(frames, restored, index_id=manifest["id"])
         self.assertEqual((restored / "retained.bin").read_bytes(), (output / "retained.bin").read_bytes())
 
+    def test_completed_smoke_really_exports_beyond_the_old45_second_cap(self):
+        output, receipt = self.export_fixture()
+        receipt["phase"] = "smoke"
+        manifest = self.paced_export(output, receipt, deadline_offset=180, headroom=True)
+        self.assertGreater(self.last_clock.value - 1000, 45)
+        self.assertLess(self.last_clock.value - 1000, 180)
+        frames = self.root / "smoke-drain-frames"
+        L.ingest_frames(io.StringIO(self.last_stream.getvalue()), frames)
+        restored = self.root / "smoke-drain-restored"
+        L.assemble_frames(frames, restored, index_id=manifest["id"])
+        self.assertEqual((restored / "retained.bin").read_bytes(), (output / "retained.bin").read_bytes())
+
     def test_absolute_deadline_and_routine_export_cap_are_both_enforced(self):
         output, receipt = self.export_fixture()
         for seconds, headroom, maximum in ((60, True, 60), (420, False, 300), (0, True, 0)):
@@ -366,18 +400,27 @@ raise SystemExit(EXIT_CODE)
             self.assertLessEqual(self.last_clock.value - 1000, maximum)
             self.assertNotIn('"path":"INDEX.json"', self.last_stream.getvalue())
 
-    def test_partial_or_smoke_callers_cannot_opt_into_main_success_headroom(self):
+    def test_smoke_absolute_deadline_and_default_short_cap_are_both_enforced(self):
+        output, receipt = self.export_fixture()
+        receipt["phase"] = "smoke"
+        for seconds, headroom, maximum in ((60, True, 60), (180, False, 45), (0, True, 0)):
+            with self.subTest(seconds=seconds, headroom=headroom), self.assertRaises(L.DeadlineExceeded):
+                self.paced_export(output, receipt, deadline_offset=seconds, headroom=headroom)
+            self.assertLessEqual(self.last_clock.value - 1000, maximum)
+            self.assertNotIn('"path":"INDEX.json"', self.last_stream.getvalue())
+
+    def test_partial_or_unknown_phase_callers_cannot_opt_into_success_headroom(self):
         _, receipt = self.export_fixture()
         for change in ({"scope_complete": False}, {"status": "INTERRUPTED"}, {"status": "CHILD_FAILED"},
-                       {"phase": "smoke"}, {"child_exit_code": 3}, {"launcher_exit_code": 124}):
-            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "completed main"):
+                       {"phase": "unknown"}, {"child_exit_code": 3}, {"launcher_exit_code": 124}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "completed worker"):
                 L.export_checkpoint("/unused", H, {**receipt, **change}, 1, final=True,
                                     deadline=time.monotonic() + 1000, allow_success_headroom=True)
         for deadline in (None, float("inf"), float("nan")):
             with self.subTest(deadline=deadline), self.assertRaisesRegex(ValueError, "finite absolute"):
                 L.export_checkpoint("/unused", H, receipt, 1, final=True, deadline=deadline,
                                     allow_success_headroom=True)
-        with self.assertRaisesRegex(ValueError, "completed main"):
+        with self.assertRaisesRegex(ValueError, "completed worker"):
             L.export_checkpoint("/unused", H, receipt, 1, deadline=time.monotonic() + 1000,
                                 allow_success_headroom=True)
 
