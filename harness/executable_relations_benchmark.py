@@ -531,17 +531,9 @@ def direct_request(case, state, dispatch_id, feedback=None):
 
 
 def _strict_json(text):
-    def unique(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError("duplicate JSON field")
-            result[key] = value
-        return result
-    if type(text) is not str or len(text.encode()) > (1 << 20):
-        raise ValueError("bounded JSON answer required")
-    return json.loads(text, object_pairs_hook=unique,
-                      parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+    # One transport envelope policy applies to direct answers and programs.
+    # This performs no extraction, field repair, or semantic normalization.
+    return W.parse_json_document(text)
 
 
 def _new_work(path, case, method, provider, initial_attempts, repair_attempts, work_factory=None):

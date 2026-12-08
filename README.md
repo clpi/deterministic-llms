@@ -34,6 +34,28 @@ A conventional program supplied from the start needs zero model calls.
 - [Reproducible workload results](out/executable-work/RESULTS.json)
 - [Validation and source identities](out/executable-work/README.md)
 
+## Model-authored programs and retained obligations
+
+The same Work/Journal/Actuator path now admits bounded relational programs over
+the existing join, aggregation, ordering, and change kernels. A repair must satisfy
+the current checker and the retained source cuts for its exact contract. Unknown
+evidence blocks admission; contract revisions and restored contracts keep their
+own obligations. The Lean development proves observed nonregression and explicit
+finite-pool elimination properties, with a concrete counterexample to inferring
+universal correctness from finite examples.
+
+Fresh Qwen2.5-Coder-7B-Instruct development inference accepted **1/6** initial
+tasks after the declared protocol amendment: **11 calls, 4,405 generated tokens**,
+zero incorrect ready outputs. Complete artifact recovery and independent replay
+passed. This is a weak synthesis-quality result, and earlier failed runs remain
+retained. The held-out comparison against direct answers, synthesize-once programs,
+and current-only repair is running under the unchanged producer and model.
+
+- [Experiment results, negative evidence, resources, and offline reproduction](results/executable-relations-hf/README.md)
+- [Architecture and economic hypothesis](docs/EXECUTABLE_INTELLIGENCE.md)
+- [Exact proof guarantees and implementation boundary](docs/EXECUTABLE_LEARNING_PROOFS.md)
+- [Proposed next compiler experiment and falsification criteria](docs/EXECUTABLE_INTELLIGENCE_NEXT.md)
+
 ## Automatic structural specialization
 
 Ordinary finite expression programs now compile automatically into scoped,

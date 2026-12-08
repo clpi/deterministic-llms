@@ -119,7 +119,9 @@ class NativeWorkerTests(unittest.TestCase):
         observation = provider.propose(request)
         self.assertIsInstance(observation, H.NativeObservation)
         self.assertEqual(observation.answer, R.canonical(program))
-        self.assertEqual(observation.raw_prompt, P.PROMPT + R.canonical(request) + "\nPROGRAM_JSON:\n")
+        self.assertEqual(observation.raw_prompt, P.PROMPT + R.canonical(request)
+                         + "\nReturn one complete plain JSON program. Include every required root field. "
+                           "Do not use Markdown fences.\nPROGRAM_JSON:\n")
         self.assertEqual(observation.input_token_ids, model.encode(observation.effective_prompt))
         self.assertEqual(observation.generated_token_ids[-1], 0)
         self.assertEqual(observation.consumed_cost, len(model.encode(observation.answer)) + 1)

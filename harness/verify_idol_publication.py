@@ -30,6 +30,9 @@ SCHEMA = "prlm.idol-hf-publication-verification.v1"
 FLOAT_TOLERANCE = 1e-12
 SCORER_PACKAGES = {"numpy", "pyarrow", "math-verify", "sympy", "latex2sympy2-extended",
                    "antlr4-python3-runtime", "mpmath"}
+SELECTOR_LEAN_SOURCES = {"Main.lean", "Prlm/Core.lean", "Prlm/AlgoSearch.lean",
+                        "Prlm/Sparse.lean", "Prlm/Robust.lean"}
+REVIEWED_ADDITIONAL_LEAN_ROOT = "Prlm.ExecutableLearning"
 
 
 def same(actual, retained, label="report"):
@@ -59,6 +62,48 @@ def semantic_judgments(record):
         symbolic.pop("parse_signature", None)
         symbolic.pop("verify_signature", None)
     return result
+
+
+def lean_source_compatibility(current, retained, lean_root):
+    """Keep historical selector bytes exact across one reviewed library addition.
+
+    The complete snapshots remain different. Only the appended, unrelated
+    ExecutableLearning library root may be removed from the current Lake bytes;
+    the reconstructed historical file must match the retained cryptographic
+    pin. No other build configuration, toolchain or selector change is ignored.
+    This does not establish a source-to-binary compiler refinement.
+    """
+    expected = SELECTOR_LEAN_SOURCES | {"lakefile.lean", "lean-toolchain"}
+    for label, snapshot in (("current", current), ("retained", retained)):
+        V.require(type(snapshot) is dict and set(snapshot) == expected
+                  and all(V.digest(value) for value in snapshot.values()),
+                  label + " Lean source snapshot inventory differs")
+    for name in sorted(SELECTOR_LEAN_SOURCES | {"lean-toolchain"}):
+        same(current[name], retained[name], "native/Lean/source/" + name)
+    change = None
+    if current["lakefile.lean"] != retained["lakefile.lean"]:
+        lakefile = V.artifact(Path(lean_root), "lakefile.lean").read_bytes()
+        V.require(V.sha(lakefile) == current["lakefile.lean"],
+                  "current Lake bytes differ from replay source snapshot")
+        declaration = re.compile(rb"(?m)^lean_lib Prlm where\n  roots := #\[([^\]\n]*)\]$")
+        matches = list(declaration.finditer(lakefile))
+        addition = (", `" + REVIEWED_ADDITIONAL_LEAN_ROOT).encode()
+        V.require(len(matches) == 1 and matches[0].group(1).endswith(addition)
+                  and lakefile.count(addition) == 1,
+                  "Lake change is not the reviewed additional library root")
+        end = matches[0].end(1)
+        historical = lakefile[:end - len(addition)] + lakefile[end:]
+        V.require(V.sha(historical) == retained["lakefile.lean"],
+                  "Lake configuration differs beyond the reviewed library root")
+        change = {"kind": "appended_library_root", "module": REVIEWED_ADDITIONAL_LEAN_ROOT,
+                  "current_sha256": current["lakefile.lean"],
+                  "retained_sha256": retained["lakefile.lean"],
+                  "reconstructed_historical_sha256": V.sha(historical)}
+    return {"source_hashes_match": current == retained,
+            "selector_source_hashes_match": True, "lean_toolchain_hash_matches": True,
+            "current_lean_source_snapshot_sha256": deepcopy(current),
+            "retained_lean_source_snapshot_sha256": deepcopy(retained),
+            "reviewed_lakefile_change": change}
 
 
 def catalog(root, name=CATALOG):
@@ -159,8 +204,10 @@ def lean_replay(restored, declaration, output, lean):
     fresh = L.replay(bundle / "experiment", output, lean=lean)
     for field in ("schema", "verified", "steps", "native", "records_sha256", "models_sha256",
                   "retained_evidence_verification", "replay_sha256", "step_records_sha256",
-                  "lean_tally", "lean_source_snapshot_sha256"):
+                  "lean_tally"):
         same(fresh[field], previous[field], "native/Lean/" + field)
+    source_comparison = lean_source_compatibility(fresh["lean_source_snapshot_sha256"],
+        previous["lean_source_snapshot_sha256"], L.REPOSITORY / "lean")
     for name in ("steps.bin", "steps.json"):
         V.require(A.file_identity(V.artifact(retained, name)) == A.file_identity(Path(output) / name),
                   "new native replay differs from retained vectors or selections: " + name)
@@ -168,7 +215,7 @@ def lean_replay(restored, declaration, output, lean):
          fresh["lean_tally"], "retained Lean observations")
     return {"verified": True, "steps": fresh["steps"], "lean_tally": fresh["lean_tally"],
             "replay_sha256": fresh["replay_sha256"], "current_lean_binary_sha256": fresh["lean_binary_sha256"],
-            "retained_lean_binary_sha256": previous["lean_binary_sha256"], "source_hashes_match": True,
+            "retained_lean_binary_sha256": previous["lean_binary_sha256"], **source_comparison,
             "new_binary_may_differ": True, "native_and_lean_reexecuted": True,
             "compiler_refinement_proved": False, "whole_sequence_reweighting_proved": False}
 

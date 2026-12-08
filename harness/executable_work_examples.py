@@ -397,7 +397,10 @@ def run_examples(updates=128):
             current = _assert_current(journal, work, task, final_answers[task])
             if current.to_record() != expected_before_restart[task]:
                 raise AssertionError("restart changed the current receipt")
-            # Read-only recovery must not require the provider to be present.
+        # Compare every receipt before observation/publication extends either
+        # corpus and therefore changes the shared Journal snapshot.
+        for task in tasks:
+            # Recovered observation must not require the provider to be present.
             if work.answer(task, max_proposals=0).value["answer"] != final_answers[task]:
                 raise AssertionError("provider-free restart recovery changed output")
             compare(task)

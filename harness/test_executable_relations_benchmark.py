@@ -14,8 +14,9 @@ class Provider:
     max_cost = 8
     cost_unit = "fixture_units"
 
-    def __init__(self, case, revision, direct=False, malformed=False):
+    def __init__(self, case, revision, direct=False, malformed=False, fenced=False):
         self.case, self.revision, self.direct, self.malformed = case, revision, direct, malformed
+        self.fenced = fenced
         self.identity = {"kind": "authored-benchmark-test-fixture", "case": case["id"],
                          "revision": revision, "direct": direct}
         self.calls = 0
@@ -31,6 +32,8 @@ class Provider:
             answer = B.canonical(value)
         else:
             answer = B.canonical(B.reference_program(self.case, self.revision))
+        if self.fenced:
+            answer = "```json\n" + answer + "\n```"
         return Observation(evidence_id="fixture/" + str(self.calls), answer=answer,
                            answer_key=B.digest(answer), consumed_cost=1)
 
@@ -123,8 +126,35 @@ class PopulationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             B._strict_json('{"result":[],"result":[]}')
 
+    def test_direct_transport_accepts_only_one_exact_outer_json_fence(self):
+        expected = {"result": []}
+        for text in ('{"result":[]}', '```json\n{"result":[]}\n```', '```\n{"result":[]}\n```'):
+            with self.subTest(text=text):
+                self.assertEqual(B._strict_json(text), expected)
+        for text in ('Here is the result:\n```json\n{"result":[]}\n```',
+                     '```python\n{"result":[]}\n```',
+                     '```json\n{"result":[]}\n```\nExplanation.',
+                     '```json\n{"result":[]}\n```\n```json\n{"result":[]}\n```',
+                     '```json\n{"result":[],"result":[]}\n```',
+                     '```json\n{"result":NaN}\n```'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                B._strict_json(text)
+
 
 class ComparatorTests(unittest.TestCase):
+    def test_direct_baseline_receives_the_same_fence_tolerance_as_programs(self):
+        case = B.population("EVAL")[0]
+        case["states"] = case["states"][:1]
+        result = B.run(lambda *args: None,
+                       lambda method, current, revision: Provider(current, revision, direct=True, fenced=True),
+                       cases=[case], methods=("direct_cache",))
+        row = next(row for row in result["records"] if row["method"] == "direct_cache")
+        self.assertEqual(row["status"], "ready")
+        self.assertTrue(row["correct"])
+        self.assertEqual(row["calls"], 1)
+        self.assertTrue(result["attempts"][0]["observation"]["answer"].startswith("```json\n"))
+        self.assertEqual(result["attempts"][0]["known_consumed_cost"], 1)
+
     def test_deadline_between_program_attempts_marks_the_final_cell_incomplete(self):
         case = B.population("EVAL")[0]
         case["states"] = case["states"][:1]

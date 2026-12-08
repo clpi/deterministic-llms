@@ -22,6 +22,31 @@ jobs:
           python harness/verify_historical_cut.py --audit --scoring
       - name: Reconstruct published Idol evidence and recompute scoring and policy reports
         run: python harness/verify_idol_publication.py --mode python
+  executable-relations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Fetch immutable complete and historical negative producer objects
+        run: git fetch --no-tags --depth=1 origin 97cbc219c347a1391e72ef439aaef3a9ef7b9e7d 6b37cd69f79c86ec653c734b4474f54cabf3fcd8
+      - name: Install pinned CPU replay and tokenizer dependencies
+        run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu transformers==5.24.1 tokenizers==0.23.3 numpy==2.5.3 huggingface_hub==2.6.0 safetensors==0.8.0 wasmtime==51.0.0
+      - name: Verify every published archive and replay its immutable producer semantics
+        run: python harness/verify_executable_relations_publication.py verify --catalog results/executable-relations-hf/PUBLICATION.json --timeout 1500 --output "$RUNNER_TEMP/executable-relations-verification.json"
+      - name: Retain independent offline verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: executable-relations-offline-verification
+          path: ${{ runner.temp }}/executable-relations-verification.json
+          if-no-files-found: error
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 30

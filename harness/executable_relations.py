@@ -45,31 +45,111 @@ OPERATIONS = frozenset({"project", "map", "filter", "union", "join", "group",
                         "distinct", "anti", "arrange", "take"})
 PROGRAM_GUIDE = {
     "kind": KIND,
+    "format": "Return one JSON object with exactly kind, nodes and metrics. "
+              "Set kind to the literal string relations. Write JSON directly, without Markdown. "
+              "The descriptions and examples below document syntax; they are not task inputs.",
+    "root_required_fields": ["kind", "nodes", "metrics"],
     "shape": {"kind": KIND, "nodes": "object: node name -> operation object",
               "metrics": "object: requested output name -> reference"},
+    "node_format": "Every node has an op string and exactly the required_fields for that op. "
+                   "No extra fields. A node reference reads another declared node; input references "
+                   "read only names declared in the request. Nodes form an acyclic dataflow graph.",
     "reference": [{"input": "declared logical input name"}, {"node": "declared node name"}],
     "input_format": "A relation is a positive bag [{row:{...},weight:positive integer},...]. "
+                    "Operators read fields of each row, not the surrounding row/weight wrapper. "
                     "Equal rows occur once with their multiplicity. A limit_key input is an integer.",
     "operations": {
-        "filter": {"source": "reference", "predicate": "expression returning Boolean"},
-        "project": {"source": "reference", "fields": "output field -> input field path"},
-        "map": {"source": "reference", "fields": "output field -> expression"},
-        "union": {"sources": "list of references; multiplicities add"},
-        "join": {"left": "reference", "right": "reference", "left_on": "field paths",
-                 "right_on": "field paths; equal arity; output rows contain left/right objects"},
-        "anti": {"left": "reference", "right": "reference", "left_on": "field paths",
-                 "right_on": "field paths; retain left rows having no matching right row"},
-        "group": {"source": "reference", "keys": "group name -> field path",
-                  "sums": "sum name -> integer field path; output row: {group:{...},count:N,sums:{...}}"},
-        "distinct": {"source": "reference; each resulting row has weight 1"},
-        "arrange": {"source": "reference", "order": "[{field:path,direction:asc|desc},...]"},
-        "take": {"source": "reference to arrange output", "limit": "nonnegative integer; "
-                 "or replace limit with limit_key:reference; returns a bag, not a sorted array"},
+        "filter": {
+            "required_fields": ["op", "source", "predicate"],
+            "meaning": "Keep source rows whose predicate expression is true; preserve their weights.",
+            "example": {"op": "filter", "source": {"input": "rows"},
+                        "predicate": {"op": "gt", "args": [{"field": "value"}, {"literal": 0}]}},
+        },
+        "project": {
+            "required_fields": ["op", "source", "fields"],
+            "meaning": "fields maps each output field to a source field path. Only named output fields remain. "
+                       "Paths are strings or arrays, not expression objects.",
+            "example": {"op": "project", "source": {"input": "rows"},
+                        "fields": {"renamed": "value", "tag": ["meta", "tag"]}},
+        },
+        "map": {
+            "required_fields": ["op", "source", "fields"],
+            "meaning": "fields maps each output field to an expression. Only named output fields remain. "
+                       "Include field expressions for any source columns needed by later nodes.",
+            "example": {"op": "map", "source": {"input": "rows"},
+                        "fields": {"id": {"field": "id"}, "doubled": {
+                            "op": "mul", "args": [{"field": "value"}, {"literal": 2}]}}},
+        },
+        "union": {
+            "required_fields": ["op", "sources"],
+            "meaning": "Combine the referenced bags; add multiplicities of equal rows.",
+            "example": {"op": "union", "sources": [{"input": "rows"}, {"input": "more_rows"}]},
+        },
+        "join": {
+            "required_fields": ["op", "left", "right", "left_on", "right_on"],
+            "meaning": "Equality join on paired field paths. left_on and right_on are equal-length lists "
+                       "of paths; all paired keys must match. Each output row is {left:LEFT_ROW,right:RIGHT_ROW}; "
+                       "weights multiply. This op has no source field. Read joined columns with nested paths "
+                       "such as [left,value] and [right,value], or project/map them into flat columns.",
+            "example": {"op": "join", "left": {"input": "rows"}, "right": {"input": "lookup"},
+                        "left_on": ["id"], "right_on": ["ref_id"]},
+        },
+        "anti": {
+            "required_fields": ["op", "left", "right", "left_on", "right_on"],
+            "meaning": "Keep each left row only if no right row matches all paired key paths. "
+                       "Return the original left row and weight, without left/right nesting.",
+            "example": {"op": "anti", "left": {"input": "rows"}, "right": {"input": "lookup"},
+                        "left_on": ["id"], "right_on": ["ref_id"]},
+        },
+        "group": {
+            "required_fields": ["op", "source", "keys", "sums"],
+            "meaning": "keys maps group names to source field paths; sums maps sum names to integer source "
+                       "field paths. Each result row has exactly {group:{key names...},count:INTEGER,sums:{sum names...}}. "
+                       "count is built in and includes source multiplicity; sums also include multiplicity. "
+                       "Use sums:{} for counts only; the built-in count needs no entry in sums. Every sums value "
+                       "must be a source field path, never an expression, constant or nested sums object. "
+                       "Compute arithmetic in an earlier map node. Project nested group/sums "
+                       "paths afterward when the task requests a different row shape.",
+            "example": {"op": "group", "source": {"input": "rows"},
+                        "keys": {"bucket": "bucket"}, "sums": {"total": "value"}},
+        },
+        "distinct": {
+            "required_fields": ["op", "source"],
+            "meaning": "Keep each distinct entire row once, with weight 1.",
+            "example": {"op": "distinct", "source": {"input": "rows"}},
+        },
+        "arrange": {
+            "required_fields": ["op", "source", "order"],
+            "meaning": "Order rows by these fields, in sequence, using direction asc or desc. "
+                       "The result is an ordered relation for a take node, not an ordinary bag.",
+            "example": {"op": "arrange", "source": {"input": "rows"},
+                        "order": [{"field": "value", "direction": "desc"},
+                                  {"field": "id", "direction": "asc"}]},
+        },
+        "take": {
+            "required_fields": ["op", "source", "limit"],
+            "alternative_required_fields": ["op", "source", "limit_key"],
+            "meaning": "Take a nonnegative integer number of occurrences from an arrange result, counting "
+                       "multiplicity. Return an ordinary bag. Supply either literal limit or limit_key:reference, "
+                       "never both. The example assumes an arrange node named ordered.",
+            "example": {"op": "take", "source": {"node": "ordered"}, "limit": 2},
+        },
     },
-    "field_path": "A string or a nonempty array of strings, e.g. [left,amount].",
+    "field_path": "A string names one field. An array of strings follows nested objects: "
+                  "[left,value] reads row.left.value. Dot strings are not split into paths. "
+                  "After a second join the path may be [left,left,value]. Join key lists contain "
+                  "paths, not {field:...} expressions: [id] is one flat key; [[left,id]] is one nested key.",
     "expressions": [{"field": "path"}, {"literal": "JSON value"},
                     {"op": "add|sub|mul|eq|ne|lt|le|gt|ge|and|or|not",
                      "args": "two expressions, except one for not"}],
+    "expression_rules": "Only the listed expression ops exist. Arithmetic uses integers. "
+                        "A field expression reads the current source row; it does not read another relation.",
+    "projection_snippets": {
+        "after_join": {"op": "project", "source": {"node": "joined"},
+                       "fields": {"id": ["left", "id"], "linked_value": ["right", "value"]}},
+        "after_group": {"op": "project", "source": {"node": "grouped"},
+                        "fields": {"bucket": ["group", "bucket"], "n": "count", "total": ["sums", "total"]}},
+    },
     "example": {"kind": KIND, "nodes": {"selected": {"op": "filter",
                 "source": {"input": "rows"}, "predicate": {"op": "gt", "args": [
                     {"field": "amount"}, {"literal": 10}]}}},
@@ -157,7 +237,9 @@ def _validate_node(node):
             require(type(params["limit"]) is int and params["limit"] >= 0,
                     "take limit must be a nonnegative integer")
     else:
-        require(set(params) == fields[op], "unexpected relation operation fields")
+        require(set(params) == fields[op], "unexpected relation operation fields for " + op
+                + "; required: " + ",".join(sorted(fields[op]))
+                + "; received: " + ",".join(sorted(params)))
     if op == "union":
         require(type(params["sources"]) is list and len(params["sources"]) <= MAX_NODES,
                 "bounded union reference list required")

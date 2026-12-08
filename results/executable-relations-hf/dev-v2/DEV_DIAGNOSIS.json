@@ -1,0 +1,243 @@
+{
+  "diagnostics": [
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "orders-0",
+      "counts_as_model_success": false,
+      "diagnostic_error": "ContractError: unexpected relation operation fields",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000001",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "orders-0",
+      "counts_as_model_success": false,
+      "diagnostic_error": "ContractError: unexpected relation operation fields",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000002",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "access-0",
+      "counts_as_model_success": false,
+      "diagnostic_current_oracle_equal": true,
+      "diagnostic_runtime": {
+        "metrics": {
+          "result": [
+            {
+              "row": {
+                "level": 3,
+                "resource": "r2",
+                "user": "b"
+              },
+              "weight": 1
+            }
+          ]
+        },
+        "reasons": [],
+        "status": "eligible"
+      },
+      "diagnostic_syntax": "valid",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000003",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "access-0",
+      "counts_as_model_success": false,
+      "diagnostic_current_oracle_equal": true,
+      "diagnostic_runtime": {
+        "metrics": {
+          "result": [
+            {
+              "row": {
+                "level": 3,
+                "resource": "r2",
+                "user": "b"
+              },
+              "weight": 1
+            }
+          ]
+        },
+        "reasons": [],
+        "status": "eligible"
+      },
+      "diagnostic_syntax": "valid",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000004",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "events-0",
+      "counts_as_model_success": false,
+      "diagnostic_error": "ContractError: field path must be a name or nonempty list of names",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000005",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "events-0",
+      "counts_as_model_success": false,
+      "diagnostic_error": "ContractError: field path must be a name or nonempty list of names",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000006",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "reconciliation-0",
+      "counts_as_model_success": false,
+      "diagnostic_error": "ContractError: undeclared input: result",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000007",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "reconciliation-0",
+      "counts_as_model_success": false,
+      "diagnostic_error": "ContractError: undeclared input: result",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000008",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "ranking-0",
+      "counts_as_model_success": false,
+      "diagnostic_current_oracle_equal": true,
+      "diagnostic_runtime": {
+        "metrics": {
+          "result": [
+            {
+              "row": {
+                "cost": 1,
+                "group": "y",
+                "id": "b",
+                "score": 20
+              },
+              "weight": 1
+            }
+          ]
+        },
+        "reasons": [],
+        "status": "eligible"
+      },
+      "diagnostic_syntax": "valid",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000009",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "ranking-0",
+      "counts_as_model_success": false,
+      "diagnostic_current_oracle_equal": true,
+      "diagnostic_runtime": {
+        "metrics": {
+          "result": [
+            {
+              "row": {
+                "cost": 1,
+                "group": "y",
+                "id": "b",
+                "score": 20
+              },
+              "weight": 1
+            }
+          ]
+        },
+        "reasons": [],
+        "status": "eligible"
+      },
+      "diagnostic_syntax": "valid",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000010",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "eligibility-0",
+      "counts_as_model_success": false,
+      "diagnostic_error": "ContractError: expression requires op and args",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000011",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    },
+    {
+      "actual_admission_stage": "strict JSON parse",
+      "actual_json_parse": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "case": "eligibility-0",
+      "counts_as_model_success": false,
+      "diagnostic_error": "ContractError: expression requires op and args",
+      "diagnostic_transform": [
+        "remove exact outer Markdown json fence",
+        "insert required kind:relations"
+      ],
+      "generation_id": "generation-000012",
+      "original_has_kind": false,
+      "source": "complete original native inference record"
+    }
+  ],
+  "scope": "Counterfactual local debugging only: original outputs remain rejected; no empirical success credited. DEV only."
+}
