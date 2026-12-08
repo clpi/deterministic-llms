@@ -20,6 +20,7 @@ import uuid
 
 import executable_program as E
 import executable_relations as ER
+import executable_sql as SQL
 import incremental_runtime as R
 import incremental_journal as J
 import journal_inference as I
@@ -32,7 +33,7 @@ ANSWER = "prlm.executable-work-answer"
 REQUEST = "prlm.executable-work-request"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 VERSION = "2:" + hashlib.sha256(R.canonical({"work": SOURCE_SHA256,
-    "numeric": E.VERSION, "relations": ER.VERSION}).encode()).hexdigest()
+    "numeric": E.VERSION, "relations": ER.VERSION, "sql": SQL.SOURCE_SHA256}).encode()).hexdigest()
 MAX_PROPOSAL_BYTES = 262144
 MAX_FAILURES = 256
 PROGRAM_GUIDE = {
@@ -91,13 +92,17 @@ def _key(namespace, kind, name):
 
 
 def _contract(value):
-    require(type(value) is dict and set(value) == {
-        "intent", "inputs", "outputs", "checker", "guards"}, "exact executable work contract required")
+    require(type(value) is dict and set(value) in ({
+        "intent", "inputs", "outputs", "checker", "guards"}, {
+        "intent", "inputs", "outputs", "checker", "guards", "relations_schema"}),
+        "exact executable work contract required")
     value = R.clone(value)
     R._label(value["intent"], "task intent")
     require(type(value["inputs"]) is dict, "explicit named input bindings required")
     for name, key in value["inputs"].items():
         R._label(name); R._label(key)
+    if "relations_schema" in value:
+        value["relations_schema"] = SQL.schema(value["relations_schema"], value["inputs"])
     require(type(value["outputs"]) is list and bool(value["outputs"])
             and len(set(value["outputs"])) == len(value["outputs"]), "distinct named outputs required")
     for name in value["outputs"]:
@@ -140,6 +145,14 @@ def _request(reader, params):
         return {"status": status, "reasons": reasons}
     values = {name: {"present": reader.exists(key), "value": reader.get(key)}
               for name, key in sorted(contract["inputs"].items())}
+    if "relations_schema" in contract:
+        reasons = ["schema-mismatch:" + name for name, fields in contract["relations_schema"].items()
+                   if not values[name]["present"] or not SQL.conforms(values[name]["value"], fields)]
+        if reasons:
+            return {"status": "unknown", "reasons": reasons}
+        return {"status": "allow", "contract": contract, "inputs": values, "learning": learning,
+                "grammar": SQL.guide(contract["relations_schema"]),
+                "output_format": "One JSON object with sql mapping each requested output to a typed query."}
     numeric_format = "One JSON object with metrics and constraints in residual_bounds grammar. " \
                              "Rationals are integers or [numerator,positive_denominator], never strings. "
     numeric_format += "Use read with declared logical input names; parameterize changing values. " \
@@ -163,6 +176,12 @@ def _answer(reader, params):
     status, reasons = _authority(reader, contract)
     if status:
         return _result(status, reasons)
+    if "relations_schema" in contract:
+        reasons = ["schema-mismatch:" + name for name, fields in contract["relations_schema"].items()
+                   if not reader.exists(contract["inputs"][name])
+                   or not SQL.conforms(reader.get(contract["inputs"][name]), fields)]
+        if reasons:
+            return _result("unknown", reasons)
     active = reader.get(params["active"], observe="evidence")
     if active is None:
         return _result("needs_model", ["no-admitted-program"])
@@ -262,6 +281,11 @@ def parse_json_document(text, *, max_bytes=MAX_PROPOSAL_BYTES):
 
 def parse_program(text, contract, kind=None):
     program = parse_json_document(text)
+    if "relations_schema" in contract:
+        require(kind == "relations" and type(program) is dict and set(program) == {"sql"},
+                "typed relational contract requires exactly the SQL envelope")
+        return SQL.compile_queries(program["sql"], SQL.schema(contract["relations_schema"], contract["inputs"]),
+                                   contract["outputs"])
     # The admitted interface supplies this constant discriminator. No operation,
     # data value, expression, reference, or declared output is inferred.
     if kind == "relations" and type(program) is dict and set(program) == {"nodes", "metrics"}:
@@ -323,6 +347,8 @@ class Work:
         R._label(task)
         contract = _contract(contract)
         require(program_kind in ("numeric", "relations"), "supported program kind required")
+        require("relations_schema" not in contract or program_kind == "relations",
+                "typed relation schemas require the relational program kind")
         head, runtime = self._cut()
         checker = contract["checker"]
         require((checker["op"], checker["version"]) in runtime._registry._functions,
