@@ -415,6 +415,16 @@ class Journal:
             head = self._head(db, label(branch))
             return self._runtime(db, head).fork()
 
+    def checkout_event(self, event_id):
+        """Restore an immutable, integrity-checked historical source cut.
+
+        This does not move a branch or authorize a current publication. Callers
+        replaying an old obligation must separately check its semantic scope.
+        """
+        with self._lock, self._db() as db:
+            event = self._event(db, label(event_id))
+            return self._state(db, event["state_id"]).fork()
+
     def commit(self, branch, event_id, *, expected_head, updates=None, remove=(),
                definitions=None, remove_definitions=()):
         label(branch); label(event_id); label(expected_head)

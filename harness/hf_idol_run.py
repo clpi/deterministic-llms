@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.metadata
 import importlib.util
@@ -118,10 +119,14 @@ def source_member(name):
             or (name.startswith("native/idol/") and name in REQUIRED))
 
 
-def checkout(source_sha, destination, contract_sha256, deadline, *, download=fetch):
+def checkout(source_sha, destination, contract_sha256, deadline, *, download=fetch,
+             contract_path=CONTRACT, required=None, workers=1):
     """Fetch only bounded source/native inputs, verifying each Git blob identity."""
     if not re.fullmatch(r"[0-9a-f]{40}", source_sha) or not re.fullmatch(r"[0-9a-f]{64}", contract_sha256):
         raise ValueError("immutable source SHA and exact contract SHA256 required")
+    required = REQUIRED if required is None else frozenset(required)
+    if contract_path not in required or not source_member(contract_path) or type(workers) is not int or not 1 <= workers <= 8:
+        raise ValueError("bounded source closure and worker count required")
     tree = json.loads(download("https://api.github.com/repos/clpi/deterministic-llms/git/trees/"
                                + source_sha + "?recursive=1", 8 * 1024 * 1024, deadline))
     if tree.get("truncated") or not isinstance(tree.get("tree"), list):
@@ -137,13 +142,26 @@ def checkout(source_sha, destination, contract_sha256, deadline, *, download=fet
         if name in selected:
             raise ValueError("duplicate source path")
         selected[name] = entry
-    if not REQUIRED <= selected.keys() or len(selected) > MAX_SOURCE_FILES:
+    if not required <= selected.keys() or len(selected) > MAX_SOURCE_FILES:
         raise ValueError("required worker/native closure is absent or oversized")
+    if (any(type(entry.get("size")) is not int or not 0 <= entry["size"] <= MAX_SOURCE_FILE
+            for entry in selected.values()) or sum(entry["size"] for entry in selected.values()) > MAX_SOURCE_BYTES):
+        raise ValueError("source closure exceeds its declared byte bound")
     root, files, total = Path(destination), {}, 0
     root.mkdir(parents=True, exist_ok=True)
-    for name, entry in sorted(selected.items()):
+    def read_blob(item):
+        name, entry = item
         data = download("https://raw.githubusercontent.com/clpi/deterministic-llms/"
                         + source_sha + "/" + name, MAX_SOURCE_FILE, deadline)
+        if len(data) != entry["size"]:
+            raise ValueError("source Git blob size differs: " + name)
+        return name, entry, data
+    # Only downloads run concurrently; identities, cumulative bounds, and writes
+    # are checked in deterministic path order before a source receipt is issued.
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        downloaded = list(executor.map(read_blob, sorted(selected.items())))
+    for name, entry, data in downloaded:
+        remaining(deadline)
         total += len(data)
         if len(data) > MAX_SOURCE_FILE or total > MAX_SOURCE_BYTES:
             raise ValueError("source closure exceeds its byte bound")
@@ -154,7 +172,7 @@ def checkout(source_sha, destination, contract_sha256, deadline, *, download=fet
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         files[name] = {"sha256": sha(data), "bytes": len(data), "git_blob": blob}
-    if files[CONTRACT]["sha256"] != contract_sha256:
+    if files[contract_path]["sha256"] != contract_sha256:
         raise ValueError("frozen experiment contract differs")
     manifest = {"schema": "prlm.idol-hf.source.v1", "source_sha": source_sha,
                 "git_tree": tree.get("sha"), "contract_sha256": contract_sha256, "files": files}
@@ -536,7 +554,8 @@ def worker_completion(output, contract_sha256, phase):
             "controls_completed": True, "independent_scientific_validation_required": True}
 
 
-def run(args):
+def run(args, *, contract_path=CONTRACT, worker_path=WORKER, self_path=SELF,
+        checkout_fn=None, completion_fn=None, command_fn=None):
     started = time.monotonic()
     deadline = started + args.seconds
     shutdown_reserve = TERM_SECONDS + KILL_SECONDS + (MAIN_FINAL_EXPORT_SECONDS if args.phase == "main" else EXPORT_SECONDS)
@@ -571,11 +590,15 @@ def run(args):
         old_handlers[signum] = signal.signal(signum, stop)
     try:
         with alarm(remaining(deadline)):
-            manifest = checkout(args.source_sha, source, args.contract_sha256, deadline)
+            manifest = (checkout_fn or checkout)(args.source_sha, source, args.contract_sha256, deadline)
             if manifest["files"][SELF]["sha256"] != sha(Path(__file__).read_bytes()):
                 raise ValueError("launcher bytes do not match the immutable source commit")
+            # Adapter entry points must themselves be present in the pinned
+            # closure; their bootstrap command independently binds those bytes.
+            if self_path not in manifest["files"]:
+                raise ValueError("launcher adapter is absent from the immutable source closure")
             atomic_json(meta / "SOURCE.json", manifest)
-            contract = json.loads((source / CONTRACT).read_text())
+            contract = json.loads((source / contract_path).read_text())
             dependencies = runtime_dependencies(contract)
             atomic_json(meta / "CONTRACT.json", contract)
             emitter = load_file(source / "harness/hf_receipts.py", "_idol_receipts")
@@ -600,8 +623,9 @@ def run(args):
                 "declared_image": IMAGE, "provider_image_independently_verified": False,
                 "cuda_environment": {name: environment.get(name) for name in ("LD_LIBRARY_PATH", "CUDA_VISIBLE_DEVICES")}})
             child_seconds = max(1, int(remaining(deadline)))
-            command = [sys.executable, "-u", str(source / WORKER), "--outdir", str(output / "experiment"),
-                       "--contract", str(source / CONTRACT), "--seconds", str(child_seconds), "--phase", args.phase]
+            command = ([sys.executable, "-u", str(source / worker_path), "--outdir", str(output / "experiment"),
+                       "--contract", str(source / contract_path), "--seconds", str(child_seconds), "--phase", args.phase]
+                       if command_fn is None else command_fn(source, output, child_seconds, args))
             log = (meta / "WORKER.log").open("wb")
             receipt.update(status="RUNNING", child_command=command, child_seconds=child_seconds)
             atomic_json(meta / "JOB_RECEIPT.json", receipt)
@@ -627,7 +651,7 @@ def run(args):
             result = child.returncode if child.returncode >= 0 else 128 + abs(child.returncode)
             receipt["status"] = "CHILD_COMPLETED" if result == 0 else "CHILD_FAILED"
             if result == 0:
-                receipt["completion"] = worker_completion(output, args.contract_sha256, args.phase)
+                receipt["completion"] = (completion_fn or worker_completion)(output, args.contract_sha256, args.phase)
                 receipt["scope_complete"] = True
     except (Exception, StopRequested) as exc:
         result = 128 + exc.signum if isinstance(exc, StopRequested) else (124 if isinstance(exc, DeadlineExceeded) else 1)

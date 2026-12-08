@@ -1,0 +1,56 @@
+{
+  "actual_provider_usage_usd": null,
+  "conservative_combined_cap_usd": "27.00",
+  "historical_components": {
+    "old_cancelled_smoke_full_reservation_usd": "0.60",
+    "old_main_terminal_lifetime_plus_120_seconds_usd": "4.44",
+    "old_smoke2_terminal_upper_usd": "0.12",
+    "old_smoke3_terminal_upper_usd": "0.18",
+    "previous_continuation_upper_usd": "18.91"
+  },
+  "historical_upper_bound_usd": "24.25",
+  "is_invoice": false,
+  "new_credit_purchases_usd": "0.00",
+  "new_experiment_ceiling_usd": "3.00",
+  "new_jobs": {
+    "relations-dev-v1": {
+      "job_id": null,
+      "launcher_seconds": 540,
+      "phase": "dev",
+      "provider_timeout_seconds": 600,
+      "reserved_usd": "0.45",
+      "shutdown_export_seconds": 60,
+      "starting_allowance_seconds": 300,
+      "status": "not_submitted"
+    },
+    "relations-eval-v1": {
+      "job_id": null,
+      "launcher_seconds": 3885,
+      "phase": "eval",
+      "provider_timeout_seconds": 4200,
+      "reserved_usd": "2.25",
+      "shutdown_export_seconds": 315,
+      "starting_allowance_seconds": 300,
+      "status": "not_submitted"
+    }
+  },
+  "planned_combined_upper_bound_usd": "26.95",
+  "planned_new_reservation_usd": "2.70",
+  "prior_accounting_sha256": "3bad07d8a8a77301ee3701b73922234438be3510325ac063e2edc356c57d73b5",
+  "prior_provider_evidence": "PRIOR_PROVIDER_JOBS.json",
+  "prior_provider_evidence_sha256": "d9d287a948c420237b9d03e7c6714707bab0eb396e78e01d9df1f6ce93d84d04",
+  "provider_rate": {
+    "flavor": "l40sx1",
+    "hourly_usd": "1.80",
+    "observed_date": "2026-12-07",
+    "rounding": "ceil to billable minutes",
+    "url": "https://huggingface.co/docs/hub/en/jobs-pricing"
+  },
+  "released_unused_reservation": {
+    "basis": "Ten old CPU transport contingencies were unsubmitted. They are closed here and are not provider charges. No active or completed job is canceled or removed.",
+    "usd": "0.10"
+  },
+  "schema": "prlm.executable-relations-accounting.v1",
+  "settlement": "Every returned provider job ID is retained. Active or finish-timestamp-missing jobs retain full reservations. Tighten only from terminal provider evidence; do not infer invoice or available credit balance. Starting allowance is a conservative scheduling budget, not a provider guarantee; monitor and stop before aggregate bound is breached.",
+  "standing_authorization_usd": "30.00"
+}
