@@ -32,6 +32,7 @@ import Prlm.Frontier
 import Prlm.Search
 import Prlm.FactorPolicy
 import Prlm.FactorPlan
+import Prlm.ExecutableLearning
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -268,6 +269,31 @@ open Prlm
 #print axioms Prlm.FactorPlan.omitted_factor_rejected
 #print axioms Prlm.FactorPlan.cross_boundary_reduction_rejected
 #print axioms Prlm.FactorPlan.incompatible_join_empty
+#print axioms Prlm.ExecutableLearning.observation_accept_iff
+#print axioms Prlm.ExecutableLearning.compatible_iff
+#print axioms Prlm.ExecutableLearning.qualifies_iff
+#print axioms Prlm.ExecutableLearning.mem_retain
+#print axioms Prlm.ExecutableLearning.compatible_append
+#print axioms Prlm.ExecutableLearning.retain_append
+#print axioms Prlm.ExecutableLearning.rejected_candidate_excluded
+#print axioms Prlm.ExecutableLearning.satisfying_candidate_retained
+#print axioms Prlm.ExecutableLearning.select_spec
+#print axioms Prlm.ExecutableLearning.selected_no_observed_regression
+#print axioms Prlm.ExecutableLearning.selected_observations
+#print axioms Prlm.ExecutableLearning.unknown_does_not_eliminate
+#print axioms Prlm.ExecutableLearning.unknown_does_not_qualify
+#print axioms Prlm.ExecutableLearning.refutation_strictly_decreases
+#print axioms Prlm.ExecutableLearning.checked_mistake_bound
+#print axioms Prlm.ExecutableLearning.checked_refutation_count
+#print axioms Prlm.ExecutableLearning.checked_history_members
+#print axioms Prlm.ExecutableLearning.checked_programs_do_not_repeat
+#print axioms Prlm.ExecutableLearning.checked_exhaustion
+#print axioms Prlm.ExecutableLearning.qualification_reuse_by_traces
+#print axioms Prlm.ExecutableLearning.current_point_only_repair_regresses
+#print axioms Prlm.ExecutableLearning.retained_cases_select_general_repair
+#print axioms Prlm.ExecutableLearning.retained_cases_do_not_establish_universality
+#print axioms Prlm.ExecutableLearning.repeated_refutation_rejected
+#print axioms Prlm.ExecutableLearning.finite_refinement_preserves_general_candidate
 X
 ax=$(lake env lean "$prlm_axioms_file" 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }

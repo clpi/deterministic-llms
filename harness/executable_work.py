@@ -19,6 +19,7 @@ from pathlib import Path
 import uuid
 
 import executable_program as E
+import executable_relations as ER
 import incremental_runtime as R
 import incremental_journal as J
 import journal_inference as I
@@ -32,6 +33,7 @@ ANSWER = "prlm.executable-work-answer"
 REQUEST = "prlm.executable-work-request"
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 MAX_PROPOSAL_BYTES = 262144
+MAX_FAILURES = 256
 PROGRAM_GUIDE = {
     "number": ["lit: exact integer or [numerator,positive_denominator]", "read: declared input name",
                "add/mul/min/max: two or more numeric expressions", "sub: two numeric expressions",
@@ -48,6 +50,39 @@ def require(value, message):
 
 def same(left, right):
     return R.canonical(left) == R.canonical(right)
+
+
+def _digest(value):
+    return hashlib.sha256(R.canonical(value).encode()).hexdigest()
+
+
+def lower_program(program, bindings, namespace, kind=None):
+    actual = "relations" if type(program) is dict and program.get("kind") == "relations" else "numeric"
+    require(kind is None or kind == actual, "program kind differs from the admitted task interface")
+    return (ER if actual == "relations" else E).lower(program, bindings, namespace)
+
+
+def _learning(value, contract):
+    require(type(value) is dict and set(value) == {"contract", "program_kind", "retain_counterexamples",
+            "max_cases", "cases", "rejected", "feedback"}, "exact learning corpus required")
+    require(same(value["contract"], contract), "learning obligations belong to a different contract")
+    require(value["program_kind"] in ("numeric", "relations")
+            and type(value["retain_counterexamples"]) is bool
+            and type(value["max_cases"]) is int and 0 < value["max_cases"] <= 4096,
+            "invalid learning policy")
+    require(type(value["cases"]) is list and len(value["cases"]) <= value["max_cases"]
+            and type(value["rejected"]) is dict and len(value["rejected"]) <= MAX_FAILURES
+            and type(value["feedback"]) is list and len(value["feedback"]) <= 4,
+            "learning corpus exceeds its retained bounds")
+    ids = set()
+    for case in value["cases"]:
+        require(type(case) is dict and set(case) == {"id", "event_id", "state_id", "inputs"}
+                and case["id"] not in ids and type(case["inputs"]) is dict,
+                "malformed or duplicate retained obligation")
+        for field in ("id", "event_id", "state_id"):
+            R._label(case[field])
+        ids.add(case["id"])
+    return R.clone(value)
 
 
 def _key(namespace, kind, name):
@@ -96,18 +131,24 @@ def _authority(reader, contract):
 
 
 def _request(reader, params):
-    _parameters(params, "contract")
+    _parameters(params, "contract corpus")
     contract = _contract(reader.get(params["contract"], observe="evidence"))
+    learning = _learning(reader.get(params["corpus"], observe="evidence"), contract)
     status, reasons = _authority(reader, contract)
     if status:
         return {"status": status, "reasons": reasons}
     values = {name: {"present": reader.exists(key), "value": reader.get(key)}
               for name, key in sorted(contract["inputs"].items())}
-    return {"status": "allow", "contract": contract, "inputs": values,
-            "output_format": "One JSON object with metrics and constraints in residual_bounds grammar. "
+    numeric_format = "One JSON object with metrics and constraints in residual_bounds grammar. " \
                              "Rationals are integers or [numerator,positive_denominator], never strings. "
-                             "Use read with declared logical input names; parameterize changing values. "
-                             "No Python, Markdown fences, provider effects, or undeclared inputs."}
+    numeric_format += "Use read with declared logical input names; parameterize changing values. " \
+                      "No Python, Markdown fences, provider effects, or undeclared inputs."
+    return {"status": "allow", "contract": contract, "inputs": values, "learning": learning,
+            "grammar": ER.PROGRAM_GUIDE if learning["program_kind"] == "relations" else PROGRAM_GUIDE,
+            "output_format": "One reusable relational-plan JSON object in the supplied grammar. "
+                             "Use logical input references and preserve bag multiplicities. "
+                             "No Python, SQL, Markdown or undeclared sources."
+                             if learning["program_kind"] == "relations" else numeric_format}
 
 
 def _result(status, reasons, answer=None, **extra):
@@ -115,8 +156,9 @@ def _result(status, reasons, answer=None, **extra):
 
 
 def _answer(reader, params):
-    _parameters(params, "contract active")
+    _parameters(params, "contract active corpus")
     contract = _contract(reader.get(params["contract"], observe="evidence"))
+    learning = _learning(reader.get(params["corpus"], observe="evidence"), contract)
     status, reasons = _authority(reader, contract)
     if status:
         return _result(status, reasons)
@@ -125,6 +167,8 @@ def _answer(reader, params):
         return _result("needs_model", ["no-admitted-program"])
     if not same(active["contract"], contract):
         return _result("needs_model", ["task-contract-revised"])
+    if learning["retain_counterexamples"] and _digest(active["program"]) in learning["rejected"]:
+        return _result("needs_model", ["retained-counterexample-refutes-program"], program=active["program"])
     # This origin is historical proposal evidence, not a claim that the original
     # model response is current under the new input. The independent checker is
     # what justifies execution on different inputs.
@@ -155,6 +199,7 @@ def _answer(reader, params):
 def install(registry):
     """Install once before constructing a Runtime or Journal."""
     E.install(registry)
+    ER.install(registry)
     I.install(registry)
     registry.register(ANSWER, VERSION, _answer)
     registry.register(REQUEST, VERSION, _request)
@@ -185,7 +230,7 @@ def register_checker(registry, op, version, fn):
     return registry.register(op, version, evaluate)
 
 
-def parse_program(text, contract):
+def parse_program(text, contract, kind=None):
     require(type(text) is str and len(text.encode()) <= MAX_PROPOSAL_BYTES,
             "bounded UTF-8 JSON program response required")
     def object_pairs(pairs):
@@ -200,7 +245,7 @@ def parse_program(text, contract):
         raise R.ContractError("invalid JSON program: " + str(exc)) from exc
     # lower validates all syntax and reads, including dead code. It also enforces
     # the same compiler limits used on the actual installation path.
-    E.lower(program, contract["inputs"], "proposal-validation")
+    lower_program(program, contract["inputs"], "proposal-validation", kind)
     require(set(program["metrics"]) == set(contract["outputs"]), "program outputs differ from task contract")
     return R.clone(program)
 
@@ -215,16 +260,28 @@ class ProviderPending(RuntimeError):
 
 def public_request(request, dispatch_id):
     """Project model input without exposing private checker data or authority."""
-    return R.clone({"schema": SCHEMA, "intent": request["contract"]["intent"],
+    result = {"schema": SCHEMA, "intent": request["contract"]["intent"],
                     "inputs": request["inputs"], "outputs": request["contract"]["outputs"],
-                    "output_format": request["output_format"], "grammar": PROGRAM_GUIDE,
-                    "dispatch_id": dispatch_id})
+                    "output_format": request["output_format"], "grammar": request.get("grammar", PROGRAM_GUIDE),
+                    "dispatch_id": dispatch_id}
+    if request.get("learning", {}).get("feedback"):
+        # Diagnostics contain only provider-authored text, public logical inputs
+        # and fixed categories. A trusted checker's private reason is never sent.
+        result["feedback"] = request["learning"]["feedback"]
+    return R.clone(result)
 
 
 class Work:
-    def __init__(self, journal, branch, namespace="work", actuator_namespace="execution"):
+    def __init__(self, journal, branch, namespace="work", actuator_namespace="execution", *,
+                 retain_counterexamples=True, max_cases=128):
         self.journal, self.branch, self.namespace = journal, R._label(branch), R._label(namespace)
         self.bridge = I.Bridge(journal, branch, namespace + "/inference", actuator_namespace)
+        require(type(retain_counterexamples) is bool and type(max_cases) is int
+                and 0 < max_cases <= 4096, "bounded explicit learning policy required")
+        self.retain_counterexamples, self.max_cases = retain_counterexamples, max_cases
+        self._owned_prefixes = (R.canonical(namespace) + "/",
+                               R.canonical(namespace + "/inference") + "/",
+                               R.canonical(actuator_namespace) + "/")
 
     def key(self, kind, task):
         return _key(self.namespace, kind, task)
@@ -239,9 +296,10 @@ class Work:
             raise J.Conflict("work branch changed during capture")
         return head, runtime
 
-    def configure(self, event_id, task, contract):
+    def configure(self, event_id, task, contract, *, program_kind="numeric"):
         R._label(task)
         contract = _contract(contract)
+        require(program_kind in ("numeric", "relations"), "supported program kind required")
         head, runtime = self._cut()
         checker = contract["checker"]
         require((checker["op"], checker["version"]) in runtime._registry._functions,
@@ -250,12 +308,135 @@ class Work:
         owned = R.canonical(self.namespace) + "/"
         require(all(not key.startswith(owned) for key in
                     list(contract["inputs"].values()) + contract["guards"]), "work input aliases owned state")
+        corpus_key = self.key("corpus", _digest({"task": task, "contract": contract}))
+        existing = runtime.export()["facts"].get(corpus_key)
+        if existing is not None:
+            corpus = _learning(existing, contract)
+            require(corpus["program_kind"] == program_kind
+                    and corpus["retain_counterexamples"] == self.retain_counterexamples
+                    and corpus["max_cases"] == self.max_cases,
+                    "an existing contract's retained learning policy cannot be silently changed")
+        else:
+            corpus = {"contract": contract, "program_kind": program_kind,
+                      "retain_counterexamples": self.retain_counterexamples, "max_cases": self.max_cases,
+                      "cases": [], "rejected": {}, "feedback": []}
         definitions = {
-            self.node_id(task): _definition(ANSWER, contract=self.key("contract", task), active=self.key("active", task)),
-            self.key("request", task): _definition(REQUEST, contract=self.key("contract", task))}
+            self.node_id(task): _definition(ANSWER, contract=self.key("contract", task),
+                                            active=self.key("active", task), corpus=corpus_key),
+            self.key("request", task): _definition(REQUEST, contract=self.key("contract", task), corpus=corpus_key)}
         self.journal.commit(self.branch, event_id, expected_head=head.event_id,
-                            updates={self.key("contract", task): contract}, definitions=definitions)
+                            updates={self.key("contract", task): contract, corpus_key: corpus}, definitions=definitions)
         return self.current(task)
+
+    def _corpus(self, task, runtime):
+        facts = runtime.export()["facts"]
+        contract = _contract(facts[self.key("contract", task)])
+        key = self.key("corpus", _digest({"task": task, "contract": contract}))
+        return key, _learning(facts[key], contract)
+
+    def learning(self, task):
+        """Inspect the exact contract-scoped retained obligations and feedback."""
+        return self._corpus(task, self.journal.checkout(self.branch))[1]
+
+    def _case(self, head, runtime, corpus, checker_receipt, candidate_root):
+        # Qualification stages a new candidate over the frozen source world.
+        # Every other checker observation must still mean the same thing in
+        # that recorded world. Otherwise a staged protocol fact could create a
+        # "counterexample" that never occurred at the retained source cut.
+        for dependency in checker_receipt.dependencies:
+            if dependency.key == candidate_root:
+                continue
+            _, _, frozen = runtime._observe(dependency.kind, dependency.key, dependency.observe)
+            if frozen.observed_identity != dependency.observed_identity:
+                raise Refused("checker context differs from the retained source cut")
+        exported = runtime.export()
+        # Conservatively retain hidden checker context as well as declared data.
+        # Excluding the owned protocol state makes observation idempotent after
+        # reservations/admission without claiming minimal dependency extraction.
+        context = {kind: {k: v for k, v in exported[kind].items()
+                          if not k.startswith(self._owned_prefixes)}
+                   for kind in ("facts", "definitions")}
+        context["contract"] = corpus["contract"]
+        present = exported["facts"].keys() | exported["definitions"].keys()
+        inputs = {name: {"present": key in present,
+                         "value": runtime.demand(key).value if key in present else None}
+                  for name, key in sorted(corpus["contract"]["inputs"].items())}
+        context["inputs"] = inputs
+        # A checker can also observe resource or protocol facts. Bind its actual
+        # non-candidate observations so those changing meanings are not merged
+        # merely because the declared logical inputs happen to be equal.
+        context["checker_observations"] = [d.to_record() for d in checker_receipt.dependencies
+                                            if d.key != candidate_root]
+        return {"id": _digest(context), "event_id": head.event_id, "state_id": head.state_id,
+                "inputs": inputs}
+
+    def _remember_case(self, corpus, case):
+        if not corpus["retain_counterexamples"]:
+            return
+        if not any(c["id"] == case["id"] for c in corpus["cases"]):
+            if len(corpus["cases"]) >= corpus["max_cases"]:
+                raise Refused("retained obligation capacity exhausted; history is not silently discarded")
+            corpus["cases"].append(case)
+
+    def _failure(self, corpus, program, case, category):
+        feedback = {"kind": category, "program": program,
+                    "inputs": case["inputs"] if case is not None else {}}
+        if corpus["retain_counterexamples"] and category == "counterexample":
+            self._remember_case(corpus, case)
+            identity = _digest(program)
+            if identity not in corpus["rejected"] and len(corpus["rejected"]) >= MAX_FAILURES:
+                raise Refused("refuted program capacity exhausted; refutations are not forgotten")
+            corpus["rejected"].setdefault(identity, case["id"])
+        if not corpus["feedback"] or not same(corpus["feedback"][-1], feedback):
+            corpus["feedback"] = (corpus["feedback"] + [feedback])[-4:]
+        if not corpus["retain_counterexamples"]:
+            corpus["feedback"] = corpus["feedback"][-1:]
+
+    def observe(self, task):
+        """Retain a known checked source cut; unknown/blocked cuts add no case."""
+        head, runtime = self._cut()
+        key, corpus = self._corpus(task, runtime)
+        value = runtime.demand(self.node_id(task)).value
+        if value["status"] not in ("ready", "needs_model"):
+            return self.current(task)
+        active = runtime.export()["facts"].get(self.key("active", task))
+        if active is None or not same(active["contract"], corpus["contract"]):
+            return self.current(task)
+        candidate = runtime.demand(active["root"]).value
+        if candidate["status"] != "eligible":
+            return self.current(task)
+        checked = runtime.demand(active["checker_node"])
+        verdict = checked.value
+        before = R.canonical(corpus)
+        case = self._case(head, runtime, corpus, checked, active["root"])
+        self._remember_case(corpus, case)
+        already_refuted = _digest(active["program"]) in corpus["rejected"]
+        same_feedback_input = corpus["feedback"] and same(corpus["feedback"][-1]["inputs"], case["inputs"])
+        if not verdict["accepted"] and not already_refuted:
+            previous_feedback = R.clone(corpus["feedback"])
+            self._failure(corpus, active["program"], case, "counterexample")
+            if same_feedback_input:
+                corpus["feedback"] = previous_feedback
+        if before != R.canonical(corpus):
+            self.journal.commit(self.branch, "work-observe-" + uuid.uuid4().hex,
+                                expected_head=head.event_id, updates={key: corpus})
+        return self.current(task)
+
+    def _retained_failure(self, task, corpus, program, definitions, root, checker_node):
+        if not corpus["retain_counterexamples"]:
+            return None
+        for case in corpus["cases"]:
+            past = self.journal.checkout_event(case["event_id"])
+            require(past.snapshot_sha256 == case["state_id"], "retained source identity changed")
+            require(same(past.export()["facts"][self.key("contract", task)], corpus["contract"]),
+                    "retained obligation has a different contract")
+            past.update(definitions=definitions)
+            candidate = past.demand(root).value
+            if candidate["status"] != "eligible":
+                return case, "unresolved-retained-case"
+            if not past.demand(checker_node).value["accepted"]:
+                return case, "counterexample"
+        return None
 
     def current(self, task):
         return self.journal.evaluate(self.branch, self.node_id(task))[1]
@@ -264,9 +445,18 @@ class Work:
         return self.journal.checkout(self.branch).export()["facts"].get(self.key("pending", task))
 
     def publish(self, event_id, task):
-        head, receipt = self.journal.evaluate(self.branch, self.node_id(task))
+        self.observe(task)
+        head, runtime = self._cut()
+        receipt = runtime.demand(self.node_id(task))
         if receipt.value["status"] != "ready":
             raise Refused("only a currently checked executable answer can publish")
+        _, corpus = self._corpus(task, runtime)
+        if corpus["retain_counterexamples"]:
+            active = runtime.export()["facts"][self.key("active", task)]
+            case = self._case(head, runtime, corpus,
+                              runtime.demand(active["checker_node"]), active["root"])
+            if not any(c["id"] == case["id"] for c in corpus["cases"]):
+                raise J.Conflict("source changed while retaining the publication obligation")
         return self.journal.publish(self.branch, event_id, expected_head=head.event_id, receipt=receipt)
 
     def _provider(self, provider):
@@ -314,6 +504,8 @@ class Work:
         state = runtime.export()["facts"].get(self.bridge.key("attempt", attempt))
         require(state is not None and state["status"] in ("completed", "failed"), "settled proposal required")
         reasons, definitions, active = [], {}, None
+        corpus_key, corpus = self._corpus(task, runtime)
+        prior_corpus = R.canonical(corpus)
         request = runtime.demand(self.key("request", task)).value
         if not same(request, pending["request"]) or not state["result"]["current_eligible"]:
             reasons.append("proposal-cut-changed")
@@ -323,8 +515,9 @@ class Work:
             contract, origin = request["contract"], state["outcome"]
             try:
                 require(origin["status"] == "ok", "provider returned an invalid program observation")
-                program = parse_program(origin["answer"], contract)
-                lowered = E.lower(program, contract["inputs"], self.key("program", attempt))
+                program = parse_program(origin["answer"], contract, corpus["program_kind"])
+                lowered = lower_program(program, contract["inputs"], self.key("program", attempt),
+                                        corpus["program_kind"])
                 checker = contract["checker"]
                 checker_definition = R.Definition(checker["op"], checker["version"], {
                     "candidate": lowered["root"], "inputs": contract["inputs"], "parameters": checker["params"]})
@@ -337,6 +530,9 @@ class Work:
                           "origin_key": origin_key, "origin": origin, "attempt": attempt}
             except (ValueError, TypeError, KeyError, RecursionError) as exc:
                 reasons.append("proposal-rejected:" + str(exc))
+                text = origin.get("answer")
+                self._failure(corpus, text[:8192] if type(text) is str else None,
+                              {"inputs": request["inputs"]}, "invalid-program")
                 active, definitions = None, {}
             if active is not None:
                 staged = runtime.fork()
@@ -344,15 +540,35 @@ class Work:
                 # Trusted checker bugs are not interpreted as a model rejection.
                 # The settled proposal remains recoverable if this raises.
                 value = staged.demand(self.node_id(task)).value
+                candidate = staged.demand(lowered["root"]).value
+                case = (self._case(head, runtime, corpus, staged.demand(checker_node), lowered["root"])
+                        if candidate["status"] == "eligible" else None)
                 if value["status"] != "ready":
                     reasons.extend(value["reasons"])
+                    if candidate["status"] == "eligible" and not staged.demand(checker_node).value["accepted"]:
+                        self._failure(corpus, program, case, "counterexample")
+                    else:
+                        self._failure(corpus, program, None, "current-result-unresolved")
                     active, definitions = None, {}
+                else:
+                    failure = self._retained_failure(task, corpus, program, definitions,
+                                                     lowered["root"], checker_node)
+                    if failure is not None:
+                        case, category = failure
+                        self._failure(corpus, program, case, category)
+                        reasons.append(category + ":" + case["id"])
+                        active, definitions = None, {}
+                    else:
+                        self._remember_case(corpus, case)
+                        active["validated_case_ids"] = [case["id"] for case in corpus["cases"]]
         updates = {self.key("pending", task): None,
                    self.key("admission", attempt): {"accepted": active is not None, "reasons": reasons,
                        "attempt": attempt, "new_consumed_cost": state["actual_cost"]}}
         if active is not None:
             updates[self.key("active", task)] = active
             updates[active["origin_key"]] = active["origin"]
+        if prior_corpus != R.canonical(corpus):
+            updates[corpus_key] = corpus
         # A failure here leaves the settled raw observation and pending reference
         # available. The next answer call retries promotion, not paid inference.
         self.journal.commit(self.branch, attempt + "/admit", expected_head=head.event_id,
@@ -448,9 +664,10 @@ class Work:
         pending = self.pending(task)
         if pending is not None:
             self._resume(pending, provider)
+        current = self.observe(task)
         for _ in range(max_proposals):
-            current = self.current(task)
             if current.value["status"] != "needs_model" or provider is None:
                 return current
             self._resume(self._start(task, provider), provider)
-        return self.current(task)
+            current = self.current(task)
+        return current

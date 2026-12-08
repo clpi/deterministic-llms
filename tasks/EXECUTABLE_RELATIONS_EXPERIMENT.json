@@ -1,0 +1,162 @@
+{
+  "base_commit": "9fc9e56866123e4872e0763a9a9026566209721d",
+  "claim_boundaries": [
+    "This evaluates six authored relational families and finite trajectories, not all language tasks.",
+    "Exact membership in a retained finite case set is not a universal correctness proof.",
+    "Checker/reference semantics remain an application obligation.",
+    "Model predictions do not authenticate source facts or permission.",
+    "Generic program compilation, program reuse, workflow repair and counterexample guidance have prior art."
+  ],
+  "date": "2026-12-07",
+  "declaration_scope": "Authored evaluation protocol and population frozen before fresh model execution. No claim of external preregistration or independent task discovery.",
+  "evidence": {
+    "acceptance": "Exact bag equality under independent imperative oracle; output ordering irrelevant, row values/multiplicities exact.",
+    "cost_floor": "Retain direct handwritten runtime and zero-model-call result.",
+    "primary_endpoint": "Correctness of the complete eight-state trajectory, paired by contract.",
+    "required": [
+      "Model/tokenizer revisions",
+      "Prompt bytes and prompt token IDs",
+      "Raw output text and generated token IDs",
+      "Every rejected proposal and failed direct answer",
+      "Known actual charges and uncertain liabilities",
+      "Actual call wall time",
+      "Journal/current-check/repair wall time",
+      "Cold-audit overhead separately",
+      "Source hashes",
+      "Population hashes",
+      "Restart/replay/storage results",
+      "Incomplete and timed-out states"
+    ],
+    "token_accounting": "Count actual returned tokens including initial synthesis and failed/repair attempts; do not convert callback ratios into billing savings.",
+    "uncertainty": "Paired 2000-resample percentile bootstrap over whole contracts; seed49731; descriptive authored-population interval only."
+  },
+  "falsification": [
+    "Wrong ready output is an admission safety failure.",
+    "No advantage over current-only repair is a valid negative result and must be retained.",
+    "Static correct synthesize-once plans may tie PRLM; do not suppress those ties.",
+    "Fewer model calls with worse complete-trajectory correctness is not dominance.",
+    "A deadlined or failed contract remains in all applicable denominators.",
+    "Historical evidence or authored reference plans cannot stand in for fresh model proposals."
+  ],
+  "families": {
+    "access": "Conjunctive-key anti-join plus revocation anti-join with positive multiplicities.",
+    "eligibility": "Two-hop joins, conjunctive eligibility predicates and distinct projected pairs.",
+    "events": "Filter, project, distinct triples and grouped counts/sums.",
+    "orders": "Bag join, arithmetic projection, threshold filter and weighted grouped aggregation.",
+    "ranking": "Eligibility filtering, stable multi-key ordering and multiplicity-aware top-k.",
+    "reconciliation": "Two composite-key presence differences, source tagging and bag union."
+  },
+  "generalization_axes": [
+    "Unseen values, row keys and groups within an unchanged contract.",
+    "Held-out constants and policies within six declared relational families; not unseen family discovery.",
+    "One explicit semantic revision per contract, separated from the six preceding data mutations."
+  ],
+  "generation": {
+    "decoder": "greedy",
+    "development_rule": "Do not inspect or tune against EVAL model outputs. Any post-EVAL change requires a separately labeled experiment.",
+    "direct_max_new_tokens": 768,
+    "dtype": "bfloat16",
+    "initial_attempts_per_contract_revision": 2,
+    "initial_proposal_sharing": "None; independent physical calls for every method, all charged.",
+    "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "native_selector": "existing Idol selector with zero weights for all model conditions",
+    "plan_max_new_tokens": 1536,
+    "reference_plans_or_oracle_outputs_in_provider_prompts": false,
+    "repair_attempts_per_data_snapshot": 3,
+    "revision_rule": "Resolve and retain immutable model and tokenizer commit IDs before first generation; bind them in provider evidence and worker configuration.",
+    "same_model_and_authoritative_task_information_for_all_conditions": true
+  },
+  "methods": {
+    "current_only_repair": "Real program synthesis and repair on current checker rejection, with retained-counterexample admission disabled.",
+    "direct_cache": "Real model computes the current bag answer; accepted answers use a full public-request exact cache; failed answers receive only generic current checker feedback.",
+    "handwritten": "Independent imperative oracle supplied from the start; no model cost, excludes Journal and model work.",
+    "retained_repair": "Same program and repair interface/budget, with contract-scoped retained positive and rejected source snapshots checked during admission.",
+    "synthesize_once": "Real model proposes a plan at the beginning of each contract revision; retained plan executes later snapshots but cannot request repair on a data change."
+  },
+  "model": {
+    "attention": "sdpa",
+    "decoder": {
+      "batch": 1,
+      "method": "prlm_zero",
+      "repetition_window": 64,
+      "scale": 256,
+      "seed": null,
+      "stops": [],
+      "weights": [
+        0,
+        0
+      ]
+    },
+    "dtype": "bfloat16",
+    "max_new_direct": 768,
+    "max_new_program": 1536,
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "weights_sha256": {
+      "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+      "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+      "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+      "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+    }
+  },
+  "population": {
+    "contracts": 24,
+    "dev_sha256": "67d7c9c393467f434720c8bb1560eed4bbd73e3b9258d936072b22a02efb48e7",
+    "eval_sha256": "5bae09ace95d90665d8296194ca9779e3bae793e27e243f9aae9f15c7bb8019c",
+    "population_sha256": "02b44ec6223df7762c438228b02f0d606a0b88d1664e63198d16e0cece933149",
+    "schema": "prlm.executable-relations-benchmark.v1",
+    "states": 192
+  },
+  "primary_question": "Can actual model-generated relational programs maintain correct answers across unseen data and semantic revisions, and does retained counterexample admission improve on equally budgeted current-only repair?",
+  "primary_sources": [
+    "https://arxiv.org/abs/2605.05485",
+    "https://arxiv.org/abs/2610.39508",
+    "https://arxiv.org/abs/2609.00643",
+    "https://arxiv.org/abs/2611.19859",
+    "https://arxiv.org/abs/2606.11521",
+    "https://huggingface.co/docs/hub/en/jobs-pricing"
+  ],
+  "resource_policy": {
+    "deadline_behavior": "Check between every invocation; host enforces generation and whole-job timeout. Preserve not-run states as failures in full-population metrics.",
+    "effective_ceiling": "Minimum of 3 USD and remaining documented standing authorization; include prior active job liabilities.",
+    "new_job_hardware_cost_ceiling_usd": 3,
+    "paid_execution_owner": "root only",
+    "standing_total_authorization_usd": 30
+  },
+  "runtime": {
+    "dependencies": {
+      "wasmtime": "51.0.0"
+    },
+    "image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0"
+  },
+  "schema": "prlm.executable-relations-experiment.v1",
+  "split": {
+    "DEV": {
+      "contracts": 6,
+      "use": "Initial proposal smoke and prompt-format development only; excluded from EVAL metrics",
+      "variant": 0
+    },
+    "EVAL": {
+      "contracts": 18,
+      "frozen_before_model_execution": true,
+      "states_per_contract": 8,
+      "states_total": 144,
+      "variants": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "state_protocol": [
+    "Initial snapshot",
+    "Unseen key insertion",
+    "Duplicate multiplicity change",
+    "Deletion or last-support removal",
+    "Filter/join membership change",
+    "Simultaneous support changes or deterministic tie",
+    "Replacement of all inputs",
+    "Changed contract semantics on the preceding inputs"
+  ],
+  "timezone": "America/Los_Angeles"
+}
