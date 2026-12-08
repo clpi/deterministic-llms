@@ -191,7 +191,11 @@ class LMProvider:
         """Perform exactly one greedy generation, or refuse before generation."""
         self._check_identity()
         request = _public_request(request)
-        prompt = (PROMPT + R.canonical(request)
+        instructions = PROMPT
+        if request["grammar"].get("frontend") == "prlm.relations.sql.v1":
+            instructions = PROMPT.replace("No Python, SQL, imports, tool calls,",
+                                          "Use SQL only inside the declared JSON envelope. No Python, imports, tool calls,")
+        prompt = (instructions + R.canonical(request)
                   + "\nReturn one complete plain JSON program. Include every required root field. "
                     "Do not use Markdown fences.\nPROGRAM_JSON:\n")
         _require(len(prompt.encode()) <= MAX_PROMPT_BYTES, "program prompt exceeds byte limit")
