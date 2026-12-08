@@ -1,0 +1,6207 @@
+{
+  "functions": [
+    {
+      "callers": [],
+      "cumulative_seconds": 18.511333648,
+      "file": "harness/measure_journal_payloads.py",
+      "function": "legacy_checks",
+      "line": 169,
+      "primitive_calls": 1,
+      "self_seconds": 0.036929265,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            9.42e-07,
+            3.5953e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "same",
+          "line": 52
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            9.9e-07,
+            4.997000000000001e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_key",
+          "line": 89
+        },
+        {
+          "counts_and_times": [
+            3,
+            3,
+            6.72e-06,
+            1.9750000000000002e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "__init__",
+          "line": 298
+        },
+        {
+          "counts_and_times": [
+            111,
+            111,
+            0.00040974100000000003,
+            2.4334467330000003
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "canonical",
+          "line": 31
+        },
+        {
+          "counts_and_times": [
+            1707,
+            1707,
+            0.004558989,
+            7.589902530000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "clone",
+          "line": 93
+        },
+        {
+          "counts_and_times": [
+            87,
+            87,
+            0.0007209510000000001,
+            3.112097598
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_hash",
+          "line": 97
+        },
+        {
+          "counts_and_times": [
+            295,
+            295,
+            0.000315519,
+            0.012391669000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 113
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.92e-07,
+            1.2640000000000001e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "identity",
+          "line": 125
+        },
+        {
+          "counts_and_times": [
+            45,
+            45,
+            0.000293107,
+            1.902047293
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "snapshot_identity",
+          "line": 555
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            2.234e-06,
+            9.9411e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_observe",
+          "line": 690
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.210000000000001e-07,
+            8.183000000000001e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_evaluate",
+          "line": 824
+        }
+      ],
+      "cumulative_seconds": 15.050066757000002,
+      "file": "harness/incremental_runtime.py",
+      "function": "canonical",
+      "line": 87,
+      "primitive_calls": 2258,
+      "self_seconds": 0.0063102060000000005,
+      "total_calls": 2258
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            24435988,
+            9405,
+            7.634751288,
+            11.392403779
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_json_value",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            2258,
+            2258,
+            0.005380688000000001,
+            11.401947888
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "canonical",
+          "line": 87
+        }
+      ],
+      "cumulative_seconds": 11.401947888,
+      "file": "harness/incremental_runtime.py",
+      "function": "_json_value",
+      "line": 70,
+      "primitive_calls": 2258,
+      "self_seconds": 7.640131976,
+      "total_calls": 24438246
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.41e-07,
+            8.4207e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_learning",
+          "line": 66
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            6.210000000000001e-07,
+            2.6791e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_contract",
+          "line": 93
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.1e-07,
+            8.162e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "get",
+          "line": 402
+        },
+        {
+          "counts_and_times": [
+            1622,
+            1622,
+            0.002228027,
+            5.092656879000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_validated_state",
+          "line": 507
+        },
+        {
+          "counts_and_times": [
+            79,
+            79,
+            0.00038926900000000003,
+            4.465006122
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "export",
+          "line": 547
+        },
+        {
+          "counts_and_times": [
+            3,
+            3,
+            2.8160000000000002e-06,
+            0.000173473
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_observe",
+          "line": 690
+        }
+      ],
+      "cumulative_seconds": 9.557955634,
+      "file": "harness/incremental_runtime.py",
+      "function": "clone",
+      "line": 93,
+      "primitive_calls": 1707,
+      "self_seconds": 0.0026217840000000003,
+      "total_calls": 1707
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            0.055464239000000005,
+            8.558701027
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 8.558701027,
+      "file": "harness/incremental_journal.py",
+      "function": "audit_storage",
+      "line": 615,
+      "primitive_calls": 1,
+      "self_seconds": 0.055464239000000005,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            0.018167085,
+            1.2786154980000002
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_head",
+          "line": 313
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            0.01103542,
+            0.718560288
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_runtime",
+          "line": 323
+        },
+        {
+          "counts_and_times": [
+            29,
+            29,
+            0.043576889,
+            4.0773598380000005
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            15,
+            15,
+            0.024974219000000002,
+            1.611852123
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 7.686387747,
+      "file": "harness/incremental_journal.py",
+      "function": "_state",
+      "line": 276,
+      "primitive_calls": 50,
+      "self_seconds": 0.097753613,
+      "total_calls": 50
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            0.067165714,
+            7.459202348000001
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 7.459202348000001,
+      "file": "harness/incremental_journal.py",
+      "function": "replay",
+      "line": 696,
+      "primitive_calls": 1,
+      "self_seconds": 0.067165714,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.3850000000000001e-05,
+            0.00020555
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            50,
+            50,
+            0.00202373,
+            5.977901128
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state",
+          "line": 276
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            2.2632000000000003e-05,
+            0.000354577
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_apply_event",
+          "line": 666
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            7.504400000000001e-05,
+            0.35281882400000003
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "cold_runtime",
+          "line": 594
+        }
+      ],
+      "cumulative_seconds": 6.331280079000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "restore",
+      "line": 569,
+      "primitive_calls": 54,
+      "self_seconds": 0.0021352560000000003,
+      "total_calls": 54
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            15,
+            15,
+            0.000190597,
+            3.863298599
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            15,
+            15,
+            0.000384461,
+            2.4475301170000003
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 6.3108287160000005,
+      "file": "harness/incremental_journal.py",
+      "function": "_apply_event",
+      "line": 666,
+      "primitive_calls": 30,
+      "self_seconds": 0.000575058,
+      "total_calls": 30
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            28,
+            28,
+            0.040956465000000004,
+            6.309100411
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_apply_event",
+          "line": 666
+        }
+      ],
+      "cumulative_seconds": 6.309100411,
+      "file": "harness/incremental_runtime.py",
+      "function": "update",
+      "line": 612,
+      "primitive_calls": 28,
+      "self_seconds": 0.040956465000000004,
+      "total_calls": 28
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            54,
+            54,
+            0.001830355,
+            6.303083399
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "restore",
+          "line": 569
+        }
+      ],
+      "cumulative_seconds": 6.303083399,
+      "file": "harness/incremental_runtime.py",
+      "function": "__init__",
+      "line": 483,
+      "primitive_calls": 54,
+      "self_seconds": 0.001830355,
+      "total_calls": 54
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            54,
+            54,
+            0.004654641,
+            3.5380055500000003
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 483
+        },
+        {
+          "counts_and_times": [
+            28,
+            28,
+            0.0011148,
+            1.5617713350000002
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 5.099776885000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "_validated_state",
+      "line": 507,
+      "primitive_calls": 82,
+      "self_seconds": 0.005769441,
+      "total_calls": 82
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.249e-06,
+            6.1033e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            30,
+            30,
+            0.000565389,
+            1.589512642
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        },
+        {
+          "counts_and_times": [
+            45,
+            45,
+            0.0008362280000000001,
+            2.4284507040000003
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "snapshot_identity",
+          "line": 555
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.8849000000000002e-05,
+            0.151467763
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "cold_runtime",
+          "line": 594
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            4.363e-05,
+            0.303083
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 4.472575142,
+      "file": "harness/incremental_runtime.py",
+      "function": "export",
+      "line": 547,
+      "primitive_calls": 79,
+      "self_seconds": 0.0014693450000000002,
+      "total_calls": 79
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            15,
+            15,
+            5.5875e-05,
+            0.00015073000000000002
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            56,
+            56,
+            0.000594742,
+            4.1751637520000004
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            7.861e-06,
+            0.268897808
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_receipt",
+          "line": 744
+        }
+      ],
+      "cumulative_seconds": 4.44421229,
+      "file": "harness/incremental_runtime.py",
+      "function": "snapshot_sha256",
+      "line": 562,
+      "primitive_calls": 72,
+      "self_seconds": 0.000658478,
+      "total_calls": 72
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            45,
+            45,
+            0.056311477000000006,
+            4.386857657
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "snapshot_sha256",
+          "line": 562
+        },
+        {
+          "counts_and_times": [
+            28,
+            28,
+            4.0658e-05,
+            4.4605000000000004e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 4.386902262,
+      "file": "harness/incremental_runtime.py",
+      "function": "snapshot_identity",
+      "line": 555,
+      "primitive_calls": 73,
+      "self_seconds": 0.056352135000000005,
+      "total_calls": 73
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.777e-06,
+            1.984e-05
+          ],
+          "file": "harness/executable_relations_benchmark.py",
+          "function": "canonical",
+          "line": 36
+        },
+        {
+          "counts_and_times": [
+            2258,
+            2258,
+            0.00732804,
+            3.6418086630000004
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "canonical",
+          "line": 87
+        }
+      ],
+      "cumulative_seconds": 3.641828503,
+      "file": "__init__.py",
+      "function": "dumps",
+      "line": 183,
+      "primitive_calls": 2259,
+      "self_seconds": 0.007332817,
+      "total_calls": 2259
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2259,
+            2259,
+            0.0069745960000000004,
+            3.632269811
+          ],
+          "file": "__init__.py",
+          "function": "dumps",
+          "line": 183
+        }
+      ],
+      "cumulative_seconds": 3.632269811,
+      "file": "encoder.py",
+      "function": "encode",
+      "line": 183,
+      "primitive_calls": 2259,
+      "self_seconds": 0.0069745960000000004,
+      "total_calls": 2259
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2234,
+            2234,
+            3.622322844,
+            3.622322844
+          ],
+          "file": "encoder.py",
+          "function": "encode",
+          "line": 183
+        }
+      ],
+      "cumulative_seconds": 3.622322844,
+      "file": "encoder.py",
+      "function": "iterencode",
+      "line": 205,
+      "primitive_calls": 2234,
+      "self_seconds": 3.622322844,
+      "total_calls": 2234
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2439246,
+            2439246,
+            1.4848193790000002,
+            3.517843896
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_json_value",
+          "line": 70
+        }
+      ],
+      "cumulative_seconds": 3.517843896,
+      "file": "~",
+      "function": "<built-in method builtins.all>",
+      "line": 0,
+      "primitive_calls": 2439246,
+      "self_seconds": 1.4848193790000002,
+      "total_calls": 2439246
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            54,
+            54,
+            0.000332242,
+            2.75838521
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 483
+        },
+        {
+          "counts_and_times": [
+            28,
+            28,
+            0.000177681,
+            0.530377269
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            5.801e-06,
+            0.000135334
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_support",
+          "line": 678
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.33e-07,
+            3.7106e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_receipt",
+          "line": 744
+        }
+      ],
+      "cumulative_seconds": 3.2889349190000003,
+      "file": "harness/incremental_runtime.py",
+      "function": "_hash",
+      "line": 97,
+      "primitive_calls": 87,
+      "self_seconds": 0.0005165570000000001,
+      "total_calls": 87
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            15,
+            15,
+            2.1476000000000002e-05,
+            0.044422486000000004
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_record",
+          "line": 139
+        },
+        {
+          "counts_and_times": [
+            49,
+            49,
+            0.000179172,
+            0.5815459270000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            34,
+            34,
+            9.7269e-05,
+            0.102889214
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_event",
+          "line": 284
+        },
+        {
+          "counts_and_times": [
+            1707,
+            1707,
+            0.002783035,
+            1.9654313200000002
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "clone",
+          "line": 93
+        },
+        {
+          "counts_and_times": [
+            682,
+            682,
+            0.000605169,
+            0.008560354000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "params",
+          "line": 118
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.885e-06,
+            2.2083000000000002e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "value",
+          "line": 238
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            6.210000000000001e-07,
+            4.106e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_receipt",
+          "line": 744
+        }
+      ],
+      "cumulative_seconds": 2.7028754900000003,
+      "file": "__init__.py",
+      "function": "loads",
+      "line": 299,
+      "primitive_calls": 2489,
+      "self_seconds": 0.003690627,
+      "total_calls": 2489
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2489,
+            2489,
+            0.010993833000000001,
+            2.6977936430000002
+          ],
+          "file": "__init__.py",
+          "function": "loads",
+          "line": 299
+        }
+      ],
+      "cumulative_seconds": 2.6977936430000002,
+      "file": "decoder.py",
+      "function": "decode",
+      "line": 333,
+      "primitive_calls": 2489,
+      "self_seconds": 0.010993833000000001,
+      "total_calls": 2489
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2489,
+            2489,
+            2.6797909850000003,
+            2.6797909850000003
+          ],
+          "file": "decoder.py",
+          "function": "decode",
+          "line": 333
+        }
+      ],
+      "cumulative_seconds": 2.6797909850000003,
+      "file": "decoder.py",
+      "function": "raw_decode",
+      "line": 344,
+      "primitive_calls": 2489,
+      "self_seconds": 2.6797909850000003,
+      "total_calls": 2489
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            15,
+            15,
+            1.1004e-05,
+            0.14760083300000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_record",
+          "line": 139
+        },
+        {
+          "counts_and_times": [
+            32,
+            32,
+            4.1173e-05,
+            0.7527507200000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            34,
+            34,
+            3.8558e-05,
+            0.263707484
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_event",
+          "line": 284
+        },
+        {
+          "counts_and_times": [
+            30,
+            30,
+            5.5186e-05,
+            1.269533617
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 2.4335926540000004,
+      "file": "harness/incremental_journal.py",
+      "function": "canonical",
+      "line": 31,
+      "primitive_calls": 111,
+      "self_seconds": 0.000145921,
+      "total_calls": 111
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            18532603,
+            18532603,
+            2.0330245170000003,
+            2.0330245170000003
+          ],
+          "file": "~",
+          "function": "<built-in method builtins.all>",
+          "line": 0
+        }
+      ],
+      "cumulative_seconds": 2.0330245170000003,
+      "file": "harness/incremental_runtime.py",
+      "function": "<genexpr>",
+      "line": 80,
+      "primitive_calls": 18532603,
+      "self_seconds": 2.0330245170000003,
+      "total_calls": 18532603
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            50,
+            50,
+            0.0014623910000000002,
+            1.610733006
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state",
+          "line": 276
+        }
+      ],
+      "cumulative_seconds": 1.610733006,
+      "file": "harness/incremental_journal.py",
+      "function": "_state_value",
+      "line": 192,
+      "primitive_calls": 50,
+      "self_seconds": 0.0014623910000000002,
+      "total_calls": 50
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.7276000000000002e-05,
+            0.350554833
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "checkout",
+          "line": 413
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.2138000000000001e-05,
+            0.291416997
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.1782000000000003e-05,
+            0.34233869
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.6274e-05,
+            0.29498163
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 1.27929215,
+      "file": "harness/incremental_journal.py",
+      "function": "_head",
+      "line": 313,
+      "primitive_calls": 4,
+      "self_seconds": 6.747e-05,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            0.007780966,
+            1.262565632
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 1.262565632,
+      "file": "harness/incremental_journal.py",
+      "function": "checkout",
+      "line": 413,
+      "primitive_calls": 1,
+      "self_seconds": 0.007780966,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.694e-06,
+            0.8897328350000001
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 0.8897328350000001,
+      "file": "harness/executable_work.py",
+      "function": "current",
+      "line": 468,
+      "primitive_calls": 1,
+      "self_seconds": 8.694e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            0.003739651,
+            0.8897141860000001
+          ],
+          "file": "harness/executable_work.py",
+          "function": "current",
+          "line": 468
+        }
+      ],
+      "cumulative_seconds": 0.8897141860000001,
+      "file": "harness/incremental_journal.py",
+      "function": "evaluate",
+      "line": 485,
+      "primitive_calls": 1,
+      "self_seconds": 0.003739651,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.6965e-05,
+            0.394544371
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "checkout",
+          "line": 413
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.904e-06,
+            0.32406409
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        }
+      ],
+      "cumulative_seconds": 0.7186084610000001,
+      "file": "harness/incremental_journal.py",
+      "function": "_runtime",
+      "line": 323,
+      "primitive_calls": 2,
+      "self_seconds": 4.5869000000000004e-05,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.6284000000000002e-05,
+            0.5089342880000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "checkout",
+          "line": 413
+        }
+      ],
+      "cumulative_seconds": 0.5089342880000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "fork",
+      "line": 601,
+      "primitive_calls": 1,
+      "self_seconds": 1.6284000000000002e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            0.004628732,
+            0.508916842
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "fork",
+          "line": 601
+        }
+      ],
+      "cumulative_seconds": 0.508916842,
+      "file": "harness/incremental_runtime.py",
+      "function": "cold_runtime",
+      "line": 594,
+      "primitive_calls": 1,
+      "self_seconds": 0.004628732,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            6.16e-05,
+            0.000509559
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_head",
+          "line": 313
+        },
+        {
+          "counts_and_times": [
+            15,
+            15,
+            0.000611683,
+            0.219174469
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            15,
+            15,
+            0.000666744,
+            0.17792222800000002
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 0.39760625600000005,
+      "file": "harness/incremental_journal.py",
+      "function": "_event",
+      "line": 284,
+      "primitive_calls": 34,
+      "self_seconds": 0.0013400270000000001,
+      "total_calls": 34
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.4431000000000001e-05,
+            0.269884128
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        }
+      ],
+      "cumulative_seconds": 0.269884128,
+      "file": "harness/incremental_runtime.py",
+      "function": "demand",
+      "line": 755,
+      "primitive_calls": 1,
+      "self_seconds": 1.4431000000000001e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.7099000000000003e-05,
+            0.269866793
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "demand",
+          "line": 755
+        }
+      ],
+      "cumulative_seconds": 0.269866793,
+      "file": "harness/incremental_runtime.py",
+      "function": "_demand",
+      "line": 765,
+      "primitive_calls": 1,
+      "self_seconds": 2.7099000000000003e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.0173e-05,
+            0.26897149000000004
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        }
+      ],
+      "cumulative_seconds": 0.26897149000000004,
+      "file": "harness/incremental_runtime.py",
+      "function": "_receipt",
+      "line": 744,
+      "primitive_calls": 1,
+      "self_seconds": 2.0173e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            14,
+            14,
+            3.294e-06,
+            3.294e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_validate_delta",
+          "line": 155
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.21e-07,
+            4.21e-07
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            2439246,
+            2439246,
+            0.24269562800000002,
+            0.24269562800000002
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_json_value",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.043e-06,
+            1.043e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        }
+      ],
+      "cumulative_seconds": 0.24270038600000002,
+      "file": "~",
+      "function": "<method 'values' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 2439263,
+      "self_seconds": 0.24270038600000002,
+      "total_calls": 2439263
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            15,
+            15,
+            0.000390353,
+            0.195586967
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        }
+      ],
+      "cumulative_seconds": 0.195586967,
+      "file": "harness/incremental_journal.py",
+      "function": "_state_record",
+      "line": 139,
+      "primitive_calls": 15,
+      "self_seconds": 0.000390353,
+      "total_calls": 15
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.292e-06,
+            1.292e-06
+          ],
+          "file": "harness/executable_relations_benchmark.py",
+          "function": "digest",
+          "line": 41
+        },
+        {
+          "counts_and_times": [
+            214,
+            214,
+            0.043579873000000005,
+            0.043579873000000005
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "digest",
+          "line": 37
+        },
+        {
+          "counts_and_times": [
+            87,
+            87,
+            0.09430355900000001,
+            0.09430355900000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_hash",
+          "line": 97
+        },
+        {
+          "counts_and_times": [
+            45,
+            45,
+            0.044931166,
+            0.044931166
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "snapshot_sha256",
+          "line": 562
+        }
+      ],
+      "cumulative_seconds": 0.18281589,
+      "file": "~",
+      "function": "<built-in method _hashlib.openssl_sha256>",
+      "line": 0,
+      "primitive_calls": 347,
+      "self_seconds": 0.18281589,
+      "total_calls": 347
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.2100000000000003e-07,
+            3.2100000000000003e-07
+          ],
+          "file": "harness/executable_relations_benchmark.py",
+          "function": "digest",
+          "line": 41
+        },
+        {
+          "counts_and_times": [
+            214,
+            214,
+            0.03732858,
+            0.03732858
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "digest",
+          "line": 37
+        },
+        {
+          "counts_and_times": [
+            87,
+            87,
+            0.08173553700000001,
+            0.08173553700000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_hash",
+          "line": 97
+        },
+        {
+          "counts_and_times": [
+            45,
+            45,
+            0.011624992,
+            0.011624992
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "snapshot_sha256",
+          "line": 562
+        }
+      ],
+      "cumulative_seconds": 0.13068943,
+      "file": "~",
+      "function": "<method 'encode' of 'str' objects>",
+      "line": 0,
+      "primitive_calls": 347,
+      "self_seconds": 0.13068943,
+      "total_calls": 347
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.664e-06,
+            5.118e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_record",
+          "line": 139
+        },
+        {
+          "counts_and_times": [
+            179,
+            179,
+            0.00029306600000000003,
+            0.067697874
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            34,
+            34,
+            0.00014071800000000002,
+            0.013807301000000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_event",
+          "line": 284
+        }
+      ],
+      "cumulative_seconds": 0.08151029300000001,
+      "file": "harness/incremental_journal.py",
+      "function": "digest",
+      "line": 37,
+      "primitive_calls": 214,
+      "self_seconds": 0.000435448,
+      "total_calls": 214
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            3.1268e-05,
+            3.1268e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            4.1804e-05,
+            4.1804e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_migrate_publications",
+          "line": 99
+        },
+        {
+          "counts_and_times": [
+            20,
+            20,
+            0.001189898,
+            0.001189898
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_db",
+          "line": 120
+        },
+        {
+          "counts_and_times": [
+            15,
+            15,
+            0.0015544080000000002,
+            0.0015544080000000002
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_record",
+          "line": 139
+        },
+        {
+          "counts_and_times": [
+            150,
+            150,
+            0.008739206000000001,
+            0.008739206000000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            34,
+            34,
+            0.008761795000000001,
+            0.008761795000000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_event",
+          "line": 284
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            6.7784e-05,
+            6.7784e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_head",
+          "line": 313
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            0.00046415100000000005,
+            0.00046415100000000005
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        }
+      ],
+      "cumulative_seconds": 0.020850314000000002,
+      "file": "~",
+      "function": "<method 'execute' of 'sqlite3.Connection' objects>",
+      "line": 0,
+      "primitive_calls": 235,
+      "self_seconds": 0.020850314000000002,
+      "total_calls": 235
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.6560000000000002e-06,
+            1.6255e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_contract",
+          "line": 93
+        },
+        {
+          "counts_and_times": [
+            8,
+            8,
+            1.6734e-05,
+            0.000248865
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_validate_delta",
+          "line": 155
+        },
+        {
+          "counts_and_times": [
+            16,
+            16,
+            4.215e-05,
+            0.0006372610000000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_apply_event",
+          "line": 666
+        },
+        {
+          "counts_and_times": [
+            270,
+            270,
+            0.0005654210000000001,
+            0.012963603
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "restore",
+          "line": 569
+        }
+      ],
+      "cumulative_seconds": 0.013865984000000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "from_record",
+      "line": 129,
+      "primitive_calls": 295,
+      "self_seconds": 0.000627961,
+      "total_calls": 295
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            295,
+            295,
+            0.0005023380000000001,
+            0.013238023000000002
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "from_record",
+          "line": 129
+        }
+      ],
+      "cumulative_seconds": 0.013238023000000002,
+      "file": "harness/incremental_runtime.py",
+      "function": "__init__",
+      "line": 113,
+      "primitive_calls": 295,
+      "self_seconds": 0.0005023380000000001,
+      "total_calls": 295
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            68,
+            68,
+            4.5026000000000006e-05,
+            0.000588029
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_validate_delta",
+          "line": 155
+        },
+        {
+          "counts_and_times": [
+            1332,
+            1332,
+            0.000758871,
+            0.012116071
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "restore",
+          "line": 569
+        }
+      ],
+      "cumulative_seconds": 0.012704100000000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "_stamp",
+      "line": 101,
+      "primitive_calls": 1400,
+      "self_seconds": 0.000803897,
+      "total_calls": 1400
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            28,
+            28,
+            9.393000000000001e-06,
+            1.2668000000000001e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_validate_delta",
+          "line": 155
+        },
+        {
+          "counts_and_times": [
+            1400,
+            1400,
+            0.006191764000000001,
+            0.011799349
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_stamp",
+          "line": 101
+        }
+      ],
+      "cumulative_seconds": 0.011812017000000001,
+      "file": "~",
+      "function": "<built-in method builtins.any>",
+      "line": 0,
+      "primitive_calls": 1428,
+      "self_seconds": 0.0062011570000000005,
+      "total_calls": 1428
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.520000000000001e-07,
+            6.039e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "identity",
+          "line": 125
+        },
+        {
+          "counts_and_times": [
+            270,
+            270,
+            0.00016565200000000002,
+            0.003824291
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 483
+        },
+        {
+          "counts_and_times": [
+            394,
+            394,
+            0.000401459,
+            0.005706587
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "export",
+          "line": 547
+        },
+        {
+          "counts_and_times": [
+            16,
+            16,
+            9.283e-06,
+            0.000233431
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 0.009770348,
+      "file": "harness/incremental_runtime.py",
+      "function": "to_record",
+      "line": 122,
+      "primitive_calls": 681,
+      "self_seconds": 0.000577246,
+      "total_calls": 681
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            15,
+            15,
+            0.000385972,
+            0.000385972
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_record",
+          "line": 139
+        },
+        {
+          "counts_and_times": [
+            150,
+            150,
+            0.0021730300000000003,
+            0.0021730300000000003
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            34,
+            34,
+            0.007053636,
+            0.007053636
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_event",
+          "line": 284
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            6.1690000000000006e-06,
+            6.1690000000000006e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_head",
+          "line": 313
+        }
+      ],
+      "cumulative_seconds": 0.009618807,
+      "file": "~",
+      "function": "<method 'fetchone' of 'sqlite3.Cursor' objects>",
+      "line": 0,
+      "primitive_calls": 203,
+      "self_seconds": 0.009618807,
+      "total_calls": 203
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            681,
+            681,
+            0.000659258,
+            0.009193102
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "to_record",
+          "line": 122
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.237e-06,
+            3.0747e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        }
+      ],
+      "cumulative_seconds": 0.009223849000000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "params",
+      "line": 118,
+      "primitive_calls": 682,
+      "self_seconds": 0.0006634950000000001,
+      "total_calls": 682
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            91000,
+            91000,
+            0.005607585,
+            0.005607585
+          ],
+          "file": "~",
+          "function": "<built-in method builtins.any>",
+          "line": 0
+        }
+      ],
+      "cumulative_seconds": 0.005607585,
+      "file": "harness/incremental_runtime.py",
+      "function": "<genexpr>",
+      "line": 102,
+      "primitive_calls": 91000,
+      "self_seconds": 0.005607585,
+      "total_calls": 91000
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4978,
+            4978,
+            0.005500972000000001,
+            0.005500972000000001
+          ],
+          "file": "decoder.py",
+          "function": "decode",
+          "line": 333
+        }
+      ],
+      "cumulative_seconds": 0.005500972000000001,
+      "file": "~",
+      "function": "<method 'match' of 're.Pattern' objects>",
+      "line": 0,
+      "primitive_calls": 4978,
+      "self_seconds": 0.005500972000000001,
+      "total_calls": 4978
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            5.2090000000000004e-06,
+            0.001723955
+          ],
+          "file": "contextlib.py",
+          "function": "__enter__",
+          "line": 132
+        },
+        {
+          "counts_and_times": [
+            5,
+            5,
+            5.1617000000000004e-05,
+            0.0012201830000000001
+          ],
+          "file": "contextlib.py",
+          "function": "__exit__",
+          "line": 141
+        }
+      ],
+      "cumulative_seconds": 0.0029441380000000002,
+      "file": "~",
+      "function": "<built-in method builtins.next>",
+      "line": 0,
+      "primitive_calls": 10,
+      "self_seconds": 5.6826e-05,
+      "total_calls": 10
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            10,
+            10,
+            8.4948e-05,
+            0.0028873120000000004
+          ],
+          "file": "~",
+          "function": "<built-in method builtins.next>",
+          "line": 0
+        }
+      ],
+      "cumulative_seconds": 0.0028873120000000004,
+      "file": "harness/incremental_journal.py",
+      "function": "_db",
+      "line": 120,
+      "primitive_calls": 10,
+      "self_seconds": 8.4948e-05,
+      "total_calls": 10
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            1.212e-06,
+            1.212e-06
+          ],
+          "file": "functools.py",
+          "function": "lru_cache",
+          "line": 482
+        },
+        {
+          "counts_and_times": [
+            2489,
+            2489,
+            0.00035729500000000004,
+            0.00035729500000000004
+          ],
+          "file": "__init__.py",
+          "function": "loads",
+          "line": 299
+        },
+        {
+          "counts_and_times": [
+            4493,
+            4493,
+            0.002128861,
+            0.002128861
+          ],
+          "file": "encoder.py",
+          "function": "encode",
+          "line": 183
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            8.920000000000001e-07,
+            8.920000000000001e-07
+          ],
+          "file": "pathlib.py",
+          "function": "__init__",
+          "line": 358
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.1010000000000001e-06,
+            1.1010000000000001e-06
+          ],
+          "file": "<frozen posixpath>",
+          "function": "_get_sep",
+          "line": 41
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            3.6000000000000005e-07,
+            3.6000000000000005e-07
+          ],
+          "file": "<frozen posixpath>",
+          "function": "splitroot",
+          "line": 138
+        }
+      ],
+      "cumulative_seconds": 0.0024897210000000003,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "primitive_calls": 6995,
+      "self_seconds": 0.0024897210000000003,
+      "total_calls": 6995
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            7,
+            7,
+            1.8310000000000001e-06,
+            2.3320000000000003e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_contract",
+          "line": 93
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.2730000000000001e-06,
+            1.4030000000000002e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "__init__",
+          "line": 298
+        },
+        {
+          "counts_and_times": [
+            122,
+            122,
+            3.2399e-05,
+            4.2151000000000004e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_validate_delta",
+          "line": 155
+        },
+        {
+          "counts_and_times": [
+            590,
+            590,
+            0.00029031900000000004,
+            0.00034401600000000005
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 113
+        },
+        {
+          "counts_and_times": [
+            24,
+            24,
+            8.054000000000001e-06,
+            9.796e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "register",
+          "line": 142
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            1.4230000000000002e-06,
+            1.8030000000000001e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_read",
+          "line": 364
+        },
+        {
+          "counts_and_times": [
+            54,
+            54,
+            1.9439e-05,
+            2.4676000000000002e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 483
+        },
+        {
+          "counts_and_times": [
+            2040,
+            2040,
+            0.001137631,
+            0.001316937
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_validated_state",
+          "line": 507
+        },
+        {
+          "counts_and_times": [
+            1332,
+            1332,
+            0.00041243400000000004,
+            0.000519503
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "restore",
+          "line": 569
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.952e-06,
+            2.403e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "demand",
+          "line": 755
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            6.91e-07,
+            8.12e-07
+          ],
+          "file": "harness/journal_inference.py",
+          "function": "_name",
+          "line": 49
+        }
+      ],
+      "cumulative_seconds": 0.002265832,
+      "file": "harness/incremental_runtime.py",
+      "function": "_label",
+      "line": 64,
+      "primitive_calls": 4178,
+      "self_seconds": 0.0019074460000000001,
+      "total_calls": 4178
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2259,
+            2259,
+            0.002225875,
+            0.002225875
+          ],
+          "file": "__init__.py",
+          "function": "dumps",
+          "line": 183
+        }
+      ],
+      "cumulative_seconds": 0.002225875,
+      "file": "encoder.py",
+      "function": "__init__",
+      "line": 105,
+      "primitive_calls": 2259,
+      "self_seconds": 0.002225875,
+      "total_calls": 2259
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.4820000000000002e-06,
+            0.00048547300000000005
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.2930000000000003e-06,
+            0.00046822700000000004
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "checkout",
+          "line": 413
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.852e-06,
+            0.000374185
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            7.620000000000001e-07,
+            0.00010881500000000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.493e-06,
+            0.00029613700000000003
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 0.001732837,
+      "file": "contextlib.py",
+      "function": "__enter__",
+      "line": 132,
+      "primitive_calls": 5,
+      "self_seconds": 8.882e-06,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            7424,
+            7424,
+            0.001276388,
+            0.001276388
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_json_value",
+          "line": 70
+        }
+      ],
+      "cumulative_seconds": 0.001276388,
+      "file": "~",
+      "function": "<built-in method math.isfinite>",
+      "line": 0,
+      "primitive_calls": 7424,
+      "self_seconds": 0.001276388,
+      "total_calls": 7424
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.8420000000000001e-06,
+            6.5579e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.5960000000000004e-06,
+            0.00024331800000000002
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "checkout",
+          "line": 413
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.454e-06,
+            0.000215576
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.569e-06,
+            0.000329127
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.178e-06,
+            0.000385222
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 0.001238822,
+      "file": "contextlib.py",
+      "function": "__exit__",
+      "line": 141,
+      "primitive_calls": 5,
+      "self_seconds": 1.8639000000000002e-05,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            14,
+            14,
+            0.000300485,
+            0.001222397
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_record",
+          "line": 139
+        }
+      ],
+      "cumulative_seconds": 0.001222397,
+      "file": "harness/incremental_journal.py",
+      "function": "_validate_delta",
+      "line": 155,
+      "primitive_calls": 14,
+      "self_seconds": 0.000300485,
+      "total_calls": 14
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2489,
+            2489,
+            0.000557676,
+            0.000557676
+          ],
+          "file": "decoder.py",
+          "function": "decode",
+          "line": 333
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            1.1720000000000002e-06,
+            1.1720000000000002e-06
+          ],
+          "file": "pathlib.py",
+          "function": "_load_parts",
+          "line": 407
+        },
+        {
+          "counts_and_times": [
+            3,
+            3,
+            5.4e-07,
+            5.4e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_learning",
+          "line": 66
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            6.3e-07,
+            6.3e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_contract",
+          "line": 93
+        },
+        {
+          "counts_and_times": [
+            69,
+            69,
+            1.079e-05,
+            1.079e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "label",
+          "line": 43
+        },
+        {
+          "counts_and_times": [
+            64,
+            64,
+            3.5134e-05,
+            3.5134e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_verified_state",
+          "line": 262
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            7.71e-07,
+            7.71e-07
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_remember",
+          "line": 332
+        },
+        {
+          "counts_and_times": [
+            3,
+            3,
+            1.3830000000000001e-06,
+            1.3830000000000001e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            4178,
+            4178,
+            0.00035838600000000003,
+            0.00035838600000000003
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_label",
+          "line": 64
+        },
+        {
+          "counts_and_times": [
+            1400,
+            1400,
+            0.00010085400000000001,
+            0.00010085400000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_stamp",
+          "line": 101
+        },
+        {
+          "counts_and_times": [
+            28,
+            28,
+            1.4842000000000001e-05,
+            1.4842000000000001e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        },
+        {
+          "counts_and_times": [
+            112,
+            112,
+            2.0295e-05,
+            2.0295e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_removals",
+          "line": 668
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            2.2e-07,
+            2.2e-07
+          ],
+          "file": "harness/reactive_execution.py",
+          "function": "_name",
+          "line": 21
+        }
+      ],
+      "cumulative_seconds": 0.001102693,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "primitive_calls": 8357,
+      "self_seconds": 0.001102693,
+      "total_calls": 8357
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2489,
+            2489,
+            0.001033925,
+            0.001033925
+          ],
+          "file": "__init__.py",
+          "function": "loads",
+          "line": 299
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.5630000000000001e-06,
+            1.5630000000000001e-06
+          ],
+          "file": "<frozen posixpath>",
+          "function": "join",
+          "line": 71
+        }
+      ],
+      "cumulative_seconds": 0.001035488,
+      "file": "~",
+      "function": "<method 'startswith' of 'str' objects>",
+      "line": 0,
+      "primitive_calls": 2491,
+      "self_seconds": 0.001035488,
+      "total_calls": 2491
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            0.0009823730000000001,
+            0.0009823730000000001
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_db",
+          "line": 120
+        }
+      ],
+      "cumulative_seconds": 0.0009823730000000001,
+      "file": "~",
+      "function": "<method 'close' of 'sqlite3.Connection' objects>",
+      "line": 0,
+      "primitive_calls": 5,
+      "self_seconds": 0.0009823730000000001,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4978,
+            4978,
+            0.0009501770000000001,
+            0.0009501770000000001
+          ],
+          "file": "decoder.py",
+          "function": "decode",
+          "line": 333
+        }
+      ],
+      "cumulative_seconds": 0.0009501770000000001,
+      "file": "~",
+      "function": "<method 'end' of 're.Match' objects>",
+      "line": 0,
+      "primitive_calls": 4978,
+      "self_seconds": 0.0009501770000000001,
+      "total_calls": 4978
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2234,
+            2234,
+            0.000836481,
+            0.000836481
+          ],
+          "file": "encoder.py",
+          "function": "encode",
+          "line": 183
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            6.12e-07,
+            6.12e-07
+          ],
+          "file": "pathlib.py",
+          "function": "_format_parsed_parts",
+          "line": 429
+        }
+      ],
+      "cumulative_seconds": 0.000837093,
+      "file": "~",
+      "function": "<method 'join' of 'str' objects>",
+      "line": 0,
+      "primitive_calls": 2236,
+      "self_seconds": 0.000837093,
+      "total_calls": 2236
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.6528e-05,
+            0.000822612
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 0.000822612,
+      "file": "harness/incremental_journal.py",
+      "function": "__init__",
+      "line": 70,
+      "primitive_calls": 1,
+      "self_seconds": 2.6528e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.4742e-05,
+            0.0007821210000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        }
+      ],
+      "cumulative_seconds": 0.0007821210000000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "_evaluate",
+      "line": 824,
+      "primitive_calls": 1,
+      "self_seconds": 1.4742e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.6144e-05,
+            0.0007566830000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_evaluate",
+          "line": 824
+        }
+      ],
+      "cumulative_seconds": 0.0007566830000000001,
+      "file": "harness/executable_work.py",
+      "function": "_answer",
+      "line": 159,
+      "primitive_calls": 1,
+      "self_seconds": 1.6144e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            54,
+            54,
+            0.000308612,
+            0.0006731570000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 483
+        }
+      ],
+      "cumulative_seconds": 0.0006731570000000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "_initialize_ephemeral",
+      "line": 496,
+      "primitive_calls": 54,
+      "self_seconds": 0.000308612,
+      "total_calls": 54
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            0.00047979600000000005,
+            0.000625316
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_db",
+          "line": 120
+        }
+      ],
+      "cumulative_seconds": 0.000625316,
+      "file": "~",
+      "function": "<built-in method _sqlite3.connect>",
+      "line": 0,
+      "primitive_calls": 5,
+      "self_seconds": 0.00047979600000000005,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.800000000000001e-07,
+            5.800000000000001e-07
+          ],
+          "file": "harness/executable_relations_benchmark.py",
+          "function": "digest",
+          "line": 41
+        },
+        {
+          "counts_and_times": [
+            214,
+            214,
+            0.00016639200000000002,
+            0.00016639200000000002
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "digest",
+          "line": 37
+        },
+        {
+          "counts_and_times": [
+            87,
+            87,
+            0.000281668,
+            0.000281668
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_hash",
+          "line": 97
+        },
+        {
+          "counts_and_times": [
+            45,
+            45,
+            0.00010880900000000001,
+            0.00010880900000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "snapshot_sha256",
+          "line": 562
+        }
+      ],
+      "cumulative_seconds": 0.000557449,
+      "file": "~",
+      "function": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+      "line": 0,
+      "primitive_calls": 347,
+      "self_seconds": 0.000557449,
+      "total_calls": 347
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.3100000000000003e-07,
+            3.0386000000000004e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_authority",
+          "line": 122
+        },
+        {
+          "counts_and_times": [
+            3,
+            3,
+            4.0370000000000005e-06,
+            0.00048376100000000003
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_answer",
+          "line": 159
+        }
+      ],
+      "cumulative_seconds": 0.0005141470000000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "get",
+      "line": 402,
+      "primitive_calls": 4,
+      "self_seconds": 4.468e-06,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            1.0535e-05,
+            0.000501517
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "get",
+          "line": 402
+        }
+      ],
+      "cumulative_seconds": 0.000501517,
+      "file": "harness/incremental_runtime.py",
+      "function": "_read",
+      "line": 364,
+      "primitive_calls": 4,
+      "self_seconds": 1.0535e-05,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            1.7693e-05,
+            0.0004891790000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_read",
+          "line": 364
+        }
+      ],
+      "cumulative_seconds": 0.0004891790000000001,
+      "file": "harness/incremental_runtime.py",
+      "function": "_observe",
+      "line": 690,
+      "primitive_calls": 4,
+      "self_seconds": 1.7693e-05,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            28,
+            28,
+            2.1812e-05,
+            2.1812e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_validate_delta",
+          "line": 155
+        },
+        {
+          "counts_and_times": [
+            79,
+            79,
+            0.000270695,
+            0.000270695
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "export",
+          "line": 547
+        },
+        {
+          "counts_and_times": [
+            112,
+            112,
+            0.000158249,
+            0.000158249
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 0.000450756,
+      "file": "~",
+      "function": "<built-in method builtins.sorted>",
+      "line": 0,
+      "primitive_calls": 219,
+      "self_seconds": 0.000450756,
+      "total_calls": 219
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            10,
+            10,
+            5.63e-06,
+            5.63e-06
+          ],
+          "file": "functools.py",
+          "function": "update_wrapper",
+          "line": 35
+        },
+        {
+          "counts_and_times": [
+            108,
+            108,
+            0.00040658000000000003,
+            0.00040658000000000003
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "restore",
+          "line": 569
+        }
+      ],
+      "cumulative_seconds": 0.00041221000000000004,
+      "file": "~",
+      "function": "<built-in method builtins.setattr>",
+      "line": 0,
+      "primitive_calls": 118,
+      "self_seconds": 0.00041221000000000004,
+      "total_calls": 118
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.8350000000000004e-06,
+            3.045e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            54,
+            54,
+            0.000318828,
+            0.00033006100000000004
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 483
+        }
+      ],
+      "cumulative_seconds": 0.000333106,
+      "file": "harness/incremental_runtime.py",
+      "function": "_copy",
+      "line": 157,
+      "primitive_calls": 55,
+      "self_seconds": 0.000321663,
+      "total_calls": 55
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            32,
+            32,
+            0.00023878000000000001,
+            0.000321606
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        }
+      ],
+      "cumulative_seconds": 0.000321606,
+      "file": "harness/incremental_journal.py",
+      "function": "_verified_state",
+      "line": 262,
+      "primitive_calls": 32,
+      "self_seconds": 0.00023878000000000001,
+      "total_calls": 32
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            15,
+            15,
+            5.4e-06,
+            5.4e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_record",
+          "line": 139
+        },
+        {
+          "counts_and_times": [
+            97,
+            97,
+            6.359200000000001e-05,
+            6.359200000000001e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            32,
+            32,
+            1.9339000000000002e-05,
+            1.9339000000000002e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_verified_state",
+          "line": 262
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            2.3040000000000003e-06,
+            2.3040000000000003e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_runtime",
+          "line": 323
+        },
+        {
+          "counts_and_times": [
+            60,
+            60,
+            0.00014946300000000002,
+            0.00014946300000000002
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_apply_event",
+          "line": 666
+        },
+        {
+          "counts_and_times": [
+            108,
+            108,
+            1.9885e-05,
+            1.9885e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            7.200000000000001e-07,
+            7.200000000000001e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_support",
+          "line": 678
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            3.9e-07,
+            3.9e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.6e-07,
+            1.6e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_evaluate",
+          "line": 824
+        }
+      ],
+      "cumulative_seconds": 0.00026125300000000003,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 319,
+      "self_seconds": 0.00026125300000000003,
+      "total_calls": 319
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            54,
+            54,
+            0.00023004900000000002,
+            0.000259723
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_initialize_ephemeral",
+          "line": 496
+        }
+      ],
+      "cumulative_seconds": 0.000259723,
+      "file": "harness/incremental_runtime.py",
+      "function": "reset_stats",
+      "line": 539,
+      "primitive_calls": 54,
+      "self_seconds": 0.00023004900000000002,
+      "total_calls": 54
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            2.204e-06,
+            2.204e-06
+          ],
+          "file": "functools.py",
+          "function": "update_wrapper",
+          "line": 35
+        },
+        {
+          "counts_and_times": [
+            56,
+            56,
+            9.5846e-05,
+            9.5846e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            112,
+            112,
+            0.000107422,
+            0.000107422
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 0.000205472,
+      "file": "~",
+      "function": "<method 'update' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 173,
+      "self_seconds": 0.000205472,
+      "total_calls": 173
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.0000000000000002e-07,
+            2.0000000000000002e-07
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_remember",
+          "line": 332
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            7.210000000000001e-07,
+            7.210000000000001e-07
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "checkout",
+          "line": 413
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.6e-07,
+            2.6e-07
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.071e-06,
+            1.071e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.362e-06,
+            1.362e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        },
+        {
+          "counts_and_times": [
+            54,
+            54,
+            2.9674e-05,
+            2.9674e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "reset_stats",
+          "line": 539
+        },
+        {
+          "counts_and_times": [
+            79,
+            79,
+            5.8647e-05,
+            5.8647e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "export",
+          "line": 547
+        },
+        {
+          "counts_and_times": [
+            73,
+            73,
+            5.2130000000000004e-05,
+            5.2130000000000004e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "snapshot_identity",
+          "line": 555
+        },
+        {
+          "counts_and_times": [
+            72,
+            72,
+            3.1188e-05,
+            3.1188e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "snapshot_sha256",
+          "line": 562
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.523e-06,
+            1.523e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "cold_runtime",
+          "line": 594
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            6.310000000000001e-07,
+            6.310000000000001e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "fork",
+          "line": 601
+        },
+        {
+          "counts_and_times": [
+            28,
+            28,
+            1.0717000000000001e-05,
+            1.0717000000000001e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.01e-07,
+            5.01e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "demand",
+          "line": 755
+        }
+      ],
+      "cumulative_seconds": 0.00018862500000000002,
+      "file": "~",
+      "function": "<method '__exit__' of '_thread.RLock' objects>",
+      "line": 0,
+      "primitive_calls": 314,
+      "self_seconds": 0.00018862500000000002,
+      "total_calls": 314
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.2e-07,
+            5.2e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_contract",
+          "line": 93
+        },
+        {
+          "counts_and_times": [
+            28,
+            28,
+            5.093e-06,
+            5.093e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_validate_delta",
+          "line": 155
+        },
+        {
+          "counts_and_times": [
+            28,
+            28,
+            1.1946e-05,
+            1.1946e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_apply_event",
+          "line": 666
+        },
+        {
+          "counts_and_times": [
+            54,
+            54,
+            1.0099000000000001e-05,
+            1.0099000000000001e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "__init__",
+          "line": 483
+        },
+        {
+          "counts_and_times": [
+            164,
+            164,
+            3.3628000000000004e-05,
+            3.3628000000000004e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_validated_state",
+          "line": 507
+        },
+        {
+          "counts_and_times": [
+            79,
+            79,
+            3.5411000000000004e-05,
+            3.5411000000000004e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "export",
+          "line": 547
+        },
+        {
+          "counts_and_times": [
+            162,
+            162,
+            5.5667e-05,
+            5.5667e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "restore",
+          "line": 569
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.310000000000001e-07,
+            5.310000000000001e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "fork",
+          "line": 601
+        },
+        {
+          "counts_and_times": [
+            112,
+            112,
+            3.1395e-05,
+            3.1395e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 0.00018429,
+      "file": "~",
+      "function": "<method 'items' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 629,
+      "self_seconds": 0.00018429,
+      "total_calls": 629
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            5.792000000000001e-06,
+            0.000141846
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_observe",
+          "line": 690
+        }
+      ],
+      "cumulative_seconds": 0.000141846,
+      "file": "harness/incremental_runtime.py",
+      "function": "_support",
+      "line": 678,
+      "primitive_calls": 4,
+      "self_seconds": 5.792000000000001e-06,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.1207000000000001e-05,
+            0.000133692
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_answer",
+          "line": 159
+        }
+      ],
+      "cumulative_seconds": 0.000133692,
+      "file": "harness/executable_work.py",
+      "function": "_learning",
+      "line": 66,
+      "primitive_calls": 1,
+      "self_seconds": 1.1207000000000001e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            56,
+            56,
+            9.808600000000001e-05,
+            0.000118381
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 0.000118381,
+      "file": "harness/incremental_runtime.py",
+      "function": "_removals",
+      "line": 668,
+      "primitive_calls": 56,
+      "self_seconds": 9.808600000000001e-05,
+      "total_calls": 56
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.2220000000000001e-06,
+            1.2220000000000001e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            54,
+            54,
+            0.00010482200000000001,
+            0.00010482200000000001
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_initialize_ephemeral",
+          "line": 496
+        }
+      ],
+      "cumulative_seconds": 0.000106044,
+      "file": "threading.py",
+      "function": "RLock",
+      "line": 124,
+      "primitive_calls": 55,
+      "self_seconds": 0.000106044,
+      "total_calls": 55
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            2.5009e-05,
+            0.00010437900000000001
+          ],
+          "file": "~",
+          "function": "<built-in method _sqlite3.connect>",
+          "line": 0
+        }
+      ],
+      "cumulative_seconds": 0.00010437900000000001,
+      "file": "functools.py",
+      "function": "decorating_function",
+      "line": 521,
+      "primitive_calls": 5,
+      "self_seconds": 2.5009e-05,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.323e-06,
+            9.272e-05
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 9.272e-05,
+      "file": "harness/executable_relations_benchmark.py",
+      "function": "registry",
+      "line": 392,
+      "primitive_calls": 1,
+      "self_seconds": 8.323e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.6750000000000004e-06,
+            2.0521000000000002e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.757e-06,
+            3.7406e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "checkout",
+          "line": 413
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.157e-06,
+            7.922e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            9.82e-07,
+            3.0650000000000003e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.5150000000000002e-06,
+            1.0746e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 7.966e-05,
+      "file": "contextlib.py",
+      "function": "helper",
+      "line": 299,
+      "primitive_calls": 5,
+      "self_seconds": 1.7086000000000002e-05,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            2.566e-05,
+            7.937000000000001e-05
+          ],
+          "file": "functools.py",
+          "function": "decorating_function",
+          "line": 521
+        }
+      ],
+      "cumulative_seconds": 7.937000000000001e-05,
+      "file": "functools.py",
+      "function": "update_wrapper",
+      "line": 35,
+      "primitive_calls": 5,
+      "self_seconds": 2.566e-05,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.2000000000000005e-05,
+            7.9009e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_answer",
+          "line": 159
+        }
+      ],
+      "cumulative_seconds": 7.9009e-05,
+      "file": "harness/executable_work.py",
+      "function": "_contract",
+      "line": 93,
+      "primitive_calls": 1,
+      "self_seconds": 3.2000000000000005e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            7.169e-06,
+            7.8638e-05
+          ],
+          "file": "harness/executable_relations_benchmark.py",
+          "function": "registry",
+          "line": 392
+        }
+      ],
+      "cumulative_seconds": 7.8638e-05,
+      "file": "harness/executable_work.py",
+      "function": "install",
+      "line": 200,
+      "primitive_calls": 1,
+      "self_seconds": 7.169e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.4921e-05,
+            7.4713e-05
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 7.4713e-05,
+      "file": "harness/executable_work.py",
+      "function": "__init__",
+      "line": 298,
+      "primitive_calls": 1,
+      "self_seconds": 3.4921e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.5160000000000005e-06,
+            3.3911e-05
+          ],
+          "file": "pathlib.py",
+          "function": "drive",
+          "line": 551
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            6.499000000000001e-06,
+            3.4502e-05
+          ],
+          "file": "pathlib.py",
+          "function": "_tail",
+          "line": 569
+        }
+      ],
+      "cumulative_seconds": 6.841300000000001e-05,
+      "file": "pathlib.py",
+      "function": "_load_parts",
+      "line": 407,
+      "primitive_calls": 2,
+      "self_seconds": 1.1015e-05,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.3605000000000002e-05,
+            6.581000000000001e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        }
+      ],
+      "cumulative_seconds": 6.581000000000001e-05,
+      "file": "harness/incremental_journal.py",
+      "function": "_migrate_publications",
+      "line": 99,
+      "primitive_calls": 1,
+      "self_seconds": 2.3605000000000002e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            5.8429000000000006e-05,
+            6.2574e-05
+          ],
+          "file": "contextlib.py",
+          "function": "helper",
+          "line": 299
+        }
+      ],
+      "cumulative_seconds": 6.2574e-05,
+      "file": "contextlib.py",
+      "function": "__init__",
+      "line": 104,
+      "primitive_calls": 5,
+      "self_seconds": 5.8429000000000006e-05,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            64,
+            64,
+            2.604e-05,
+            2.604e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            15,
+            15,
+            3.185e-06,
+            3.185e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            15,
+            15,
+            4.608000000000001e-06,
+            4.608000000000001e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        },
+        {
+          "counts_and_times": [
+            108,
+            108,
+            2.7549000000000003e-05,
+            2.7549000000000003e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            7.5e-07,
+            7.5e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_install",
+          "line": 737
+        }
+      ],
+      "cumulative_seconds": 6.213200000000001e-05,
+      "file": "~",
+      "function": "<method 'add' of 'set' objects>",
+      "line": 0,
+      "primitive_calls": 206,
+      "self_seconds": 6.213200000000001e-05,
+      "total_calls": 206
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.3927e-05,
+            5.4262e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "install",
+          "line": 200
+        }
+      ],
+      "cumulative_seconds": 5.4262e-05,
+      "file": "harness/executable_program.py",
+      "function": "install",
+      "line": 200,
+      "primitive_calls": 1,
+      "self_seconds": 4.3927e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            66,
+            66,
+            3.6579e-05,
+            4.6799000000000004e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_event",
+          "line": 284
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.322e-06,
+            1.5020000000000002e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "checkout",
+          "line": 413
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.620000000000001e-07,
+            9.82e-07
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.4730000000000001e-06,
+            1.743e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        }
+      ],
+      "cumulative_seconds": 5.1026e-05,
+      "file": "harness/incremental_journal.py",
+      "function": "label",
+      "line": 43,
+      "primitive_calls": 69,
+      "self_seconds": 4.0236000000000006e-05,
+      "total_calls": 69
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            4.145e-06,
+            4.145e-06
+          ],
+          "file": "contextlib.py",
+          "function": "__init__",
+          "line": 104
+        },
+        {
+          "counts_and_times": [
+            40,
+            40,
+            4.5876000000000006e-05,
+            4.5876000000000006e-05
+          ],
+          "file": "functools.py",
+          "function": "update_wrapper",
+          "line": 35
+        }
+      ],
+      "cumulative_seconds": 5.0021e-05,
+      "file": "~",
+      "function": "<built-in method builtins.getattr>",
+      "line": 0,
+      "primitive_calls": 45,
+      "self_seconds": 5.0021e-05,
+      "total_calls": 45
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.854e-06,
+            4.8173e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        }
+      ],
+      "cumulative_seconds": 4.8173e-05,
+      "file": "pathlib.py",
+      "function": "parent",
+      "line": 731,
+      "primitive_calls": 1,
+      "self_seconds": 2.854e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.223e-06,
+            4.5458000000000004e-05
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 4.5458000000000004e-05,
+      "file": "pathlib.py",
+      "function": "name",
+      "line": 583,
+      "primitive_calls": 1,
+      "self_seconds": 2.223e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.5965e-05,
+            4.4658000000000005e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        }
+      ],
+      "cumulative_seconds": 4.4658000000000005e-05,
+      "file": "pathlib.py",
+      "function": "mkdir",
+      "line": 1306,
+      "primitive_calls": 1,
+      "self_seconds": 1.5965e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            9.000000000000001e-08,
+            9.000000000000001e-08
+          ],
+          "file": "pathlib.py",
+          "function": "__str__",
+          "line": 437
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.733000000000001e-06,
+            4.3235e-05
+          ],
+          "file": "pathlib.py",
+          "function": "name",
+          "line": 583
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.1e-07,
+            1.1e-07
+          ],
+          "file": "pathlib.py",
+          "function": "parent",
+          "line": 731
+        }
+      ],
+      "cumulative_seconds": 4.3435e-05,
+      "file": "pathlib.py",
+      "function": "_tail",
+      "line": 569,
+      "primitive_calls": 3,
+      "self_seconds": 8.933e-06,
+      "total_calls": 3
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            9.12e-07,
+            3.1950000000000003e-06
+          ],
+          "file": "pathlib.py",
+          "function": "with_segments",
+          "line": 380
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.7666e-05,
+            2.3385e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.893000000000001e-06,
+            1.6314e-05
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 4.2894e-05,
+      "file": "pathlib.py",
+      "function": "__init__",
+      "line": 1157,
+      "primitive_calls": 3,
+      "self_seconds": 2.7471000000000002e-05,
+      "total_calls": 3
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.323e-06,
+            3.7276e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_learning",
+          "line": 66
+        }
+      ],
+      "cumulative_seconds": 3.7276e-05,
+      "file": "harness/executable_work.py",
+      "function": "same",
+      "line": 52,
+      "primitive_calls": 1,
+      "self_seconds": 1.323e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.2000000000000002e-07,
+            1.2000000000000002e-07
+          ],
+          "file": "pathlib.py",
+          "function": "__str__",
+          "line": 437
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.085e-06,
+            3.6996e-05
+          ],
+          "file": "pathlib.py",
+          "function": "parent",
+          "line": 731
+        }
+      ],
+      "cumulative_seconds": 3.7116e-05,
+      "file": "pathlib.py",
+      "function": "drive",
+      "line": 551,
+      "primitive_calls": 2,
+      "self_seconds": 3.2050000000000002e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.6146e-05,
+            3.3161e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        }
+      ],
+      "cumulative_seconds": 3.3161e-05,
+      "file": "harness/incremental_runtime.py",
+      "function": "_install",
+      "line": 737,
+      "primitive_calls": 1,
+      "self_seconds": 1.6146e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.6230000000000002e-06,
+            3.2129000000000004e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_answer",
+          "line": 159
+        }
+      ],
+      "cumulative_seconds": 3.2129000000000004e-05,
+      "file": "harness/executable_work.py",
+      "function": "_authority",
+      "line": 122,
+      "primitive_calls": 1,
+      "self_seconds": 1.6230000000000002e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            2.5107000000000002e-05,
+            3.0606000000000005e-05
+          ],
+          "file": "pathlib.py",
+          "function": "_load_parts",
+          "line": 407
+        }
+      ],
+      "cumulative_seconds": 3.0606000000000005e-05,
+      "file": "<frozen posixpath>",
+      "function": "join",
+      "line": 71,
+      "primitive_calls": 2,
+      "self_seconds": 2.5107000000000002e-05,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.126e-06,
+            2.9795000000000002e-05
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 2.9795000000000002e-05,
+      "file": "harness/executable_relations_benchmark.py",
+      "function": "digest",
+      "line": 41,
+      "primitive_calls": 1,
+      "self_seconds": 4.126e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            64,
+            64,
+            2.8353e-05,
+            2.8353e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_verified_state",
+          "line": 262
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.91e-07,
+            5.91e-07
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_remember",
+          "line": 332
+        }
+      ],
+      "cumulative_seconds": 2.8944000000000003e-05,
+      "file": "~",
+      "function": "<method 'move_to_end' of 'collections.OrderedDict' objects>",
+      "line": 0,
+      "primitive_calls": 65,
+      "self_seconds": 2.8944000000000003e-05,
+      "total_calls": 65
+    },
+    {
+      "callers": [],
+      "cumulative_seconds": 2.8684000000000002e-05,
+      "file": "~",
+      "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+      "line": 0,
+      "primitive_calls": 1,
+      "self_seconds": 2.8684000000000002e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            2.5598e-05,
+            2.6810000000000003e-05
+          ],
+          "file": "~",
+          "function": "<built-in method _sqlite3.connect>",
+          "line": 0
+        }
+      ],
+      "cumulative_seconds": 2.6810000000000003e-05,
+      "file": "functools.py",
+      "function": "lru_cache",
+      "line": 482,
+      "primitive_calls": 5,
+      "self_seconds": 2.5598e-05,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.0370000000000005e-06,
+            2.612e-05
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 2.612e-05,
+      "file": "harness/incremental_runtime.py",
+      "function": "value",
+      "line": 238,
+      "primitive_calls": 1,
+      "self_seconds": 4.0370000000000005e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.3362e-05,
+            2.5620000000000002e-05
+          ],
+          "file": "pathlib.py",
+          "function": "_load_parts",
+          "line": 407
+        }
+      ],
+      "cumulative_seconds": 2.5620000000000002e-05,
+      "file": "pathlib.py",
+      "function": "_parse_path",
+      "line": 387,
+      "primitive_calls": 2,
+      "self_seconds": 1.3362e-05,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            108,
+            108,
+            2.5484000000000002e-05,
+            2.5484000000000002e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 2.5484000000000002e-05,
+      "file": "~",
+      "function": "<method 'extend' of 'collections.deque' objects>",
+      "line": 0,
+      "primitive_calls": 108,
+      "self_seconds": 2.5484000000000002e-05,
+      "total_calls": 108
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            2.4078000000000002e-05,
+            2.4078000000000002e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_head",
+          "line": 313
+        }
+      ],
+      "cumulative_seconds": 2.4078000000000002e-05,
+      "file": "<string>",
+      "function": "__init__",
+      "line": 2,
+      "primitive_calls": 4,
+      "self_seconds": 2.4078000000000002e-05,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.6360000000000004e-06,
+            2.3476e-05
+          ],
+          "file": "harness/executable_relations_benchmark.py",
+          "function": "digest",
+          "line": 41
+        }
+      ],
+      "cumulative_seconds": 2.3476e-05,
+      "file": "harness/executable_relations_benchmark.py",
+      "function": "canonical",
+      "line": 36,
+      "primitive_calls": 1,
+      "self_seconds": 3.6360000000000004e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            3,
+            3,
+            5.287e-06,
+            1.0335e-05
+          ],
+          "file": "harness/executable_program.py",
+          "function": "install",
+          "line": 200
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.7330000000000002e-06,
+            3.045e-06
+          ],
+          "file": "harness/executable_relations.py",
+          "function": "install",
+          "line": 498
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.7840000000000002e-06,
+            3.0150000000000004e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "install",
+          "line": 200
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.81e-07,
+            1.092e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "register_checker",
+          "line": 210
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            3.3360000000000003e-06,
+            5.93e-06
+          ],
+          "file": "harness/journal_inference.py",
+          "function": "install",
+          "line": 249
+        }
+      ],
+      "cumulative_seconds": 2.3417000000000003e-05,
+      "file": "harness/incremental_runtime.py",
+      "function": "register",
+      "line": 142,
+      "primitive_calls": 12,
+      "self_seconds": 1.2721e-05,
+      "total_calls": 12
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            79,
+            79,
+            1.9907e-05,
+            1.9907e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "export",
+          "line": 547
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.5000000000000004e-07,
+            3.5000000000000004e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_receipt",
+          "line": 744
+        }
+      ],
+      "cumulative_seconds": 2.0257000000000003e-05,
+      "file": "harness/incremental_runtime.py",
+      "function": "scope",
+      "line": 526,
+      "primitive_calls": 80,
+      "self_seconds": 2.0257000000000003e-05,
+      "total_calls": 80
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.2310000000000002e-06,
+            1.991e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        }
+      ],
+      "cumulative_seconds": 1.991e-05,
+      "file": "harness/incremental_runtime.py",
+      "function": "identity",
+      "line": 125,
+      "primitive_calls": 1,
+      "self_seconds": 1.2310000000000002e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            1.5920000000000002e-06,
+            1.5920000000000002e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_head",
+          "line": 313
+        },
+        {
+          "counts_and_times": [
+            79,
+            79,
+            8.428000000000001e-06,
+            8.428000000000001e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "export",
+          "line": 547
+        },
+        {
+          "counts_and_times": [
+            56,
+            56,
+            9.605e-06,
+            9.605e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.0000000000000001e-07,
+            1.0000000000000001e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_receipt",
+          "line": 744
+        }
+      ],
+      "cumulative_seconds": 1.9725000000000002e-05,
+      "file": "harness/incremental_runtime.py",
+      "function": "revision",
+      "line": 530,
+      "primitive_calls": 140,
+      "self_seconds": 1.9725000000000002e-05,
+      "total_calls": 140
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.7847e-05,
+            1.8989e-05
+          ],
+          "file": "pathlib.py",
+          "function": "mkdir",
+          "line": 1306
+        }
+      ],
+      "cumulative_seconds": 1.8989e-05,
+      "file": "~",
+      "function": "<built-in method posix.mkdir>",
+      "line": 0,
+      "primitive_calls": 1,
+      "self_seconds": 1.7847e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            15,
+            15,
+            3.244e-06,
+            3.244e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "audit_storage",
+          "line": 615
+        },
+        {
+          "counts_and_times": [
+            28,
+            28,
+            1.5452e-05,
+            1.5452e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 1.8696000000000002e-05,
+      "file": "~",
+      "function": "<method 'update' of 'set' objects>",
+      "line": 0,
+      "primitive_calls": 43,
+      "self_seconds": 1.8696000000000002e-05,
+      "total_calls": 43
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            9.104000000000001e-06,
+            1.8318e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "__init__",
+          "line": 298
+        }
+      ],
+      "cumulative_seconds": 1.8318e-05,
+      "file": "harness/journal_inference.py",
+      "function": "__init__",
+      "line": 264,
+      "primitive_calls": 1,
+      "self_seconds": 9.104000000000001e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            9.354e-06,
+            1.4331e-05
+          ],
+          "file": "~",
+          "function": "<built-in method _sqlite3.connect>",
+          "line": 0
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.032e-06,
+            1.142e-06
+          ],
+          "file": "~",
+          "function": "<built-in method posix.mkdir>",
+          "line": 0
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.8100000000000004e-07,
+            4.81e-07
+          ],
+          "file": "~",
+          "function": "<built-in method posix.stat>",
+          "line": 0
+        }
+      ],
+      "cumulative_seconds": 1.5954e-05,
+      "file": "pathlib.py",
+      "function": "__fspath__",
+      "line": 447,
+      "primitive_calls": 7,
+      "self_seconds": 1.0767e-05,
+      "total_calls": 7
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            3,
+            3,
+            1.2759000000000001e-05,
+            1.5423e-05
+          ],
+          "file": "pathlib.py",
+          "function": "__init__",
+          "line": 1157
+        }
+      ],
+      "cumulative_seconds": 1.5423e-05,
+      "file": "pathlib.py",
+      "function": "__init__",
+      "line": 358,
+      "primitive_calls": 3,
+      "self_seconds": 1.2759000000000001e-05,
+      "total_calls": 3
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            108,
+            108,
+            1.4573000000000001e-05,
+            1.4573000000000001e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "update",
+          "line": 612
+        }
+      ],
+      "cumulative_seconds": 1.4573000000000001e-05,
+      "file": "~",
+      "function": "<method 'popleft' of 'collections.deque' objects>",
+      "line": 0,
+      "primitive_calls": 108,
+      "self_seconds": 1.4573000000000001e-05,
+      "total_calls": 108
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.8100000000000004e-07,
+            4.81e-07
+          ],
+          "file": "pathlib.py",
+          "function": "with_segments",
+          "line": 380
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            6.560000000000001e-06,
+            6.95e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "__init__",
+          "line": 70
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.7760000000000004e-06,
+            5.929e-06
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 1.336e-05,
+      "file": "pathlib.py",
+      "function": "__new__",
+      "line": 1164,
+      "primitive_calls": 3,
+      "self_seconds": 1.0617e-05,
+      "total_calls": 3
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.8630000000000002e-06,
+            1.8630000000000002e-06
+          ],
+          "file": "harness/executable_relations_benchmark.py",
+          "function": "registry",
+          "line": 392
+        },
+        {
+          "counts_and_times": [
+            55,
+            55,
+            1.1443e-05,
+            1.1443e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_copy",
+          "line": 157
+        }
+      ],
+      "cumulative_seconds": 1.3306000000000001e-05,
+      "file": "harness/incremental_runtime.py",
+      "function": "__init__",
+      "line": 138,
+      "primitive_calls": 56,
+      "self_seconds": 1.3306000000000001e-05,
+      "total_calls": 56
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.0084e-05,
+            1.1317e-05
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_install",
+          "line": 737
+        }
+      ],
+      "cumulative_seconds": 1.1317e-05,
+      "file": "harness/incremental_runtime.py",
+      "function": "_drop_cache",
+      "line": 727,
+      "primitive_calls": 1,
+      "self_seconds": 1.0084e-05,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            9.295e-06,
+            1.0636000000000001e-05
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_answer",
+          "line": 159
+        }
+      ],
+      "cumulative_seconds": 1.0636000000000001e-05,
+      "file": "harness/executable_work.py",
+      "function": "_parameters",
+      "line": 117,
+      "primitive_calls": 1,
+      "self_seconds": 9.295e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.833e-06,
+            1.0395000000000001e-05
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "evaluate",
+          "line": 485
+        }
+      ],
+      "cumulative_seconds": 1.0395000000000001e-05,
+      "file": "harness/incremental_journal.py",
+      "function": "_remember",
+      "line": 332,
+      "primitive_calls": 1,
+      "self_seconds": 8.833e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.8420000000000001e-06,
+            9.955e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "current",
+          "line": 468
+        }
+      ],
+      "cumulative_seconds": 9.955e-06,
+      "file": "harness/executable_work.py",
+      "function": "node_id",
+      "line": 312,
+      "primitive_calls": 1,
+      "self_seconds": 1.8420000000000001e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.0940000000000004e-06,
+            9.704e-06
+          ],
+          "file": "pathlib.py",
+          "function": "mkdir",
+          "line": 1306
+        }
+      ],
+      "cumulative_seconds": 9.704e-06,
+      "file": "pathlib.py",
+      "function": "is_dir",
+      "line": 870,
+      "primitive_calls": 1,
+      "self_seconds": 3.0940000000000004e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.3140000000000004e-06,
+            9.244e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "install",
+          "line": 200
+        }
+      ],
+      "cumulative_seconds": 9.244e-06,
+      "file": "harness/journal_inference.py",
+      "function": "install",
+      "line": 249,
+      "primitive_calls": 1,
+      "self_seconds": 3.3140000000000004e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.5000000000000004e-07,
+            2.5000000000000004e-07
+          ],
+          "file": "pathlib.py",
+          "function": "__init__",
+          "line": 358
+        },
+        {
+          "counts_and_times": [
+            14,
+            14,
+            3.2240000000000004e-06,
+            3.2240000000000004e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_state_value",
+          "line": 192
+        },
+        {
+          "counts_and_times": [
+            15,
+            15,
+            4.459e-06,
+            4.459e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "replay",
+          "line": 696
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.7100000000000003e-07,
+            3.7100000000000003e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        }
+      ],
+      "cumulative_seconds": 8.304e-06,
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 31,
+      "self_seconds": 8.304e-06,
+      "total_calls": 31
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.884e-06,
+            8.113e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "node_id",
+          "line": 312
+        }
+      ],
+      "cumulative_seconds": 8.113e-06,
+      "file": "harness/executable_work.py",
+      "function": "key",
+      "line": 309,
+      "primitive_calls": 1,
+      "self_seconds": 1.884e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.8940000000000002e-06,
+            8.113e-06
+          ],
+          "file": "pathlib.py",
+          "function": "parent",
+          "line": 731
+        }
+      ],
+      "cumulative_seconds": 8.113e-06,
+      "file": "pathlib.py",
+      "function": "_from_parsed_parts",
+      "line": 420,
+      "primitive_calls": 1,
+      "self_seconds": 1.8940000000000002e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            25,
+            25,
+            7.029000000000001e-06,
+            7.029000000000001e-06
+          ],
+          "file": "encoder.py",
+          "function": "encode",
+          "line": 183
+        }
+      ],
+      "cumulative_seconds": 7.029000000000001e-06,
+      "file": "~",
+      "function": "<built-in method _json.encode_basestring_ascii>",
+      "line": 0,
+      "primitive_calls": 25,
+      "self_seconds": 7.029000000000001e-06,
+      "total_calls": 25
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.005e-06,
+            6.62e-06
+          ],
+          "file": "harness/journal_inference.py",
+          "function": "__init__",
+          "line": 264
+        }
+      ],
+      "cumulative_seconds": 6.62e-06,
+      "file": "harness/reactive_execution.py",
+      "function": "__init__",
+      "line": 56,
+      "primitive_calls": 1,
+      "self_seconds": 3.005e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.232e-06,
+            6.229e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "key",
+          "line": 309
+        }
+      ],
+      "cumulative_seconds": 6.229e-06,
+      "file": "harness/executable_work.py",
+      "function": "_key",
+      "line": 89,
+      "primitive_calls": 1,
+      "self_seconds": 1.232e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.001e-06,
+            6.119e-06
+          ],
+          "file": "pathlib.py",
+          "function": "is_dir",
+          "line": 870
+        }
+      ],
+      "cumulative_seconds": 6.119e-06,
+      "file": "pathlib.py",
+      "function": "stat",
+      "line": 835,
+      "primitive_calls": 1,
+      "self_seconds": 1.001e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            6,
+            6,
+            5.798e-06,
+            5.798e-06
+          ],
+          "file": "pathlib.py",
+          "function": "_parse_path",
+          "line": 387
+        }
+      ],
+      "cumulative_seconds": 5.798e-06,
+      "file": "~",
+      "function": "<built-in method sys.intern>",
+      "line": 0,
+      "primitive_calls": 6,
+      "self_seconds": 5.798e-06,
+      "total_calls": 6
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            5,
+            5,
+            4.777e-06,
+            4.777e-06
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_db",
+          "line": 120
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            4.4100000000000004e-07,
+            4.4100000000000004e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_drop_cache",
+          "line": 727
+        }
+      ],
+      "cumulative_seconds": 5.218000000000001e-06,
+      "file": "~",
+      "function": "<method 'pop' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 7,
+      "self_seconds": 5.218000000000001e-06,
+      "total_calls": 7
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            7,
+            7,
+            3.934e-06,
+            5.1870000000000005e-06
+          ],
+          "file": "pathlib.py",
+          "function": "__fspath__",
+          "line": 447
+        }
+      ],
+      "cumulative_seconds": 5.1870000000000005e-06,
+      "file": "pathlib.py",
+      "function": "__str__",
+      "line": 437,
+      "primitive_calls": 7,
+      "self_seconds": 3.934e-06,
+      "total_calls": 7
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.637000000000001e-06,
+            5.118e-06
+          ],
+          "file": "pathlib.py",
+          "function": "stat",
+          "line": 835
+        }
+      ],
+      "cumulative_seconds": 5.118e-06,
+      "file": "~",
+      "function": "<built-in method posix.stat>",
+      "line": 0,
+      "primitive_calls": 1,
+      "self_seconds": 4.637000000000001e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.903e-06,
+            4.948e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "install",
+          "line": 200
+        }
+      ],
+      "cumulative_seconds": 4.948e-06,
+      "file": "harness/executable_relations.py",
+      "function": "install",
+      "line": 498,
+      "primitive_calls": 1,
+      "self_seconds": 1.903e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.0310000000000002e-06,
+            4.707e-06
+          ],
+          "file": "pathlib.py",
+          "function": "_from_parsed_parts",
+          "line": 420
+        }
+      ],
+      "cumulative_seconds": 4.707e-06,
+      "file": "pathlib.py",
+      "function": "with_segments",
+      "line": 380,
+      "primitive_calls": 1,
+      "self_seconds": 1.0310000000000002e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            2.414e-06,
+            2.414e-06
+          ],
+          "file": "pathlib.py",
+          "function": "_parse_path",
+          "line": 387
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8.91e-07,
+            8.91e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_parameters",
+          "line": 117
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            7.91e-07,
+            7.91e-07
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 4.096e-06,
+      "file": "~",
+      "function": "<method 'split' of 'str' objects>",
+      "line": 0,
+      "primitive_calls": 4,
+      "self_seconds": 4.096e-06,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            3.486e-06,
+            4.046e-06
+          ],
+          "file": "pathlib.py",
+          "function": "_parse_path",
+          "line": 387
+        }
+      ],
+      "cumulative_seconds": 4.046e-06,
+      "file": "<frozen posixpath>",
+      "function": "splitroot",
+      "line": 138,
+      "primitive_calls": 2,
+      "self_seconds": 3.486e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.223e-06,
+            3.8960000000000005e-06
+          ],
+          "file": "harness/executable_relations_benchmark.py",
+          "function": "registry",
+          "line": 392
+        }
+      ],
+      "cumulative_seconds": 3.8960000000000005e-06,
+      "file": "harness/executable_work.py",
+      "function": "register_checker",
+      "line": 210,
+      "primitive_calls": 1,
+      "self_seconds": 2.223e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            3.395e-06,
+            3.615e-06
+          ],
+          "file": "harness/reactive_execution.py",
+          "function": "__init__",
+          "line": 56
+        }
+      ],
+      "cumulative_seconds": 3.615e-06,
+      "file": "harness/reactive_execution.py",
+      "function": "_name",
+      "line": 21,
+      "primitive_calls": 2,
+      "self_seconds": 3.395e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            3.2950000000000002e-06,
+            3.2950000000000002e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_install",
+          "line": 737
+        }
+      ],
+      "cumulative_seconds": 3.2950000000000002e-06,
+      "file": "harness/incremental_runtime.py",
+      "function": "_watch",
+      "line": 723,
+      "primitive_calls": 4,
+      "self_seconds": 3.2950000000000002e-06,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            28,
+            28,
+            3.2750000000000004e-06,
+            3.2750000000000004e-06
+          ],
+          "file": "~",
+          "function": "<built-in method builtins.any>",
+          "line": 0
+        }
+      ],
+      "cumulative_seconds": 3.2750000000000004e-06,
+      "file": "harness/incremental_journal.py",
+      "function": "<genexpr>",
+      "line": 169,
+      "primitive_calls": 28,
+      "self_seconds": 3.2750000000000004e-06,
+      "total_calls": 28
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            3,
+            3,
+            2.7430000000000002e-06,
+            2.7430000000000002e-06
+          ],
+          "file": "pathlib.py",
+          "function": "__new__",
+          "line": 1164
+        }
+      ],
+      "cumulative_seconds": 2.7430000000000002e-06,
+      "file": "~",
+      "function": "<built-in method __new__ of type object at 0x12a90b0>",
+      "line": 0,
+      "primitive_calls": 3,
+      "self_seconds": 2.7430000000000002e-06,
+      "total_calls": 3
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.714e-06,
+            2.714e-06
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 2.714e-06,
+      "file": "harness/journal_payloads.py",
+      "function": "require",
+      "line": 34,
+      "primitive_calls": 1,
+      "self_seconds": 2.714e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.201e-06,
+            1.512e-06
+          ],
+          "file": "pathlib.py",
+          "function": "_from_parsed_parts",
+          "line": 420
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            6.310000000000001e-07,
+            9.32e-07
+          ],
+          "file": "pathlib.py",
+          "function": "__str__",
+          "line": 437
+        }
+      ],
+      "cumulative_seconds": 2.4440000000000002e-06,
+      "file": "pathlib.py",
+      "function": "_format_parsed_parts",
+      "line": 429,
+      "primitive_calls": 2,
+      "self_seconds": 1.8320000000000002e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            2.375e-06,
+            2.375e-06
+          ],
+          "file": "harness/measure_journal_payloads.py",
+          "function": "legacy_checks",
+          "line": 169
+        }
+      ],
+      "cumulative_seconds": 2.375e-06,
+      "file": "~",
+      "function": "<built-in method time.perf_counter>",
+      "line": 0,
+      "primitive_calls": 2,
+      "self_seconds": 2.375e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.353e-06,
+            2.353e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_evaluate",
+          "line": 824
+        }
+      ],
+      "cumulative_seconds": 2.353e-06,
+      "file": "harness/incremental_runtime.py",
+      "function": "__init__",
+      "line": 356,
+      "primitive_calls": 1,
+      "self_seconds": 2.353e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.5320000000000001e-06,
+            2.3440000000000003e-06
+          ],
+          "file": "harness/journal_inference.py",
+          "function": "__init__",
+          "line": 264
+        }
+      ],
+      "cumulative_seconds": 2.3440000000000003e-06,
+      "file": "harness/journal_inference.py",
+      "function": "_name",
+      "line": 49,
+      "primitive_calls": 2,
+      "self_seconds": 1.5320000000000001e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            4.6200000000000003e-07,
+            4.6200000000000003e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_learning",
+          "line": 66
+        },
+        {
+          "counts_and_times": [
+            4,
+            4,
+            4.81e-07,
+            4.81e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_contract",
+          "line": 93
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.5000000000000003e-07,
+            4.5000000000000003e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_parameters",
+          "line": 117
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.2000000000000002e-07,
+            1.2000000000000002e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_authority",
+          "line": 122
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            5.01e-07,
+            5.01e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "register_checker",
+          "line": 210
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            3.2100000000000003e-07,
+            3.2100000000000003e-07
+          ],
+          "file": "harness/executable_work.py",
+          "function": "__init__",
+          "line": 298
+        }
+      ],
+      "cumulative_seconds": 2.335e-06,
+      "file": "harness/executable_work.py",
+      "function": "require",
+      "line": 47,
+      "primitive_calls": 12,
+      "self_seconds": 2.335e-06,
+      "total_calls": 12
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.092e-06,
+            2.193e-06
+          ],
+          "file": "<frozen posixpath>",
+          "function": "join",
+          "line": 71
+        }
+      ],
+      "cumulative_seconds": 2.193e-06,
+      "file": "<frozen posixpath>",
+      "function": "_get_sep",
+      "line": 41,
+      "primitive_calls": 2,
+      "self_seconds": 1.092e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            1.653e-06,
+            1.653e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_install",
+          "line": 737
+        }
+      ],
+      "cumulative_seconds": 1.653e-06,
+      "file": "~",
+      "function": "<method 'setdefault' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 4,
+      "self_seconds": 1.653e-06,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            4,
+            4,
+            1.522e-06,
+            1.522e-06
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_receipt",
+          "line": 744
+        }
+      ],
+      "cumulative_seconds": 1.522e-06,
+      "file": "harness/incremental_runtime.py",
+      "function": "to_record",
+      "line": 172,
+      "primitive_calls": 4,
+      "self_seconds": 1.522e-06,
+      "total_calls": 4
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.432e-06,
+            1.432e-06
+          ],
+          "file": "pathlib.py",
+          "function": "__init__",
+          "line": 358
+        }
+      ],
+      "cumulative_seconds": 1.432e-06,
+      "file": "~",
+      "function": "<method 'extend' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 2,
+      "self_seconds": 1.432e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.312e-06,
+            1.312e-06
+          ],
+          "file": "harness/executable_work.py",
+          "function": "_answer",
+          "line": 159
+        }
+      ],
+      "cumulative_seconds": 1.312e-06,
+      "file": "harness/executable_work.py",
+      "function": "_result",
+      "line": 155,
+      "primitive_calls": 1,
+      "self_seconds": 1.312e-06,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            2,
+            2,
+            1.072e-06,
+            1.072e-06
+          ],
+          "file": "<frozen posixpath>",
+          "function": "join",
+          "line": 71
+        }
+      ],
+      "cumulative_seconds": 1.072e-06,
+      "file": "~",
+      "function": "<method 'endswith' of 'str' objects>",
+      "line": 0,
+      "primitive_calls": 2,
+      "self_seconds": 1.072e-06,
+      "total_calls": 2
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            8e-08,
+            8e-08
+          ],
+          "file": "harness/executable_work.py",
+          "function": "register_checker",
+          "line": 210
+        },
+        {
+          "counts_and_times": [
+            13,
+            13,
+            9.000000000000001e-07,
+            9.000000000000001e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "register",
+          "line": 142
+        }
+      ],
+      "cumulative_seconds": 9.800000000000001e-07,
+      "file": "~",
+      "function": "<built-in method builtins.callable>",
+      "line": 0,
+      "primitive_calls": 14,
+      "self_seconds": 9.800000000000001e-07,
+      "total_calls": 14
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            9.000000000000001e-08,
+            9.000000000000001e-08
+          ],
+          "file": "pathlib.py",
+          "function": "__init__",
+          "line": 358
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            6.71e-07,
+            6.71e-07
+          ],
+          "file": "<frozen posixpath>",
+          "function": "join",
+          "line": 71
+        },
+        {
+          "counts_and_times": [
+            2,
+            2,
+            2.0000000000000002e-07,
+            2.0000000000000002e-07
+          ],
+          "file": "<frozen posixpath>",
+          "function": "splitroot",
+          "line": 138
+        }
+      ],
+      "cumulative_seconds": 9.61e-07,
+      "file": "~",
+      "function": "<built-in method posix.fspath>",
+      "line": 0,
+      "primitive_calls": 5,
+      "self_seconds": 9.61e-07,
+      "total_calls": 5
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            7.92e-07,
+            7.92e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_drop_cache",
+          "line": 727
+        }
+      ],
+      "cumulative_seconds": 7.92e-07,
+      "file": "~",
+      "function": "<method 'discard' of 'set' objects>",
+      "line": 0,
+      "primitive_calls": 1,
+      "self_seconds": 7.92e-07,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.91e-07,
+            4.91e-07
+          ],
+          "file": "pathlib.py",
+          "function": "is_dir",
+          "line": 870
+        }
+      ],
+      "cumulative_seconds": 4.91e-07,
+      "file": "~",
+      "function": "<built-in method _stat.S_ISDIR>",
+      "line": 0,
+      "primitive_calls": 1,
+      "self_seconds": 4.91e-07,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.61e-07,
+            4.61e-07
+          ],
+          "file": "harness/incremental_runtime.py",
+          "function": "_demand",
+          "line": 765
+        }
+      ],
+      "cumulative_seconds": 4.61e-07,
+      "file": "~",
+      "function": "<method 'pop' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 1,
+      "self_seconds": 4.61e-07,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            4.01e-07,
+            4.01e-07
+          ],
+          "file": "harness/incremental_journal.py",
+          "function": "_migrate_publications",
+          "line": 99
+        }
+      ],
+      "cumulative_seconds": 4.01e-07,
+      "file": "~",
+      "function": "<method 'fetchall' of 'sqlite3.Cursor' objects>",
+      "line": 0,
+      "primitive_calls": 1,
+      "self_seconds": 4.01e-07,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            2.5000000000000004e-07,
+            2.5000000000000004e-07
+          ],
+          "file": "harness/journal_inference.py",
+          "function": "__init__",
+          "line": 264
+        }
+      ],
+      "cumulative_seconds": 2.5000000000000004e-07,
+      "file": "harness/journal_inference.py",
+      "function": "_require",
+      "line": 36,
+      "primitive_calls": 1,
+      "self_seconds": 2.5000000000000004e-07,
+      "total_calls": 1
+    },
+    {
+      "callers": [
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.11e-07,
+            1.11e-07
+          ],
+          "file": "pathlib.py",
+          "function": "__str__",
+          "line": 437
+        },
+        {
+          "counts_and_times": [
+            1,
+            1,
+            1.0000000000000001e-07,
+            1.0000000000000001e-07
+          ],
+          "file": "pathlib.py",
+          "function": "parent",
+          "line": 731
+        }
+      ],
+      "cumulative_seconds": 2.1100000000000002e-07,
+      "file": "pathlib.py",
+      "function": "root",
+      "line": 560,
+      "primitive_calls": 2,
+      "self_seconds": 2.1100000000000002e-07,
+      "total_calls": 2
+    }
+  ],
+  "journal": "orders-0-retained_repair.sqlite",
+  "original_main_file": {
+    "bytes": 9297920,
+    "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d"
+  },
+  "profile_total_self_seconds": 18.511295250999993,
+  "profiled_process_cpu_seconds": 18.444326522,
+  "profiled_wall_seconds": 18.515054540002893,
+  "total_function_calls": 48013102,
+  "unchanged_journal_checks": {
+    "branch_replay_equal": true,
+    "current_answer_sha256": "2f0fd0abe3cbdbe3408db8e297b45c54f7035b8045024c55b029b9117a5f9e3f",
+    "seconds": 18.51131116400211,
+    "status": "needs_model",
+    "storage_audit": {
+      "events": 15,
+      "heads": 1,
+      "publications": 0,
+      "schema": "prlm.journal-storage-audit.v1",
+      "states": 15,
+      "verified": true
+    }
+  }
+}

@@ -8,7 +8,7 @@ The development result is weak: the amended protocol admits one of six initial
 model-generated programs. The independent replay succeeds, but it verifies that
 weak result; it does not turn it into a product advantage. The full held-out
 comparison is running under the same immutable producer and model. Results from
-that comparison will be reported here before final readiness.
+that comparison will be reported here once its terminal artifacts are available.
 
 ## Development observations
 
@@ -53,6 +53,26 @@ accepted model program, complete export and replay, no incorrect ready output,
 complete call/cell accounting, and no unresolved physical invocation. DEV-v3
 passes that infrastructure gate. It is not an accuracy-selection threshold and
 does not establish neural repair or generalization.
+
+The [offline cost diagnosis](dev-v3/COST_DIAGNOSIS.md) retains the full cost
+picture. Three exact duplicate invalid retries used 1,527 generated tokens and
+43.366 provider seconds. The six journals contain 180 copies of eleven original
+observation objects; their measured total is 39,796,736 bytes. Existing timers do
+not isolate how much non-provider time belongs to each persistence or checking
+operation.
+
+A separate [copied-journal storage experiment](dev-v3/payload-spike/README.md)
+reduces those files to 3,239,936 bytes, compared with 10,350,592 bytes for per-body
+zlib. Exact decoded records, schema, and rowids survive, and materialized legacy
+copies pass unchanged Journal audit/replay. Encoding and reading are slower in
+the recorded local measurement. This is an offline storage result, with no live
+runtime change, neural improvement, or serving-latency claim.
+
+The [bounded local profile](dev-v3/offline-profile/README.md) identifies repeated
+JSON validation/encoding as the dominant path in instrumented audit/replay of
+two copied journals. It motivates testing immutable validated values and shared
+canonical representations. It does not allocate the worker's unmeasured time or
+establish the cost of the normal answer path.
 
 ## Frozen held-out comparison
 

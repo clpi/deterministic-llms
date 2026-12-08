@@ -1,0 +1,475 @@
+{
+  "exact_storage_equivalence": true,
+  "experiment_results_sha256": "29a8a3cccabb56fe47c1066b4678f2cddf5b115b4c31a5b81c9796a4b5a1386c",
+  "journal_count": 6,
+  "journals": [
+    {
+      "journal": "access-0-retained_repair.sqlite",
+      "modes": {
+        "cas": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "cdf48ba8843b876bd395ca9a18f12e2fd5bf502e15af4727901905f03eff7f4d",
+          "current_main_file": {
+            "bytes": 602112,
+            "sha256": "cdf48ba8843b876bd395ca9a18f12e2fd5bf502e15af4727901905f03eff7f4d"
+          },
+          "decoded_body_bytes": 9748278,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "inline-zlib": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "8270e934d3ca842e73861b25ef80773e8df19023681996de7280ea68105ac7cc",
+          "current_main_file": {
+            "bytes": 2531328,
+            "sha256": "8270e934d3ca842e73861b25ef80773e8df19023681996de7280ea68105ac7cc"
+          },
+          "decoded_body_bytes": 9748278,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "legacy": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "156b1364af79996bb7609596041add0463e7fed8c1c517d89e64ab3c078a7362",
+          "current_main_file": {
+            "bytes": 9834496,
+            "sha256": "156b1364af79996bb7609596041add0463e7fed8c1c517d89e64ab3c078a7362"
+          },
+          "decoded_body_bytes": 9748278,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "materialized": {
+          "copy_time_hash_matches_current_file": false,
+          "copy_time_sha256": "156b1364af79996bb7609596041add0463e7fed8c1c517d89e64ab3c078a7362",
+          "current_main_file": {
+            "bytes": 9834496,
+            "sha256": "c38ffcaed2e360c2574a3363aec94bf1779c5591382c13c713af0574e9ba75cd"
+          },
+          "decoded_body_bytes": 9748278,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        }
+      },
+      "recorded_runtime_audit_counts_match": true,
+      "reported_runtime_status": "needs_model",
+      "source_main_file": {
+        "bytes": 9834496,
+        "sha256": "1f881e8838d8119371c964e4b8017cc475c300e73fbd0084daea005d632e0121"
+      }
+    },
+    {
+      "journal": "eligibility-0-retained_repair.sqlite",
+      "modes": {
+        "cas": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "5c5954655b4532bbe7a1afc366f427610f481af7ec3893e25aa1c9ae082ffbd1",
+          "current_main_file": {
+            "bytes": 442368,
+            "sha256": "5c5954655b4532bbe7a1afc366f427610f481af7ec3893e25aa1c9ae082ffbd1"
+          },
+          "decoded_body_bytes": 6146015,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "inline-zlib": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "4617a2da711837e62a32e5d02362dbe83b1ec36efcb34d155f003d8d29aef6a6",
+          "current_main_file": {
+            "bytes": 1626112,
+            "sha256": "4617a2da711837e62a32e5d02362dbe83b1ec36efcb34d155f003d8d29aef6a6"
+          },
+          "decoded_body_bytes": 6146015,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "legacy": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "01217e95dab3bb3247b3074a7231a6146f5808021cabdcb86649569a8888f14b",
+          "current_main_file": {
+            "bytes": 6230016,
+            "sha256": "01217e95dab3bb3247b3074a7231a6146f5808021cabdcb86649569a8888f14b"
+          },
+          "decoded_body_bytes": 6146015,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "materialized": {
+          "copy_time_hash_matches_current_file": false,
+          "copy_time_sha256": "01217e95dab3bb3247b3074a7231a6146f5808021cabdcb86649569a8888f14b",
+          "current_main_file": {
+            "bytes": 6230016,
+            "sha256": "dc453afdf894bec6a303dc58bf36f825fa574a474cae7e72415723bfc8eb12ce"
+          },
+          "decoded_body_bytes": 6146015,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        }
+      },
+      "recorded_runtime_audit_counts_match": true,
+      "reported_runtime_status": "needs_model",
+      "source_main_file": {
+        "bytes": 6230016,
+        "sha256": "8c7d6b4a23e76ca6d2efad7f44c18ada8b95a3ca31dfca774c3cb1c3b7c526d4"
+      }
+    },
+    {
+      "journal": "events-0-retained_repair.sqlite",
+      "modes": {
+        "cas": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "076e13d470367df3dca7741a3107a72a0df3679037a4b79503035dba1b1a288d",
+          "current_main_file": {
+            "bytes": 540672,
+            "sha256": "076e13d470367df3dca7741a3107a72a0df3679037a4b79503035dba1b1a288d"
+          },
+          "decoded_body_bytes": 6420772,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "inline-zlib": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "aea7aa4b67264c3954f56a43c82c58ada45fabcac8de2803ac089cf78771149c",
+          "current_main_file": {
+            "bytes": 1691648,
+            "sha256": "aea7aa4b67264c3954f56a43c82c58ada45fabcac8de2803ac089cf78771149c"
+          },
+          "decoded_body_bytes": 6420772,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "legacy": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "6f5271add490a66cd97cb356fd023f83fdc5ef518df60816c14341fe71c56083",
+          "current_main_file": {
+            "bytes": 6504448,
+            "sha256": "6f5271add490a66cd97cb356fd023f83fdc5ef518df60816c14341fe71c56083"
+          },
+          "decoded_body_bytes": 6420772,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "materialized": {
+          "copy_time_hash_matches_current_file": false,
+          "copy_time_sha256": "6f5271add490a66cd97cb356fd023f83fdc5ef518df60816c14341fe71c56083",
+          "current_main_file": {
+            "bytes": 6504448,
+            "sha256": "101564265cc052d362709d03151431041e27f9bae60e188a2110f7ceb67016d4"
+          },
+          "decoded_body_bytes": 6420772,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        }
+      },
+      "recorded_runtime_audit_counts_match": true,
+      "reported_runtime_status": "needs_model",
+      "source_main_file": {
+        "bytes": 6504448,
+        "sha256": "40761a90d062fe4e5e2aac52576e2607ae5516a0205353a28ec14691facec083"
+      }
+    },
+    {
+      "journal": "orders-0-retained_repair.sqlite",
+      "modes": {
+        "cas": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "8577d464aaf8ca7050f6c90384813b0897af83770eeacaa13442649cff17ff38",
+          "current_main_file": {
+            "bytes": 659456,
+            "sha256": "8577d464aaf8ca7050f6c90384813b0897af83770eeacaa13442649cff17ff38"
+          },
+          "decoded_body_bytes": 9211754,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "inline-zlib": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "cc8a272139bc300371a0bb3fe9a75cd4096a381e5aebf351e3d1c5e8fe6444f5",
+          "current_main_file": {
+            "bytes": 2404352,
+            "sha256": "cc8a272139bc300371a0bb3fe9a75cd4096a381e5aebf351e3d1c5e8fe6444f5"
+          },
+          "decoded_body_bytes": 9211754,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "legacy": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "52b1389c9cac761ec6848543030892e3b77c1001808f086c1402e45cfd35e98b",
+          "current_main_file": {
+            "bytes": 9297920,
+            "sha256": "52b1389c9cac761ec6848543030892e3b77c1001808f086c1402e45cfd35e98b"
+          },
+          "decoded_body_bytes": 9211754,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "materialized": {
+          "copy_time_hash_matches_current_file": false,
+          "copy_time_sha256": "52b1389c9cac761ec6848543030892e3b77c1001808f086c1402e45cfd35e98b",
+          "current_main_file": {
+            "bytes": 9297920,
+            "sha256": "620831e4308afe9b292189de4dd22977b3c871c7c1c2e36b8c74414f310683d5"
+          },
+          "decoded_body_bytes": 9211754,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        }
+      },
+      "recorded_runtime_audit_counts_match": true,
+      "reported_runtime_status": "needs_model",
+      "source_main_file": {
+        "bytes": 9297920,
+        "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d"
+      }
+    },
+    {
+      "journal": "ranking-0-retained_repair.sqlite",
+      "modes": {
+        "cas": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "6c755de6e8e8cc9b628f657de06ad9d0b2610e81894697f372f841d0be309ff5",
+          "current_main_file": {
+            "bytes": 471040,
+            "sha256": "6c755de6e8e8cc9b628f657de06ad9d0b2610e81894697f372f841d0be309ff5"
+          },
+          "decoded_body_bytes": 2996318,
+          "records": {
+            "events": 9,
+            "heads": 1,
+            "publications": 0,
+            "states": 9
+          },
+          "row_comparisons": 19
+        },
+        "inline-zlib": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "236e1c9e1f4228f868e9881b19dbc91c8522dd7bda766c700d7b4953ee6a07f2",
+          "current_main_file": {
+            "bytes": 831488,
+            "sha256": "236e1c9e1f4228f868e9881b19dbc91c8522dd7bda766c700d7b4953ee6a07f2"
+          },
+          "decoded_body_bytes": 2996318,
+          "records": {
+            "events": 9,
+            "heads": 1,
+            "publications": 0,
+            "states": 9
+          },
+          "row_comparisons": 19
+        },
+        "legacy": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "59ccb7123e188ca65462e1cfd72e7673737c18607a5ef430ded8c101da35a83a",
+          "current_main_file": {
+            "bytes": 3063808,
+            "sha256": "59ccb7123e188ca65462e1cfd72e7673737c18607a5ef430ded8c101da35a83a"
+          },
+          "decoded_body_bytes": 2996318,
+          "records": {
+            "events": 9,
+            "heads": 1,
+            "publications": 0,
+            "states": 9
+          },
+          "row_comparisons": 19
+        },
+        "materialized": {
+          "copy_time_hash_matches_current_file": false,
+          "copy_time_sha256": "59ccb7123e188ca65462e1cfd72e7673737c18607a5ef430ded8c101da35a83a",
+          "current_main_file": {
+            "bytes": 3063808,
+            "sha256": "212a2926b50b09f12b3550925feff33d4bbb50b32bb576e548be15109c5654bb"
+          },
+          "decoded_body_bytes": 2996318,
+          "records": {
+            "events": 9,
+            "heads": 1,
+            "publications": 0,
+            "states": 9
+          },
+          "row_comparisons": 19
+        }
+      },
+      "recorded_runtime_audit_counts_match": true,
+      "reported_runtime_status": "ready",
+      "source_main_file": {
+        "bytes": 3063808,
+        "sha256": "c1855dea7fd69afbd861bcb8a833ba8f90d2e7fc4fe4ac32913df72d5938ecdd"
+      }
+    },
+    {
+      "journal": "reconciliation-0-retained_repair.sqlite",
+      "modes": {
+        "cas": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "474ad8cb99e4f5fe19399f44cda1ebff423833e9d02b934006faf5e76a2b329e",
+          "current_main_file": {
+            "bytes": 524288,
+            "sha256": "474ad8cb99e4f5fe19399f44cda1ebff423833e9d02b934006faf5e76a2b329e"
+          },
+          "decoded_body_bytes": 4781946,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "inline-zlib": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "0a77dfa01349192ffe1b4329e8b6bab7a09829aeb1e689b6a9316964aa8a308c",
+          "current_main_file": {
+            "bytes": 1265664,
+            "sha256": "0a77dfa01349192ffe1b4329e8b6bab7a09829aeb1e689b6a9316964aa8a308c"
+          },
+          "decoded_body_bytes": 4781946,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "legacy": {
+          "copy_time_hash_matches_current_file": true,
+          "copy_time_sha256": "c2dafaed62918cbee66aa3e03c6aed6170d718101bd5c67e99ce5032e195bede",
+          "current_main_file": {
+            "bytes": 4866048,
+            "sha256": "c2dafaed62918cbee66aa3e03c6aed6170d718101bd5c67e99ce5032e195bede"
+          },
+          "decoded_body_bytes": 4781946,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        },
+        "materialized": {
+          "copy_time_hash_matches_current_file": false,
+          "copy_time_sha256": "c2dafaed62918cbee66aa3e03c6aed6170d718101bd5c67e99ce5032e195bede",
+          "current_main_file": {
+            "bytes": 4866048,
+            "sha256": "bf415e843ee350bc07ed1db7f06b15f0cf12ed11d7e2e249a7a42f999d00f4d8"
+          },
+          "decoded_body_bytes": 4781946,
+          "records": {
+            "events": 15,
+            "heads": 1,
+            "publications": 0,
+            "states": 15
+          },
+          "row_comparisons": 31
+        }
+      },
+      "recorded_runtime_audit_counts_match": true,
+      "reported_runtime_status": "needs_model",
+      "source_main_file": {
+        "bytes": 4866048,
+        "sha256": "061ed1ac3f4ff999f46fb778016a5677c47b73367d7112bad5552fdc0b5b03c0"
+      }
+    }
+  ],
+  "new_model_calls": 0,
+  "original_publication_rows": 0,
+  "physical_bytes": {
+    "cas": 3239936,
+    "inline-zlib": 10350592,
+    "legacy": 39796736,
+    "materialized": 39796736,
+    "source": 39796736
+  },
+  "ratios": {
+    "inline_zlib_to_cas": 3.1946902654867255,
+    "raw_to_cas": 12.283185840707965
+  },
+  "row_comparisons": 696,
+  "runtime_replay_run_by_this_verifier": false,
+  "schema": "prlm.journal-payload-independent-review.v1",
+  "scope": "Independent flat-frame decoding and exact row/schema/rowid comparison of quiescent offline copies. Materialized copy-time hashes precede Journal initialization; current post-audit identities are recorded separately. Runtime audit results are cross-checked as recorded evidence, not rerun here. No live integration, crash recovery, production speedup, model-quality improvement, or authentication beyond the supplied source identities is claimed.",
+  "verifier_sha256": "87fbead6970a65d3173b63585f0d07ae87ba55d6c7774d78442323bff25e15fa"
+}

@@ -1,0 +1,70 @@
+{
+  "environment": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "zlib": "1.3.2"
+  },
+  "limits": [
+    "No live Journal integration; existing readers do not understand encoded copies.",
+    "No improvement to original full-state serialization/cloning/canonicalization/hashing CPU paths.",
+    "No new inference or model call; no service, tail-latency, memory-RSS, throughput, or universal-scale result.",
+    "Timing is one local execution with two sequential read scans per mode; no confidence interval or attribution to HF worker overhead.",
+    "Public hashes verify content identity and do not authenticate a writer.",
+    "Actual DEV3 journals have zero publications; receipt/cursor preservation is exercised by the sparse-rowid functional fixture.",
+    "Legacy TEXT compatibility is bounded by MAX_BODY=64 MiB, not universal historical-data compatibility."
+  ],
+  "materialization_hash_phases": {
+    "explanation": "Journal initialization changes SQLite physical header/journal-mode state. The final main-file hashes can differ from copy-time hashes while exact decoded rows/schema/rowids remain equal. Neither phase hash replaces semantic identity checks.",
+    "final_post_journal_checks": {
+      "access-0-retained_repair.sqlite": {
+        "bytes": 9834496,
+        "sha256": "c38ffcaed2e360c2574a3363aec94bf1779c5591382c13c713af0574e9ba75cd"
+      },
+      "eligibility-0-retained_repair.sqlite": {
+        "bytes": 6230016,
+        "sha256": "dc453afdf894bec6a303dc58bf36f825fa574a474cae7e72415723bfc8eb12ce"
+      },
+      "events-0-retained_repair.sqlite": {
+        "bytes": 6504448,
+        "sha256": "101564265cc052d362709d03151431041e27f9bae60e188a2110f7ceb67016d4"
+      },
+      "orders-0-retained_repair.sqlite": {
+        "bytes": 9297920,
+        "sha256": "620831e4308afe9b292189de4dd22977b3c871c7c1c2e36b8c74414f310683d5"
+      },
+      "ranking-0-retained_repair.sqlite": {
+        "bytes": 3063808,
+        "sha256": "212a2926b50b09f12b3550925feff33d4bbb50b32bb576e548be15109c5654bb"
+      },
+      "reconciliation-0-retained_repair.sqlite": {
+        "bytes": 4866048,
+        "sha256": "bf415e843ee350bc07ed1db7f06b15f0cf12ed11d7e2e249a7a42f999d00f4d8"
+      }
+    },
+    "recorded_in_RESULTS": "materialization.copy is measured immediately after writing and closing each decoded legacy copy, before Journal initialization/audit"
+  },
+  "measurement_report_sha256": "29a8a3cccabb56fe47c1066b4678f2cddf5b115b4c31a5b81c9796a4b5a1386c",
+  "prior_diagnosis_sha256": {
+    "COST_DIAGNOSIS.json": "3a57a615381c65fbd49277d782b45eb41ba6fd2e61844412530381ea188d9db6",
+    "COST_DIAGNOSIS.md": "41c94d5f13fb6fc65f1303d68b9ac610eda5accd03a9032cce928d985dee31f3"
+  },
+  "purpose": "Bounded offline storage experiment on immutable DEV3 evidence copies; original producer and active EVAL unchanged.",
+  "schema": "prlm.journal-payload-experiment-context.v1",
+  "source_archive_manifest_sha256": "7ee46ae64ce517f267ba1aeddaf967b96aa24411c75d2be79da8f15f6b98d04f",
+  "source_commit": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
+  "source_sha256": {
+    "harness/journal_payloads.py": "c3cce8dd3103af67b5d547ed6a76847283862f067ee49560290bcc01322c3160",
+    "harness/measure_journal_payloads.py": "11bd65b68ebfe3629702c80168dde1504b1a6b961fd0d0c63a4f817a29628925",
+    "harness/test_journal_payloads.py": "734719e49d4430ec153c0a8ce13aa3d13ba2346ec9d02ac12b9dd08d50b74d81",
+    "harness/test_journal_payloads_adversarial.py": "2354a732819a7abe70de7dd605e71eccfb8ee4e7c6dbe141b6c4f576e0b3e050",
+    "harness/verify_journal_payloads.py": "87fbead6970a65d3173b63585f0d07ae87ba55d6c7774d78442323bff25e15fa"
+  },
+  "tests": {
+    "functional_and_materialization": 10,
+    "independent_adversarial": 14,
+    "passed": 24
+  }
+}
