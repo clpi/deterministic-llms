@@ -1,0 +1,53 @@
+{
+  "artifact_export_complete": false,
+  "artifact_export_status": "failed",
+  "attempt_id": "relations-eval-v1",
+  "child_command": [
+    "/usr/bin/python3",
+    "-u",
+    "/tmp/idol-hf-source-abe7t833/harness/executable_relations_hf.py",
+    "--outdir",
+    "/tmp/relations-output/experiment",
+    "--contract",
+    "/tmp/idol-hf-source-abe7t833/tasks/EXECUTABLE_RELATIONS_EXPERIMENT.json",
+    "--seconds",
+    "4357",
+    "--phase",
+    "eval",
+    "--source-commit",
+    "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d"
+  ],
+  "child_exit_code": -15,
+  "child_seconds": 4477,
+  "contract_sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646",
+  "credentials_injected": false,
+  "credentials_removed_names": [],
+  "declared_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+  "export_failure": {
+    "message": "checkpoint transport reached its bounded deadline",
+    "type": "DeadlineExceeded"
+  },
+  "failure": {
+    "message": "bounded operation exceeded its deadline",
+    "type": "DeadlineExceeded"
+  },
+  "final_export_budget": {
+    "available_seconds": 300,
+    "deadline_at_wall_seconds": 4785.015929204001,
+    "qualified_completed_main": false,
+    "qualified_completed_worker": false,
+    "started_at_wall_seconds": 4485.015929204001,
+    "unused_body_headroom_admitted": false
+  },
+  "launcher_exit_code": 124,
+  "phase": "main",
+  "provider_image_independently_verified": false,
+  "schema": "prlm.idol-hf.job.v1",
+  "scope_complete": false,
+  "seconds": 4484,
+  "shutdown_export_allowance_seconds": 315,
+  "source_sha": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
+  "status": "FAILED",
+  "total_wall_seconds_limit": 4799,
+  "wall_seconds": 4772.435476085
+}

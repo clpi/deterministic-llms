@@ -49,7 +49,8 @@ tasks after the declared protocol amendment: **11 calls, 4,405 generated tokens*
 zero incorrect ready outputs. Complete artifact recovery and independent replay
 passed. This is a weak synthesis-quality result, and earlier failed runs remain
 retained. The held-out comparison against direct answers, synthesize-once programs,
-and current-only repair is running under the unchanged producer and model.
+and current-only repair ended at its deadline with incomplete evidence under the
+unchanged producer and model. No held-out superiority result is admitted.
 
 - [Experiment results, negative evidence, resources, and offline reproduction](results/executable-relations-hf/README.md)
 - [Architecture and economic hypothesis](docs/EXECUTABLE_INTELLIGENCE.md)
