@@ -2,7 +2,7 @@
 16 and 17 on one GPU, many paths decoded at once, then the unchanged scorers on those rows.
 
   python gpu_gen.py all OUTDIR [--hub REPO] [--limit N] [--batch B]   every model, rewards, scoring
-  python gpu_gen.py model MODEL OUTDIR [--limit N] [--batch B]        one model's generation
+  python gpu_gen.py model MODEL OUTDIR [--bench B] [--limit N] [--batch B]  one model's generation
   python gpu_gen.py prm OUTDIR                                        rewards for every stackgen file
   python gpu_gen.py score OUTDIR                                      amendments 15, 16, 17 on OUTDIR
 
@@ -90,6 +90,10 @@ class LM:
         pos = (mask.cumsum(-1) - 1).clamp(min=0)
         rngs = [np.random.default_rng(seed) if mode == "sample" else None for _, mode, seed in items]
         greedy = torch.tensor([g is None for g in rngs], device=self.device)
+        # A stop string first appears when the newest token completes it, so it lies inside the text of
+        # the last len(stop) tokens (every token decodes to at least one character); a path stops at the
+        # first such step, so looking at the tail is the same test as looking at the whole path.
+        tail = 2 * max(len(s) for s in stops) + 8             # margin for tokens that decode to partial bytes
         toks, stats, done = [[] for _ in range(n)], [[] for _ in range(n)], [False] * n
         with torch.inference_mode():
             o = self.m(input_ids=ids, attention_mask=mask, position_ids=pos, use_cache=True, logits_to_keep=1)
@@ -116,7 +120,7 @@ class LM:
                         continue
                     toks[r].append(vv[r])
                     stats[r].append((cc[r], ss[r], ll[r], bool(aa[r]), bool(ce[r])))
-                    if vv[r] in EOS_IDS or len(toks[r]) >= max_new or any(s in self.decode(toks[r]) for s in stops):
+                    if vv[r] in EOS_IDS or len(toks[r]) >= max_new or any(s in self.decode(toks[r][-tail:]) for s in stops):
                         done[r] = True
                 if all(done):
                     break
@@ -332,10 +336,11 @@ def plan(model):
     return [("math", 100)], "bfloat16"
 
 
-def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None):
+def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None, only=None):
     os.makedirs(outdir, exist_ok=True)
     tag = model.replace("/", "_")
     benches, dtype = plan(model)
+    benches = [x for x in benches if only is None or x[0] == only]
     todo = [(b, n) for b, n in benches if not os.path.exists(os.path.join(outdir, f"stackgen-{b}-{tag}-gpu.jsonl"))]
     if not todo:
         return
@@ -440,7 +445,7 @@ def main():
     limit = int(opt("--limit")) if opt("--limit") else None
     batch, hub = int(opt("--batch", 64)), opt("--hub")
     if a[0] == "model":
-        return run_model(a[1], a[2], limit, batch, hub)
+        return run_model(a[1], a[2], limit, batch, hub, only=opt("--bench"))
     if a[0] == "prm":
         return run_prm(a[1], hub)
     if a[0] == "score":
