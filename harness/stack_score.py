@@ -379,7 +379,7 @@ def main(outfile, stackdir, verifydir, freshdir, mathdir=None, extra_checks=True
     frozen = json.load(open(os.path.join(ROOT, "out", "value", "final", "CERTIFY.json")))["frozen_base"]
     mp = os.path.join(ROOT, "out", "value", "final", "MATH.json")
     frozen_math = json.load(open(mp))["frozen"]["decoder_base"] if os.path.exists(mp) else None
-    out, pooled = {"rows": {}}, {"A": [], "B": [], "F8": [], "F9": [], "F0": []}
+    out, pooled = {"rows": {}}, {"A": [], "B": [], "F8": [], "F9": [], "F0": [], "A4": [], "B4": []}
     for bench, R in srcs:
         for repo in sorted({k[0] for k in R}):
             keys = sorted(k for k in R if k[0] == repo)
@@ -394,14 +394,17 @@ def main(outfile, stackdir, verifydir, freshdir, mathdir=None, extra_checks=True
                 Ms.append(members(P, base))
             shuffle_signals(Ps, seed=17)
             r = score_row(Ps, Ms)
+            if "4B" not in repo:                   # log record 5014: claims must also hold without the 4B row
+                pooled["A4"] += r["_A"]; pooled["B4"] += r["_B"]
             for a, b in (("A", "_A"), ("B", "_B"), ("F8", "_F8"), ("F9", "_F9"), ("F0", "_F0")):
                 pooled[a] += r.pop(b)
             out["rows"][f"{bench}:{repo}"] = r
     out["pooled"] = V.verdict(pooled["A"], pooled["B"])
+    out["pooled_without_4B"] = V.verdict(pooled["A4"], pooled["B4"])
     want = {"gsm8k:Qwen/Qwen3-0.6B-Base": 400, "gsm8k:Qwen/Qwen3-1.7B-Base": 400, "math:Qwen/Qwen3-1.7B-Base": 500, "math:Qwen/Qwen3-4B-Base": 100}
     out["complete"] = {k: r["problems"] for k, r in out["rows"].items()} == want
     # the claims are over all four complete rows; a partial summary reports statistics but claims nothing
-    out["S17_primary"] = out["complete"] and out["pooled"]["verdict"] == "WIN" and not any(r["S17_vs_floor"]["verdict"] == "LOSS" for r in out["rows"].values())
+    out["S17_primary"] = out["complete"] and out["pooled"]["verdict"] == "WIN" and out["pooled_without_4B"]["verdict"] == "WIN" and not any(r["S17_vs_floor"]["verdict"] == "LOSS" for r in out["rows"].values())
     out["S17_compute"] = all(r["tokens"]["S17"] <= r["tokens"]["F0@24"] for r in out["rows"].values())
     out["PRM_pooled"] = {"F8_vs_F0": V.verdict(pooled["F8"], pooled["F0"]), "F9_vs_F0": V.verdict(pooled["F9"], pooled["F0"])}
     json.dump(out, open(outfile, "w"), indent=1)

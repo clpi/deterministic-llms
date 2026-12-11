@@ -367,6 +367,7 @@ def summary(outfile, vdir, freshdir, mathdir):
             y["d16_shuffled"] = d16(y["t16"], y["keys"], passes, y["base"])
     out = {"frozen": {"gsm8k": frozen, "math": frozen_math}, "rows": {}}
     pa, pb, pc, pd, pr, pw = [], [], [], [], 0, 0
+    qa, qb, qr, qw = [], [], 0, 0
     diag = {"checkers": 0, "error_any": 0, "error_all": 0, "pass_none": 0, "pass_all": 0, "pass_one": 0}
     for (bench, repo), D in sorted(P.items()):
         T_ = sorted(i for i in D if bench == "gsm8k" or "4B" in repo or i % 2 == 1)
@@ -403,14 +404,19 @@ def summary(outfile, vdir, freshdir, mathdir):
             "F7_vs_F0": V.verdict([D[i]["ok"]["F7"] for i in T_], [D[i]["ok"]["F0"] for i in T_])}
         pa += A; pb += B; pr += right; pw += wrong
         pc += [D[i]["ok"]["F7"] for i in T_]; pd += [D[i]["ok"]["F0"] for i in T_]
+        if "4B" not in repo:                       # log record 5014: MATH claims must also hold without the 4B row
+            qa += A; qb += B; qr += right; qw += wrong
     out["pooled_V1"] = V.verdict(pa, pb)
+    out["pooled_V1_without_4B"] = V.verdict(qa, qb)
     want = {"gsm8k:Qwen/Qwen3-0.6B-Base": 400, "gsm8k:Qwen/Qwen3-1.7B-Base": 400, "math:Qwen/Qwen3-1.7B-Base": 250, "math:Qwen/Qwen3-4B-Base": 100}
     out["complete"] = {k: v["test_problems"] for k, v in out["rows"].items()} == want
     # the claims are over all four complete rows; a partial summary reports statistics but claims nothing
-    out["V1_primary"] = out["complete"] and out["pooled_V1"]["verdict"] == "WIN" and not any(x["V1_vs_floor"]["verdict"] == "LOSS" for x in out["rows"].values())
+    out["V1_primary"] = (out["complete"] and out["pooled_V1"]["verdict"] == "WIN" and out["pooled_V1_without_4B"]["verdict"] == "WIN"
+                         and not any(x["V1_vs_floor"]["verdict"] == "LOSS" for x in out["rows"].values()))
     out["overrides_right"], out["overrides_wrong"] = pr, pw
     out["override_precision_p"] = round(K.binom_one_sided(pr, pr + pw), 5)
-    out["V2"] = out["complete"] and pr > pw and out["override_precision_p"] < 0.05
+    out["override_precision_p_without_4B"] = round(K.binom_one_sided(qr, qr + qw), 5)
+    out["V2"] = out["complete"] and pr > pw and out["override_precision_p"] < 0.05 and qr > qw and out["override_precision_p_without_4B"] < 0.05
     out["V3_F7_vs_F0_pooled"] = V.verdict(pc, pd)
     out["V4"] = {k: (v if k == "checkers" else round(v / max(1, diag["checkers"]), 4)) for k, v in diag.items()}
     out["math_included"] = any(b == "math" for b, _ in P)

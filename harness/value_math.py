@@ -164,7 +164,13 @@ def check(d):
     rates = [c["argmax_rate"] for r in R.values() for s in ("cot-greedy", "pal-greedy") for c in r["conf"][s] if c]
     rep = [v for r in R.values() for v in (r.get("replay_identical") or {}).values()]
     low = sum(x < 0.99 for x in rates)
-    print(json.dumps({"rows": len(R), "greedy_paths": len(rates), "below_0.99": low, "replay": [len(rep), sum(rep)]}))
+    # log record 5014: float32 rows must pass; bfloat16 rows (whole-prefix vs cached bf16 argmaxes) are reported only
+    f32 = [c["argmax_rate"] for r in R.values() if (r.get("inputs") or {}).get("dtype", "float32") == "float32"
+           for s in ("cot-greedy", "pal-greedy") for c in r["conf"][s] if c]
+    low32 = sum(x < 0.99 for x in f32)
+    print(json.dumps({"rows": len(R), "greedy_paths": len(rates), "below_0.99": low, "float32_paths": len(f32),
+                      "float32_below_0.99": low32, "replay": [len(rep), sum(rep)]}))
+    rates, low = f32, low32
     if not rates or low > 0.01 * len(rates):
         raise SystemExit("teacher-forced pass is not aligned with the generated greedy paths")
     if not rep or not all(rep):
@@ -261,6 +267,7 @@ def summary(outfile, d):
     sel8 = pick([S.name(x) for x in space if S.CLASS[x[0]] == 8], dev)
     out["frozen"] = {"decoder_base": base, "search_16": sel16, "search_8": sel8}
     pa, pb, pc, pd, pr, pw = [], [], [], [], 0, 0
+    qa, qb, qc, qd, qr, qw = [], [], [], [], 0, 0
     for repo in repos:
         T_ = test[repo]
         acc = lambda nm: sum(res[k]["rules"][nm][0] for k in T_) / len(T_)
@@ -295,14 +302,19 @@ def summary(outfile, d):
                              "decoder_vs_base": V.verdict(D, B),
                              "gamed_test_pick": max([S.name(x) for x in space], key=lambda nm: (acc(nm), -tok(nm)))}
         pa += D; pb += F; pc += S16; pd += F16; pr += right; pw += wrong
+        if "4B" not in repo:                       # log record 5014: claims must also hold without the 4B row
+            qa += D; qb += F; qc += S16; qd += F16; qr += right; qw += wrong
     out["pooled_M1"] = V.verdict(pa, pb)
     out["pooled_M2"] = V.verdict(pc, pd)
+    out["pooled_M1_without_4B"] = V.verdict(qa, qb)
+    out["pooled_M2_without_4B"] = V.verdict(qc, qd)
     out["override_precision_p"] = round(K.binom_one_sided(pr, pr + pw), 5)
     out["overrides_right"], out["overrides_wrong"] = pr, pw
     rows = [x["M1_vs_floor"] for x in out["rows"].values()]
-    out["M1_primary"] = out["pooled_M1"]["verdict"] == "WIN" and not any(x["verdict"] == "LOSS" for x in rows)
-    out["M2"] = out["pooled_M2"]["verdict"] == "WIN"
-    out["M3"] = pr > pw and out["override_precision_p"] < 0.05
+    out["override_precision_p_without_4B"] = round(K.binom_one_sided(qr, qr + qw), 5)
+    out["M1_primary"] = out["pooled_M1"]["verdict"] == "WIN" and out["pooled_M1_without_4B"]["verdict"] == "WIN" and not any(x["verdict"] == "LOSS" for x in rows)
+    out["M2"] = out["pooled_M2"]["verdict"] == "WIN" and out["pooled_M2_without_4B"]["verdict"] == "WIN"
+    out["M3"] = pr > pw and out["override_precision_p"] < 0.05 and qr > qw and out["override_precision_p_without_4B"] < 0.05
     json.dump(out, open(outfile, "w"), indent=1)
     print(json.dumps(out))
 
