@@ -27,7 +27,10 @@ def load_dir(d, pat, pred):
     for p in sorted(glob.glob(os.path.join(d, "**", pat), recursive=True)):
         for l in open(p):
             if l.strip():
-                r = json.loads(l)
+                try:
+                    r = json.loads(l)
+                except json.JSONDecodeError:            # a line cut off when a runner was shut down mid-write
+                    continue
                 k = pred(r)
                 if k:
                     out[k] = r

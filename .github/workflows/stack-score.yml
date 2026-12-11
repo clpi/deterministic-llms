@@ -30,16 +30,16 @@ jobs:
           s, v = json.load(open("out/value/stack-runs.json")), json.load(open("out/value/verify-runs.json"))
           for k, x in (("FRESH", s["fresh"]), ("MATH", s["math"]), ("SG", s["stack_gsm"]), ("SM", s["stack_math"]),
                        ("VG", v["verify_gsm"]), ("VM", v["verify_math"])):
-              print(f"{k}={x or ''}")
+              print(f"{k}='{' '.join(str(y) for y in x) if isinstance(x, list) else (x or '')}'")   # a part may span several runs
           PY
           . ./ids.env
           if [ -z "$SG" ] || [ -z "$VG" ]; then echo "GSM8K stack or verify rows not recorded yet: nothing to score"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
           dl() { for t in 1 2 3 4 5; do gh run download "$1" -R "$GITHUB_REPOSITORY" -p "$2" -D "$3" && return 0; sleep $((60 * t)); done; return 1; }
           mkdir -p fresh mathrows stk ver
           dl "$FRESH" "fresh-[0-9]*" fresh
-          dl "$SG" "stack-[0-9]*" stk/gsm
+          for r in $SG; do dl "$r" "stack-[0-9]*" "stk/gsm/$r"; done
           dl "$VG" "verify-[0-9]*" ver/gsm
-          if [ -n "$SM" ] && [ -n "$VM" ] && [ -n "$MATH" ]; then dl "$MATH" "math-[0-9]*" mathrows; dl "$SM" "stack-[0-9]*" stk/math; dl "$VM" "verify-[0-9]*" ver/math; echo "USE_MATH=1" >> "$GITHUB_ENV"; fi
+          if [ -n "$SM" ] && [ -n "$VM" ] && [ -n "$MATH" ]; then dl "$MATH" "math-[0-9]*" mathrows; for r in $SM; do dl "$r" "stack-[0-9]*" "stk/math/$r"; done; dl "$VM" "verify-[0-9]*" ver/math; echo "USE_MATH=1" >> "$GITHUB_ENV"; fi
           echo "fresh: $(ls fresh | wc -l), stack files: $(find stk -name 'stack-*.jsonl' | wc -l), verify files: $(find ver -name '*.jsonl' | wc -l)"
       - name: Tests, then the score (printed in full)
         if: env.SKIP != '1'

@@ -1,0 +1,42 @@
+name: math-check
+# Diagnostic only, no model: where the teacher-forced pass of the MATH-500 rows (VALUE_AMEND_15)
+# disagrees with the generated greedy paths, per model and problem. value_math.py check stopped
+# run 47518672165's summary with 29 of 1,200 greedy paths below argmax_rate 0.99.
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/math-check.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Rows of the MATH run
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: for t in 1 2 3 4 5; do gh run download 47518672165 -R "$GITHUB_REPOSITORY" -p "math-[0-9]*" -D rows && break; sleep $((60 * t)); done
+      - name: Misaligned greedy paths by model
+        run: |
+          python3 - <<'PY'
+          import glob, json, collections
+          by = collections.defaultdict(list)
+          n = collections.Counter()
+          for p in glob.glob("rows/**/math-*.jsonl", recursive=True):
+              for l in open(p):
+                  if not l.strip():
+                      continue
+                  r = json.loads(l)
+                  for s in ("cot-greedy", "pal-greedy"):
+                      for c in r["conf"][s]:
+                          if c:
+                              n[r["repo"]] += 1
+                              if c["argmax_rate"] < 0.99:
+                                  by[r["repo"]].append((r["index"], s, round(c["argmax_rate"], 4), c["tokens"]))
+          for repo in sorted(n):
+              print(repo, "greedy paths", n[repo], "below 0.99:", len(by[repo]))
+              for x in sorted(by[repo]):
+                  print("  ", x)
+          PY

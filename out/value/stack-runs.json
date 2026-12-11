@@ -1,7 +1,10 @@
 {
  "fresh": 46159395792,
- "math": null,
+ "math": 47518672165,
  "stack_gsm": null,
  "stack_math": null,
- "note": "Sources for amendment 17 (tasks/VALUE_AMEND_17.json). fresh/math: the runs whose stored rows are extended. stack_gsm/stack_math: once a stack run has produced a part's rows, its id goes here so a later run reuses them. Changing this file on a claude/ branch runs .github/workflows/stack.yml; scoring is .github/workflows/stack-score.yml."
+ "note": "Sources for amendment 17 (tasks/VALUE_AMEND_17.json). fresh/math: the runs whose stored rows are extended. stack_gsm/stack_math: once a stack run has produced a part's rows, its id goes here so a later run reuses them. Changing this file on a claude/ branch runs .github/workflows/stack.yml; scoring is .github/workflows/stack-score.yml. stack_runs: earlier stack runs whose finished rows are kept; a new run generates only the shards with rows still missing, resuming each from its earlier files (harness/stack_resume.py). stack_gsm/stack_math may be a list of run ids.",
+ "stack_runs": [
+  47523866357
+ ]
 }

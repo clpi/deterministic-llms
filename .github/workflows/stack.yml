@@ -8,6 +8,7 @@ on:
     branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
       - harness/value_stack.py
+      - harness/stack_resume.py
       - out/value/stack-runs.json
       - .github/run/stack
 permissions:
@@ -29,18 +30,26 @@ jobs:
       - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
       - name: Reward model reproduces its reference behaviour (sound solution outscores a corrupted one)
         run: cd harness && python value_stack.py prmtest
+      - name: Download the rows of earlier stack runs (out/value/stack-runs.json "stack_runs"), with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p prior
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/stack-runs.json")).get("stack_runs", [])))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "stack-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
+          done
+          echo "earlier stack files: $(find prior -name 'stack-*.jsonl' | wc -l)"
       - id: m
         run: |
+          cd harness
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
-          s = json.load(open("out/value/stack-runs.json"))
+          import stack_resume as R
+          s = json.load(open("../out/value/stack-runs.json"))
+          benches = ([] if s.get("stack_gsm") else ["gsm8k"]) + (["math"] if s.get("math") and not s.get("stack_math") else [])
           inc = []
-          if not s.get("stack_gsm"):
-              inc += [{"bench": "gsm8k", "model": "Qwen/Qwen3-0.6B-Base", "src": s["fresh"], "pat": "fresh-[0-9]*", "n": 20, "shard": k} for k in range(20)]
-              inc += [{"bench": "gsm8k", "model": "Qwen/Qwen3-1.7B-Base", "src": s["fresh"], "pat": "fresh-[0-9]*", "n": 40, "shard": k} for k in range(40)]
-          if s.get("math") and not s.get("stack_math"):
-              inc += [{"bench": "math", "model": "Qwen/Qwen3-1.7B-Base", "src": s["math"], "pat": "math-[0-9]*", "n": 50, "shard": k} for k in range(50)]
-              inc += [{"bench": "math", "model": "Qwen/Qwen3-4B-Base", "src": s["math"], "pat": "math-[0-9]*", "n": 50, "shard": k} for k in range(50)]
+          for x in R.todo("../prior", benches):          # only shards with rows still missing
+              x["src"], x["pat"] = (s["fresh"], "fresh-[0-9]*") if x["bench"] == "gsm8k" else (s["math"], "math-[0-9]*")
+              inc.append(x)
           print("matrix=" + json.dumps({"include": inc or [{"bench": "none"}]}))
           print("any=" + ("1" if inc else ""))
           PY
@@ -65,6 +74,14 @@ jobs:
           mkdir -p rows
           for t in 1 2 3 4 5; do gh run download "$SRC" -R "$GITHUB_REPOSITORY" -p "$PAT" -D rows && break; sleep $((60 * t)); done
           echo "artifacts: $(ls rows | wc -l)"
+      - name: Resume from earlier runs' files for this shard, if any
+        env: {GH_TOKEN: "${{ github.token }}", BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}"}
+        run: |
+          mkdir -p prior stack-out
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/stack-runs.json")).get("stack_runs", [])))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "stack-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
+          done
+          cd harness && python stack_resume.py prep ../prior ../stack-out "$BENCH" "$MODEL" "$SHARD"
       - name: Run the shard (resumable; retried once if a download fails)
         env:
           BENCH: "${{ matrix.bench }}"
