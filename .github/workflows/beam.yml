@@ -1,0 +1,81 @@
+name: beam
+# Value amendment 19 (tasks/VALUE_AMEND_19.json, record 5015): process-reward-guided step search
+# (B19 beam search, D19 DVTS, R19 random-score control) and the 16 independent samples W16.
+# Generation only; beam-score.yml scores. Sources: out/value/beam-runs.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
+    paths:
+      - harness/value_beam.py
+      - out/value/beam-runs.json
+      - .github/run/beam
+permissions:
+  contents: read
+  actions: read
+env:
+  PINS: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors pyarrow sympy==1.14.0 math-verify==0.8.0
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      any: ${{ steps.m.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 huggingface_hub pyarrow sympy==1.14.0 math-verify==0.8.0
+      - name: Rows of earlier beam runs, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p prior
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/beam-runs.json"))["runs"]))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "beam-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
+          done
+      - id: m
+        run: |
+          cd harness
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import value_beam as VB
+          inc = VB.todo("../prior")
+          print("matrix=" + json.dumps({"include": inc or [{"bench": "none"}]}))
+          print("any=" + ("1" if inc else ""))
+          PY
+  run:
+    needs: plan
+    if: needs.plan.outputs.any == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
+      - name: Resume from earlier runs' file for this shard, if any
+        env: {GH_TOKEN: "${{ github.token }}", BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}"}
+        run: |
+          mkdir -p prior beam-out
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/beam-runs.json"))["runs"]))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "beam-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
+          done
+          cd harness && python value_beam.py prep ../prior ../beam-out "$BENCH" "$MODEL" "$SHARD"
+      - name: Run the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_beam.py run "$BENCH" "$MODEL" ../beam-out --shard "$SHARD" --nshards "$NSH" \
+            || (sleep 60 && python value_beam.py run "$BENCH" "$MODEL" ../beam-out --shard "$SHARD" --nshards "$NSH")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beam-${{ strategy.job-index }}
+          path: beam-out/*.jsonl
+          if-no-files-found: ignore

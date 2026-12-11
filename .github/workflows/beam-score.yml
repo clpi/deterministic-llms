@@ -1,0 +1,39 @@
+name: beam-score
+# Value amendment 19 scoring from stored rows; no model is run. Sources: out/value/beam-runs.json.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/beam-score.yml
+      - harness/beam_score.py
+      - out/value/beam-runs.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 huggingface_hub pyarrow sympy==1.14.0 math-verify==0.8.0
+      - name: Rows, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          RUNS=$(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/beam-runs.json"))["runs"]))')
+          if [ -z "$RUNS" ]; then echo "no beam runs recorded yet"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
+          dl() { for t in 1 2 3 4 5; do gh run download "$1" -R "$GITHUB_REPOSITORY" -p "$2" -D "$3" && return 0; sleep $((60 * t)); done; return 1; }
+          for r in $RUNS; do dl "$r" "beam-[0-9]*" "beam/$r"; done
+          dl 46159395792 "fresh-[0-9]*" rows/fresh
+          dl 47518672165 "math-[0-9]*" rows/math
+      - name: Score (printed in full)
+        if: env.SKIP != '1'
+        run: |
+          cd harness
+          python beam_score.py ../BEAM.json ../beam ../rows > /dev/null
+          python -c "import json; print('=== BEAM', json.dumps(json.load(open('../BEAM.json'))))"
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SKIP != '1'
+        with: {name: beam-summary, path: BEAM.json}
