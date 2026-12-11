@@ -5,9 +5,8 @@ name: beam
 on:
   workflow_dispatch:
   push:
-    branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
+    branches: ['claude/**']   # starts from out/value/beam-runs.json or .github/run/beam only (value_beam.py also holds scoring helpers)
     paths:
-      - harness/value_beam.py
       - out/value/beam-runs.json
       - .github/run/beam
 permissions:

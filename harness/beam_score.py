@@ -78,6 +78,10 @@ def main(outfile, beamdir, rowsdir=None):
     equal = all(r["B19_tokens_over_W16"] is not None and r["B19_tokens_over_W16"] <= 1.25 for r in out["rows"].values())
     out["equal_compute"] = equal
     v = lambda x: x and x["verdict"]
+    for eng in sorted({R[k].get("engine", "sequential") for k in R}):
+        ks = [k for k in sorted(R) if R[k].get("engine", "sequential") == eng]
+        Dk = [decide(R[k]) for k in ks]
+        out.setdefault("by_engine", {})[eng] = {"problems": len(ks), "B19_vs_W16": V.verdict([d["B19"][1] for d in Dk], [d["W16"][1] for d in Dk])}
     out["outcome"] = ("INCOMPLETE" if not out["complete"] else
                       "SUPPORTED" if v(out["B1"]) == "WIN" and v(out["B3"]) == "WIN" else
                       "REFUTED" if v(out["B1"]) == "LOSS" else "NOT SUPPORTED")

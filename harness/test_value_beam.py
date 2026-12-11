@@ -7,7 +7,7 @@ import json, os, tempfile
 import numpy as np
 import torch
 import test_gpu_gen as T
-import value as V
+import batch_lm as BL
 import value_eos_run as E
 import value_beam as VB
 import beam_score as BS
@@ -65,10 +65,12 @@ if __name__ == "__main__":
     B.install()
     ids = lm.encode("Q: 12 ab\nA:")
     start = lm.extend(None, ids)
+    bl = BL.BatchLM(lm)
+    state = bl.prompt_state(ids)
     pools = {}
     for meth in ("B19", "D19", "R19"):
-        pool, spent = VB.search(lm, prm, B, "12 ab", start, 7, meth)
-        pool2, spent2 = VB.search(lm, prm, B, "12 ab", start, 7, meth)
+        pool, spent = VB.search(bl, prm, B, "12 ab", state, 7, meth)
+        pool2, spent2 = VB.search(bl, prm, B, "12 ab", state, 7, meth)
         assert [t for t, _ in pool] == [t for t, _ in pool2] and spent == spent2, meth          # deterministic
         assert pool and spent >= sum(len(t) for t, _ in pool) > 0, meth
         for t, _ in pool:                                  # complete, or at the token limit
@@ -80,18 +82,24 @@ if __name__ == "__main__":
     # the reward guides the search: over several problems, B19's pools carry more reward than R19's
     gain = []
     for i in range(6):
-        st = lm.extend(None, lm.encode(f"Q: {i} c\nA:"))
-        pb, _ = VB.search(lm, prm, B, "q", st, 100 + i, "B19")
-        pr, _ = VB.search(lm, prm, B, "q", st, 100 + i, "R19")
+        st = bl.prompt_state(lm.encode(f"Q: {i} c\nA:"))
+        pb, _ = VB.search(bl, prm, B, "q", st, 100 + i, "B19")
+        pr, _ = VB.search(bl, prm, B, "q", st, 100 + i, "R19")
         rb = np.mean(VB.prm_last(prm, "q", [B.cut(lm.decode(t)) for t, _ in pb]))
         rr = np.mean(VB.prm_last(prm, "q", [B.cut(lm.decode(t)) for t, _ in pr]))
         gain.append(rb - rr)
     print("reward of B19 pools minus R19 pools", [round(g, 3) for g in gain])
     assert np.mean(gain) > 0 and sum(g > 0 for g in gain) >= 4
-    # W16 regenerates value_eos_run.run_path exactly
-    w = [E.run_path(lm, start, [], [], "sample", np.random.default_rng(1000 * 7 + j))[0].tokens for j in range(3)]
-    w2 = [E.run_path(lm, start, [], [], "sample", np.random.default_rng(1000 * 7 + j))[0].tokens for j in range(3)]
-    assert w == w2
+    # the batched W16 equals value_eos_run.run_path path for path (same seeds, stops and limit)
+    import value as V
+    V.STOPS, V.MAX_NEW = B.stops, B.max_new
+    w = [E.run_path(lm, start, [], [], "sample", np.random.default_rng(s * 7 + j))[0].tokens for s in B.seeds for j in range(8)]
+    assert VB.w16(bl, B, state, 7) == w
+    # a step drawn in a batch from a non-empty prefix equals the same step drawn alone
+    par = pools["B19"][0][0][:3]
+    one = VB.grow_many(bl, B, state, [par], [np.random.default_rng(5)])
+    many = VB.grow_many(bl, B, state, [[], par, par[:1]], [np.random.default_rng(9), np.random.default_rng(5), np.random.default_rng(3)])
+    assert one[0] == many[1], (one, many)
     # beam_score on synthetic rows: decisions recounted independently
     with tempfile.TemporaryDirectory() as d:
         rows = []

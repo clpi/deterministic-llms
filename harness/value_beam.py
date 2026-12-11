@@ -86,24 +86,23 @@ class Bench:
 _GSM_FINISH = V.finish
 
 
-def grow(lm, B, row, past, tokens, rng):
-    """One step from a path whose logits are row; returns (step tokens, path complete)."""
-    past = lm.fork(past)
-    new = []
-    while True:
-        v = V.sample(row, rng)
-        new.append(v)
-        whole = tokens + new
-        if v in (151643, 151645) or len(whole) >= B.max_new or any(s in lm.decode(whole) for s in B.stops):
-            return new, True
-        if step_ended(lm.decode(new), len(new)):
-            return new, False
-        row, past = lm.feed(past, [v])
+def complete(lm, B, tokens):
+    """The path rule of the contract: end-of-document, a benchmark stop string in the whole text, or the token limit."""
+    return tokens[-1] in (151643, 151645) or len(tokens) >= B.max_new or any(s in lm.decode(tokens) for s in B.stops)
 
 
-def search(lm, prm, B, problem, start, index, method):
-    """B19 / D19 / R19. Returns the pool [(tokens, score)] in completion order and the tokens sampled."""
-    row0, past0 = start
+def grow_many(bl, B, state, parents, rngs):
+    """One step for each parent at once (batch_lm.BatchLM); returns [(step tokens, path complete)]."""
+    lm = bl.lm
+    stop = lambda new, whole: any(s in lm.decode(whole) for s in B.stops) or step_ended(lm.decode(new), len(new))
+    news = bl.continue_many(state, parents, rngs, stop, B.max_new)
+    return [(nw, complete(lm, B, list(p) + nw)) for p, nw in zip(parents, news)]
+
+
+def search(bl, prm, B, problem, state, index, method):
+    """B19 / D19 / R19. Returns the pool [(tokens, score)] in completion order and the tokens sampled.
+    state: bl.prompt_state(prompt ids). All step samples of an iteration are drawn in one batch."""
+    lm = bl.lm
     code = CODES[method]
     groups = 4 if method == "D19" else 1
     keep = 1 if method == "D19" else KEEP
@@ -111,28 +110,29 @@ def search(lm, prm, B, problem, start, index, method):
     pool, spent = [], 0
     active = [[] for _ in range(groups)]          # per group: paths (token lists) still growing
     for it in range(MAX_STEPS):
-        cands = []                                 # (group, tokens, complete)
+        meta, parents, rngs = [], [], []
         for g in range(groups):
-            parents = active[g] if it else [[]]
+            ps = active[g] if it else [[]]
             per = (N_SAMPLES // groups) if it == 0 else CHILDREN
-            for pi, toks in enumerate(parents):
-                row, past = (row0, past0) if not toks else lm.extend(past0, toks)
+            for pi, toks in enumerate(ps):
                 for c in range(per):
-                    slot = (g * 1000 + pi * 10 + c)
-                    new, done = grow(lm, B, row, past, toks, np.random.default_rng([19, code, index, it, slot]))
-                    spent += len(new)
-                    cands.append((g, toks + new, done))
-        if not cands:
+                    meta.append(g)
+                    parents.append(toks)
+                    rngs.append(np.random.default_rng([19, code, index, it, g * 1000 + pi * 10 + c]))
+        if not parents:
             break
+        cands = []                                 # (group, tokens, complete)
+        for g, p, (nw, done) in zip(meta, parents, grow_many(bl, B, state, parents, rngs)):
+            spent += len(nw)
+            cands.append((g, list(p) + nw, done))
         if method == "R19":
             scores = [float(noise.random()) for _ in cands]
         else:
             scores = prm_last(prm, problem, [B.cut(lm.decode(t)) for _, t, _ in cands])
         for g in range(groups):
             mine = sorted([(-1.0 if scores[k] is None else scores[k], k) for k, (gg, _, _) in enumerate(cands) if gg == g], key=lambda x: (-x[0], x[1]))
-            top = [k for _, k in mine[:keep]]
             active[g] = []
-            for k in top:
+            for _, k in mine[:keep]:
                 _, t, done = cands[k]
                 if done:
                     pool.append((t, scores[k]))
@@ -147,6 +147,14 @@ def search(lm, prm, B, problem, start, index, method):
     return pool, spent
 
 
+def w16(bl, B, state, index):
+    """The 16 independent samples (seeds 1000*i+j, 4000*i+j), drawn in one batch."""
+    lm = bl.lm
+    rngs = [np.random.default_rng(s * index + j) for s in B.seeds for j in range(8)]
+    stop = lambda new, whole: any(s in lm.decode(whole) for s in B.stops)
+    return bl.continue_many(state, [[] for _ in rngs], rngs, stop, B.max_new)
+
+
 def rows_of(bench):
     if bench == "gsm8k":
         import value_fresh as F
@@ -156,7 +164,7 @@ def rows_of(bench):
 
 
 def run(bench, model, outdir, shard, nshards, threads=4):
-    import value_eos_run as E                     # end-of-document stop (patches V.run_path)
+    import value_eos_run as E                     # end-of-document stop (patches lm.decode)
     import value_stack as ST
     B = Bench(bench)
     probs = [p for k, p in enumerate(rows_of(bench)) if k % nshards == shard]
@@ -166,21 +174,21 @@ def run(bench, model, outdir, shard, nshards, threads=4):
     todo = [p for p in probs if p["index"] not in done]
     if not todo:
         return
+    import batch_lm as BL
     lm = E.patch(V.HF(model, threads))
+    bl = BL.BatchLM(lm)
     prm = ST.PRM(threads)
     for pr in todo:
         B.install()
         i = pr["index"]
-        ids = lm.encode(B.prompt(pr["problem"]))
-        start = lm.extend(None, ids)
-        rec = {"index": i, "repo": model, "bench": bench, "gold": pr["gold"], "amendment": "VALUE_AMEND_19", "machine": V.machine(),
-               "inputs": lm.inputs, "prm_inputs": prm.inputs, "methods": {}}
-        w = [E.run_path(lm, start, [], [], "sample", np.random.default_rng(s * i + j))[0] for s in B.seeds for j in range(8)]
-        wt = [p.tokens for p in w]
-        rec["W16"] = {"paths": wt, "answers": [p.answer for p in w],
+        state = bl.prompt_state(lm.encode(B.prompt(pr["problem"])))
+        rec = {"index": i, "repo": model, "bench": bench, "gold": pr["gold"], "amendment": "VALUE_AMEND_19", "engine": "batch_lm (record 5017)",
+               "machine": V.machine(), "inputs": lm.inputs, "prm_inputs": prm.inputs, "methods": {}}
+        wt = w16(bl, B, state, i)
+        rec["W16"] = {"paths": wt, "answers": [B.answer(lm, t) for t in wt],
                       "scores": prm_last(prm, pr["problem"], [B.cut(lm.decode(t)) for t in wt]), "tokens": sum(len(t) for t in wt)}
         for m in ("B19", "D19", "R19"):
-            pool, spent = search(lm, prm, B, pr["problem"], start, i, m)
+            pool, spent = search(bl, prm, B, pr["problem"], state, i, m)
             rec["methods"][m] = {"paths": [t for t, _ in pool], "answers": [B.answer(lm, t) for t, _ in pool],
                                  "scores": [s for _, s in pool], "tokens": spent}
         with open(path, "a") as f:
