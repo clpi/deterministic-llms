@@ -1,0 +1,31 @@
+{
+ "written": "2026-12-12T02:50Z, before any code for it exists",
+ "ask": "Chris 2026-12-12T02:46Z: 'one parameter I think should be multi dimensionally tunable as an input or on the fly reweightable factor is (stated loosely) AI-ness ... LLMs ... converging to the exact same sort of tone, approach ... these need to be structurally controllable where the output is some prose string'.",
+ "idea": "AI-ness is not one number. It is a set of PRLM named axes (SPEC.md section on named axes): each axis is a sparse integer feature on the candidate next tokens, computed from the text so far; the score of a candidate is its integer base score (logit x 256, rounded) plus the dot product of a weight vector theta with its axis values. theta is an input per request, and it can be changed mid-generation; the proved reweighting results (Prlm rescore_eq, gen_reweight, Sparse.best_split) say the result equals recomputing from scratch with the new theta.",
+ "model": "Qwen/Qwen3-0.6B (the instruction-tuned release, pinned commit), chat template with thinking disabled, float32, CPU. Prompts: the 60 requests in tasks/STYLE_PROMPTS.json (frozen with this contract). Decoding: certified greedy on the reweighted integer scores (deterministic), at most 200 new tokens, end at the end-of-turn token. Axes are evaluated on the 64 highest base-scored candidates of each step (sparse); other tokens carry no axis value.",
+ "axes": {
+  "lex": "-1 on a candidate whose text, appended, starts or continues a word or phrase of tasks/STYLE_LEXICON.json (words: a token that begins a new word and whose letters are a prefix of a listed word of at least 4 letters, or a listed word itself; phrases: when the text ends with the first k words of a listed phrase, a token beginning its next word).",
+  "dash": "-1 on a candidate containing an em dash or en dash.",
+  "opener": "-1, within the first 4 generated tokens, on a candidate beginning one of the lexicon's openers.",
+  "triad": "-1 on ' and' or ' or' when the current sentence already holds two or more commas after its last verb-free list start (operationally: two or more commas in the current sentence).",
+  "contrast": "-1 on ' but', an em dash, or ', it' when the current sentence contains 'not just', 'not only', 'isn't just', 'isn't about' or 'it's not'.",
+  "rhythm": "-1 on a sentence-ending candidate ('.', '!' or '?' not after a digit) when the current sentence's word count is within 3 of the mean of the previous sentences' word counts (at least one previous sentence); it rewards varied sentence lengths.",
+  "markdown": "-1 at the start of a line on a candidate beginning '#', '**', '- ', '* ' or a digit followed by '.'.",
+  "mode": "-1 on the base-score argmax candidate (decoding that always takes the single most likely token is what perplexity-based detectors key on)."
+ },
+ "weights": "Integer, in 1/256 logit units as SPEC.md. Dose levels per axis: 0, 256, 1024, 4096 (i.e. 0, 1, 4, 16 logits of penalty). Declared combined vectors: theta_low (less AI-like) = lex 4096, dash 4096, opener 4096, triad 1024, contrast 1024, rhythm 512, markdown 4096, mode 256; theta_high (more AI-like) = minus theta_low on lex, dash, opener, triad, contrast and markdown only (rhythm and mode 0).",
+ "measures": {
+  "rates": "From the output text alone by regular expressions that implement the axis definitions on text (tasks/STYLE_LEXICON.json words and phrases per 100 words; dashes per 100 words; opener present; triads 'X, Y(,) and Z' per sentence; contrast templates; coefficient of variation of sentence word counts; markdown lines); 'mode' = share of tokens that were the base argmax.",
+  "detector": "Binoculars score (Hans et al. 2024, arXiv 2401.12070): observer Qwen3-0.6B-Base, performer Qwen3-0.6B, on the generated text alone; higher reads as more human. External to the axes: it is not computed from any axis.",
+  "fluency": "Perplexity of the generated text under Qwen3-1.7B-Base given the prompt (a different, larger model).",
+  "length": "Generated words."
+ },
+ "claims": {
+  "S1": "Per axis: on the 60 prompts, the axis's measured rate is non-increasing over the dose levels in the mean, and at 4096 it is below theta=0 with a paired sign-test p < 0.05 (axes whose theta=0 rate is zero on every prompt are reported as untestable here).",
+  "S2": "theta_low vs theta=0: Binoculars score higher, paired sign test p < 0.05, with mean fluency perplexity at most 1.5 times theta=0's and mean length within 30%. theta_high vs theta=0 reported (direction expected lower).",
+  "S3": "gamed control: theta=0 outputs with the lexicon words, dashes and markdown deleted or replaced after the fact (string edits, no model). Reported with the same measures; S2 counts as beating it only if theta_low's Binoculars mean exceeds the filter's at no worse fluency.",
+  "S4": "on-the-fly: for 10 prompts, theta switches from 0 to theta_low after 50 generated tokens; at every step after the switch the pick computed by rescoring the cached candidates with the new weights equals the pick recomputed from the model's logits, and the whole output equals a run started with theta_low from token 50 on the same first 50 tokens.",
+  "controls": "theta=0 is the do-nothing control for every axis; the gamed control is S3."
+ },
+ "outcomes": "S2 holds: SUPPORTED for 'structurally controllable AI-ness' on this model and prompt set. S2 fails on Binoculars: NOT SUPPORTED. Per-axis S1 results are reported whatever S2's outcome."
+}
