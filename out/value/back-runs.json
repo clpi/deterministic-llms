@@ -1,0 +1,4 @@
+{
+ "runs": [],
+ "note": "Amendment 21 (tasks/VALUE_AMEND_21.json, record 5022). runs: back runs whose finished rows are kept; a new run generates only the shards with rows still missing, resuming each from its earlier file. Changing this file or .github/run/back on a claude/ branch runs .github/workflows/back.yml; scoring is .github/workflows/back-score.yml (touch .github/run/back-score)."
+}

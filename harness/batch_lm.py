@@ -35,9 +35,11 @@ class BatchLM:
             layer.values = layer.values.repeat_interleave(n, 0)
         return past
 
-    def continue_many(self, state, prefixes, rngs, stop, max_new):
+    def continue_many(self, state, prefixes, rngs, stop, max_new, stats=None):
         """state: prompt_state(...); prefixes: token lists; rngs: numpy generators or None (greedy).
-        Returns per row the tokens it generated (not including its prefix)."""
+        Returns per row the tokens it generated (not including its prefix).
+        stats: optional list of n lists; row r receives, per generated token, (entropy, chosen log-probability)
+        of the temperature-1 distribution in millinats, rounded (amendment 21). Tokens do not depend on it."""
         torch = self.torch
         P, row0, past0 = state
         n = len(prefixes)
@@ -74,10 +76,15 @@ class BatchLM:
                 u = torch.tensor([g.random() if g is not None and not d else 0.0 for g, d in zip(rngs, done)], dtype=torch.float64)
                 drawn = torch.searchsorted(cdf, u[:, None], right=True)[:, 0].clamp(max=lg.shape[-1] - 1)
                 v = [int(am[r]) if rngs[r] is None else int(drawn[r]) for r in range(n)]
+                if stats is not None:
+                    ls = torch.log_softmax(lg, -1)
+                    ent = -(ls.exp() * ls).sum(-1)
                 for r in range(n):
                     if done[r]:
                         continue
                     new[r].append(v[r])
+                    if stats is not None:
+                        stats[r].append((round(1000 * float(ent[r])), round(1000 * float(ls[r, v[r]]))))
                     whole = list(prefixes[r]) + new[r]
                     if v[r] in EOS_IDS or len(whole) >= max_new or stop(new[r], whole):
                         done[r] = True

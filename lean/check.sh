@@ -22,6 +22,7 @@ import Prlm.Portfolio
 import Prlm.Lazy
 import Prlm.Certify
 import Prlm.Select
+import Prlm.Viability
 open Prlm
 #print axioms best_perm
 #print axioms max_unique
@@ -94,6 +95,18 @@ open Prlm
 #print axioms Prlm.Select.decode_mem
 #print axioms Prlm.Select.decode_agree
 #print axioms Prlm.Select.select_near_best
+#print axioms Prlm.Viability.agg_snoc
+#print axioms Prlm.Viability.agg_local
+#print axioms Prlm.Viability.build_eq
+#print axioms Prlm.Viability.dot_add
+#print axioms Prlm.Viability.dot_zero
+#print axioms Prlm.Viability.wl_snoc
+#print axioms Prlm.Viability.wl_grow_le
+#print axioms Prlm.Viability.best_none
+#print axioms Prlm.Viability.best_le
+#print axioms Prlm.Viability.best_get
+#print axioms Prlm.Viability.best_first
+#print axioms Prlm.Viability.condemns_mono
 X
 ax=$(lake env lean /tmp/prlm_axioms.lean 2>&1) || { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }
 echo "$ax" | grep -q "error" && { echo "$ax"; echo "AXIOM CHECK FAILED"; exit 1; }

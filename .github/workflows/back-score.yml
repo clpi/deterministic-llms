@@ -1,0 +1,36 @@
+name: back-score
+# Value amendment 21 scoring from stored rows; no model is run. Sources: out/value/back-runs.json (B21, F21, R21)
+# and out/value/beam-runs.json (B19, W16, M16 of amendment 19). Starts when .github/run/back-score changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - .github/run/back-score
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 huggingface_hub pyarrow sympy==1.14.0 math-verify==0.8.0
+      - name: Rows, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          ids() { python3 -c "import json; print(' '.join(str(x) for x in json.load(open('$1'))['runs']))"; }
+          dl() { for t in 1 2 3 4 5; do gh run download "$1" -R "$GITHUB_REPOSITORY" -p "$2" -D "$3" && return 0; sleep $((60 * t)); done; return 1; }
+          for r in $(ids out/value/back-runs.json); do dl "$r" "back-[0-9]*" "back/$r"; done
+          for r in $(ids out/value/beam-runs.json); do dl "$r" "beam-[0-9]*" "beam/$r"; done
+      - name: Score (printed in full)
+        run: |
+          cd harness
+          python back_score.py ../BACK.json ../back ../beam > /dev/null
+          python -c "import json; print('=== BACK', json.dumps(json.load(open('../BACK.json'))))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: back-summary, path: BACK.json}
