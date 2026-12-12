@@ -95,5 +95,41 @@
   "here's",
   "here is"
  ],
- "sources": "Excess-word lists of Kobak et al. 2024 (arXiv 2406.07016) and Liang et al. 2024 (arXiv 2403.07183), and commonly cited assistant stock phrases; frozen 2026-12-12 before any axis code."
+ "sources": "Excess-word lists of Kobak et al. 2024 (arXiv 2406.07016) and Liang et al. 2024 (arXiv 2403.07183), and commonly cited assistant stock phrases; frozen 2026-12-12 before any axis code.",
+ "hedges": [
+  "perhaps",
+  "potentially",
+  "arguably",
+  "it seems",
+  "it appears",
+  "might be worth",
+  "could potentially",
+  "may want to",
+  "generally speaking"
+ ],
+ "closers": [
+  "let me know if",
+  "feel free to",
+  "hope this helps",
+  "i hope this",
+  "don't hesitate to",
+  "happy to help",
+  "if you have any questions",
+  "if you need anything",
+  "would you like me to"
+ ],
+ "recaps": [
+  "you asked",
+  "as requested",
+  "as you requested",
+  "i've completed",
+  "i have completed",
+  "i've successfully",
+  "i have successfully",
+  "successfully completed",
+  "here's a summary",
+  "here is a summary",
+  "to summarize",
+  "in short"
+ ]
 }
