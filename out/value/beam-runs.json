@@ -1,5 +1,10 @@
 {
- "runs": [],
- "rows": {"fresh": 46159395792, "math": 47518672165},
+ "runs": [
+  48801925628
+ ],
+ "rows": {
+  "fresh": 46159395792,
+  "math": 47518672165
+ },
  "note": "Amendment 19 (tasks/VALUE_AMEND_19.json). runs: beam runs whose finished rows are kept; a new run generates only the shards with rows still missing, resuming each from its earlier file. rows: the amendment 12/15 runs used for the replay record. Changing this file or .github/run/beam on a claude/ branch runs .github/workflows/beam.yml; scoring is .github/workflows/beam-score.yml."
 }
