@@ -92,7 +92,7 @@ def prm_steps(prm, problem, lines):
 # ---------------------------------------------------------------- the tree and its evidence
 class Node:
     __slots__ = ("id", "parent", "depth", "it", "toks", "step", "text", "complete", "prm", "ent", "ent_max",
-                 "smell", "re", "re_smell", "expansions", "condemned", "hist", "answer", "children")
+                 "smell", "re", "re_smell", "expansions", "condemned", "hist", "answer", "children", "ek")
 
     def __init__(self, id, parent, it, toks, step, text, complete):
         self.id, self.parent, self.it = id, parent, it
@@ -102,6 +102,7 @@ class Node:
         self.smell, self.re, self.re_smell = 0, [], 0
         self.expansions, self.condemned = 0, False
         self.hist, self.answer, self.children = {}, None, []
+        self.ek = None
 
     def path(self):
         out, n = [], self
@@ -168,9 +169,10 @@ def wvote_plural(pool):
 
 
 # ---------------------------------------------------------------- the search
-def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, record=True):
+def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, record=True, eng=None):
     """Returns (pool [(tokens, last-step reward)], tokens sampled, log). cfg: theta, kappa, horizon, tau, sigma,
-    smell_drop. code: the seed code (1 reproduces B19's seeds)."""
+    smell_drop. code: the seed code (1 reproduces B19's seeds). eng: a tree_engine.Tree (amendment 22) or None
+    for the batch_lm engine; the search rule is the same."""
     lm = bl.lm
     root = Node(0, None, -1, [], [], "", False)
     nodes = [root]
@@ -192,7 +194,10 @@ def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, rec
         rngs = [np.random.default_rng([19, code, index, it, s]) for s in slots]
         stats = [[] for _ in parents]
         stop = lambda new, whole: any(s in lm.decode(whole) for s in B.stops) or VB.step_ended(lm.decode(new), len(new))
-        news = bl.continue_many(state, [p.toks for p in parents], rngs, stop, B.max_new, stats=stats)
+        if eng is None:
+            news = bl.continue_many(state, [p.toks for p in parents], rngs, stop, B.max_new, stats=stats)
+        else:
+            news = eng.grow(parents, rngs, stop, B.max_new, stats=stats)
         if it == 0:
             root.expansions += 1
         kids = []
@@ -208,8 +213,12 @@ def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, rec
             nodes.append(k)
             p.children.append(k.id)
             kids.append(k)
-        for k, s in zip(kids, VB.prm_last(prm, problem, [B.cut(lm.decode(k.toks)) for k in kids])):
-            k.prm = s
+        if eng is None:
+            for k, s in zip(kids, VB.prm_last(prm, problem, [B.cut(lm.decode(k.toks)) for k in kids])):
+                k.prm = s
+        else:
+            for k in kids:
+                k.prm = eng.prm_last(k)
         plural = wvote_plural(scored)
         cands = list(kids)
         if cfg["horizon"] != 0:
@@ -227,7 +236,7 @@ def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, rec
                 pool.append((n.toks, n.prm))
                 scored.append((n.answer, n.prm))
                 completions += 1
-                reexamine(prm, problem, B, lm, n, cfg)
+                reexamine(prm, problem, B, lm, n, cfg, eng)
                 for a in [root] + n.path():
                     a.hist[n.answer] = a.hist.get(n.answer, 0) + 1
                 path = n.path()
@@ -254,7 +263,7 @@ def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, rec
     return pool, spent, log
 
 
-def reexamine(prm, problem, B, lm, leaf, cfg):
+def reexamine(prm, problem, B, lm, leaf, cfg, eng=None):
     """One reward-model pass over the completed path at node granularity; each ancestor receives the reward
     of its own step position, and the smells are recomputed over the whole path."""
     path = leaf.path()
@@ -269,7 +278,7 @@ def reexamine(prm, problem, B, lm, leaf, cfg):
         texts = out
     lines = [t.replace("\n", " ").strip() for t in texts]
     idx = [k for k, l in enumerate(lines) if l]
-    rr = prm_steps(prm, problem, [lines[k] for k in idx])
+    rr = prm_steps(prm, problem, [lines[k] for k in idx]) if eng is None else eng.prm_lines(leaf, [lines[k] for k in idx])
     for k, r in zip(idx, rr):
         path[k].re.append(round(1000 * r))
     seen = set()

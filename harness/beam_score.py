@@ -45,7 +45,7 @@ def main(outfile, beamdir, rowsdir=None):
     R = {}
     for p in sorted(glob.glob(os.path.join(beamdir, "**", "beam-*.jsonl"), recursive=True)):
         for r in VB.lines(p):
-            if r.get("amendment") == "VALUE_AMEND_19":
+            if r.get("amendment") == "VALUE_AMEND_19" and r.get("engine") == "tree22":   # amendment 22: old-engine rows unread
                 R[(r["bench"], r["repo"], r["index"])] = r
     stored = {}
     if rowsdir:

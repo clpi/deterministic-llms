@@ -28,7 +28,7 @@ def load(d, prefix, amend):
     R = {}
     for p in sorted(glob.glob(os.path.join(d, "**", prefix + "-*.jsonl"), recursive=True)):
         for r in VB.lines(p):
-            if r.get("amendment") == amend:
+            if r.get("amendment") == amend and r.get("engine") == "tree22":   # amendment 22: old-engine rows unread
                 R[(r["bench"], r["repo"], r["index"])] = r
     return R
 

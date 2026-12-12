@@ -1,0 +1,135 @@
+"""Checks for tree_engine.py and value_tree.py (amendment 22) without downloads.
+
+1. In float64 (where batching and padding change nothing visible) the tree engine reproduces the batch_lm
+   engine token for token for W16, B19, D19, R19 and the amendment 21 methods, with rewards equal to 1e-6.
+2. In float32, as run: the byte bound of the LRU does not change any output (bound 0 replays every state).
+3. Two runs give identical rows; a canonical reward agrees with one full forward of the reward model to 1e-4.
+"""
+import torch
+from transformers import Qwen2Config, Qwen2Model
+import test_gpu_gen as T
+import test_value_beam as TB
+import batch_lm as BL
+import value_eos_run as E
+import value_beam as VB
+import value_backtrack as VK
+import value_tree as VT
+
+
+class TinyPRM:
+    """A random Qwen2 body with a value head and a character tokenizer, shaped like value_stack.PRM."""
+    def __init__(self, dtype):
+        torch.manual_seed(1)
+        cfg = Qwen2Config(vocab_size=128, hidden_size=32, intermediate_size=64, num_hidden_layers=2, num_attention_heads=4,
+                          num_key_value_heads=2, max_position_embeddings=2048)
+        self.torch = torch
+        self.m = Qwen2Model(cfg).to(dtype).eval()
+        self.w = torch.randn(1, 32) * 0.5
+        self.b = torch.tensor([0.1])
+        self.bos = "<"
+        self.inputs = {"repo": "tiny"}
+
+        class Tok:
+            def encode(s, text):
+                return [ord(c) % 128 for c in text]
+        self.tok = Tok()
+        self.step_id = self.tok.encode("\n")[-1]
+
+    def prepare(self, problem, response):
+        ids = self.tok.encode(self.bos + problem + "\n")
+        flags = [0] * len(ids)
+        for step in response.split("\n"):
+            s = self.tok.encode(step) if step != "" else []
+            s += [self.step_id]
+            ids += s
+            flags += [0] * (len(s) - 1) + [1]
+        return ids, flags
+
+
+def full_reward(prm, problem, steps):
+    ids, flags = prm.prepare(problem, "\n".join(steps) if steps else "")
+    with torch.inference_mode():
+        h = prm.m(input_ids=torch.tensor([ids])).last_hidden_state[0]
+        r = torch.sigmoid(h.float() @ prm.w.T + prm.b).squeeze(-1).tolist()
+    pos = [i for i, f in enumerate(flags) if f]
+    return r[pos[-1]]
+
+
+def close(a, b, tol):
+    return all((x is None and y is None) or (x is not None and y is not None and abs(x - y) <= tol) for x, y in zip(a, b)) and len(a) == len(b)
+
+
+def setup(dtype):
+    m = T.tiny().to(dtype)
+    lm = E.patch(T.CPU(m, T.Tok()))
+    return lm, TinyPRM(dtype), TB.bench()
+
+
+PROBLEM = "12 ab"
+
+
+def float64_equivalence():
+    lm, prm, B = setup(torch.float64)
+    B.install()
+    ids = lm.encode("Q: 12 ab\nA:")
+    bl = BL.BatchLM(lm)
+    state = bl.prompt_state(ids)
+    for idx in (7, 8):
+        # W16
+        old = VB.w16(bl, B, state, idx)
+        eng = VT.make_tree(lm, prm, B, PROBLEM, ids, 1 << 40)
+        new, sc = VT.w16(eng, B, lm, idx)
+        assert old == new, ("W16", idx)
+        assert close(sc, VB.prm_last(prm, PROBLEM, [B.cut(lm.decode(t)) for t in old]), 1e-6), ("W16 scores", idx)
+        for m in ("B19", "D19", "R19"):
+            p_old, s_old = VB.search(bl, prm, B, PROBLEM, state, idx, m)
+            eng = VT.make_tree(lm, prm, B, PROBLEM, ids, 1 << 40)
+            p_new, s_new = VT.beam_search(eng, B, lm, idx, m)
+            assert [t for t, _ in p_old] == [t for t, _ in p_new] and s_old == s_new, (m, idx)
+            assert close([s for _, s in p_old], [s for _, s in p_new], 1e-6), (m, idx)
+        for m, (code, cfg, rb) in VK.METHODS.items():
+            p_old, s_old, l_old = VK.search(bl, prm, B, PROBLEM, state, idx, code, cfg, rb)
+            eng = VT.make_tree(lm, prm, B, PROBLEM, ids, 1 << 40)
+            p_new, s_new, l_new = VK.search(VT.Shim(lm), prm, B, PROBLEM, None, idx, code, cfg, rb, eng=eng)
+            assert [t for t, _ in p_old] == [t for t, _ in p_new] and s_old == s_new, (m, idx)
+            assert l_old["selected"] == l_new["selected"] and l_old["blame"] == l_new["blame"], (m, idx)
+            assert close([s for _, s in p_old], [s for _, s in p_new], 1e-6), (m, idx)
+    print("float64: tree engine reproduces the batch_lm engine for W16, B19, D19, R19, B21, F21, R21")
+
+
+def float32_exactness():
+    lm, prm, B = setup(torch.float32)
+    B.install()
+    pr = {"index": 7, "problem": PROBLEM, "gold": None}
+    lm.encode_prompt = None
+    B.prompt = lambda q: "Q: " + q + "\nA:"
+    a = VT.solve(lm, prm, B, pr, 1 << 40)
+    b = VT.solve(lm, prm, B, pr, 0)
+    c = VT.solve(lm, prm, B, pr, 1 << 40)
+    strip = lambda x: (x[0], x[1])
+    assert strip(a) == strip(b), "the cache bound changed an output"
+    assert strip(a) == strip(c), "two runs differ"
+    replays = sum(t["engine"]["replays"] for t in b[2].values())
+    evict = sum(t["engine"]["evictions"] for t in b[2].values())
+    assert replays > 0 and evict > 0, (replays, evict)
+    # canonical last-step rewards against one full forward
+    ids = lm.encode(B.prompt(PROBLEM))
+    eng = VT.make_tree(lm, prm, B, PROBLEM, ids, 1 << 40)
+    pool, _, _ = VK.search(VT.Shim(lm), prm, B, PROBLEM, None, 7, 4, VK.DEFAULT, False, eng=eng)
+    worst, flips, n = 0.0, 0, 0
+    for toks, s in pool:
+        full = full_reward(prm, PROBLEM, VB.split_steps(B.cut(lm.decode(toks))))
+        worst = max(worst, abs(full - s))
+        flips += round(1000 * full) != round(1000 * s)
+        n += 1
+    assert worst <= 1e-4, worst
+    print(f"float32: outputs identical with cache bound 0 ({replays} replays, {evict} evictions) and across runs;"
+          f" canonical vs full reward: max diff {worst:.2e}, {flips} of {n} rounded rewards differ")
+    return a[2]
+
+
+if __name__ == "__main__":
+    float64_equivalence()
+    t = float32_exactness()
+    print({m: (v["engine"]["gen_tokens"], v["engine"]["prm_tokens"]) for m, v in t.items()})
+    print("ok")
