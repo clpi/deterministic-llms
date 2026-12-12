@@ -1,0 +1,80 @@
+name: style
+# Value amendment 20, revised (tasks/VALUE_AMEND_20_REV.json, record 5020): AI-ness as four dense model-difference
+# axes (post, conv, persona, explain). Generation only (19 theta settings per item, the switch row, the base-alone
+# control, and the S4 recompute checks); style-score.yml scores. Sources: out/value/style-runs.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - out/value/style-runs.json
+      - .github/run/style
+permissions:
+  contents: read
+  actions: read
+env:
+  PINS: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors jinja2
+  NSHARDS: "15"
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      any: ${{ steps.m.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Items of earlier style runs, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p prior
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/style-runs.json"))["runs"]))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "style-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
+          done
+      - id: m
+        run: |
+          cd harness
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          import style_dir as SD
+          inc = SD.todo("../prior", int(os.environ["NSHARDS"]))
+          print("matrix=" + json.dumps({"include": inc or [{"mode": "none"}]}))
+          print("any=" + ("1" if inc else ""))
+          PY
+  run:
+    needs: plan
+    if: needs.plan.outputs.any == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
+      - name: Resume from earlier runs' file for this shard, if any
+        env: {GH_TOKEN: "${{ github.token }}", MODE: "${{ matrix.mode }}", SHARD: "${{ matrix.shard }}"}
+        run: |
+          mkdir -p prior style-out
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/style-runs.json"))["runs"]))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "style-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
+          done
+          cd harness && python style_dir.py prep ../prior ../style-out "$MODE" "$SHARD"
+      - name: Run the shard (resumable; retried once)
+        env: {MODE: "${{ matrix.mode }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python style_dir.py run ../style-out "$MODE" "$SHARD" "$NSH" \
+            || (sleep 60 && python style_dir.py run ../style-out "$MODE" "$SHARD" "$NSH")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: style-${{ strategy.job-index }}
+          path: style-out/*.jsonl
+          if-no-files-found: ignore
