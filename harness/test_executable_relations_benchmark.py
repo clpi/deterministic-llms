@@ -1,11 +1,18 @@
 """Independent population, comparator and evidence-integrity controls."""
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
+import uuid
 
 import executable_relations as E
 import executable_relations_benchmark as B
+import executable_relations_hf as H
+import executable_work as W
+import incremental_journal as J
 import incremental_runtime as R
 from selective_policy import Observation
 
@@ -14,16 +21,18 @@ class Provider:
     max_cost = 8
     cost_unit = "fixture_units"
 
-    def __init__(self, case, revision, direct=False, malformed=False, fenced=False):
+    def __init__(self, case, revision, direct=False, malformed=False, fenced=False, answer=None):
         self.case, self.revision, self.direct, self.malformed = case, revision, direct, malformed
-        self.fenced = fenced
+        self.fenced, self.answer = fenced, answer
         self.identity = {"kind": "authored-benchmark-test-fixture", "case": case["id"],
                          "revision": revision, "direct": direct}
         self.calls = 0
 
     def propose(self, request):
         self.calls += 1
-        if self.malformed:
+        if self.answer is not None:
+            answer = self.answer
+        elif self.malformed:
             answer = "not a JSON answer"
         elif self.direct:
             value = B.oracle(B._spec(self.case["family"], self.case["variant"], self.revision),
@@ -36,6 +45,107 @@ class Provider:
             answer = "```json\n" + answer + "\n```"
         return Observation(evidence_id="fixture/" + str(self.calls), answer=answer,
                            answer_key=B.digest(answer), consumed_cost=1)
+
+
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "default-path.json"
+TIME_KEYS = {"wall_seconds", "cold_audit_seconds", "model_wall_seconds", "end_to_end_seconds"}
+
+
+def _strip_times(value):
+    if isinstance(value, dict):
+        return {key: (0 if key in TIME_KEYS else _strip_times(item))
+                for key, item in value.items()}
+    if isinstance(value, list):
+        return [_strip_times(item) for item in value]
+    return value
+
+
+def _default_path_artifacts():
+    """Every artifact the default single-frontend path emits for one fixture case.
+
+    Called with the module source identity pinned and uuid4 counted, so the
+    result depends only on behaviour and not on the current file hash.
+    """
+    case = B.population("EVAL")[0]
+    case["states"] = case["states"][:1]
+    directory = Path(tempfile.mkdtemp(prefix="fixture-default-"))
+    report = B.run(lambda method, current, revision: Provider(current, revision),
+                   lambda method, current, revision: Provider(current, revision, direct=True),
+                   cases=[case], directory=directory, methods=("retained_repair",))
+    paths = sorted(directory.iterdir())
+    if len(paths) != 1:
+        raise AssertionError("unexpected journal set: " + repr(paths))
+    exported = J.Journal(paths[0], B.registry()).checkout("live").export()
+    quoted = '"' + case["id"] + '"'
+    def wanted(key):
+        return key.endswith("/request/" + quoted) or key.endswith("/answer/" + quoted)
+    worker = Path(tempfile.mkdtemp(prefix="fixture-worker-")) / "out"
+    def no_load(spec, output, deadline):
+        raise RuntimeError("offline fixture: no weights are loaded")
+    try:
+        H.run(worker, "eval", 600, Path(__file__).resolve().parents[1] /
+              "tasks/EXECUTABLE_RELATIONS_EXPERIMENT.json", loader=no_load)
+        error = None
+    except Exception as exc:
+        error = type(exc).__name__ + ": " + str(exc)
+    run = json.loads((worker / "RUN.json").read_text())
+    run.pop("source_manifest_sha256", None)
+    run.pop("results_sha256", "<hash of timing-bearing RESULTS.json>")
+    return _strip_times({
+        "case": case["id"], "files": [path.name for path in paths],
+        "configuration": report["configuration"],
+        "evaluated_population_sha256": report["evaluated_population_sha256"],
+        "records": report["records"], "attempts": report["attempts"],
+        "summary": report["summary"],
+        "journal": {"name": paths[0].name,
+                    "file_sha256": hashlib.sha256(paths[0].read_bytes()).hexdigest(),
+                    "definitions": {key: value for key, value in exported["definitions"].items()
+                                    if wanted(key)},
+                    "facts": {key: value for key, value in exported["facts"].items()
+                              if wanted(key)}},
+        "worker": {"run_json": run, "error": error,
+                   "files": sorted(path.name for path in worker.iterdir())}})
+
+
+class DefaultPathFixtureTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        original_uuid4, original_source, original_version = uuid.uuid4, W.SOURCE_SHA256, W.VERSION
+        ticks = iter(range(1, 1000000))
+        uuid.uuid4 = lambda: uuid.UUID(int=next(ticks))
+        W.SOURCE_SHA256 = "0" * 64
+        W.VERSION = "2:" + "0" * 64
+        try:
+            cls.artifact = _default_path_artifacts()
+        finally:
+            uuid.uuid4, W.SOURCE_SHA256, W.VERSION = original_uuid4, original_source, original_version
+
+    def test_default_frontend_path_matches_pre_change_fixture(self):
+        expected = json.loads(FIXTURE.read_text())
+        self.assertEqual(B.canonical(self.artifact), B.canonical(expected))
+
+    def test_default_path_emits_no_frontend_axis_keys(self):
+        text = B.canonical(self.artifact)
+        for key in ("frontend", "frontends", "cell"):
+            self.assertNotIn('"' + key + '"', text)
+
+    def test_non_default_frontend_owns_its_corpus_and_journal(self):
+        case = B.population("EVAL")[0]
+        case["states"] = case["states"][:1]
+        with tempfile.TemporaryDirectory() as directory:
+            B.run(lambda method, current, revision, frontend: Provider(current, revision),
+                  lambda method, current, revision, frontend: Provider(current, revision),
+                  cases=[case], directory=directory, methods=("retained_repair",),
+                  frontends=("json_unconstrained", "json_constrained"))
+            paths = sorted(Path(directory).iterdir())
+            self.assertEqual(len({path.name for path in paths}), 2)
+            keys = []
+            for path in paths:
+                exported = J.Journal(path, B.registry()).checkout("live").export()
+                request = next(value for key, value in exported["definitions"].items()
+                               if key.endswith('/request/"' + case["id"] + '"'))
+                keys.append(request["params"]["corpus"])
+            self.assertEqual(len(set(keys)), 2)
 
 
 class PopulationTests(unittest.TestCase):
@@ -142,6 +252,166 @@ class PopulationTests(unittest.TestCase):
 
 
 class ComparatorTests(unittest.TestCase):
+    def test_frontend_axis_separates_cells_and_leaves_the_default_unchanged(self):
+        case = B.population("EVAL")[0]
+        case["states"] = case["states"][:1]
+        with tempfile.TemporaryDirectory() as directory:
+            result = B.run(lambda method, current, revision, frontend: Provider(current, revision),
+                           lambda method, current, revision, frontend: Provider(current, revision),
+                           cases=[case], directory=directory, methods=("retained_repair",),
+                           frontends=("json_unconstrained", "json_constrained"))
+            self.assertEqual(sorted(result["summary"]["methods"]),
+                             ["handwritten", "retained_repair",
+                              "retained_repair@json_constrained"])
+            rows = [row for row in result["records"] if row["method"] == "retained_repair"]
+            self.assertEqual({row["frontend"] for row in rows},
+                             {"json_unconstrained", "json_constrained"})
+            self.assertEqual(sorted(path.name for path in Path(directory).iterdir()), sorted([
+                case["id"] + "-retained_repair@json_unconstrained.sqlite",
+                case["id"] + "-retained_repair@json_constrained.sqlite"]))
+        default = B.run(lambda method, current, revision: Provider(current, revision),
+                        lambda *args: None, cases=[deepcopy(case)], methods=("retained_repair",))
+        self.assertEqual(list(default["summary"]["methods"]), ["handwritten", "retained_repair"])
+        self.assertTrue(all("frontend" not in row for row in default["records"]))
+        self.assertEqual(sorted(default["summary"]["methods"]["retained_repair"]),
+                         sorted(result["summary"]["methods"]["retained_repair"]))
+
+    def test_sql_sidecar_covers_every_family_it_can_and_names_the_rest(self):
+        sidecar = B.schema_sidecar()
+        declared = json.loads(Path(B.SCHEMA_SIDECAR).read_text())
+        self.assertEqual(set(sidecar) | set(declared["unsupported"]), set(B.FAMILIES))
+        self.assertEqual(set(sidecar) & set(declared["unsupported"]), set())
+        for family in sidecar:
+            case = next(item for item in B.population("DEV") if item["family"] == family)
+            self.assertEqual(set(sidecar[family]), set(B.task_contract(case)["inputs"]))
+            self.assertNotIn("relations_schema", case["contract"])
+            self.assertNotIn("relations_schema", case["revised_contract"])
+        self.assertEqual(declared["population_sha256"], B.population_identity()["population_sha256"])
+
+    def test_sql_frontend_request_uses_the_sidecar_without_touching_the_contract(self):
+        case = next(item for item in B.population("EVAL") if item["family"] == "ranking")
+        case["states"] = case["states"][:1]
+        with tempfile.TemporaryDirectory() as directory:
+            result = B.run(lambda method, current, revision, frontend: Provider(current, revision),
+                           lambda *args: None, cases=[case], directory=directory,
+                           methods=("retained_repair",), frontends=("sql_typed",))
+            request = result["attempts"][0]["request"]
+            self.assertEqual(request["grammar"]["frontend"], "prlm.relations.sql.v1")
+            self.assertEqual(set(request["grammar"]["schemas"]), {"candidates"})
+            self.assertEqual(result["configuration"]["schema_sidecar_sha256"],
+                             B.schema_sidecar_sha256())
+            exported = J.Journal(next(Path(directory).iterdir()),
+                                 B.registry()).checkout("live").export()
+            contract = next(value for key, value in exported["facts"].items()
+                            if key.endswith('/contract/"' + case["id"] + '"'))
+            self.assertEqual(set(contract),
+                             {"intent", "inputs", "outputs", "checker", "guards"})
+
+    def test_sql_frontend_marks_every_unsupported_family_not_applicable(self):
+        unsupported = json.loads(Path(B.SCHEMA_SIDECAR).read_text())["unsupported"]
+        self.assertEqual(set(unsupported), set(B.FAMILIES) - set(B.schema_sidecar()))
+        for family in sorted(unsupported):
+            with self.subTest(family=family):
+                case = next(item for item in B.population("EVAL") if item["family"] == family)
+                case["states"] = case["states"][:1]
+                result = B.run(lambda method, current, revision, frontend: Provider(current, revision),
+                               lambda *args: None, cases=[case], methods=("retained_repair",),
+                               frontends=("sql_typed",))
+                row = next(row for row in result["records"] if row["method"] == "retained_repair")
+                self.assertEqual(row["status"], "not_applicable")
+                self.assertEqual(result["attempts"], [])
+                summary = result["summary"]["methods"]["retained_repair@sql_typed"]
+                self.assertEqual(summary["not_applicable_states"], 1)
+                self.assertEqual(summary["applicable_states"], 0)
+
+    def test_every_supported_family_has_an_accepted_sql_answer(self):
+        def ranking(parameters):
+            direction = "DESC" if parameters["direction"] == "desc" else "ASC"
+            return ("SELECT c.cost AS cost, c.group AS group, c.id AS id, c.score AS score "
+                    "FROM candidates AS c WHERE c.cost <= %d ORDER BY score %s, cost ASC, "
+                    "id ASC LIMIT %d" % (parameters["cap"], direction, parameters["limit"]))
+
+        def eligibility(parameters):
+            return ("SELECT DISTINCT e.id AS employee, p.project AS project FROM employees AS e "
+                    "JOIN teams AS t ON e.team = t.team JOIN projects AS p ON t.project = p.project "
+                    "WHERE p.active = true AND e.clearance >= p.required AND e.clearance >= %d"
+                    % parameters["minimum"])
+
+        def access(parameters):
+            return ("SELECT r.user AS user, r.resource AS resource, r.level AS level "
+                    "FROM requests AS r ANTI JOIN grants AS g ON r.user = g.user "
+                    "AND r.resource = g.resource ANTI JOIN revoked AS v ON r.user = v.user "
+                    "WHERE r.level >= %d" % parameters["minimum"])
+
+        def events(parameters):
+            return ("SELECT t.team AS team, COUNT(*) AS count, SUM(t.value) AS value "
+                    "FROM (SELECT DISTINCT e.event AS event, e.team AS team, e.value AS value "
+                    "FROM events AS e WHERE e.kind = '%s' AND e.value >= %d) AS t GROUP BY team"
+                    % (parameters["kind"], parameters["minimum"]))
+
+        def reconciliation(parameters):
+            if parameters["match_amount"]:
+                return ("SELECT a.key AS key, a.amount AS amount, 'actual' AS side FROM actual AS a "
+                        "ANTI JOIN expected AS e ON a.key = e.key AND a.amount = e.amount "
+                        "UNION ALL SELECT e.key AS key, e.amount AS amount, 'expected' AS side "
+                        "FROM expected AS e ANTI JOIN actual AS a ON e.key = a.key "
+                        "AND e.amount = a.amount")
+            return ("SELECT a.key AS key, a.amount AS amount, 'actual' AS side FROM actual AS a "
+                    "ANTI JOIN expected AS e ON a.key = e.key "
+                    "UNION ALL SELECT e.key AS key, e.amount AS amount, 'expected' AS side "
+                    "FROM expected AS e ANTI JOIN actual AS a ON e.key = a.key")
+
+        builders = {"access": access, "eligibility": eligibility, "events": events,
+                    "ranking": ranking, "reconciliation": reconciliation}
+        self.assertEqual(set(builders), set(B.schema_sidecar()))
+        for family, build in builders.items():
+            with self.subTest(family=family), tempfile.TemporaryDirectory() as directory:
+                case = deepcopy(next(item for item in B.population("DEV") if item["family"] == family))
+                result = B.run(lambda method, current, revision, frontend, build=build: Provider(
+                                   current, revision, answer=B.canonical({"sql": {"result": build(
+                                       B._spec(current["family"], current["variant"], revision))}})),
+                               lambda *args: None, cases=[case], directory=directory,
+                               methods=("retained_repair",), frontends=("sql_typed",))
+                rows = [row for row in result["records"] if row["method"] == "retained_repair"]
+                self.assertEqual((len(rows), sum(row["correct"] for row in rows)), (8, 8))
+                for path in sorted(Path(directory).iterdir()):
+                    exported = J.Journal(path, B.registry()).checkout("live").export()
+                    admission = [value for key, value in exported["facts"].items()
+                                 if "/admission/" in key]
+                    self.assertTrue(admission)
+                    self.assertTrue(all(item["accepted"] for item in admission))
+
+    def test_sql_answer_reaches_the_checker_through_the_sidecar_schema(self):
+        case = next(item for item in B.population("EVAL") if item["family"] == "ranking")
+        case["states"] = case["states"][:1]
+        query = ("SELECT c.cost AS cost, c.group AS group, c.id AS id, c.score AS score "
+                 "FROM candidates AS c WHERE c.cost <= 7 ORDER BY score DESC LIMIT 2")
+        answer = B.canonical({"sql": {"result": query}})
+        with tempfile.TemporaryDirectory() as directory:
+            result = B.run(lambda method, current, revision, frontend: Provider(current, revision, answer=answer),
+                           lambda *args: None, cases=[case], directory=directory,
+                           methods=("retained_repair",), frontends=("sql_typed",))
+            row = next(row for row in result["records"] if row["method"] == "retained_repair")
+            self.assertEqual((row["status"], row["correct"]), ("ready", True))
+            exported = J.Journal(next(Path(directory).iterdir()),
+                                 B.registry()).checkout("live").export()
+            admission = [value for key, value in exported["facts"].items() if "/admission/" in key]
+            self.assertTrue(admission)
+            self.assertEqual({item["accepted"] for item in admission}, {True})
+            contract = next(value for key, value in exported["facts"].items()
+                            if key.endswith('/contract/"' + case["id"] + '"'))
+            self.assertNotIn("relations_schema", contract)
+        wrong = B.canonical({"sql": {"result": "SELECT c.id AS id FROM candidates AS c"}})
+        with tempfile.TemporaryDirectory() as directory:
+            B.run(lambda method, current, revision, frontend: Provider(current, revision, answer=wrong),
+                  lambda *args: None, cases=[deepcopy(case)], directory=directory,
+                  methods=("retained_repair",), frontends=("sql_typed",))
+            exported = J.Journal(next(Path(directory).iterdir()),
+                                 B.registry()).checkout("live").export()
+            reasons = [reason for key, value in exported["facts"].items() if "/admission/" in key
+                       for reason in value["reasons"]]
+            self.assertTrue(any(reason.startswith("checker-rejected") for reason in reasons))
+
     def test_direct_baseline_receives_the_same_fence_tolerance_as_programs(self):
         case = B.population("EVAL")[0]
         case["states"] = case["states"][:1]

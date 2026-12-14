@@ -27,6 +27,7 @@ import time
 
 import executable_relations_benchmark as B
 import executable_work_provider as P
+import guided_json as G
 import incremental_runtime as R
 
 
@@ -116,6 +117,22 @@ def model_spec(contract):
     return spec
 
 
+def token_pieces(tokenizer):
+    """Exact token bytes for the guided envelope, qualified against decode."""
+    pieces = {}
+    for token, index in tokenizer.get_vocab().items():
+        text = tokenizer.convert_tokens_to_string([token])
+        require(type(text) is str, "tokenizer must render token text")
+        if text:
+            pieces[int(index)] = text.encode()
+    require(len(pieces) > 0, "tokenizer vocabulary is empty")
+    step = max(1, len(pieces) // 512)
+    for index in sorted(pieces)[::step][:512]:
+        require(tokenizer.decode([index], skip_special_tokens=False).encode() == pieces[index],
+                "token bytes differ from decode; guided JSON cannot be applied")
+    return pieces
+
+
 def load_model(spec, output, deadline):
     """Load real pinned bf16 weights; preserve original tokenizer/config bytes."""
     check_deadline(deadline)
@@ -189,6 +206,7 @@ class NativeLM:
             "actual_decoder": DECODER})
         self.serial, self.last_record, self._binding = 0, None, None
         self.deadline_interrupted = False
+        self.constraint = None
 
     @property
     def inputs(self):
@@ -233,13 +251,19 @@ class NativeLM:
         request = {"run_id": generation_id, "method": "prlm_zero",
                    "prompt": self._binding["prompt"], "input_ids": list(ids),
                    "audit_steps": [0], "invocation": invocation}
+        if self.constraint is not None:
+            request["constraint"] = self.constraint.describe()
         record = {"schema": SCHEMA + ".inference", "generation_id": generation_id,
                   "request": request, "raw_prompt": self._binding["raw_prompt"],
                   "before": self._counters()}
         self.checkpoint({"kind": "inference-start", **record})
         started = time.perf_counter()
         try:
-            rows = self.model.generate([deepcopy(request)], self.output, deadline=self.deadline)
+            if self.constraint is None:
+                rows = self.model.generate([deepcopy(request)], self.output, deadline=self.deadline)
+            else:
+                rows = self.model.generate([deepcopy(request)], self.output, deadline=self.deadline,
+                                           constraints=[self.constraint])
             require(type(rows) is list and len(rows) == 1, "native generator returned unexpected row count")
             row = rows[0]
             native = row.get("native")
@@ -295,9 +319,23 @@ def _native_observation(observation, lm, previous_serial):
 
 
 class ProgramProvider(P.LMProvider):
+    """Greedy program proposals; json_constrained adds one declared envelope."""
+    def __init__(self, lm, *, frontend=B.DEFAULT_FRONTEND, table=None, eos_ids=(), **parameters):
+        super().__init__(lm, **parameters)
+        require(frontend in B.FRONTENDS, "unknown frontend")
+        self._frontend, self._table, self._eos = frontend, table, tuple(eos_ids)
+
     def propose(self, request):
         previous = self._lm.serial
-        observed = super().propose(request)
+        constraint = None
+        if self._frontend == "json_constrained":
+            require(self._table is not None, "guided JSON needs a token table")
+            constraint = G.Constraint(G.schema_for(request), eos_ids=self._eos, table=self._table)
+            self._lm.constraint = constraint
+        try:
+            observed = super().propose(request)
+        finally:
+            self._lm.constraint = None
         return _native_observation(observed, self._lm, previous)
 
 
@@ -363,9 +401,14 @@ def source_manifest(root, declared_commit=None):
             "mapping_scope": "Actual source/artifact file hashes; declared commit mapping is supplied by the source-fetch bootstrap."}
 
 
-def run(output, phase, seconds, contract_path, *, loader=load_model, source_commit=None):
+def run(output, phase, seconds, contract_path, *, loader=load_model, source_commit=None,
+        frontends=(B.DEFAULT_FRONTEND,)):
     require(phase in ("dev", "eval") and type(seconds) in (int, float) and math_isfinite(seconds)
             and seconds > 0, "positive finite worker deadline and declared phase required")
+    frontends = tuple(frontends)
+    require(bool(frontends) and len(set(frontends)) == len(frontends)
+            and all(frontend in B.FRONTENDS for frontend in frontends),
+            "unknown or duplicate frontend")
     started = time.monotonic()
     deadline = started + seconds
     output = Path(output)
@@ -380,11 +423,22 @@ def run(output, phase, seconds, contract_path, *, loader=load_model, source_comm
     cases = B.population("DEV" if phase == "dev" else "EVAL")
     if phase == "dev":
         cases = [{**case, "states": case["states"][:1]} for case in cases]
+    # A declared cell must be an actual cell. Refuse before loading weights when
+    # this build cannot honour the frontend, so no observation is mislabelled.
+    if "sql_typed" in frontends:
+        sidecar = B.schema_sidecar()
+        require(bool(sidecar), "sql_typed frontend has no schema sidecar families")
     methods = ("retained_repair",) if phase == "dev" else B.METHODS
+    multiple = frontends != (B.DEFAULT_FRONTEND,)
+    selected = B.cells(methods, frontends)
     configuration = {"schema": SCHEMA, "phase": phase, "seconds": seconds,
         "contract_sha256": hashlib.sha256(contract_bytes).hexdigest(), "population": B.population_identity(),
         "evaluated_population_sha256": B.digest(cases), "cases": [case["id"] for case in cases],
         "states_per_case": [len(case["states"]) for case in cases], "methods": list(methods),
+        **({} if not multiple else {"frontends": list(frontends),
+            "cells": [B.cell_label(method, frontend) for method, frontend in selected]}),
+        **({} if "sql_typed" not in frontends else {
+            "schema_sidecar_sha256": B.schema_sidecar_sha256()}),
         "initial_attempts": 2, "repair_attempts": 3, "model": spec,
         "source_manifest_sha256": file_hash(output / "SOURCE.json"), "status": "loading",
         "job_id": os.environ.get("HF_JOB_ID", os.environ.get("HF_JOB_UUID")),
@@ -392,11 +446,14 @@ def run(output, phase, seconds, contract_path, *, loader=load_model, source_comm
     write_json(output / "RUN.json", configuration)
     records, inference = Checkpoint(output / "records.jsonl"), Checkpoint(output / "inference.jsonl")
     model, lm, failure, report = None, None, None, None
+    table = None
     deadline_stop_requested = False
     try:
         try:
             model = loader(spec, output, deadline)
             write_json(output / "MODEL.json", model.inputs)
+            if "json_constrained" in frontends:
+                table = G.trie(token_pieces(model.tok))
             lm = NativeLM(model, output, deadline, inference)
             configuration.update(status="running", load_seconds=time.monotonic() - started,
                                  model_metadata_sha256=file_hash(output / "MODEL.json"))
@@ -410,13 +467,16 @@ def run(output, phase, seconds, contract_path, *, loader=load_model, source_comm
             expired = time.monotonic() >= deadline
             deadline_stop_requested = deadline_stop_requested or expired
             return failure is not None or expired
-        def program_factory(method, case, revision):
+        def program_factory(method, case, revision, frontend=B.DEFAULT_FRONTEND):
             return ProgramProvider(lm, max_new=spec["max_new_program"], stops=(),
-                                   context_window=model.inputs["max_context_tokens"])
-        def direct_factory(method, case, revision):
+                                   context_window=model.inputs["max_context_tokens"],
+                                   frontend=frontend, table=table,
+                                   eos_ids=getattr(model, "eos", ()))
+        def direct_factory(method, case, revision, frontend=B.DEFAULT_FRONTEND):
             return DirectProvider(lm, max_new=spec["max_new_direct"])
         report = B.run(program_factory, direct_factory, cases=cases, directory=output / "journals",
-            initial_attempts=2, repair_attempts=3, stop_requested=stopped, on_record=records, methods=methods)
+            initial_attempts=2, repair_attempts=3, stop_requested=stopped, on_record=records,
+            methods=methods, frontends=frontends)
         write_json(output / "RESULTS.json", report)
         write_json(output / "SUMMARY.json", report["summary"])
         interrupted = deadline_stop_requested or (lm is not None and lm.deadline_interrupted)
@@ -450,9 +510,11 @@ def main(argv=None):
     parser.add_argument("--phase", choices=("dev", "eval"), required=True)
     parser.add_argument("--seconds", required=True, type=float)
     parser.add_argument("--contract", type=Path, required=True)
+    parser.add_argument("--frontends", nargs="+", default=[B.DEFAULT_FRONTEND], choices=list(B.FRONTENDS))
     parser.add_argument("--source-commit", default=os.environ.get("PRLM_SOURCE_COMMIT"))
     args = parser.parse_args(argv)
-    config, report = run(args.outdir, args.phase, args.seconds, args.contract, source_commit=args.source_commit)
+    config, report = run(args.outdir, args.phase, args.seconds, args.contract,
+                         source_commit=args.source_commit, frontends=tuple(args.frontends))
     print(json.dumps({"status": config["status"], "phase": config["phase"],
                       "model_counters": config["model_counters"], "summary": report["summary"]},
                      sort_keys=True, allow_nan=False), flush=True)

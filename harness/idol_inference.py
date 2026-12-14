@@ -138,7 +138,7 @@ class Model:
         end = next((i for i, t in enumerate(tokens) if t in self.eos), len(tokens))
         return self.tok.decode(tokens[:end], skip_special_tokens=False)
 
-    def generate(self, requests, output, *, deadline=None):
+    def generate(self, requests, output, *, deadline=None, constraints=None):
         """Execute already claimed requests; all batching is an explicit input.
 
         No gold labels enter this API. Actual CUDA calls, padded positions, and
@@ -155,6 +155,8 @@ class Model:
         maximum = requests[0]["invocation"]["max_new"]
         if any(r["invocation"]["max_new"] != maximum for r in requests):
             raise ValueError("one batch requires one explicit output ceiling")
+        if constraints is not None and len(constraints) != len(requests):
+            raise ValueError("one explicit constraint or None is required per row")
         n, width = len(requests), max(len(r["input_ids"]) for r in requests)
         if width + maximum > self.inputs["max_context_tokens"]:
             raise ValueError("prompt plus output reservation exceeds model context")
@@ -202,9 +204,20 @@ class Model:
                             p /= p.sum()
                             token = int(rng[i].choice(len(row), p=p))
                         else:
+                            constraint = None if constraints is None else constraints[i]
                             q = np.rint(row * invocation["scale"])
                             if np.abs(q).max() >= 2 ** 31:
                                 raise RuntimeError("quantized logits exceed retained i32 format")
+                            allowed = None
+                            if constraint is not None:
+                                allowed = constraint.allowed(self.decode(tokens[i]))
+                                if not allowed:
+                                    raise RuntimeError("guided JSON constraint admits no token")
+                                keep = np.zeros(q.shape, dtype=bool)
+                                keep[np.fromiter(allowed, dtype=np.int64, count=len(allowed))] = True
+                                # Masking happens inside this one call, before both the
+                                # compiled selector and its full-vocabulary oracle.
+                                q = np.where(keep, q, np.int64(-2147483647))
                             base = q.astype(np.int64)
                             prefix = request["input_ids"] + tokens[i]
                             features = axis_features(prefix, len(base), invocation["repetition_window"])
@@ -221,6 +234,14 @@ class Model:
                                      "base_sha256": hashlib.sha256(raw).hexdigest(),
                                      "weights": invocation["weights"], "selection": selected,
                                      "oracle_equal": selected == expected}
+                            if constraint is not None:
+                                trace["constraint_sha256"] = constraint.digest
+                                trace["allowed_tokens"] = len(allowed)
+                                native[i]["constraint"] = {
+                                    "id": constraint.describe()["id"],
+                                    "schema_sha256": constraint.schema_sha256,
+                                    "digest": constraint.digest,
+                                    "masked_steps": native[i].get("constraint", {}).get("masked_steps", 0) + 1}
                             if step in request.get("audit_steps", []):
                                 rel = "audits/" + hashlib.sha256(request["run_id"].encode()).hexdigest() + f"-{step:04d}.i32.gz"
                                 (output / rel).write_bytes(gzip.compress(raw, mtime=0))

@@ -3,6 +3,7 @@
 No SQL engine, database connection, dynamic evaluation, or oracle is used.
 The application declares non-null flat schemas; Work observes and guards them.
 Only the stated subset is supported. Names are case-sensitive, keywords are not.
+ANTI JOIN and GROUP BY compile to the existing anti and group graph operations.
 """
 from __future__ import annotations
 
@@ -66,10 +67,15 @@ def guide(schemas):
         "format": 'One JSON object {"sql":{"output_name":"SELECT ..."}}; exactly the requested output names.',
         "syntax": "SELECT [DISTINCT] expression [AS name], ... FROM relation [AS alias] "
                   "[JOIN relation [AS alias] ON alias.field = alias.field [AND ...]] "
-                  "[WHERE boolean_expression] [ORDER BY output_name [ASC|DESC], ... LIMIT integer] "
-                  "[UNION ALL SELECT ...]. A field without AS retains its field name. "
-                  "Use explicit AS for computed fields. No wildcard, NULL, coercions, aggregation, "
-                  "comments, subqueries, or external functions. ORDER BY requires LIMIT; "
+                  "[ANTI JOIN relation [AS alias] ON alias.field = alias.field [AND ...]] "
+                  "[WHERE boolean_expression] [GROUP BY output_name, ...] "
+                  "[ORDER BY output_name [ASC|DESC], ... LIMIT integer] [UNION ALL SELECT ...]. "
+                  "A relation may be a derived (SELECT ...) AS alias with flat output fields. "
+                  "A field without AS retains its field name. Use explicit AS for computed fields. "
+                  "ANTI JOIN keeps left rows that have no equal right row. GROUP BY returns rows "
+                  "{group:{...},count:n,sums:{...}} and requires COUNT(*) AS count, optional "
+                  "SUM(field) AS name, and every plain projection named in GROUP BY. No wildcard, "
+                  "NULL, coercions, comments, or external functions. ORDER BY requires LIMIT; "
                   "ties use the canonical output row. Identifiers are case-sensitive.",
         "expressions": "Fields (qualified if ambiguous), integer literals, single-quoted text "
                        "(double the quote to escape), TRUE/FALSE, + - *, = <> != < <= > >= "
@@ -97,7 +103,11 @@ class Parser:
     def __init__(self, source, schemas, nodes):
         self.tokens = tokenize(source)
         self.pos = 0
+        self.depth = 0
         self.schemas, self.nodes = schemas, nodes
+
+    def peek_next(self):
+        return self.tokens[self.pos + 1] if self.pos + 1 < len(self.tokens) else ""
 
     def peek(self):
         return self.tokens[self.pos] if self.pos < len(self.tokens) else ""
@@ -162,6 +172,20 @@ class Parser:
         return value
 
     def relation(self):
+        if self.take("("):
+            # Derived relation: the inner query must project flat named fields.
+            self.depth += 1
+            try:
+                require(self.depth <= MAX_DEPTH, "derived relation depth exceeded")
+                current, result = self.select()
+            finally:
+                self.depth -= 1
+            self.expect(")")
+            require(self.take("as"), "derived relation requires an AS alias")
+            alias = self.identifier()
+            require(all(kind in TYPES for kind in result.values()),
+                    "derived relation requires flat projected fields")
+            return current, alias, dict(result)
         relation = self.identifier()
         require(relation in self.schemas, "undeclared input " + relation)
         alias = self.identifier() if self.take("as") else relation
@@ -202,19 +226,45 @@ class Parser:
     def select(self):
         self.expect("select")
         distinct = self.take("distinct")
-        projections = {}
+        projections, aggregates = {}, {}
         while True:
-            expr = self.expression()
-            key = self.identifier() if self.take("as") else (expr[2] if expr[0] == "field" else None)
-            require(key is not None and key not in projections, "computed and duplicate outputs require distinct AS names")
-            projections[key] = expr
-            require(len(projections) <= G.MAX_FIELDS, "projection width exceeded")
+            following = self.peek_next()
+            if self.peek().lower() == "count" and following == "(":
+                self.pos += 1
+                self.expect("(")
+                self.expect("*")
+                self.expect(")")
+                require(self.take("as"), "COUNT requires an AS name")
+                key = self.identifier()
+                require(key not in projections and key not in aggregates, "duplicate output name " + key)
+                aggregates[key] = ("count",)
+            elif self.peek().lower() == "sum" and following == "(":
+                self.pos += 1
+                self.expect("(")
+                expression = self.expression()
+                self.expect(")")
+                require(self.take("as"), "SUM requires an AS name")
+                key = self.identifier()
+                require(key not in projections and key not in aggregates, "duplicate output name " + key)
+                aggregates[key] = ("sum", expression)
+            else:
+                expr = self.expression()
+                key = self.identifier() if self.take("as") else (expr[2] if expr[0] == "field" else None)
+                require(key is not None and key not in projections and key not in aggregates,
+                        "computed and duplicate outputs require distinct AS names")
+                projections[key] = expr
+            require(len(projections) + len(aggregates) <= G.MAX_FIELDS, "projection width exceeded")
             if not self.take(","):
                 break
         self.expect("from")
         current, alias, fields = self.relation()
         scope = {alias: ([], fields)}
-        while self.take("join"):
+        while True:
+            anti = (self.peek().lower() == "anti" and self.peek_next().lower() == "join")
+            if anti:
+                self.pos += 2
+            elif not self.take("join"):
+                break
             right, alias, fields = self.relation()
             require(alias not in scope, "duplicate relation alias " + alias)
             expanded = {**scope, alias: ([], fields)}
@@ -233,13 +283,48 @@ class Parser:
                 require(len(left_on) <= G.MAX_FIELDS, "join key width exceeded")
                 if not self.take("and"):
                     break
-            current = self.emit("join", left=current, right=right, left_on=left_on, right_on=right_on)
-            scope = {a: (["left"] + prefix, f) for a, (prefix, f) in scope.items()}
-            scope[alias] = (["right"], fields)
+            current = self.emit("anti" if anti else "join", left=current, right=right,
+                               left_on=left_on, right_on=right_on)
+            if not anti:
+                scope = {a: (["left"] + prefix, f) for a, (prefix, f) in scope.items()}
+                scope[alias] = (["right"], fields)
         if self.take("where"):
             predicate, kind = self.typed(self.expression(), scope)
             require(kind == "bool", "WHERE requires bool")
             current = self.emit("filter", source=current, predicate=predicate)
+        grouped = (self.peek().lower() == "group" and self.peek_next().lower() == "by")
+        if aggregates or grouped:
+            require(grouped, "aggregate query requires GROUP BY")
+            require(not distinct, "DISTINCT is not supported with GROUP BY")
+            self.pos += 2
+            keys = []
+            while True:
+                key = self.identifier()
+                require(key in projections, "GROUP BY requires a projected plain field")
+                require(key not in keys, "duplicate GROUP BY name " + key)
+                keys.append(key)
+                if not self.take(","):
+                    break
+            typed = {key: self.typed(expr, scope) for key, expr in projections.items()}
+            for key in typed:
+                require(key in keys, "grouped query requires every plain projection in GROUP BY")
+                require(typed[key][0].get("op") is None, "GROUP BY requires plain fields")
+            require("count" in aggregates and aggregates["count"] == ("count",),
+                    "grouped query requires COUNT(*) AS count")
+            sums = {}
+            for key, (operation, *rest) in aggregates.items():
+                if operation == "count":
+                    continue
+                path, kind = self.typed(rest[0], scope)
+                require(kind == "integer" and type(path) is dict and "field" in path,
+                        "SUM requires an integer field")
+                sums[key] = path["field"]
+            current = self.emit("group", source=current,
+                               keys={key: typed[key][0]["field"] for key in keys}, sums=sums)
+            result = {"group": {key: typed[key][1] for key in keys}, "count": "integer",
+                      "sums": {key: "integer" for key in sums}}
+            require(not self.take("order"), "ORDER BY is not supported with GROUP BY")
+            return current, result
         typed = {key: self.typed(expr, scope) for key, expr in projections.items()}
         current = self.emit("map", source=current, fields={key: x[0] for key, x in typed.items()})
         result = {key: x[1] for key, x in typed.items()}

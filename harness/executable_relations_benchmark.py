@@ -20,6 +20,7 @@ import statistics
 import tempfile
 from time import perf_counter
 
+import executable_sql as SQL
 import executable_work as W
 from incremental_journal import Journal
 import incremental_runtime as R
@@ -31,6 +32,17 @@ CHECKER_VERSION = "1"
 FAMILIES = ("orders", "access", "events", "reconciliation", "ranking", "eligibility")
 METHODS = ("direct_cache", "synthesize_once", "current_only_repair", "retained_repair")
 STATES = 8
+DEFAULT_FRONTEND = W.DEFAULT_FRONTEND
+FRONTENDS = W.FRONTENDS
+
+
+def cells(methods=METHODS, frontends=(DEFAULT_FRONTEND,)):
+    """Ordered (method, frontend) cells; the default is one cell per method."""
+    return tuple((method, frontend) for frontend in frontends for method in methods)
+
+
+def cell_label(method, frontend):
+    return method if frontend == DEFAULT_FRONTEND else method + "@" + frontend
 
 
 def canonical(value):
@@ -481,6 +493,42 @@ def population_identity():
             "dev_sha256": digest(population("DEV")), "eval_sha256": digest(population("EVAL"))}
 
 
+SCHEMA_SIDECAR = (Path(__file__).resolve().parents[1] / "tasks"
+                  / "EXECUTABLE_RELATIONS_SCHEMA_SIDECAR.json")
+
+
+def schema_sidecar_bytes():
+    return SCHEMA_SIDECAR.read_bytes()
+
+
+def schema_sidecar_sha256():
+    return hashlib.sha256(schema_sidecar_bytes()).hexdigest()
+
+
+def schema_sidecar():
+    """Family-keyed SQL schemas outside the frozen population; no hash changes."""
+    value = json.loads(schema_sidecar_bytes())
+    if type(value) is not dict or value.get("schema") != "prlm.executable-relations-schema-sidecar.v1":
+        raise ValueError("unknown relations schema sidecar")
+    if value.get("population_sha256") != population_identity()["population_sha256"]:
+        raise ValueError("schema sidecar was authored against a different population")
+    families, unsupported = value.get("families"), value.get("unsupported", {})
+    if (type(families) is not dict or type(unsupported) is not dict
+            or set(families) & set(unsupported)
+            or set(families) | set(unsupported) != set(FAMILIES)):
+        raise ValueError("schema sidecar must account for exactly the frozen families")
+    result = {}
+    for family in FAMILIES:
+        if family not in families:
+            continue
+        schemas = families[family]
+        if type(schemas) is not dict or not schemas:
+            raise ValueError("schema sidecar family must name its relations")
+        case = next(case for case in population("ALL") if case["family"] == family)
+        result[family] = SQL.schema(schemas, task_contract(case)["inputs"])
+    return result
+
+
 class MeasuredProvider:
     """Transparent observation/call recorder; never rewrites a model answer."""
     def __init__(self, provider, records, context, emit):
@@ -536,20 +584,27 @@ def _strict_json(text):
     return W.parse_json_document(text)
 
 
-def _new_work(path, case, method, provider, initial_attempts, repair_attempts, work_factory=None):
+def _new_work(path, case, method, provider, initial_attempts, repair_attempts, work_factory=None,
+              frontend=DEFAULT_FRONTEND, schema=None):
     contract = task_contract(case)
     journal = Journal(path, registry())
     facts = {contract["inputs"][name]: deepcopy(value)
              for name, value in case["states"][0]["values"].items()}
     facts[contract["guards"][0]] = True
     journal.create("live", "create", R.Runtime(facts, {}, registry(), scope=case["id"] + "/" + method))
-    work = (W.Work(journal, "live", retain_counterexamples=method == "retained_repair")
-            if work_factory is None else work_factory(journal, method))
+    if work_factory is None:
+        work = W.Work(journal, "live", retain_counterexamples=method == "retained_repair",
+                      frontend=frontend)
+    elif frontend == DEFAULT_FRONTEND:
+        work = work_factory(journal, method)
+    else:
+        work = work_factory(journal, method, frontend)
     capacity = provider.max_cost * (STATES * max(initial_attempts, repair_attempts) + 2)
     work.bridge.actuator.configure("budget", {provider.cost_unit: capacity})
-    work.configure("contract/0", case["id"], contract, program_kind="relations")
+    work.configure("contract/0", case["id"], contract, program_kind="relations",
+                   relations_schema=schema)
     return {"journal": journal, "work": work, "revision": 0,
-            "provider": provider, "contract": contract}
+            "provider": provider, "contract": contract, "schema": schema}
 
 
 def _program_step(session, case, state, index, method, measured, limit, stop_requested):
@@ -563,7 +618,7 @@ def _program_step(session, case, state, index, method, measured, limit, stop_req
     if changed_contract:
         contract = task_contract(case, state["revision"])
         work.configure("contract/" + str(state["revision"]), case["id"], contract,
-                       program_kind="relations")
+                       program_kind="relations", relations_schema=session.get("schema"))
         session.update(revision=state["revision"], contract=contract)
     current = work.answer(case["id"], provider=None, max_proposals=0)
     may_propose = method != "synthesize_once" or index == 0 or changed_contract
@@ -621,19 +676,31 @@ def _direct_step(case, state, index, provider, cache, attempts, stop_requested):
     return last
 
 
+def _label(row):
+    return row.get("cell", row["method"])
+
+
+def _method(label):
+    return label.split("@", 1)[0]
+
+
+def _frontend(label):
+    return label.split("@", 1)[1] if "@" in label else DEFAULT_FRONTEND
+
+
 def summarize(records, attempts, cases):
-    methods = sorted({row["method"] for row in records})
+    labels = sorted({_label(row) for row in records})
     result = {}
-    for method in methods:
-        rows = [row for row in records if row["method"] == method]
-        invocations = [row for row in attempts if row["method"] == method]
+    for label in labels:
+        rows = [row for row in records if _label(row) == label]
+        invocations = [row for row in attempts if _label(row) == label]
         trajectories = []
         for case in cases:
             selected = [row for row in rows if row["case"] == case["id"]]
             trajectories.append({"case": case["id"], "family": case["family"],
                                  "complete": len(selected) == len(case["states"])
                                              and all(row["correct"] for row in selected)})
-        result[method] = {
+        result[label] = {
             "states_correct": sum(row["correct"] for row in rows), "states_total": len(rows),
             "complete_trajectories": sum(row["complete"] for row in trajectories),
             "trajectories_total": len(trajectories), "trajectories": trajectories,
@@ -655,19 +722,28 @@ def summarize(records, attempts, cases):
             "unsafe_ready_answers": sum(row["status"] == "ready" and not row["correct"] for row in rows),
             "not_run_states": sum(row["status"] == "not_run_deadline" for row in rows),
         }
+        not_applicable = sum(row["status"] == "not_applicable" for row in rows)
+        if not_applicable:
+            result[label]["not_applicable_states"] = not_applicable
+            result[label]["applicable_states"] = result[label]["states_total"] - not_applicable
     comparisons = {}
-    if "retained_repair" in result:
+    for label in result:
+        if _method(label) != "retained_repair":
+            continue
         retained = {row["case"]: int(row["complete"])
-                    for row in result["retained_repair"]["trajectories"]}
-        for method in result:
-            if method in ("retained_repair", "handwritten"):
+                    for row in result[label]["trajectories"]}
+        for other_label in result:
+            if other_label == label or _method(other_label) == "handwritten":
                 continue
-            other = {row["case"]: int(row["complete"]) for row in result[method]["trajectories"]}
+            if _frontend(other_label) != _frontend(label):
+                continue
+            other = {row["case"]: int(row["complete"])
+                     for row in result[other_label]["trajectories"]}
             differences = [retained[key] - other[key] for key in sorted(retained)]
             rng = random.Random(49731)
             means = sorted(sum(rng.choice(differences) for _ in differences) / len(differences)
                            for _ in range(2000)) if differences else [0]
-            comparisons[method] = {"unit": "whole contract trajectory",
+            comparisons[other_label] = {"unit": "whole contract trajectory",
                 "paired_accuracy_difference": statistics.mean(differences) if differences else None,
                 "bootstrap_95_percentile": [means[int(.025 * (len(means) - 1))],
                                             means[int(.975 * (len(means) - 1))]],
@@ -678,7 +754,7 @@ def summarize(records, attempts, cases):
 
 def run(provider_factory, direct_factory, *, cases=None, directory=None,
         initial_attempts=2, repair_attempts=3, work_factory=None,
-        stop_requested=None, on_record=None, methods=METHODS):
+        stop_requested=None, on_record=None, methods=METHODS, frontends=(DEFAULT_FRONTEND,)):
     """Run every condition with actual injected providers; preserve all failures.
 
     factory(method, case, revision) returns an Observation provider. Program
@@ -693,6 +769,13 @@ def run(provider_factory, direct_factory, *, cases=None, directory=None,
         raise ValueError("a nonempty unique case population is required")
     if any(method not in METHODS for method in methods) or len(set(methods)) != len(methods):
         raise ValueError("unknown or duplicate benchmark method")
+    frontends = tuple(frontends)
+    if (not frontends or len(set(frontends)) != len(frontends)
+            or any(frontend not in FRONTENDS for frontend in frontends)):
+        raise ValueError("unknown or duplicate benchmark frontend")
+    selected = cells(methods, frontends)
+    multiple = frontends != (DEFAULT_FRONTEND,)
+    sidecar = schema_sidecar() if "sql_typed" in frontends else None
     if any(type(n) is not int or not 1 <= n <= 8 for n in (initial_attempts, repair_attempts)):
         raise ValueError("attempt bounds must be integers from one to eight")
     stop_requested = (lambda: False) if stop_requested is None else stop_requested
@@ -715,35 +798,54 @@ def run(provider_factory, direct_factory, *, cases=None, directory=None,
                            "expected_sha256": digest(expected), "calls": 0,
                            "wall_seconds": perf_counter() - oracle_started}
                 records.append(control); emit(control)
-                offset = (FAMILIES.index(case["family"]) + case["variant"] + index) % len(methods) if methods else 0
-                order = tuple(methods[offset:]) + tuple(methods[:offset])
-                for method in order:
+                offset = ((FAMILIES.index(case["family"]) + case["variant"] + index)
+                          % len(selected)) if selected else 0
+                order = selected[offset:] + selected[:offset]
+                for method, frontend in order:
                     context = {"case": case["id"], "family": case["family"], "split": case["split"],
                                "method": method, "state": index, "revision": state["revision"]}
+                    if multiple:
+                        context.update(frontend=frontend, cell=cell_label(method, frontend))
+                    if frontend == "sql_typed" and sidecar.get(case["family"]) is None:
+                        record = {"kind": "state", **context, "label": state["label"],
+                                  "status": "not_applicable", "answer": None,
+                                  "reasons": ["sql-frontend-unsupported-family"],
+                                  "correct": False, "expected_sha256": digest(expected),
+                                  "input_sha256": digest(state["values"]), "calls": 0,
+                                  "wall_seconds": 0.0}
+                        records.append(record)
+                        emit(record)
+                        continue
                     before, step_started = len(attempts), perf_counter()
                     value = {"status": "not_run_deadline", "answer": None}
                     try:
                         if not stop_requested():
-                            key = (method, state["revision"])
+                            key = (method, frontend, state["revision"])
                             if key not in providers:
                                 factory = direct_factory if method == "direct_cache" else provider_factory
-                                providers[key] = factory(method, deepcopy(case), state["revision"])
+                                providers[key] = (factory(method, deepcopy(case), state["revision"], frontend)
+                                                  if multiple
+                                                  else factory(method, deepcopy(case), state["revision"]))
                             provider = providers[key]
                             measured = MeasuredProvider(provider, attempts, context, emit)
                             limit = initial_attempts if index == 0 or state["revision"] != case["states"][index-1]["revision"] else repair_attempts
                             if method == "direct_cache":
                                 value = _direct_step(case, state, index, measured, direct_cache, limit, stop_requested)
                             else:
-                                if method not in sessions:
+                                if (method, frontend) not in sessions:
                                     if index != 0:
                                         raise ValueError("earlier session initialization did not complete")
-                                    path = directory / (case["id"] + "-" + method + ".sqlite")
+                                    name = method + (".sqlite" if not multiple
+                                                     else "@" + frontend + ".sqlite")
+                                    path = directory / (case["id"] + "-" + name)
                                     if path.exists():
                                         raise ValueError("benchmark journal already exists: " + str(path))
-                                    sessions[method] = _new_work(path, case, method, provider,
-                                        initial_attempts, repair_attempts, work_factory)
-                                value = _program_step(sessions[method], case, state, index, method,
-                                                      measured, limit, stop_requested)
+                                    sessions[(method, frontend)] = _new_work(
+                                        path, case, method, provider, initial_attempts,
+                                        repair_attempts, work_factory, frontend,
+                                        None if frontend != "sql_typed" else sidecar[case["family"]])
+                                value = _program_step(sessions[(method, frontend)], case, state, index,
+                                                      method, measured, limit, stop_requested)
                     except Exception as exc:
                         value = {"status": "error", "answer": None,
                                  "error": type(exc).__name__ + ": " + str(exc)}
@@ -758,17 +860,25 @@ def run(provider_factory, direct_factory, *, cases=None, directory=None,
                               "input_sha256": digest(state["values"]),
                               "calls": len(attempts) - before, "wall_seconds": perf_counter() - step_started}
                     records.append(record); emit(record)
-            for method, session in sessions.items():
+            for (method, frontend), session in sessions.items():
                 journal, work = session["journal"], session["work"]
                 item = {"case": case["id"], "method": method,
+                        **({} if not multiple else {"frontend": frontend,
+                                                    "cell": cell_label(method, frontend)}),
                         "resource_state": work.bridge.actuator.status()["resources"],
                         "journal_bytes": Path(journal.path).stat().st_size if hasattr(journal, "path") else None}
                 try:
                     item["storage_audit"] = journal.audit_storage()
                     item["replay_equal"] = journal.replay("live").export() == journal.checkout("live").export()
-                    restart = Journal(directory / (case["id"] + "-" + method + ".sqlite"), registry())
-                    restarted = (W.Work(restart, "live", retain_counterexamples=method == "retained_repair")
-                                 if work_factory is None else work_factory(restart, method))
+                    restart = Journal(Path(journal.path), registry())
+                    if work_factory is None:
+                        restarted = W.Work(restart, "live",
+                                           retain_counterexamples=method == "retained_repair",
+                                           frontend=frontend)
+                    elif multiple:
+                        restarted = work_factory(restart, method, frontend)
+                    else:
+                        restarted = work_factory(restart, method)
                     item["restart_equal"] = canonical(restarted.current(case["id"]).value) == canonical(work.current(case["id"]).value)
                 except Exception as exc:
                     item["audit_error"] = type(exc).__name__ + ": " + str(exc)
@@ -776,7 +886,13 @@ def run(provider_factory, direct_factory, *, cases=None, directory=None,
         return {"schema": SCHEMA, "population": population_identity(),
                 "evaluated_population_sha256": digest(cases), "cases": [case["id"] for case in cases],
                 "configuration": {"initial_attempts": initial_attempts, "repair_attempts": repair_attempts,
-                                  "methods": list(methods), "independent_unit": "contract trajectory"},
+                                  "methods": list(methods), "independent_unit": "contract trajectory",
+                                  **({} if not multiple else {
+                                      "frontends": list(frontends),
+                                      "cells": [cell_label(method, frontend)
+                                                for method, frontend in selected]}),
+                                  **({} if "sql_typed" not in frontends else {
+                                      "schema_sidecar_sha256": schema_sidecar_sha256()})},
                 "records": records, "attempts": attempts, "lifecycle": finals,
                 "summary": summarize(records, attempts, cases), "wall_seconds": perf_counter() - started,
                 "claim_boundaries": ["Provider kinds come from actual retained observations; this driver invents no model outputs.",

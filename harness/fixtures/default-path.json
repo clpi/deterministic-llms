@@ -1,0 +1,795 @@
+{
+ "attempts": [
+  {
+   "case": "orders-1",
+   "cost_unit": "fixture_units",
+   "family": "orders",
+   "kind": "attempt",
+   "known_consumed_cost": 1,
+   "maximum_cost": 8,
+   "method": "retained_repair",
+   "observation": {
+    "answer": "{\"kind\":\"relations\",\"metrics\":{\"result\":{\"node\":\"result\"}},\"nodes\":{\"amounts\":{\"fields\":{\"region\":{\"field\":[\"left\",\"region\"]},\"revenue\":{\"args\":[{\"field\":[\"left\",\"qty\"]},{\"field\":[\"right\",\"unit\"]}],\"op\":\"mul\"}},\"op\":\"map\",\"source\":{\"node\":\"joined\"}},\"joined\":{\"left\":{\"input\":\"orders\"},\"left_on\":[\"sku\"],\"op\":\"join\",\"right\":{\"input\":\"prices\"},\"right_on\":[\"sku\"]},\"result\":{\"keys\":{\"region\":\"region\"},\"op\":\"group\",\"source\":{\"node\":\"selected\"},\"sums\":{\"revenue\":\"revenue\"}},\"selected\":{\"op\":\"filter\",\"predicate\":{\"args\":[{\"field\":\"revenue\"},{\"literal\":23}],\"op\":\"ge\"},\"source\":{\"node\":\"amounts\"}}}}",
+    "answer_key": "678cf8fac9a36a29ed9106b5d101a6fdf383e96a448349818c0350debc66b394",
+    "consumed_cost": 1,
+    "evidence_id": "fixture/1",
+    "status": "ok"
+   },
+   "physical_invocation": true,
+   "provider": {
+    "case": "orders-1",
+    "direct": false,
+    "kind": "authored-benchmark-test-fixture",
+    "revision": 0
+   },
+   "request": {
+    "dispatch_id": "feb611d601329245b9fca406b9f65f7d3ac8188d722d5ee01518eea6ee4a643f",
+    "grammar": {
+     "example": {
+      "kind": "relations",
+      "metrics": {
+       "result": {
+        "node": "selected"
+       }
+      },
+      "nodes": {
+       "selected": {
+        "op": "filter",
+        "predicate": {
+         "args": [
+          {
+           "field": "amount"
+          },
+          {
+           "literal": 10
+          }
+         ],
+         "op": "gt"
+        },
+        "source": {
+         "input": "rows"
+        }
+       }
+      }
+     },
+     "expression_rules": "Only the listed expression ops exist. Arithmetic uses integers. A field expression reads the current source row; it does not read another relation.",
+     "expressions": [
+      {
+       "field": "path"
+      },
+      {
+       "literal": "JSON value"
+      },
+      {
+       "args": "two expressions, except one for not",
+       "op": "add|sub|mul|eq|ne|lt|le|gt|ge|and|or|not"
+      }
+     ],
+     "field_path": "A string names one field. An array of strings follows nested objects: [left,value] reads row.left.value. Dot strings are not split into paths. After a second join the path may be [left,left,value]. Join key lists contain paths, not {field:...} expressions: [id] is one flat key; [[left,id]] is one nested key.",
+     "format": "Return one JSON object with exactly kind, nodes and metrics. Set kind to the literal string relations. Write JSON directly, without Markdown. The descriptions and examples below document syntax; they are not task inputs.",
+     "input_format": "A relation is a positive bag [{row:{...},weight:positive integer},...]. Operators read fields of each row, not the surrounding row/weight wrapper. Equal rows occur once with their multiplicity. A limit_key input is an integer.",
+     "kind": "relations",
+     "node_format": "Every node has an op string and exactly the required_fields for that op. No extra fields. A node reference reads another declared node; input references read only names declared in the request. Nodes form an acyclic dataflow graph.",
+     "operations": {
+      "anti": {
+       "example": {
+        "left": {
+         "input": "rows"
+        },
+        "left_on": [
+         "id"
+        ],
+        "op": "anti",
+        "right": {
+         "input": "lookup"
+        },
+        "right_on": [
+         "ref_id"
+        ]
+       },
+       "meaning": "Keep each left row only if no right row matches all paired key paths. Return the original left row and weight, without left/right nesting.",
+       "required_fields": [
+        "op",
+        "left",
+        "right",
+        "left_on",
+        "right_on"
+       ]
+      },
+      "arrange": {
+       "example": {
+        "op": "arrange",
+        "order": [
+         {
+          "direction": "desc",
+          "field": "value"
+         },
+         {
+          "direction": "asc",
+          "field": "id"
+         }
+        ],
+        "source": {
+         "input": "rows"
+        }
+       },
+       "meaning": "Order rows by these fields, in sequence, using direction asc or desc. The result is an ordered relation for a take node, not an ordinary bag.",
+       "required_fields": [
+        "op",
+        "source",
+        "order"
+       ]
+      },
+      "distinct": {
+       "example": {
+        "op": "distinct",
+        "source": {
+         "input": "rows"
+        }
+       },
+       "meaning": "Keep each distinct entire row once, with weight 1.",
+       "required_fields": [
+        "op",
+        "source"
+       ]
+      },
+      "filter": {
+       "example": {
+        "op": "filter",
+        "predicate": {
+         "args": [
+          {
+           "field": "value"
+          },
+          {
+           "literal": 0
+          }
+         ],
+         "op": "gt"
+        },
+        "source": {
+         "input": "rows"
+        }
+       },
+       "meaning": "Keep source rows whose predicate expression is true; preserve their weights.",
+       "required_fields": [
+        "op",
+        "source",
+        "predicate"
+       ]
+      },
+      "group": {
+       "example": {
+        "keys": {
+         "bucket": "bucket"
+        },
+        "op": "group",
+        "source": {
+         "input": "rows"
+        },
+        "sums": {
+         "total": "value"
+        }
+       },
+       "meaning": "keys maps group names to source field paths; sums maps sum names to integer source field paths. Each result row has exactly {group:{key names...},count:INTEGER,sums:{sum names...}}. count is built in and includes source multiplicity; sums also include multiplicity. Use sums:{} for counts only; the built-in count needs no entry in sums. Every sums value must be a source field path, never an expression, constant or nested sums object. Compute arithmetic in an earlier map node. Project nested group/sums paths afterward when the task requests a different row shape.",
+       "required_fields": [
+        "op",
+        "source",
+        "keys",
+        "sums"
+       ]
+      },
+      "join": {
+       "example": {
+        "left": {
+         "input": "rows"
+        },
+        "left_on": [
+         "id"
+        ],
+        "op": "join",
+        "right": {
+         "input": "lookup"
+        },
+        "right_on": [
+         "ref_id"
+        ]
+       },
+       "meaning": "Equality join on paired field paths. left_on and right_on are equal-length lists of paths; all paired keys must match. Each output row is {left:LEFT_ROW,right:RIGHT_ROW}; weights multiply. This op has no source field. Read joined columns with nested paths such as [left,value] and [right,value], or project/map them into flat columns.",
+       "required_fields": [
+        "op",
+        "left",
+        "right",
+        "left_on",
+        "right_on"
+       ]
+      },
+      "map": {
+       "example": {
+        "fields": {
+         "doubled": {
+          "args": [
+           {
+            "field": "value"
+           },
+           {
+            "literal": 2
+           }
+          ],
+          "op": "mul"
+         },
+         "id": {
+          "field": "id"
+         }
+        },
+        "op": "map",
+        "source": {
+         "input": "rows"
+        }
+       },
+       "meaning": "fields maps each output field to an expression. Only named output fields remain. Include field expressions for any source columns needed by later nodes.",
+       "required_fields": [
+        "op",
+        "source",
+        "fields"
+       ]
+      },
+      "project": {
+       "example": {
+        "fields": {
+         "renamed": "value",
+         "tag": [
+          "meta",
+          "tag"
+         ]
+        },
+        "op": "project",
+        "source": {
+         "input": "rows"
+        }
+       },
+       "meaning": "fields maps each output field to a source field path. Only named output fields remain. Paths are strings or arrays, not expression objects.",
+       "required_fields": [
+        "op",
+        "source",
+        "fields"
+       ]
+      },
+      "take": {
+       "alternative_required_fields": [
+        "op",
+        "source",
+        "limit_key"
+       ],
+       "example": {
+        "limit": 2,
+        "op": "take",
+        "source": {
+         "node": "ordered"
+        }
+       },
+       "meaning": "Take a nonnegative integer number of occurrences from an arrange result, counting multiplicity. Return an ordinary bag. Supply either literal limit or limit_key:reference, never both. The example assumes an arrange node named ordered.",
+       "required_fields": [
+        "op",
+        "source",
+        "limit"
+       ]
+      },
+      "union": {
+       "example": {
+        "op": "union",
+        "sources": [
+         {
+          "input": "rows"
+         },
+         {
+          "input": "more_rows"
+         }
+        ]
+       },
+       "meaning": "Combine the referenced bags; add multiplicities of equal rows.",
+       "required_fields": [
+        "op",
+        "sources"
+       ]
+      }
+     },
+     "projection_snippets": {
+      "after_group": {
+       "fields": {
+        "bucket": [
+         "group",
+         "bucket"
+        ],
+        "n": "count",
+        "total": [
+         "sums",
+         "total"
+        ]
+       },
+       "op": "project",
+       "source": {
+        "node": "grouped"
+       }
+      },
+      "after_join": {
+       "fields": {
+        "id": [
+         "left",
+         "id"
+        ],
+        "linked_value": [
+         "right",
+         "value"
+        ]
+       },
+       "op": "project",
+       "source": {
+        "node": "joined"
+       }
+      }
+     },
+     "reference": [
+      {
+       "input": "declared logical input name"
+      },
+      {
+       "node": "declared node name"
+      }
+     ],
+     "root_required_fields": [
+      "kind",
+      "nodes",
+      "metrics"
+     ],
+     "shape": {
+      "kind": "relations",
+      "metrics": "object: requested output name -> reference",
+      "nodes": "object: node name -> operation object"
+     }
+    },
+    "inputs": {
+     "orders": {
+      "present": true,
+      "value": [
+       {
+        "row": {
+         "order": "o1",
+         "qty": 2,
+         "region": "north",
+         "sku": "A"
+        },
+        "weight": 1
+       },
+       {
+        "row": {
+         "order": "o2",
+         "qty": 3,
+         "region": "south",
+         "sku": "B"
+        },
+        "weight": 1
+       },
+       {
+        "row": {
+         "order": "o3",
+         "qty": 1,
+         "region": "north",
+         "sku": "A"
+        },
+        "weight": 1
+       }
+      ]
+     },
+     "prices": {
+      "present": true,
+      "value": [
+       {
+        "row": {
+         "sku": "A",
+         "unit": 8
+        },
+        "weight": 1
+       },
+       {
+        "row": {
+         "sku": "B",
+         "unit": 14
+        },
+        "weight": 1
+       }
+      ]
+     }
+    },
+    "intent": "Maintain one named output result as a positive bag of JSON rows. Each input is a bag encoded as [{row:object,weight:positive_integer},...]. Multiplicity represents repeated identical rows. Output array order is immaterial; exact row values and multiplicities determine the answer. orders rows have order, sku, qty, region; prices rows have sku, unit. Join every matching sku pair with bag multiplicities multiplied. Compute revenue=qty*unit for each pair, retain revenue >= 23, then group by region. Output rows exactly {group:{region:region},count:number_of_retained_pairs,sums:{revenue:total_revenue}}. Emit no empty groups; counts and sums include multiplicities.",
+    "output_format": "One reusable relational-plan JSON object in the supplied grammar. Use logical input references and preserve bag multiplicities. No Python, SQL, Markdown or undeclared sources.",
+    "outputs": [
+     "result"
+    ],
+    "schema": "prlm.executable-work.v1"
+   },
+   "revision": 0,
+   "split": "EVAL",
+   "state": 0,
+   "wall_seconds": 0
+  }
+ ],
+ "case": "orders-1",
+ "configuration": {
+  "independent_unit": "contract trajectory",
+  "initial_attempts": 2,
+  "methods": [
+   "retained_repair"
+  ],
+  "repair_attempts": 3
+ },
+ "evaluated_population_sha256": "bb878811e7fc185b2c89af7ef3b25125554bc439e43abd90a05ab240eac4965a",
+ "files": [
+  "orders-1-retained_repair.sqlite"
+ ],
+ "journal": {
+  "definitions": {
+   "\"work\"/answer/\"orders-1\"": {
+    "op": "prlm.executable-work-answer",
+    "params": {
+     "active": "\"work\"/active/\"orders-1\"",
+     "contract": "\"work\"/contract/\"orders-1\"",
+     "corpus": "\"work\"/corpus/\"aed6bb7f5d75b2c657acf06c1c128071fd04c8ffcb01729fe38f4902f0da5c2d\"",
+     "implementation": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "version": "2:0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "\"work\"/request/\"orders-1\"": {
+    "op": "prlm.executable-work-request",
+    "params": {
+     "contract": "\"work\"/contract/\"orders-1\"",
+     "corpus": "\"work\"/corpus/\"aed6bb7f5d75b2c657acf06c1c128071fd04c8ffcb01729fe38f4902f0da5c2d\"",
+     "implementation": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "version": "2:0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  "facts": {},
+  "file_sha256": "4f51f57557aa0a10b610d9924ea4153e9659bac945022756188826074d5f8c28",
+  "name": "orders-1-retained_repair.sqlite"
+ },
+ "records": [
+  {
+   "answer": {
+    "result": [
+     {
+      "row": {
+       "count": 1,
+       "group": {
+        "region": "south"
+       },
+       "sums": {
+        "revenue": 42
+       }
+      },
+      "weight": 1
+     }
+    ]
+   },
+   "calls": 0,
+   "case": "orders-1",
+   "correct": true,
+   "expected_sha256": "e849cc587abca893e14d530828edc14aae3715e1b94620f9074fc3c0f9117a66",
+   "family": "orders",
+   "kind": "state",
+   "label": "initial",
+   "method": "handwritten",
+   "revision": 0,
+   "split": "EVAL",
+   "state": 0,
+   "status": "ready",
+   "wall_seconds": 0
+  },
+  {
+   "answer": {
+    "result": [
+     {
+      "row": {
+       "count": 1,
+       "group": {
+        "region": "south"
+       },
+       "sums": {
+        "revenue": 42
+       }
+      },
+      "weight": 1
+     }
+    ]
+   },
+   "calls": 1,
+   "case": "orders-1",
+   "cold_audit_seconds": 0,
+   "cold_equal": true,
+   "correct": true,
+   "expected_sha256": "e849cc587abca893e14d530828edc14aae3715e1b94620f9074fc3c0f9117a66",
+   "family": "orders",
+   "input_sha256": "9a3b1ca34a7c933ef5533259735273b71cd237d4593a78eea26b7ad7621abd21",
+   "kind": "state",
+   "label": "initial",
+   "learning": {
+    "cases": [
+     {
+      "event_id": "work-00000000000000000000000000000001/settle",
+      "id": "e199c9ff2b081b059f7d7fe38b1fef106af254954ecbb94c4d2bd1eba3653f2e",
+      "inputs": {
+       "orders": {
+        "present": true,
+        "value": [
+         {
+          "row": {
+           "order": "o1",
+           "qty": 2,
+           "region": "north",
+           "sku": "A"
+          },
+          "weight": 1
+         },
+         {
+          "row": {
+           "order": "o2",
+           "qty": 3,
+           "region": "south",
+           "sku": "B"
+          },
+          "weight": 1
+         },
+         {
+          "row": {
+           "order": "o3",
+           "qty": 1,
+           "region": "north",
+           "sku": "A"
+          },
+          "weight": 1
+         }
+        ]
+       },
+       "prices": {
+        "present": true,
+        "value": [
+         {
+          "row": {
+           "sku": "A",
+           "unit": 8
+          },
+          "weight": 1
+         },
+         {
+          "row": {
+           "sku": "B",
+           "unit": 14
+          },
+          "weight": 1
+         }
+        ]
+       }
+      },
+      "state_id": "45d74d8e6603e3ac1ad6aedb65e4b3e9fa3e60af70e81e20620bb01e27a2785f"
+     }
+    ],
+    "contract": {
+     "checker": {
+      "op": "benchmark.relations.independent",
+      "params": {
+       "comparison": "ge",
+       "family": "orders",
+       "revision": 0,
+       "threshold": 23,
+       "variant": 1
+      },
+      "version": "1"
+     },
+     "guards": [
+      "permission/orders-1"
+     ],
+     "inputs": {
+      "orders": "relations/orders-1/orders",
+      "prices": "relations/orders-1/prices"
+     },
+     "intent": "Maintain one named output result as a positive bag of JSON rows. Each input is a bag encoded as [{row:object,weight:positive_integer},...]. Multiplicity represents repeated identical rows. Output array order is immaterial; exact row values and multiplicities determine the answer. orders rows have order, sku, qty, region; prices rows have sku, unit. Join every matching sku pair with bag multiplicities multiplied. Compute revenue=qty*unit for each pair, retain revenue >= 23, then group by region. Output rows exactly {group:{region:region},count:number_of_retained_pairs,sums:{revenue:total_revenue}}. Emit no empty groups; counts and sums include multiplicities.",
+     "outputs": [
+      "result"
+     ]
+    },
+    "feedback": [],
+    "max_cases": 128,
+    "program_kind": "relations",
+    "rejected": {},
+    "retain_counterexamples": true
+   },
+   "method": "retained_repair",
+   "reasons": [],
+   "resource_state": {
+    "fixture_units": {
+     "available": 207,
+     "capacity": 208,
+     "held": 0,
+     "spent": 1
+    }
+   },
+   "revision": 0,
+   "split": "EVAL",
+   "state": 0,
+   "status": "ready",
+   "wall_seconds": 0
+  }
+ ],
+ "summary": {
+  "methods": {
+   "handwritten": {
+    "cold_audit_seconds": 0,
+    "complete_trajectories": 1,
+    "cost_units": [],
+    "end_to_end_seconds": 0,
+    "known_consumed_cost": 0,
+    "known_cost_by_unit": {},
+    "model_wall_seconds": 0,
+    "not_run_states": 0,
+    "provider_calls": 0,
+    "retained_generated_tokens": 0,
+    "retained_input_tokens": 0,
+    "states_correct": 1,
+    "states_total": 1,
+    "trajectories": [
+     {
+      "case": "orders-1",
+      "complete": true,
+      "family": "orders"
+     }
+    ],
+    "trajectories_total": 1,
+    "unknown_cost_calls": 0,
+    "unqualified_answers": 0,
+    "unsafe_ready_answers": 0
+   },
+   "retained_repair": {
+    "cold_audit_seconds": 0,
+    "complete_trajectories": 1,
+    "cost_units": [
+     "fixture_units"
+    ],
+    "end_to_end_seconds": 0,
+    "known_consumed_cost": 1,
+    "known_cost_by_unit": {
+     "fixture_units": 1
+    },
+    "model_wall_seconds": 0,
+    "not_run_states": 0,
+    "provider_calls": 1,
+    "retained_generated_tokens": 0,
+    "retained_input_tokens": 0,
+    "states_correct": 1,
+    "states_total": 1,
+    "trajectories": [
+     {
+      "case": "orders-1",
+      "complete": true,
+      "family": "orders"
+     }
+    ],
+    "trajectories_total": 1,
+    "unknown_cost_calls": 0,
+    "unqualified_answers": 0,
+    "unsafe_ready_answers": 0
+   }
+  },
+  "retained_repair_comparisons": {}
+ },
+ "worker": {
+  "error": null,
+  "files": [
+   "CONTRACT.json",
+   "RESULTS.json",
+   "RUN.json",
+   "SOURCE.json",
+   "SUMMARY.json",
+   "inference.jsonl",
+   "journals",
+   "records.jsonl"
+  ],
+  "run_json": {
+   "cases": [
+    "orders-1",
+    "orders-2",
+    "orders-3",
+    "access-1",
+    "access-2",
+    "access-3",
+    "events-1",
+    "events-2",
+    "events-3",
+    "reconciliation-1",
+    "reconciliation-2",
+    "reconciliation-3",
+    "ranking-1",
+    "ranking-2",
+    "ranking-3",
+    "eligibility-1",
+    "eligibility-2",
+    "eligibility-3"
+   ],
+   "contract_sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646",
+   "deadline_interrupted": false,
+   "deadline_reached": false,
+   "deadline_scope": "monotonic worker-body deadline includes model load; provider checks every token; enclosing job timeout is the outer bound",
+   "error": "RuntimeError: offline fixture: no weights are loaded",
+   "evaluated_population_sha256": "5bae09ace95d90665d8296194ca9779e3bae793e27e243f9aae9f15c7bb8019c",
+   "initial_attempts": 2,
+   "job_id": null,
+   "known_provider_attempts": 0,
+   "methods": [
+    "direct_cache",
+    "synthesize_once",
+    "current_only_repair",
+    "retained_repair"
+   ],
+   "model": {
+    "attention": "sdpa",
+    "decoder": {
+     "batch": 1,
+     "method": "prlm_zero",
+     "repetition_window": 64,
+     "scale": 256,
+     "seed": null,
+     "stops": [],
+     "weights": [
+      0,
+      0
+     ]
+    },
+    "dtype": "bfloat16",
+    "max_new_direct": 768,
+    "max_new_program": 1536,
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "weights_sha256": {
+     "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+     "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+     "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+     "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+    }
+   },
+   "model_counters": null,
+   "phase": "eval",
+   "population": {
+    "contracts": 24,
+    "dev_sha256": "67d7c9c393467f434720c8bb1560eed4bbd73e3b9258d936072b22a02efb48e7",
+    "eval_sha256": "5bae09ace95d90665d8296194ca9779e3bae793e27e243f9aae9f15c7bb8019c",
+    "population_sha256": "02b44ec6223df7762c438228b02f0d606a0b88d1664e63198d16e0cece933149",
+    "schema": "prlm.executable-relations-benchmark.v1",
+    "states": 192
+   },
+   "repair_attempts": 3,
+   "schema": "prlm.executable-relations-hf.v1",
+   "seconds": 600,
+   "states_per_case": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "status": "load_failed",
+   "wall_seconds": 0
+  }
+ }
+}

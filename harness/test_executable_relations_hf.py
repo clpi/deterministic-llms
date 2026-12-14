@@ -14,6 +14,7 @@ import executable_relations_benchmark as B
 import executable_relations_hf as H
 import executable_work as W
 import executable_work_provider as P
+import guided_json as G
 import incremental_runtime as R
 
 
@@ -38,6 +39,7 @@ class Model:
                        "native": {"kind": "fixture-not-compiled-execution"}, "eos_ids": [0]}
         self.forward_calls, self.generated_tokens = 0, 0
         self.answer, self.failure, self.calls = answer, failure, []
+        self.constraints = None
 
     def encode(self, text):
         return [ord(char) for char in text]
@@ -45,8 +47,9 @@ class Model:
     def decode(self, tokens):
         return "".join(chr(token) for token in tokens if token != 0)
 
-    def generate(self, requests, output, *, deadline):
+    def generate(self, requests, output, *, deadline, constraints=None):
         self.calls.append(deepcopy(requests))
+        self.constraints = None if constraints is None else list(constraints)
         assert len(requests) == 1 and time.monotonic() < deadline
         request = requests[0]
         assert request["input_ids"] == self.encode(request["prompt"])
@@ -110,6 +113,22 @@ class NativeWorkerTests(unittest.TestCase):
         self.assertEqual(request["audit_steps"], [0])
         self.assertEqual(len(result[0][0]), len(result[0][1]))
         self.assertEqual([event["kind"] for event in self.events], ["inference-start", "inference-completed"])
+
+    def test_constrained_provider_passes_one_envelope_and_records_its_schema(self):
+        model, lm = self.adapter()
+        provider = H.ProgramProvider(lm, max_new=256, context_window=100000,
+                                     frontend="json_constrained",
+                                     table=G.trie({1: b"{", 2: b"}"}), eos_ids=(0,))
+        observation = provider.propose(self.public_request())
+        self.assertEqual(len(model.constraints), 1)
+        constraint = model.constraints[0]
+        self.assertEqual(constraint.schema, G.RELATIONS)
+        recorded = [event["request"]["constraint"] for event in self.events
+                    if event["kind"] == "inference-start"]
+        self.assertEqual(len(recorded), 1)
+        self.assertEqual(recorded[0]["schema"], G.RELATIONS)
+        self.assertEqual(recorded[0]["digest"], constraint.digest)
+        self.assertIsNone(lm.constraint)
 
     def test_program_observation_retains_effective_prompt_tokens_and_native_evidence(self):
         program = {"kind": "relations", "nodes": {}, "metrics": {"result": {"input": "rows"}}}

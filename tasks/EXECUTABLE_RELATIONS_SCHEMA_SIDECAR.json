@@ -1,0 +1,66 @@
+{
+  "families": {
+    "access": {
+      "grants": {
+        "resource": "text",
+        "user": "text"
+      },
+      "requests": {
+        "level": "integer",
+        "resource": "text",
+        "user": "text"
+      },
+      "revoked": {
+        "user": "text"
+      }
+    },
+    "eligibility": {
+      "employees": {
+        "clearance": "integer",
+        "id": "text",
+        "team": "text"
+      },
+      "projects": {
+        "active": "bool",
+        "project": "text",
+        "required": "integer"
+      },
+      "teams": {
+        "project": "text",
+        "team": "text"
+      }
+    },
+    "events": {
+      "events": {
+        "event": "text",
+        "kind": "text",
+        "team": "text",
+        "value": "integer"
+      }
+    },
+    "ranking": {
+      "candidates": {
+        "cost": "integer",
+        "group": "text",
+        "id": "text",
+        "score": "integer"
+      }
+    },
+    "reconciliation": {
+      "actual": {
+        "amount": "integer",
+        "key": "text"
+      },
+      "expected": {
+        "amount": "integer",
+        "key": "text"
+      }
+    }
+  },
+  "frontend": "prlm.relations.sql.v1",
+  "population_sha256": "02b44ec6223df7762c438228b02f0d606a0b88d1664e63198d16e0cece933149",
+  "schema": "prlm.executable-relations-schema-sidecar.v1",
+  "unsupported": {
+    "orders": "field name 'order' is reserved by the SQL frontend for ORDER BY; weighted grouped aggregation is also unsupported"
+  }
+}

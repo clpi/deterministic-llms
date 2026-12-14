@@ -45,6 +45,10 @@ PROGRAM_GUIDE = {
     "example": {"metrics": {"total": ["mul", ["read", "count"], ["read", "price"]]}, "constraints": []}}
 
 
+DEFAULT_FRONTEND = "json_unconstrained"
+FRONTENDS = (DEFAULT_FRONTEND, "json_constrained", "sql_typed")
+
+
 def require(value, message):
     if not value:
         raise R.ContractError(message)
@@ -56,6 +60,15 @@ def same(left, right):
 
 def _digest(value):
     return hashlib.sha256(R.canonical(value).encode()).hexdigest()
+
+
+def _corpus_identity(task, contract, frontend):
+    # The default frontend keeps its historical corpus key so stored journals,
+    # records and hashes are unchanged. A selected frontend owns its own corpus.
+    value = {"task": task, "contract": contract}
+    if frontend != DEFAULT_FRONTEND:
+        value["frontend"] = frontend
+    return _digest(value)
 
 
 def lower_program(program, bindings, namespace, kind=None):
@@ -120,8 +133,12 @@ def _definition(op, **params):
 
 
 def _parameters(params, fields):
-    require(type(params) is dict and set(params) == set(fields.split()) | {"implementation"}
-            and params["implementation"] == SOURCE_SHA256, "executable work interpreter changed; reconfigure explicitly")
+    base = set(fields.split()) | {"implementation"}
+    allowed = (base, base | {"frontend"}, base | {"schema"}, base | {"frontend", "schema"})
+    require(type(params) is dict and set(params) in allowed
+            and params["implementation"] == SOURCE_SHA256
+            and params.get("frontend", DEFAULT_FRONTEND) in FRONTENDS,
+            "executable work interpreter changed; reconfigure explicitly")
 
 
 def _authority(reader, contract):
@@ -143,15 +160,24 @@ def _request(reader, params):
     status, reasons = _authority(reader, contract)
     if status:
         return {"status": status, "reasons": reasons}
+    frontend = params.get("frontend", DEFAULT_FRONTEND)
+    schema_key = params.get("schema")
+    provided = (None if schema_key is None else
+                SQL.schema(reader.get(schema_key, observe="evidence"), contract["inputs"]))
+    if frontend == "sql_typed":
+        require(provided is not None, "sql_typed frontend requires an explicit relations_schema")
+    # json_constrained keeps the unconstrained request bytes. Its difference is
+    # an engine decoder constraint, never extra prompt text or hidden answers.
     values = {name: {"present": reader.exists(key), "value": reader.get(key)}
               for name, key in sorted(contract["inputs"].items())}
-    if "relations_schema" in contract:
-        reasons = ["schema-mismatch:" + name for name, fields in contract["relations_schema"].items()
+    schema = provided if provided is not None else contract.get("relations_schema")
+    if schema is not None:
+        reasons = ["schema-mismatch:" + name for name, fields in schema.items()
                    if not values[name]["present"] or not SQL.conforms(values[name]["value"], fields)]
         if reasons:
             return {"status": "unknown", "reasons": reasons}
         return {"status": "allow", "contract": contract, "inputs": values, "learning": learning,
-                "grammar": SQL.guide(contract["relations_schema"]),
+                "grammar": SQL.guide(schema),
                 "output_format": "One JSON object with sql mapping each requested output to a typed query."}
     numeric_format = "One JSON object with metrics and constraints in residual_bounds grammar. " \
                              "Rationals are integers or [numerator,positive_denominator], never strings. "
@@ -279,13 +305,21 @@ def parse_json_document(text, *, max_bytes=MAX_PROPOSAL_BYTES):
         raise R.ContractError("invalid JSON document: " + str(exc)) from exc
 
 
-def parse_program(text, contract, kind=None):
+def parse_program(text, contract, kind=None, frontend=None, schema=None):
     program = parse_json_document(text)
-    if "relations_schema" in contract:
+    # The sidecar schema, when present, is the same authority the request used.
+    # It is never written into the stored contract.
+    typed = (None if schema is None else SQL.schema(schema, contract["inputs"]))
+    if typed is None and "relations_schema" in contract:
+        typed = SQL.schema(contract["relations_schema"], contract["inputs"])
+    if frontend == SQL.FRONTEND:
+        require(type(program) is dict and set(program) == {"sql"},
+                "sql_typed frontend requires exactly the SQL envelope")
+        require(typed is not None, "sql_typed frontend requires a relations schema")
+    if typed is not None:
         require(kind == "relations" and type(program) is dict and set(program) == {"sql"},
                 "typed relational contract requires exactly the SQL envelope")
-        return SQL.compile_queries(program["sql"], SQL.schema(contract["relations_schema"], contract["inputs"]),
-                                   contract["outputs"])
+        return SQL.compile_queries(program["sql"], typed, contract["outputs"])
     # The admitted interface supplies this constant discriminator. No operation,
     # data value, expression, reference, or declared output is inferred.
     if kind == "relations" and type(program) is dict and set(program) == {"nodes", "metrics"}:
@@ -320,12 +354,14 @@ def public_request(request, dispatch_id):
 
 class Work:
     def __init__(self, journal, branch, namespace="work", actuator_namespace="execution", *,
-                 retain_counterexamples=True, max_cases=128):
+                 retain_counterexamples=True, max_cases=128, frontend=DEFAULT_FRONTEND):
         self.journal, self.branch, self.namespace = journal, R._label(branch), R._label(namespace)
         self.bridge = I.Bridge(journal, branch, namespace + "/inference", actuator_namespace)
         require(type(retain_counterexamples) is bool and type(max_cases) is int
                 and 0 < max_cases <= 4096, "bounded explicit learning policy required")
+        require(type(frontend) is str and frontend in FRONTENDS, "supported frontend required")
         self.retain_counterexamples, self.max_cases = retain_counterexamples, max_cases
+        self.frontend = frontend
         self._owned_prefixes = (R.canonical(namespace) + "/",
                                R.canonical(namespace + "/inference") + "/",
                                R.canonical(actuator_namespace) + "/")
@@ -343,9 +379,14 @@ class Work:
             raise J.Conflict("work branch changed during capture")
         return head, runtime
 
-    def configure(self, event_id, task, contract, *, program_kind="numeric"):
+    def configure(self, event_id, task, contract, *, program_kind="numeric", relations_schema=None):
         R._label(task)
+        frontend = self.frontend
         contract = _contract(contract)
+        schema_key = None
+        if relations_schema is not None:
+            relations_schema = SQL.schema(relations_schema, contract["inputs"])
+            schema_key = self.key("schema", task)
         require(program_kind in ("numeric", "relations"), "supported program kind required")
         require("relations_schema" not in contract or program_kind == "relations",
                 "typed relation schemas require the relational program kind")
@@ -357,7 +398,7 @@ class Work:
         owned = R.canonical(self.namespace) + "/"
         require(all(not key.startswith(owned) for key in
                     list(contract["inputs"].values()) + contract["guards"]), "work input aliases owned state")
-        corpus_key = self.key("corpus", _digest({"task": task, "contract": contract}))
+        corpus_key = self.key("corpus", _corpus_identity(task, contract, frontend))
         existing = runtime.export()["facts"].get(corpus_key)
         if existing is not None:
             corpus = _learning(existing, contract)
@@ -372,15 +413,23 @@ class Work:
         definitions = {
             self.node_id(task): _definition(ANSWER, contract=self.key("contract", task),
                                             active=self.key("active", task), corpus=corpus_key),
-            self.key("request", task): _definition(REQUEST, contract=self.key("contract", task), corpus=corpus_key)}
+            self.key("request", task): _definition(REQUEST, contract=self.key("contract", task),
+                                                  corpus=corpus_key,
+                                                  **({} if frontend == DEFAULT_FRONTEND
+                                                     else {"frontend": frontend}),
+                                                  **({} if schema_key is None
+                                                     else {"schema": schema_key}))}
+        updates = {self.key("contract", task): contract, corpus_key: corpus}
+        if schema_key is not None:
+            updates[schema_key] = relations_schema
         self.journal.commit(self.branch, event_id, expected_head=head.event_id,
-                            updates={self.key("contract", task): contract, corpus_key: corpus}, definitions=definitions)
+                            updates=updates, definitions=definitions)
         return self.current(task)
 
     def _corpus(self, task, runtime):
         facts = runtime.export()["facts"]
         contract = _contract(facts[self.key("contract", task)])
-        key = self.key("corpus", _digest({"task": task, "contract": contract}))
+        key = self.key("corpus", _corpus_identity(task, contract, self.frontend))
         return key, _learning(facts[key], contract)
 
     def learning(self, task):
@@ -568,7 +617,9 @@ class Work:
             contract, origin = request["contract"], state["outcome"]
             try:
                 require(origin["status"] == "ok", "provider returned an invalid program observation")
-                program = parse_program(origin["answer"], contract, corpus["program_kind"])
+                program = parse_program(origin["answer"], contract, corpus["program_kind"],
+                                        request["grammar"].get("frontend"),
+                                        runtime.export()["facts"].get(self.key("schema", task)))
                 lowered = lower_program(program, contract["inputs"], self.key("program", attempt),
                                         corpus["program_kind"])
                 checker = contract["checker"]
