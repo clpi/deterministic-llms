@@ -1,12 +1,17 @@
 """No GPU or provider calls: adapter pins and truthful completion boundaries."""
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
+import executable_relations_benchmark as B
 import hf_executable_run as X
 import hf_idol_run as L
 
@@ -38,6 +43,26 @@ class RelationalLauncherTests(unittest.TestCase):
         self.assertEqual(command[command.index("--source-commit") + 1], "a" * 40)
         with self.assertRaises(L.DeadlineExceeded):
             X.worker_command(Path("/src"), Path("/out"), 30, args)
+
+    def test_frontends_are_optional_and_passed_only_when_set(self):
+        self.assertEqual(X.FRONTENDS, B.FRONTENDS)
+        base = ["a" * 40, "--contract-sha256", "b" * 64, "--attempt-id", "frontend-test",
+                "--outdir", "/tmp/out", "--seconds", "200", "--phase", "eval"]
+        with mock.patch.object(X.L, "run", return_value=0) as run:
+            X.main(base)
+            default = X.worker_command(Path("/src"), Path("/out"), 200, run.call_args.args[0])
+            X.main(base + ["--frontends", "json_constrained", "sql_typed"])
+            selected = X.worker_command(Path("/src"), Path("/out"), 200, run.call_args.args[0])
+        self.assertEqual(default, [
+            sys.executable, "-u", "/src/harness/executable_relations_hf.py",
+            "--outdir", "/out/experiment",
+            "--contract", "/src/tasks/EXECUTABLE_RELATIONS_EXPERIMENT.json",
+            "--seconds", "80", "--phase", "eval", "--source-commit", "a" * 40])
+        self.assertEqual(selected[:len(default)], default)
+        self.assertEqual(selected[len(default):],
+                         ["--frontends", "json_constrained", "sql_typed"])
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            X.main(base + ["--frontends", "json_constrained", "json_constrained"])
 
     def test_deadlined_or_relabelled_output_is_never_complete(self):
         with tempfile.TemporaryDirectory() as directory:

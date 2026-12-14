@@ -24,6 +24,7 @@ SELF = "harness/hf_executable_run.py"
 REQUIRED = (L.REQUIRED - {L.CONTRACT, L.WORKER}) | {CONTRACT, WORKER, SELF,
     "harness/executable_relations.py", "harness/executable_relations_benchmark.py",
     "harness/executable_work.py", "harness/executable_work_provider.py"}
+FRONTENDS = ("json_unconstrained", "json_constrained", "sql_typed")
 
 
 def checkout(source_sha, destination, contract_sha256, deadline, *, download=L.fetch):
@@ -38,9 +39,13 @@ def worker_command(source, output, child_seconds, args):
     reserve = 30 if args.phase == "smoke" else 120
     if child_seconds <= reserve + 5:
         raise L.DeadlineExceeded("insufficient time for bounded worker finalization")
-    return [sys.executable, "-u", str(source / WORKER), "--outdir", str(output / "experiment"),
-            "--contract", str(source / CONTRACT), "--seconds", str(child_seconds - reserve),
-            "--phase", "dev" if args.phase == "smoke" else "eval", "--source-commit", args.source_sha]
+    command = [sys.executable, "-u", str(source / WORKER), "--outdir", str(output / "experiment"),
+               "--contract", str(source / CONTRACT), "--seconds", str(child_seconds - reserve),
+               "--phase", "dev" if args.phase == "smoke" else "eval", "--source-commit", args.source_sha]
+    frontends = tuple(getattr(args, "frontends", ()) or ())
+    if frontends:
+        command += ["--frontends", *frontends]
+    return command
 
 
 def worker_completion(output, contract_sha256, phase):
@@ -77,8 +82,13 @@ def main(argv=None):
     parser.add_argument("--outdir", type=Path, required=True)
     parser.add_argument("--seconds", type=int, required=True)
     parser.add_argument("--phase", choices=("dev", "eval"), required=True)
+    parser.add_argument("--frontends", nargs="+", default=None, choices=FRONTENDS)
     parser.add_argument("--export-every-seconds", type=int, default=60)
     args = parser.parse_args(argv)
+    if args.frontends is not None:
+        if len(set(args.frontends)) != len(args.frontends):
+            parser.error("duplicate frontend")
+        args.frontends = tuple(args.frontends)
     if (not re.fullmatch(r"[0-9a-f]{40}", args.source_sha)
             or not re.fullmatch(r"[0-9a-f]{64}", args.contract_sha256)
             or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", args.attempt_id)
