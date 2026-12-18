@@ -832,7 +832,7 @@ def run(args, *, contract_path=CONTRACT, worker_path=WORKER, self_path=SELF,
             "qualified_completed_main": completed_worker and args.phase == "main",
             "qualified_completed_worker": completed_worker,
             "started_at_wall_seconds": export_started - started,
-            "deadline_at_wall_seconds": export_deadline - started,
+            "deadline_at_wall_seconds": round(export_deadline - started, 6),   # monotonic floats: exact to the microsecond
             "available_seconds": max(0, export_deadline - export_started),
             "unused_body_headroom_admitted": completed_worker and export_deadline > export_started + export_allowance}
         receipt["artifact_export_status"] = "in_progress"
