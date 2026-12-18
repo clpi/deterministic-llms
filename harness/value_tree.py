@@ -142,7 +142,7 @@ def load(model, threads):
     return lm, prm
 
 
-def run(bench, model, outdir, shard, nshards, threads=4):
+def run(bench, model, outdir, shard, nshards, threads=4, limit=None):
     """One shard. A problem whose beam row exists and whose back row predates record 5029 (file back-*.old.jsonl,
     written by prep) reruns only B21 and R21; F21 is copied, since it has no threshold and never condemns."""
     B = VB.Bench(bench)
@@ -154,7 +154,7 @@ def run(bench, model, outdir, shard, nshards, threads=4):
     done = {r["index"] for r in VB.lines(kpath) if r.get("fix") == FIX} if os.path.exists(kpath) else set()
     beamed = {r["index"] for r in VB.lines(bpath)} if os.path.exists(bpath) else set()
     old = {r["index"]: r for r in VB.lines(opath)} if os.path.exists(opath) else {}
-    todo_ = [p for p in probs if p["index"] not in done]
+    todo_ = [p for p in probs if p["index"] not in done][:limit]   # limit: stop after that many, so the job can upload
     if not todo_:
         return
     lm, prm = load(model, threads)
@@ -251,7 +251,9 @@ def main():
         raise SystemExit(__doc__)
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     if a[0] == "run":
-        return run(a[1], a[2], a[3], int(opt("--shard", 0)), int(opt("--nshards", 1)), int(opt("--threads", 4)))
+        lim = opt("--limit")
+        return run(a[1], a[2], a[3], int(opt("--shard", 0)), int(opt("--nshards", 1)), int(opt("--threads", 4)),
+                   int(lim) if lim else None)
     if a[0] == "profile":
         return profile(a[1], a[2], a[3], int(a[4]) if len(a) > 4 else 2)
     if a[0] == "todo":

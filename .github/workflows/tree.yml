@@ -66,15 +66,79 @@ jobs:
             for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "tree-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
           done
           cd harness && python value_tree.py prep ../prior ../tree-out "$BENCH" "$MODEL" "$SHARD"
-      - name: Run the shard (resumable; retried once)
+      # One problem per step, each followed by an upload that replaces the artifact, so a runner that dies
+      # (one lost contact after two hours on 2026-12-18) loses at most the problem in progress.
+      - name: Run problem 1 of the shard (resumable; retried once)
         env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
         run: |
           cd harness
-          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH")
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --limit 1 \
+            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --limit 1)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tree-${{ strategy.job-index }}
-          path: tree-out/*.jsonl
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
           if-no-files-found: ignore
+          overwrite: true
+      - name: Run problem 2 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --limit 1 \
+            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --limit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run problem 3 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --limit 1 \
+            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --limit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run problem 4 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --limit 1 \
+            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --limit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run whatever remains of the shard
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+          if-no-files-found: ignore
+          overwrite: true
