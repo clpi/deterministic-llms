@@ -18,7 +18,14 @@ import value_backtrack as VK
 import tree_engine as TE
 
 ENGINE = "tree22"
-BUDGET = {"Qwen/Qwen3-0.6B-Base": 3 * 1024 ** 3, "Qwen/Qwen3-1.7B-Base": 1536 * 1024 ** 2}
+BUDGET = {"Qwen/Qwen3-0.6B-Base": 3 * 1024 ** 3, "Qwen/Qwen3-1.7B-Base": 512 * 1024 ** 2}
+# amendment 22's scope rule (record 5027), set from the profile alone: the first rows of each contracted order
+SCOPE = {"gsm8k": 160, "math": 100}
+SHARDS = [("gsm8k", "Qwen/Qwen3-0.6B-Base", 40), ("gsm8k", "Qwen/Qwen3-1.7B-Base", 80), ("math", "Qwen/Qwen3-1.7B-Base", 50)]
+
+
+def rows(bench):
+    return VB.rows_of(bench)[:SCOPE[bench]]
 
 
 class Shim:
@@ -136,7 +143,7 @@ def load(model, threads):
 
 def run(bench, model, outdir, shard, nshards, threads=4):
     B = VB.Bench(bench)
-    probs = [p for k, p in enumerate(VB.rows_of(bench)) if k % nshards == shard]
+    probs = [p for k, p in enumerate(rows(bench)) if k % nshards == shard]
     os.makedirs(outdir, exist_ok=True)
     tag = f"{bench}-{model.replace('/', '_')}-shard{shard}"
     bpath, kpath = os.path.join(outdir, f"beam-{tag}.jsonl"), os.path.join(outdir, f"back-{tag}.jsonl")
@@ -192,8 +199,8 @@ def todo(prior):
             if r.get("engine") == ENGINE:
                 got.add((r["bench"], r["repo"], r["index"]))
     out = []
-    for bench, model, n in VB.SHARDS:
-        idx = [p["index"] for p in VB.rows_of(bench)]
+    for bench, model, n in SHARDS:
+        idx = [p["index"] for p in rows(bench)]
         for k in range(n):
             if any((bench, model, i) not in got for j, i in enumerate(idx) if j % n == k):
                 out.append({"bench": bench, "model": model, "n": n, "shard": k})

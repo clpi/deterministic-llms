@@ -71,7 +71,7 @@ def main(outfile, beamdir, rowsdir=None):
             "replay_first8_identical": [len(rep), sum(rep)]}
         for m in METHODS:
             pooled[m] += C[m]
-    want = {"gsm8k:Qwen/Qwen3-0.6B-Base": 400, "gsm8k:Qwen/Qwen3-1.7B-Base": 400, "math:Qwen/Qwen3-1.7B-Base": 250}
+    want = {"gsm8k:Qwen/Qwen3-0.6B-Base": 160, "gsm8k:Qwen/Qwen3-1.7B-Base": 160, "math:Qwen/Qwen3-1.7B-Base": 100}   # amendment 22 scope (record 5027)
     out["complete"] = {k: v["problems"] for k, v in out["rows"].items()} == want
     for name, a, b in (("B1", "B19", "W16"), ("B2", "B19", "M16"), ("B3", "B19", "R19"), ("B4_D19_vs_W16", "D19", "W16"), ("B4_D19_vs_B19", "D19", "B19")):
         out[name] = V.verdict(pooled[a], pooled[b]) if pooled[a] else None

@@ -13,7 +13,7 @@ import beam_score as BS
 NEW = ("B21", "F21", "R21")
 OLD = ("B19", "W16", "M16")
 AXES = ("prm", "crit", "smell", "conv", "div", "chaos", "ent")
-WANT = {"gsm8k:Qwen/Qwen3-0.6B-Base": 400, "gsm8k:Qwen/Qwen3-1.7B-Base": 400, "math:Qwen/Qwen3-1.7B-Base": 250}
+WANT = {"gsm8k:Qwen/Qwen3-0.6B-Base": 160, "gsm8k:Qwen/Qwen3-1.7B-Base": 160, "math:Qwen/Qwen3-1.7B-Base": 100}   # amendment 22 scope (record 5027)
 
 
 def keyfun(r):
