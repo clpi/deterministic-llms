@@ -18,6 +18,7 @@ import value_backtrack as VK
 import tree_engine as TE
 
 ENGINE = "tree22"
+FIX = 5029          # back rows carry fix 5029: B21/R21 rows without it (condemned regrowth) are void
 BUDGET = {"Qwen/Qwen3-0.6B-Base": 3 * 1024 ** 3, "Qwen/Qwen3-1.7B-Base": 512 * 1024 ** 2}
 # amendment 22's scope rule (record 5027), set from the profile alone: the first rows of each contracted order
 SCOPE = {"gsm8k": 160, "math": 100}
@@ -142,26 +143,39 @@ def load(model, threads):
 
 
 def run(bench, model, outdir, shard, nshards, threads=4):
+    """One shard. A problem whose beam row exists and whose back row predates record 5029 (file back-*.old.jsonl,
+    written by prep) reruns only B21 and R21; F21 is copied, since it has no threshold and never condemns."""
     B = VB.Bench(bench)
     probs = [p for k, p in enumerate(rows(bench)) if k % nshards == shard]
     os.makedirs(outdir, exist_ok=True)
     tag = f"{bench}-{model.replace('/', '_')}-shard{shard}"
     bpath, kpath = os.path.join(outdir, f"beam-{tag}.jsonl"), os.path.join(outdir, f"back-{tag}.jsonl")
-    done = {r["index"] for r in VB.lines(kpath)} if os.path.exists(kpath) else set()
+    opath = os.path.join(outdir, f"back-{tag}.old.jsonl")
+    done = {r["index"] for r in VB.lines(kpath) if r.get("fix") == FIX} if os.path.exists(kpath) else set()
+    beamed = {r["index"] for r in VB.lines(bpath)} if os.path.exists(bpath) else set()
+    old = {r["index"]: r for r in VB.lines(opath)} if os.path.exists(opath) else {}
     todo_ = [p for p in probs if p["index"] not in done]
     if not todo_:
         return
     lm, prm = load(model, threads)
     for pr in todo_:
         B.install()
-        beam, back, timing = solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3))
-        head = {"index": pr["index"], "repo": model, "bench": bench, "gold": pr["gold"], "engine": ENGINE,
+        i = pr["index"]
+        redo = i in beamed and i in old
+        which = ("B21", "R21") if redo else ("W16", "B19", "D19", "R19", "B21", "F21", "R21")
+        beam, back, timing = solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3), which)
+        head = {"index": i, "repo": model, "bench": bench, "gold": pr["gold"], "engine": ENGINE,
                 "machine": V.machine(), "inputs": lm.inputs, "prm_inputs": prm.inputs, "timing": timing}
-        with open(bpath, "a") as f:
-            f.write(json.dumps(dict(head, amendment="VALUE_AMEND_19", **beam)) + "\n")
+        if redo:
+            back["methods"]["F21"] = old[i]["methods"]["F21"]
+            head["timing"] = dict(old[i]["timing"], **timing)
+            head["rerun"] = ["B21", "R21"]
+        else:
+            with open(bpath, "a") as f:
+                f.write(json.dumps(dict(head, amendment="VALUE_AMEND_19", **beam)) + "\n")
         with open(kpath, "a") as f:
-            f.write(json.dumps(dict(head, amendment="VALUE_AMEND_21", **back)) + "\n")
-        print(pr["index"], {m: timing[m]["seconds"] for m in timing}, "rss", rss_mb(), flush=True)
+            f.write(json.dumps(dict(head, amendment="VALUE_AMEND_21", fix=FIX, **back)) + "\n")
+        print(i, "rerun B21 R21" if redo else "", {m: timing[m]["seconds"] for m in timing}, "rss", rss_mb(), flush=True)
 
 
 def train_problems(n, bench="gsm8k"):
@@ -188,7 +202,8 @@ def profile(bench, model, outfile, n=2, threads=4):
         _, _, timing = solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3))
         out["problems"].append(timing)
         print(json.dumps(timing), flush=True)
-    json.dump(out, open(outfile, "w"), indent=1)
+    with open(outfile, "w") as f:
+        json.dump(out, f, indent=1)
     print("=== PROFILE", json.dumps({m: [p[m]["seconds"] for p in out["problems"]] for m in out["problems"][0]}), "rss", rss_mb())
 
 
@@ -196,7 +211,7 @@ def todo(prior):
     got = set()
     for p in glob.glob(os.path.join(prior, "**", "back-*.jsonl"), recursive=True):
         for r in VB.lines(p):
-            if r.get("engine") == ENGINE:
+            if r.get("engine") == ENGINE and r.get("fix") == FIX:
                 got.add((r["bench"], r["repo"], r["index"]))
     out = []
     for bench, model, n in SHARDS:
@@ -208,21 +223,26 @@ def todo(prior):
 
 
 def prep(prior, outdir, bench, model, shard):
-    """Both files of one shard from earlier runs, tree22 rows only, a problem kept only when both files have it."""
+    """One shard's files from earlier runs, tree22 rows only. Beam rows are kept for every problem; back rows with
+    fix 5029 go to back-*.jsonl and older back rows (void B21/R21, valid F21) to back-*.old.jsonl, for run()."""
     os.makedirs(outdir, exist_ok=True)
     tag = f"{bench}-{model.replace('/', '_')}-shard{shard}"
-    recs = {"beam": {}, "back": {}}
-    for kind in recs:
-        for p in sorted(glob.glob(os.path.join(prior, "**", f"{kind}-{tag}.jsonl"), recursive=True)):
-            for r in VB.lines(p):
-                if r.get("engine") == ENGINE:
-                    recs[kind][r["index"]] = r
-    both = sorted(set(recs["beam"]) & set(recs["back"]))
-    for kind in recs:
-        if both:
-            with open(os.path.join(outdir, f"{kind}-{tag}.jsonl"), "w") as f:
-                f.write("".join(json.dumps(recs[kind][i]) + "\n" for i in both))
-    print(tag, len(both))
+    beam, new, old = {}, {}, {}
+    for p in sorted(glob.glob(os.path.join(prior, "**", f"beam-{tag}.jsonl"), recursive=True)):
+        for r in VB.lines(p):
+            if r.get("engine") == ENGINE:
+                beam[r["index"]] = r
+    for p in sorted(glob.glob(os.path.join(prior, "**", f"back-{tag}.jsonl"), recursive=True)):
+        for r in VB.lines(p):
+            if r.get("engine") == ENGINE:
+                (new if r.get("fix") == FIX else old)[r["index"]] = r
+    old = {i: r for i, r in old.items() if i in beam and i not in new}
+    new = {i: r for i, r in new.items() if i in beam}
+    for name, recs in (("beam", beam), ("back", new), ("back.old", old)):
+        if recs:
+            with open(os.path.join(outdir, f"{name.replace('.old', '')}-{tag}{'.old' if name.endswith('old') else ''}.jsonl"), "w") as f:
+                f.write("".join(json.dumps(recs[i]) + "\n" for i in sorted(recs)))
+    print(tag, "beam", len(beam), "back", len(new), "to rerun B21 R21", len(old))
 
 
 def main():

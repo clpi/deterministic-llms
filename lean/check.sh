@@ -7,6 +7,9 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.elan/bin:$PATH"
 rm -rf .lake/build
 lake build -R -KwarningAsError=true Prlm prlm 2>&1 | tail -3
+# Prlm.Viability (amendment 21) is compiled here directly, with warnings as
+# errors, so the reviewed Prlm library roots in lakefile.lean stay unchanged.
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Prlm/Viability.olean -i .lake/build/lib/lean/Prlm/Viability.ilean Prlm/Viability.lean
 bad=$(grep -nE '\b(sorry|admit|native_decide|implemented_by|extern|unsafe)\b|^axiom ' Prlm/*.lean Main.lean | grep -v -- '--' || true)
 if [ -n "$bad" ]; then echo "HYGIENE FAIL"; echo "$bad"; exit 1; fi
 prlm_axioms_file=$(mktemp "${TMPDIR:-/tmp}/prlm_axioms.XXXXXX.lean")

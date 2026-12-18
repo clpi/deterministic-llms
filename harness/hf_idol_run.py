@@ -831,9 +831,9 @@ def run(args, *, contract_path=CONTRACT, worker_path=WORKER, self_path=SELF,
         receipt["final_export_budget"] = {
             "qualified_completed_main": completed_worker and args.phase == "main",
             "qualified_completed_worker": completed_worker,
-            "started_at_wall_seconds": export_started - started,
-            "deadline_at_wall_seconds": export_deadline - started,
-            "available_seconds": max(0, export_deadline - export_started),
+            "started_at_wall_seconds": round(export_started - started, 6),
+            "deadline_at_wall_seconds": round(export_deadline - started, 6),   # monotonic floats: exact to the microsecond
+            "available_seconds": max(0, round(export_deadline - export_started, 6)),
             "unused_body_headroom_admitted": completed_worker and export_deadline > export_started + export_allowance}
         receipt["artifact_export_status"] = "in_progress"
         atomic_json(meta / "JOB_RECEIPT.json", receipt)

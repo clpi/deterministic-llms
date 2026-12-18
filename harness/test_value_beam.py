@@ -90,11 +90,16 @@ if __name__ == "__main__":
         gain.append(rb - rr)
     print("reward of B19 pools minus R19 pools", [round(g, 3) for g in gain])
     assert np.mean(gain) > 0 and sum(g > 0 for g in gain) >= 4
-    # the batched W16 equals value_eos_run.run_path path for path (same seeds, stops and limit)
+    # the batched W16 equals value_eos_run.run_path path for path (same seeds, stops and limit). Checked in float64:
+    # in float32 a padded batch and a single row may round differently on some CPUs (a runner failed this way on
+    # 2026-12-18), which is why amendment 22 decodes from batch-1 canonical states.
     import value as V
     V.STOPS, V.MAX_NEW = B.stops, B.max_new
-    w = [E.run_path(lm, start, [], [], "sample", np.random.default_rng(s * 7 + j))[0].tokens for s in B.seeds for j in range(8)]
-    assert VB.w16(bl, B, state, 7) == w
+    lm64 = E.patch(T.CPU(T.tiny().to(torch.float64), tok))
+    start64 = lm64.extend(None, ids)
+    bl64 = BL.BatchLM(lm64)
+    w = [E.run_path(lm64, start64, [], [], "sample", np.random.default_rng(s * 7 + j))[0].tokens for s in B.seeds for j in range(8)]
+    assert VB.w16(bl64, B, bl64.prompt_state(ids), 7) == w
     # a step drawn in a batch from a non-empty prefix equals the same step drawn alone
     par = pools["B19"][0][0][:3]
     one = VB.grow_many(bl, B, state, [par], [np.random.default_rng(5)])

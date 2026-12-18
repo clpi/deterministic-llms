@@ -253,6 +253,8 @@ def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, rec
                                              "axes": axis_values(n, wvote_plural(scored), cfg["kappa"])})
             else:
                 active.append(n)
+        # a node condemned during this pass (already kept, or ranked after the blamed leaf) never grows again
+        active = [n for n in active if not n.condemned]
         if not active:
             break
     for n in active or []:                         # the step cap: still-growing paths join the pool as they stand
