@@ -127,7 +127,50 @@ def float32_exactness():
     return a[2]
 
 
+def regeneration():
+    """Record 5029: prep splits earlier rows; run reruns only B21 and R21 where a beam row and a void back row exist,
+    copies F21, never rewrites a beam row, and solves a missing problem in full. Uses a stand-in for solve."""
+    import json, os, tempfile
+    calls = []
+
+    def fake_solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21")):
+        calls.append((pr["index"], tuple(which)))
+        beam = {"methods": {m: {"new": 1} for m in which if m in ("B19", "D19", "R19")}}
+        back = {"methods": {m: {"new": 1} for m in which if m in ("B21", "F21", "R21")}}
+        return beam, back, {m: {"seconds": 0} for m in which}
+
+    saved = VT.solve, VT.load, VT.rows, VT.V.machine, VB.Bench
+    try:
+        VT.solve, VT.load = fake_solve, lambda m, t: (type("L", (), {"inputs": {}})(), type("P", (), {"inputs": {}})())
+        VT.rows = lambda bench: [{"index": i, "problem": str(i), "gold": None} for i in (1, 2, 3)]
+        VT.V.machine = lambda: {}
+        VB.Bench = lambda bench: type("B", (), {"install": lambda self: None})()
+        with tempfile.TemporaryDirectory() as d:
+            prior, out = os.path.join(d, "prior", "r1"), os.path.join(d, "out")
+            os.makedirs(prior)
+            tag = "gsm8k-m-shard0"
+            row = lambda i, **k: dict({"index": i, "bench": "gsm8k", "repo": "m", "engine": "tree22", "timing": {}}, **k)
+            with open(os.path.join(prior, f"beam-{tag}.jsonl"), "w") as f:
+                f.write("".join(json.dumps(row(i, methods={})) + "\n" for i in (1, 2)))
+            with open(os.path.join(prior, f"back-{tag}.jsonl"), "w") as f:
+                f.write(json.dumps(row(1, methods={"B21": {"old": 1}, "F21": {"old": 1}, "R21": {"old": 1}})) + "\n")
+                f.write(json.dumps(row(2, fix=5029, methods={"B21": {"ok": 1}, "F21": {"ok": 1}, "R21": {"ok": 1}})) + "\n")
+            assert VT.todo(os.path.join(d, "prior")) != []
+            VT.prep(os.path.join(d, "prior"), out, "gsm8k", "m", 0)
+            VT.run("gsm8k", "m", out, 0, 1)
+            assert calls == [(1, ("B21", "R21")), (3, ("W16", "B19", "D19", "R19", "B21", "F21", "R21"))], calls
+            back = {r["index"]: r for r in VB.lines(os.path.join(out, f"back-{tag}.jsonl"))}
+            beam = [r["index"] for r in VB.lines(os.path.join(out, f"beam-{tag}.jsonl"))]
+            assert all(r["fix"] == 5029 for r in back.values()) and sorted(back) == [1, 2, 3]
+            assert back[1]["methods"]["F21"] == {"old": 1} and back[1]["methods"]["B21"] == {"new": 1}
+            assert back[2]["methods"]["B21"] == {"ok": 1} and beam == [1, 2, 3]
+    finally:
+        VT.solve, VT.load, VT.rows, VT.V.machine, VB.Bench = saved
+    print("regeneration: B21/R21 rerun only where void, F21 copied, missing problem solved in full")
+
+
 if __name__ == "__main__":
+    regeneration()
     float64_equivalence()
     t = float32_exactness()
     print({m: (v["engine"]["gen_tokens"], v["engine"]["prm_tokens"]) for m, v in t.items()})
