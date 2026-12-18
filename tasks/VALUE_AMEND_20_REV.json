@@ -1,0 +1,43 @@
+{
+ "written": "2026-12-12T03:0xZ, before any code for amendment 20; supersedes the axes and claims of records 5018-5019 (their prompts, action summaries, lexicon and facts-kept bound stay)",
+ "ask": "Chris 2026-12-12T02:49Z on the eleven lexical axes: 'good but does not at all capture the essence of what I asked for, just symptoms of it'.",
+ "essence": "AI-ness is the pull that post-training puts on every token toward one shared assistant voice, not any word that pull produces. It is measured at each step as a difference of next-token distributions, so it reaches tone, structure, framing and what gets said, and it is controlled by adding weighted differences to the score (proxy tuning, Liu et al. 2024 arXiv 2401.08565; emulated fine-tuning, Mitchell et al. 2023 arXiv 2310.12962; classifier-free guidance for LMs, Sanchez et al. 2023 arXiv 2306.17806).",
+ "models": {
+  "generator A": "Qwen/Qwen3-0.6B (instruction-tuned), chat template, thinking disabled, float32, pinned commits throughout",
+  "base B": "Qwen/Qwen3-0.6B-Base, fed the same token sequence as A",
+  "second family pair": "Qwen/Qwen2.5-0.5B-Instruct and Qwen/Qwen2.5-0.5B (independently post-trained, same tokenizer vocabulary)"
+ },
+ "axes": {
+  "post": "log p_A(v | x) - log p_B(v | x): the generator's own post-training pull.",
+  "conv": "log p_Qwen2.5-Instruct(v | x) - log p_Qwen2.5(v | x): a second model's post-training pull; the part shared with 'post' is the convergent voice.",
+  "persona": "log p_A(v | x with system 'You are a helpful assistant.') - log p_A(v | x with system 'Write the way a knowledgeable person writes in their own words: plain, specific, without filler.'): the prompted assistant persona.",
+  "explain": "log p_A(v | x) - log p_A(v | x with system 'Answer directly. No preamble, no restating the request, no summary, no offers.'): the drive to restate, enumerate and wrap up.",
+  "values": "dense over the whole vocabulary at every step, in 1/256 logit units (rounded), exactly as base scores; score = round(256 log p_A) + sum over axes of theta_a / 256 * value_a (theta in 1/256 units, so theta_a = 256 adds one copy of the direction). Decoding: argmax of the score (certified greedy), at most 200 new tokens, ends at A's end-of-turn token."
+ },
+ "theta": {
+  "doses": "each axis alone at -384, -256, -128, 0, +128 (negative = less AI-like; post at -256 makes the score equal base B's log probabilities).",
+  "theta_low": "post -192, conv -64, persona -128, explain -128",
+  "theta_high": "post +128, conv +64, persona +128, explain +128",
+  "on_the_fly": "S4 below: theta changes from 0 to theta_low after 50 tokens."
+ },
+ "prompts": "tasks/STYLE_PROMPTS.json (60 requests) and tasks/STYLE_SUMMARIES.json (30 action records), unchanged.",
+ "measures": {
+  "detector_1": "Binoculars (Hans et al. 2024) with a different family from every control model: observer HuggingFaceTB/SmolLM2-360M, performer HuggingFaceTB/SmolLM2-360M-Instruct; higher = more human.",
+  "detector_2": "Hello-SimpleAI/chatgpt-detector-roberta (trained on the HC3 human/ChatGPT corpus): probability of the ChatGPT label; lower = more human.",
+  "fluency": "perplexity of the output under HuggingFaceTB/SmolLM2-1.7B given the request (different family from all control models).",
+  "facts_kept": "as record 5019, on the 30 action summaries.",
+  "symptoms": "the lexicon rates of records 5018-5019 (words, phrases, dashes, openers, triads, contrast templates, sentence-length variation, markdown, hedges, closers, recaps), reported as diagnostics only, never as the claim."
+ },
+ "claims": {
+  "S1": "theta_low vs theta=0, on each prompt set: detector_1 higher and detector_2 lower, each by paired sign test p < 0.05; mean fluency perplexity at most 1.5x theta=0's; mean length within 50%; on the summaries, mean facts kept at least 95% of theta=0's. SUPPORTED only if all of this holds on both sets.",
+  "S2": "per axis: mean detector_2 is monotone in the dose (non-increasing as theta goes from +128 to -384), reported with both detectors and fluency for every dose; the axis 'controls AI-ness' only where the -256 dose is a sign-test win on both detectors.",
+  "S3": "theta_high vs theta=0: both detectors move toward AI (reported; tunable in both directions).",
+  "S4": "on-the-fly: for 10 prompts, theta switches 0 -> theta_low after 50 tokens; at every later step the pick from re-scoring the stored dense fields with the new theta equals the pick from recomputing all five models' logits from scratch.",
+  "controls": {
+   "do_nothing": "theta = 0 (the generator's own greedy output).",
+   "gamed_1": "symptom filter: theta=0 outputs with the lexicon's words and phrases deleted, dashes replaced by commas, markdown markers stripped (string edits). S1 counts as beating it only if theta_low's detector_2 mean is below the filter's at no worse fluency.",
+   "gamed_2": "base model alone: B decoding greedily from a plain 'Request: ...\\nResponse:' prompt. Reported on every measure; on the summaries it must also meet the facts-kept bound to count."
+  }
+ },
+ "outcomes": "S1 SUPPORTED on both sets: AI-ness is structurally controllable here. Otherwise NOT SUPPORTED, with S2-S4 reported."
+}

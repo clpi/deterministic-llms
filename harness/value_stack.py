@@ -55,14 +55,22 @@ class PRM:
             cfg.pop(k, None)
         self.tok = AutoTokenizer.from_pretrained(d)
         self.bos = self.tok.bos_token or "<|im_start|>"            # special_tokens_map.json gives <|im_start|>
-        sd = torch.load(os.path.join(d, "pytorch_model.bin"), map_location="cpu", weights_only=True)
+        # memory-mapped weights assigned into a model built without its own random weights (amendment 22):
+        # the same float32 values as before, without a second full copy of the model in memory
+        sd = torch.load(os.path.join(d, "pytorch_model.bin"), map_location="cpu", weights_only=True, mmap=True)
         body = {k[len("model."):]: v for k, v in sd.items() if k.startswith("model.")}
         head = {k[len("v_head.summary."):]: v for k, v in sd.items() if k.startswith("v_head.summary.")}
         rest = sorted(k for k in sd if not k.startswith(("model.", "v_head.summary.")))
         assert not rest or rest == ["lm_head.weight"], rest
-        self.m = Qwen2Model(Qwen2Config(**cfg))
-        missing, unexpected = self.m.load_state_dict({k: v.float() for k, v in body.items()}, strict=False)
+        conf = Qwen2Config(**cfg)
+        with torch.device("meta"):
+            self.m = Qwen2Model(conf)
+        missing, unexpected = self.m.load_state_dict({k: v.float() for k, v in body.items()}, strict=False, assign=True)
         assert all("rotary_emb" in k for k in list(missing) + list(unexpected)), (missing, unexpected)
+        from transformers.models.qwen2.modeling_qwen2 import Qwen2RotaryEmbedding
+        self.m.rotary_emb = Qwen2RotaryEmbedding(config=conf)
+        assert not any(t.is_meta for t in list(self.m.parameters()) + list(self.m.buffers()))
+        del sd, body
         self.m = self.m.float().eval()
         self.w = head["weight"].float()                            # (1, hidden)
         self.b = head["bias"].float()

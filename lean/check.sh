@@ -24,6 +24,7 @@ import Prlm.Portfolio
 import Prlm.Lazy
 import Prlm.Certify
 import Prlm.Select
+import Prlm.Viability
 import Prlm.Budget
 import Prlm.Incremental
 import Prlm.Change
@@ -105,6 +106,18 @@ open Prlm
 #print axioms Prlm.Select.decode_mem
 #print axioms Prlm.Select.decode_agree
 #print axioms Prlm.Select.select_near_best
+#print axioms Prlm.Viability.agg_snoc
+#print axioms Prlm.Viability.agg_local
+#print axioms Prlm.Viability.build_eq
+#print axioms Prlm.Viability.dot_add
+#print axioms Prlm.Viability.dot_zero
+#print axioms Prlm.Viability.wl_snoc
+#print axioms Prlm.Viability.wl_grow_le
+#print axioms Prlm.Viability.best_none
+#print axioms Prlm.Viability.best_le
+#print axioms Prlm.Viability.best_get
+#print axioms Prlm.Viability.best_first
+#print axioms Prlm.Viability.condemns_mono
 #print axioms Prlm.Budget.run_reservations_fit
 #print axioms Prlm.Budget.run_spent_le
 #print axioms Prlm.Budget.run_accounting

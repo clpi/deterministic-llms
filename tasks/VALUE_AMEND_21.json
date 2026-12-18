@@ -1,0 +1,44 @@
+{
+ "written": "2026-12-12T05:25Z, before any code for amendment 21 exists and before any of its generations; the amendment 19 rows it is compared with are still being generated (beam run queued)",
+ "ask": "Chris 2026-12-12T05:21Z: 'Prlm needs to be able to robustly and provably and incrementally and iteratively have a backtracking system that can WITH PARAMETERIZED SKEPTICALNESS AND ADVERSARIAL CRITICALITY AND REEXAMINATION AND smell reexamination be able to know where it took a wrong turn any number of steps into the future and have an incrementally powerful viability determination (not as a separate layer but as a derivation of the data it necessarily gathers) along the hyper edges it has traversed.' 05:21:36Z: 'Also parameterize convergence, divergence, and chaos and entropy.' Standing: prefer large risky leaps, incremental and cumulative; the union of all state of the art is the floor.",
+ "design": {
+  "tree": "The search of amendment 19 already builds a step tree: a node is a path prefix, an edge (hyperedge from the problem and the parent prefix to the child) is one step of sampled tokens. Amendment 21 keeps every node ever created, append-only, with an evidence record, and derives viability from that record. Nothing is added that the search does not already compute, except one extra reward-model pass per completed path (the reexamination) and integer token statistics read from the logits the sampler already holds.",
+  "evidence_per_node": {
+   "prm": "round(1000 * last-step reward) of the path to the node (amendment 19's score; None counts 0)",
+   "tok": "per generated token, at temperature 1 from the logits the sampler holds: entropy in millinats (rounded) and the chosen token's log-probability in millinats (rounded)",
+   "smells": "flags on the node's own step, each exact: (a) false arithmetic, an expression 'x op y = z' (op in + - * / x, numbers with optional commas and one decimal point) whose exact rational value differs from z; (b) repetition, the step's text equals an ancestor step's text; (c) cap, the step stopped at the 128-token step cap; (d) spike, some token's entropy is at least sigma millinats (sigma = 2000)",
+   "reexamination": "when a path completes, the reward model scores every step of the whole path in one pass (the same prepare as amendment 19, all step positions read); each ancestor a on that path receives the reward of its own step position as a reexamined value. RE(a) = floor of the mean of all reexamined values a has received; RE(a) = prm(a) while it has received none. Smell reexamination: the four smells are recomputed over the whole completed path and the flagged steps receive them as reexamined smells.",
+   "outcomes": "each completed leaf's answer is appended to every ancestor's answer histogram (the leaf's path is the list of node ids it supports)"
+  },
+  "axes": {
+   "prm": "P(n) = prm(n)",
+   "crit": "adversarial criticality, the weakest traversed hyperedge: C(n) = min over the path's nodes a of RE(a)",
+   "smell": "S(n) = number of smell flags (own and reexamined) on the path's nodes",
+   "conv": "convergence with skepticism kappa: Conv(n) = floor(1000 * (agree + kappa/2) / (count + kappa)) - 500, where count is n's completed descendants and agree those whose answer equals the pool's current reward-weighted plurality; 0 when count = 0",
+   "div": "divergence: Div(n) = -1000 * (number of times n has been expanded)",
+   "chaos": "chaos: Ch(n) = round(1000 * Shannon entropy in nats of the answer histogram of n's completed descendants); 0 when fewer than 2",
+   "ent": "entropy: E(n) = mean token entropy of n's own step (millinats)"
+  },
+  "viability": "V(n) = sum over axes of theta_axis * axis(n), integers. Every axis is a fold over the append-only evidence log, so appending evidence updates only the nodes on the evidence's path and the incremental value equals recomputation from the log (proved, lean/Prlm/Viability.lean).",
+  "theta_default": {"prm": 1, "crit": 1, "smell": -300, "conv": 1, "div": 0, "chaos": 0, "ent": 0, "kappa": 2, "horizon": "unbounded", "tau": 400},
+  "blame": "for a completed path with reexamined step values r_0..r_k (the root's value counts as 1000), the drops are d_i = r_{i-1} - r_i plus 300 per smell on step i; the blamed step is the first index of the largest drop. If that drop is at least tau, the blamed step's subtree is condemned: its nodes leave the frontier for good (they stay in the log). The wrong turn may be any number of steps before the end of the path.",
+  "search_B21": "N = 16 step samples per iteration, at most 40 iterations, the step and completion rules, sampling, seeds scheme, reward model and the 128-token step cap of amendment 19 (method code 4). Each iteration the candidates are the 16 nodes created in the previous iteration plus every earlier node that is incomplete, not condemned and inside the horizon; the 4 with the largest V (ties to the earliest-created) are kept; completed nodes among them join the pool and are reexamined (then blame runs); each kept incomplete node draws 4 children (seed slot = its rank * 10 + child). Answer: the reward-weighted vote of amendment 19 over the pool (sum of last-step rewards per answer cluster, ties to the earliest), so only the search differs.",
+  "special_case": "With horizon 0, theta = prm only and tau unbounded, B21 is exactly amendment 19's B19 (same seeds when its method code is set to 1); this is a test (harness/test_value_backtrack.py), token for token, before any run."
+ },
+ "rows": "the rows of amendment 19: GSM8K 400 unseen problems, Qwen3-0.6B-Base and Qwen3-1.7B-Base; MATH-500 odd-index 250 problems, Qwen3-1.7B-Base; float32, CPU, free runners, engine batch_lm.",
+ "methods": {
+  "B21": "the search above with theta_default",
+  "F21": "do-nothing control for the new evidence: B21 with unbounded horizon but theta = prm only and tau unbounded (plain best-first over the whole tree, no reexamination, smells, convergence or blame)",
+  "R21": "gamed control: B21 with the blamed step replaced by a uniformly random step of the same path (numpy default_rng([21, index, completion number])) whenever B21's rule condemns; same condemn rate, blame location random"
+ },
+ "claims": {
+  "K1": "B21 vs B19 (stored amendment 19 rows), pooled McNemar over the three rows; per-row verdicts reported. WIN with no row LOSS supports 'viability backtracking beats reward-guided beam search here'.",
+  "K2": "B21 vs F21 pooled: the derived viability must beat plain best-first on the same tree, or K1 is not attributed to it.",
+  "K3": "B21 vs R21 pooled: the blame location must matter.",
+  "K4": "blame accuracy, reported: over wrong completed paths whose tree also holds a correct completed leaf, the empirical wrong turn is the child (on the path) of the deepest ancestor that has a correct completed descendant; the share of blamed steps equal to it, against the share for a uniformly random step of the same path.",
+  "K5": "axis diagnostics, reported: for each axis, the AUC of its value at completion for predicting the completed leaf's correctness, pooled per row; and B21 vs W16 and vs M16.",
+  "tokens": "generated tokens per problem counted over every sampled step; equal compute is claimed only if B21's mean is at most 1.25 times B19's on every row, otherwise the ratio is stated with the claim."
+ },
+ "proofs": "lean/Prlm/Viability.lean: incremental aggregate equals recomputation from the log; appending evidence changes only nodes on its path; viability is linear in theta (reweight = recompute, a zero weight removes its axis); the weakest-link criticality never rises as a path grows; the blamed step is a first maximum of the drops; a larger tau never condemns more. Checked by lean/check.sh in CI (no sorry, only propext, Classical.choice, Quot.sound).",
+ "outcomes": "SUPPORTED: K1 WIN with no row LOSS, and K2 and K3 not LOSS with at least one WIN. NOT SUPPORTED: K1 TIE. REFUTED: K1 LOSS. Convergence, divergence, chaos and entropy enter the default only through conv (theta 1); their sweeps are a later amendment chosen on K5's diagnostics, never on these TEST rows."
+}

@@ -440,7 +440,7 @@ def main(outfile, stackdir, verifydir, freshdir, mathdir=None, extra_checks=True
         srcs.append(("math", E.load_unique(mathdir, "math-*.jsonl", lambda r: (r["repo"], r["index"]),
                                            lambda r: r.get("amendment") == "VALUE_AMEND_15")))
     frozen = json.load(open(os.path.join(ROOT, "out", "value", "final", "CERTIFY.json")))["frozen_base"]
-    out, pooled = {"evaluation_amendment": "VALUE_AMEND_19", "rows": {}}, {"A": [], "B": [], "F8": [], "F9": [], "F0": []}
+    out, pooled = {"evaluation_amendment": "VALUE_AMEND_19", "rows": {}}, {"A": [], "B": [], "F8": [], "F9": [], "F0": [], "A4": [], "B4": []}
     actual_ids = {}
     for bench, R in srcs:
         for repo in sorted({k[0] for k in R}):
@@ -458,6 +458,8 @@ def main(outfile, stackdir, verifydir, freshdir, mathdir=None, extra_checks=True
                 Ms.append(members(P, base))
             shuffle_signals(Ps, seed=17)
             r = score_row(Ps, Ms)
+            if "4B" not in repo:                   # log record 5014: claims must also hold without the 4B row
+                pooled["A4"] += r["_A"]; pooled["B4"] += r["_B"]
             for a, b in (("A", "_A"), ("B", "_B"), ("F8", "_F8"), ("F9", "_F9"), ("F0", "_F0")):
                 pooled[a] += r.pop(b)
             out["rows"][f"{bench}:{repo}"] = r
@@ -465,12 +467,13 @@ def main(outfile, stackdir, verifydir, freshdir, mathdir=None, extra_checks=True
     if not out["rows"]:
         raise ValueError("no complete observation triples to score")
     out["pooled"] = V.verdict(pooled["A"], pooled["B"])
+    out["pooled_without_4B"] = V.verdict(pooled["A4"], pooled["B4"])
     expected = {f"{bench}:{repo}": E.expected_indices(bench, repo) for bench, repos in
                 (("gsm8k", E.MODELS[:2]), ("math", E.MODELS[1:])) for repo in repos}
     out["coverage"] = E.coverage(actual_ids, expected)
     out["complete"] = out["coverage"]["complete"]
     # the claims are over all four complete rows; a partial summary reports statistics but claims nothing
-    out["historical_pooled_mcnemar_criterion"] = out["complete"] and out["pooled"]["verdict"] == "WIN" and not any(r["S17_vs_floor"]["verdict"] == "LOSS" for r in out["rows"].values())
+    out["historical_pooled_mcnemar_criterion"] = out["complete"] and out["pooled"]["verdict"] == "WIN" and out["pooled_without_4B"]["verdict"] == "WIN" and not any(r["S17_vs_floor"]["verdict"] == "LOSS" for r in out["rows"].values())
     out["primary_claim_admissible"] = False
     out["primary_claim_admissibility_reason"] = (
         "The historical pooled criterion does not account for overlapping cross-validation training "

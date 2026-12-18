@@ -7,7 +7,6 @@ on:
   push:
     branches: ['claude/**']   # model runs start only on claude/ branches, from the harness or .github/run/<name>; editing this file starts none
     paths:
-      - harness/value_verify.py
       - out/value/verify-runs.json
       - .github/run/verify
 permissions:

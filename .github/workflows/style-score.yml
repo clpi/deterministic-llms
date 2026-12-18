@@ -1,0 +1,40 @@
+name: style-score
+# Value amendment 20, revised (record 5020): detectors from other model families, fluency, facts kept, S1-S4.
+# Sources: out/value/style-runs.json. Starts when .github/run/style-score changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - .github/run/style-score
+permissions:
+  contents: read
+  actions: read
+env:
+  PINS: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Items, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          RUNS=$(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/style-runs.json"))["runs"]))')
+          if [ -z "$RUNS" ]; then echo "no style runs recorded yet"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
+          for r in $RUNS; do for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "style-[0-9]*" -D "style/$r" && break; sleep $((60 * t)); done; done
+      - if: env.SKIP != '1'
+        run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
+      - name: Score (printed in full)
+        if: env.SKIP != '1'
+        run: |
+          cd harness
+          python style_score.py ../STYLE.json ../style > /dev/null
+          python -c "import json; print('=== STYLE', json.dumps(json.load(open('../STYLE.json'))['summary']))"
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SKIP != '1'
+        with: {name: style-summary, path: STYLE.json}

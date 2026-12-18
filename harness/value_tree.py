@@ -1,0 +1,245 @@
+"""Value amendment 22 (tasks/VALUE_AMEND_22.json, record 5025): amendments 19 and 21 on the exact incremental
+tree engine (tree_engine.py), in one job per shard.
+
+  python value_tree.py run BENCH MODEL OUTDIR --shard K --nshards N     generation (resumable)
+  python value_tree.py profile BENCH MODEL OUTFILE [N]                   timing on N problems outside the test rows
+  python value_tree.py todo PRIORDIR                                    shards still missing rows (JSON)
+  python value_tree.py prep PRIORDIR OUTDIR BENCH MODEL SHARD           resume one shard from earlier runs
+
+Per problem, in this order: W16 (amendment 19's 16 independent samples), B19, D19, R19 (amendment 19's
+search rules and seeds) and B21, F21, R21 (amendment 21's). Rows go to beam-*.jsonl and back-*.jsonl with
+engine "tree22"; the scorers read only tree22 rows.
+"""
+import glob, json, os, resource, sys, time
+import numpy as np
+import value as V
+import value_beam as VB
+import value_backtrack as VK
+import tree_engine as TE
+
+ENGINE = "tree22"
+BUDGET = {"Qwen/Qwen3-0.6B-Base": 3 * 1024 ** 3, "Qwen/Qwen3-1.7B-Base": 512 * 1024 ** 2}
+# amendment 22's scope rule (record 5027), set from the profile alone: the first rows of each contracted order
+SCOPE = {"gsm8k": 160, "math": 100}
+SHARDS = [("gsm8k", "Qwen/Qwen3-0.6B-Base", 40), ("gsm8k", "Qwen/Qwen3-1.7B-Base", 80), ("math", "Qwen/Qwen3-1.7B-Base", 50)]
+
+
+def rows(bench):
+    return VB.rows_of(bench)[:SCOPE[bench]]
+
+
+class Shim:
+    """What the searches read from a batch_lm.BatchLM besides generation: the language model."""
+    def __init__(self, lm):
+        self.lm = lm
+
+
+def make_tree(lm, prm, B, problem, prompt_ids, budget):
+    steps = lambda n: VB.split_steps(B.cut(lm.decode(n.toks)))
+    lines = lambda n: [l for l in (a.text.replace("\n", " ").strip() for a in n.path()) if l]
+    return TE.Tree(lm, prm, problem, prompt_ids, steps, lines, budget)
+
+
+def root():
+    return VK.Node(0, None, -1, [], [], "", False)
+
+
+def beam_search(eng, B, lm, index, method):
+    """Amendment 19's B19 / D19 / R19 (value_beam.search) on tree nodes: same seeds, same selection."""
+    code = VB.CODES[method]
+    groups = 4 if method == "D19" else 1
+    keep = 1 if method == "D19" else VB.KEEP
+    noise = np.random.default_rng([19, code, index, 10 ** 6])
+    r0 = root()
+    pool, spent, made = [], 0, 0
+    active = [[] for _ in range(groups)]
+    stop = lambda new, whole: any(s in lm.decode(whole) for s in B.stops) or VB.step_ended(lm.decode(new), len(new))
+    for it in range(VB.MAX_STEPS):
+        meta, parents, rngs = [], [], []
+        for g in range(groups):
+            ps = active[g] if it else [r0]
+            per = (VB.N_SAMPLES // groups) if it == 0 else VB.CHILDREN
+            for pi, p in enumerate(ps):
+                for c in range(per):
+                    meta.append(g)
+                    parents.append(p)
+                    rngs.append(np.random.default_rng([19, code, index, it, g * 1000 + pi * 10 + c]))
+        if not parents:
+            break
+        news = eng.grow(parents, rngs, stop, B.max_new)
+        cands = []
+        for g, p, nw in zip(meta, parents, news):
+            spent += len(nw)
+            made += 1
+            toks = list(p.toks) + nw
+            cands.append((g, VK.Node(made, p, it, toks, nw, lm.decode(nw), VB.complete(lm, B, toks))))
+        if method == "R19":
+            scores = [float(noise.random()) for _ in cands]
+        else:
+            scores = [eng.prm_last(n) for _, n in cands]
+        for g in range(groups):
+            mine = sorted([(-1.0 if scores[k] is None else scores[k], k) for k, (gg, _) in enumerate(cands) if gg == g], key=lambda x: (-x[0], x[1]))
+            active[g] = []
+            for _, k in mine[:keep]:
+                n = cands[k][1]
+                if n.complete:
+                    pool.append((n.toks, scores[k]))
+                else:
+                    active[g].append(n)
+        if not any(active):
+            break
+    for g in range(groups):
+        for n in active[g]:
+            pool.append((n.toks, float(noise.random()) if method == "R19" else eng.prm_last(n)))
+    return pool, spent
+
+
+def w16(eng, B, lm, index):
+    """Amendment 19's 16 independent samples (seeds 1000*i+j, 4000*i+j) and their last-step rewards."""
+    r0 = root()
+    rngs = [np.random.default_rng(s * index + j) for s in B.seeds for j in range(8)]
+    stop = lambda new, whole: any(s in lm.decode(whole) for s in B.stops)
+    news = eng.grow([r0] * len(rngs), rngs, stop, B.max_new)
+    leaves = [VK.Node(k + 1, r0, 0, nw, nw, lm.decode(nw), True) for k, nw in enumerate(news)]
+    return news, [eng.prm_last(n) for n in leaves]
+
+
+def rss_mb():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+
+
+def solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21")):
+    """All methods on one problem. Returns (beam record part, back record part, timing)."""
+    i, problem = pr["index"], pr["problem"]
+    ids = lm.encode(B.prompt(problem))
+    beam, back, timing = {"methods": {}}, {"methods": {}}, {}
+    for m in which:
+        t0 = time.time()
+        eng = make_tree(lm, prm, B, problem, ids, budget)
+        if m == "W16":
+            wt, sc = w16(eng, B, lm, i)
+            beam["W16"] = {"paths": wt, "answers": [B.answer(lm, t) for t in wt], "scores": sc, "tokens": sum(len(t) for t in wt)}
+        elif m in VB.CODES:
+            pool, spent = beam_search(eng, B, lm, i, m)
+            beam["methods"][m] = {"paths": [t for t, _ in pool], "answers": [B.answer(lm, t) for t, _ in pool],
+                                  "scores": [s for _, s in pool], "tokens": spent}
+        else:
+            code, cfg, rb = VK.METHODS[m]
+            pool, spent, log = VK.search(Shim(lm), prm, B, problem, None, i, code, cfg, rb, eng=eng)
+            back["methods"][m] = {"paths": [t for t, _ in pool], "answers": [B.answer(lm, t) for t, _ in pool],
+                                  "scores": [s for _, s in pool], "tokens": spent, "log": log}
+        timing[m] = {"seconds": round(time.time() - t0, 1), "engine": dict(eng.stats), "rss_mb": rss_mb()}
+        del eng
+    return beam, back, timing
+
+
+def load(model, threads):
+    import value_eos_run as E
+    import value_stack as ST
+    lm = E.patch(V.HF(model, threads))
+    prm = ST.PRM(threads)
+    return lm, prm
+
+
+def run(bench, model, outdir, shard, nshards, threads=4):
+    B = VB.Bench(bench)
+    probs = [p for k, p in enumerate(rows(bench)) if k % nshards == shard]
+    os.makedirs(outdir, exist_ok=True)
+    tag = f"{bench}-{model.replace('/', '_')}-shard{shard}"
+    bpath, kpath = os.path.join(outdir, f"beam-{tag}.jsonl"), os.path.join(outdir, f"back-{tag}.jsonl")
+    done = {r["index"] for r in VB.lines(kpath)} if os.path.exists(kpath) else set()
+    todo_ = [p for p in probs if p["index"] not in done]
+    if not todo_:
+        return
+    lm, prm = load(model, threads)
+    for pr in todo_:
+        B.install()
+        beam, back, timing = solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3))
+        head = {"index": pr["index"], "repo": model, "bench": bench, "gold": pr["gold"], "engine": ENGINE,
+                "machine": V.machine(), "inputs": lm.inputs, "prm_inputs": prm.inputs, "timing": timing}
+        with open(bpath, "a") as f:
+            f.write(json.dumps(dict(head, amendment="VALUE_AMEND_19", **beam)) + "\n")
+        with open(kpath, "a") as f:
+            f.write(json.dumps(dict(head, amendment="VALUE_AMEND_21", **back)) + "\n")
+        print(pr["index"], {m: timing[m]["seconds"] for m in timing}, "rss", rss_mb(), flush=True)
+
+
+def train_problems(n, bench="gsm8k"):
+    """Timing problems outside every test row: the first n GSM8K training problems, or for MATH the first n
+    even-index (DEV) problems of MATH-500 (the test rows are the odd ones)."""
+    if bench == "math":
+        import value_math as M
+        return [{"index": p["index"], "problem": p["problem"], "gold": None} for p in M.load() if p["index"] % 2 == 0][:n]
+    from huggingface_hub import hf_hub_download
+    import pyarrow.parquet as pq
+    p = hf_hub_download("openai/gsm8k", "main/train-00000-of-00001.parquet", repo_type="dataset")
+    t = pq.read_table(p).to_pylist()[:n]
+    return [{"index": 10 ** 6 + k, "problem": r["question"], "gold": None} for k, r in enumerate(t)]
+
+
+def profile(bench, model, outfile, n=2, threads=4):
+    """Timing only: the outputs on training problems are not kept, only seconds, forward counts and memory."""
+    B = VB.Bench(bench)
+    t0 = time.time()
+    lm, prm = load(model, threads)
+    out = {"model": model, "load_seconds": round(time.time() - t0, 1), "rss_after_load_mb": rss_mb(), "problems": []}
+    for pr in train_problems(n, bench):
+        B.install()
+        _, _, timing = solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3))
+        out["problems"].append(timing)
+        print(json.dumps(timing), flush=True)
+    json.dump(out, open(outfile, "w"), indent=1)
+    print("=== PROFILE", json.dumps({m: [p[m]["seconds"] for p in out["problems"]] for m in out["problems"][0]}), "rss", rss_mb())
+
+
+def todo(prior):
+    got = set()
+    for p in glob.glob(os.path.join(prior, "**", "back-*.jsonl"), recursive=True):
+        for r in VB.lines(p):
+            if r.get("engine") == ENGINE:
+                got.add((r["bench"], r["repo"], r["index"]))
+    out = []
+    for bench, model, n in SHARDS:
+        idx = [p["index"] for p in rows(bench)]
+        for k in range(n):
+            if any((bench, model, i) not in got for j, i in enumerate(idx) if j % n == k):
+                out.append({"bench": bench, "model": model, "n": n, "shard": k})
+    return out
+
+
+def prep(prior, outdir, bench, model, shard):
+    """Both files of one shard from earlier runs, tree22 rows only, a problem kept only when both files have it."""
+    os.makedirs(outdir, exist_ok=True)
+    tag = f"{bench}-{model.replace('/', '_')}-shard{shard}"
+    recs = {"beam": {}, "back": {}}
+    for kind in recs:
+        for p in sorted(glob.glob(os.path.join(prior, "**", f"{kind}-{tag}.jsonl"), recursive=True)):
+            for r in VB.lines(p):
+                if r.get("engine") == ENGINE:
+                    recs[kind][r["index"]] = r
+    both = sorted(set(recs["beam"]) & set(recs["back"]))
+    for kind in recs:
+        if both:
+            with open(os.path.join(outdir, f"{kind}-{tag}.jsonl"), "w") as f:
+                f.write("".join(json.dumps(recs[kind][i]) + "\n" for i in both))
+    print(tag, len(both))
+
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        raise SystemExit(__doc__)
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    if a[0] == "run":
+        return run(a[1], a[2], a[3], int(opt("--shard", 0)), int(opt("--nshards", 1)), int(opt("--threads", 4)))
+    if a[0] == "profile":
+        return profile(a[1], a[2], a[3], int(a[4]) if len(a) > 4 else 2)
+    if a[0] == "todo":
+        return print(json.dumps(todo(a[1])))
+    if a[0] == "prep":
+        return prep(a[1], a[2], a[3], a[4], int(a[5]))
+    raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

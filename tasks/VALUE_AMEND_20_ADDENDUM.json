@@ -1,0 +1,15 @@
+{
+ "written": "2026-12-12T02:5xZ, after record 5018 and before any code for amendment 20",
+ "ask": "Chris 2026-12-12T02:48Z: like spam, LLM prose is instantly disregardable, so engineers re-do and reword it; where the point of querying an LLM was a ready-made answer encapsulating the actions performed, via prose or summarization, this must be comprehensively, structurally tunable.",
+ "adds": {
+  "prompts": "tasks/STYLE_SUMMARIES.json: 30 action logs, each with a request for the prose that reports it (commit message, pull request description, status update, report to a user). Same model and decoding; the user turn is the template with the log and request filled in. Every claim of VALUE_AMEND_20 is evaluated on the 60 requests and on these 30 separately; S2 must hold on both sets to be SUPPORTED.",
+  "axes": {
+   "hedge": "-1 on a candidate that starts or continues a hedge of the lexicon (same word and phrase rules as lex).",
+   "closer": "-1 on a candidate that starts or continues a closer of the lexicon (offers, 'hope this helps').",
+   "recap": "-1 on a candidate that starts or continues a recap of the lexicon (restating the request, announcing success, 'here's a summary')."
+  },
+  "weights": "Dose levels as the other axes. theta_low adds hedge 1024, closer 4096, recap 4096; theta_high adds their negatives.",
+  "measures": "Rates for hedge, closer and recap per 100 words, by the same regular-expression rule as lex. For the 30 summaries, also 'facts kept': the share of the log's numbers and capitalized names that appear in the output (an output that drops the facts to sound less like an AI does not count as better); theta_low must keep at least 95% of theta=0's mean facts kept for S2 on that set.",
+  "lexicon": "tasks/STYLE_LEXICON.json gains hedges, closers and recaps (frozen with this addendum)."
+ }
+}

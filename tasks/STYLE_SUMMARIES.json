@@ -1,0 +1,125 @@
+{
+ "summaries": [
+  {
+   "actions": "Ran the test suite: 412 passed, 3 failed in parser tests. Fixed an off-by-one in the tokenizer's line counter. Reran: 415 passed.",
+   "request": "Write the commit message."
+  },
+  {
+   "actions": "Upgraded the database driver from 3.2 to 3.4. Two deprecated calls replaced. Integration tests pass. Staging deploy succeeded.",
+   "request": "Write a short status update for the team chat."
+  },
+  {
+   "actions": "Investigated slow page loads. Found an N+1 query in the orders view. Added a join and an index on orders.customer_id. Median load time fell from 1.8 s to 0.4 s.",
+   "request": "Summarize what was done for the pull request description."
+  },
+  {
+   "actions": "Searched the inbox for the venue contract. Found it in an email from March 3. The cancellation deadline is 30 days before the event.",
+   "request": "Tell the user what you found."
+  },
+  {
+   "actions": "Tried to book a table for four at 7 pm Friday. 7 pm was full. Booked 7:30 pm instead. Confirmation sent to the user's email.",
+   "request": "Report the result to the user."
+  },
+  {
+   "actions": "Compared three laptop models on price, weight and battery life. Model B is cheapest and lightest; Model C has the longest battery.",
+   "request": "Give the user the recommendation."
+  },
+  {
+   "actions": "Reviewed the lease. Rent rises 4% at renewal. Pets are allowed with a 300 dollar deposit. Early termination costs two months' rent.",
+   "request": "Summarize the lease for the user."
+  },
+  {
+   "actions": "Refactored the payment module into three files. No behaviour change. Test coverage unchanged at 87%.",
+   "request": "Write the commit message."
+  },
+  {
+   "actions": "Checked the flight status. The 9:10 flight to Denver is delayed 45 minutes. Gate changed from B12 to B7.",
+   "request": "Tell the user."
+  },
+  {
+   "actions": "Ran the benchmark on both branches. The new allocator is 12% faster on small objects and 3% slower on large ones.",
+   "request": "Write the summary for the engineering channel."
+  },
+  {
+   "actions": "Drafted replies to five customer emails. Two asked about refunds, three about shipping times. All drafts saved, none sent.",
+   "request": "Report to the user."
+  },
+  {
+   "actions": "Found the cause of the crash: a null config value when the environment variable is unset. Added a default and a test.",
+   "request": "Write the pull request description."
+  },
+  {
+   "actions": "Looked up the pharmacy's hours. Open until 9 pm on weekdays, 6 pm Saturday, closed Sunday.",
+   "request": "Answer the user."
+  },
+  {
+   "actions": "Merged the three duplicate customer records. Kept the newest address. Order history combined into one record.",
+   "request": "Report what was done."
+  },
+  {
+   "actions": "Translated the onboarding guide into Spanish. Two product names left in English on purpose. Reviewed for consistency.",
+   "request": "Write a short handoff note."
+  },
+  {
+   "actions": "Ran a security scan. One high-severity finding: an outdated image library with a known exploit. Upgraded it. Scan now clean.",
+   "request": "Write the update for the security channel."
+  },
+  {
+   "actions": "Checked the calendar. Tuesday 2 to 4 pm and Thursday morning are free for both attendees.",
+   "request": "Propose the meeting times to the user."
+  },
+  {
+   "actions": "Cleaned the dataset: removed 214 duplicate rows, fixed 37 malformed dates, dropped two empty columns. 10,486 rows remain.",
+   "request": "Summarize the cleanup."
+  },
+  {
+   "actions": "Tested the backup restore on a fresh server. Restore took 22 minutes. All tables matched checksums.",
+   "request": "Write the status update."
+  },
+  {
+   "actions": "Read the quarterly report. Revenue up 8%, costs up 11%, operating margin down from 14% to 12%.",
+   "request": "Summarize it for the user."
+  },
+  {
+   "actions": "Set up the new laptop: installed the editor, cloned four repositories, configured the VPN. SSH key added to the account.",
+   "request": "Tell the user it's ready and what was done."
+  },
+  {
+   "actions": "Compared the two job offers. Offer A pays 6% more; Offer B has two more vacation weeks and a shorter commute.",
+   "request": "Lay out the comparison for the user."
+  },
+  {
+   "actions": "Fixed the flaky test by waiting for the server to be ready instead of sleeping one second. Ran it 200 times without a failure.",
+   "request": "Write the commit message."
+  },
+  {
+   "actions": "Ordered the printer toner. Arrives Thursday. Cost 64 dollars, charged to the saved card.",
+   "request": "Confirm to the user."
+  },
+  {
+   "actions": "Profiled the build. 70% of the time is spent compiling generated protobuf code. Caching it would cut builds from 9 to about 4 minutes.",
+   "request": "Write the proposal summary."
+  },
+  {
+   "actions": "Looked for the warranty card. The laptop warranty ended in January; the battery has a separate warranty until June.",
+   "request": "Tell the user."
+  },
+  {
+   "actions": "Migrated the cron jobs to the new scheduler. Eleven jobs moved, one retired because it duplicated another.",
+   "request": "Write the change note."
+  },
+  {
+   "actions": "Reviewed the essay draft. The argument is clear; paragraphs three and four repeat each other; the conclusion introduces a new claim.",
+   "request": "Give the writer feedback."
+  },
+  {
+   "actions": "Rolled back the deploy after error rates rose from 0.2% to 3%. Cause: a missing migration. Migration applied, redeploy succeeded.",
+   "request": "Write the incident summary."
+  },
+  {
+   "actions": "Collected prices for the same bike at four shops. Lowest is 1,120 dollars at the second shop, which also includes a free tune-up.",
+   "request": "Report back to the user."
+  }
+ ],
+ "template": "Here is what was done:\n{actions}\n\n{request}"
+}

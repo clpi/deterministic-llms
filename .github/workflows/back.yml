@@ -1,0 +1,80 @@
+name: back
+# Value amendment 21 (tasks/VALUE_AMEND_21.json, record 5022): viability backtracking (B21),
+# its best-first do-nothing control (F21) and random-blame gamed control (R21).
+# Generation only; back-score.yml scores. Sources: out/value/back-runs.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']   # starts from out/value/back-runs.json or .github/run/back only
+    paths:
+      - out/value/back-runs.json
+      - .github/run/back
+permissions:
+  contents: read
+  actions: read
+env:
+  PINS: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors pyarrow sympy==1.14.0 math-verify==0.8.0
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      any: ${{ steps.m.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 huggingface_hub pyarrow sympy==1.14.0 math-verify==0.8.0
+      - name: Rows of earlier back runs, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p prior
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/back-runs.json"))["runs"]))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "back-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
+          done
+      - id: m
+        run: |
+          cd harness
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import value_backtrack as VK
+          inc = VK.todo("../prior")
+          print("matrix=" + json.dumps({"include": inc or [{"bench": "none"}]}))
+          print("any=" + ("1" if inc else ""))
+          PY
+  run:
+    needs: plan
+    if: needs.plan.outputs.any == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
+      - name: Resume from earlier runs' file for this shard, if any
+        env: {GH_TOKEN: "${{ github.token }}", BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}"}
+        run: |
+          mkdir -p prior back-out
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/back-runs.json"))["runs"]))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "back-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
+          done
+          cd harness && python value_backtrack.py prep ../prior ../back-out "$BENCH" "$MODEL" "$SHARD"
+      - name: Run the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_backtrack.py run "$BENCH" "$MODEL" ../back-out --shard "$SHARD" --nshards "$NSH" \
+            || (sleep 60 && python value_backtrack.py run "$BENCH" "$MODEL" ../back-out --shard "$SHARD" --nshards "$NSH")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: back-${{ strategy.job-index }}
+          path: back-out/*.jsonl
+          if-no-files-found: ignore

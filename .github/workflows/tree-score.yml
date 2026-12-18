@@ -1,0 +1,37 @@
+name: tree-score
+# Value amendment 22: scoring of amendments 19 and 21 from tree22 rows; no model is run.
+# Sources: out/value/tree-runs.json. Starts when .github/run/tree-score changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - .github/run/tree-score
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install numpy==2.5.3 huggingface_hub pyarrow sympy==1.14.0 math-verify==0.8.0
+      - name: Rows, with retries
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for r in $(python3 -c 'import json; print(" ".join(str(x) for x in json.load(open("out/value/tree-runs.json"))["runs"]))'); do
+            for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "tree-[0-9]*" -D "tree/$r" && break; sleep $((60 * t)); done
+          done
+      - name: Score (printed in full)
+        run: |
+          cd harness
+          python beam_score.py ../BEAM.json ../tree > /dev/null
+          python back_score.py ../BACK.json ../tree ../tree > /dev/null
+          python -c "import json; print('=== BEAM', json.dumps(json.load(open('../BEAM.json'))))"
+          python -c "import json; print('=== BACK', json.dumps(json.load(open('../BACK.json'))))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: tree-summary, path: "*.json"}
