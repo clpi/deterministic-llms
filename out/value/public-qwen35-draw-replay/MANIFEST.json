@@ -1,0 +1,31 @@
+{
+  "contract_sha256": "077bfc1ba2bf020d2137d2d4e4049a8668f17187421f5fc3f31787a8e375bb4f",
+  "outputs": {
+    "AUDIT.json": "e7aa3c0721b3a979d93b163a3cfec67ff9108c1f5d74418f8b83c22c32d93e3d",
+    "CALIBRATION_JUDGMENTS.json": "53131f94ac570c9ee8bc9ff13573ddfc155184375c4e6cea17c8867687a8a85b",
+    "CERTIFICATE.json": "c8c44beee69a5a4d49cf9afb2e1448f790366b9947a5ec9470c4220044e9763a",
+    "CONTRACT.json": "93a82acdc15f4f0334b7b695df9f466d953c8f9f3f5fa827defc24b6a0724232",
+    "DOMAIN.json": "efebb38ab5f7267a61421e0aebf85fe7582fb7bb434c0eb1629a7c054fe53048",
+    "DRAW_GRADES.jsonl.gz": "d0bd2df95da314652a4c2374ff85c516696075d6ff56ab090654a02d2ed2e605",
+    "EVALUATION_JUDGMENTS.json": "a0277c78f03478578c9566d0c23d6a4672f4527918dae4f6c5f80419d50c46e3",
+    "EVENTS.json": "073e38466653c38940db86ffb6f3e34c3c8c48480e52cd02ef79a3fe6db706fd",
+    "GRADER_CHECK.json": "70e97ebe0c805979c79220f70608663ba69ebde19139038006c5f4a86b6b9d01",
+    "POPULATION.json": "4ff7a66e05538563b5e40555086087601dd95dbdb6e2fc3b1112a3282362d8eb",
+    "README.md": "683f3e4fde149db37cefadeebeb077c7bc65772d7aae2b3d46be68432eb33290",
+    "REPORT.json": "7213cb37ec3efc937343d494fb14480c419c83ed753780eaaaa4c5ad2c3718c3",
+    "REVIEW_REPLAY.json": "55a746598448183352a5a1f216a15aa9d7c79874bc2140e5f49e543d6b8b4c24",
+    "SELECTION.json": "38e9f1fe4d3858986c364f08c11a99af2f85877d4ff39aec5d65f7c76b6672ee",
+    "TESTS.log": "51af01a06853090e1d6e42645e5a8a7aa751d6e91182a317d76ec0dc1cc8a424",
+    "decisions.archive.json": "de13e4eb362c4e01240362fca4c6c7a1324b303dac99958bf00961b6275bae1f",
+    "decisions.jsonl.xz.part-0000": "0d54eb1a414b1cd16f2766c4726b413f87c24d83c7913b99428a6b1ac82388c7",
+    "reproduce.py": "1276f97c0a6c4744f239c46ba53961da212a2ec4a2f06ac5aa9aa9d1d18ae59c"
+  },
+  "source_sha256": {
+    "adaptive_archive.py": "222394f5815a6702420426eb364d8b71081bed6cf7de4974218ab272e8b1b151",
+    "pareto_policy.py": "cf75f3a567a1bdcf3381cb1bb82aaa1c0df6f124c6722dd5e1677a62fe68e4cb",
+    "public_qwen35_replay.py": "f2242c99fd469f72ebd7fcfb668f428e483fd4d461e8dec7b9a6ffcac4b44875",
+    "selective_math.py": "80ffc25dd0bfa1178574ae12489a6a1416884eff399a132c909ca6260923435c",
+    "selective_policy.py": "7b0cdecbcb6fbdaee39d97771898651876a1fa0566e132d574c7208c768cbe61",
+    "value_math.py": "14d61e012d702817b53ba4844280e7697d7d13a00c586116f8b5f78416c51fc9"
+  }
+}

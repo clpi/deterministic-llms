@@ -1,0 +1,43 @@
+{
+  "schema": "prlm.paired-escalation.v1",
+  "declared_at_utc": "2026-12-06T04:12:29Z",
+  "declared_before_any_successful_nemotron_generation": true,
+  "scope": "Exploratory paired rescue/regression routing on the same reused MATH500 population; no fresh-test or state-of-the-art claim.",
+  "inputs": {
+    "small": "Complete source-pinned GPU Qwen3-1.7B Base MATH500 cohort required by HYBRID_CASCADE_CONTRACT.json",
+    "strong": "Complete pinned Nemotron4B greedy8192 MATH500 primary cohort required by HYBRID_CASCADE_CONTRACT.json",
+    "dev": "original even indices,250",
+    "test": "original odd indices,250",
+    "out_of_fold": "DEV fold=(original_index//2)%5"
+  },
+  "small_policy_ids": ["b1024-v3-s1", "b2048-v3-s1", "b4096-v3-s1"],
+  "gate": {
+    "targets": ["small_wrong_and_strong_correct", "small_correct_and_strong_wrong"],
+    "training_population": "accepted small-stage DEV decisions only; all other decisions escalate automatically",
+    "features": ["intercept", "valid_observations/16", "support/16", "margin/16", "support/max(1,valid_observations)", "consumed_cost/4096", "one_hot_subject_sorted_from_DEV"],
+    "fit": {"kind": "two independent logistic regressions", "l2": 10.0, "penalize_intercept": true, "initial_weights": "all zero", "iterations": 600, "gradient": "sum over training examples", "step": "1/(0.25*n*feature_dimension+l2)", "numeric_dtype": "float64"},
+    "score": "predicted_rescue_probability - predicted_regression_probability",
+    "thresholds": [-1.0, 0.0, 0.01, 0.025, 0.05, 0.10, 1.0],
+    "escalate_when": "small abstains OR score strictly greater than threshold",
+    "future_strong_observation_read_before_admission": false,
+    "strong_invalid_fallback": "retain accepted cheap answer if strong returns invalid; keep complete combined token cost",
+    "uncalibrated_probability_claim": "Logistic scores are fitted ranking estimates; they carry no probability calibration guarantee."
+  },
+  "selection": {
+    "family_size": 21,
+    "fit_and_predict_DEV": "five fixed folds; each DEV gate prediction fitted without that fold",
+    "queries": ["minimum generated tokens subject to no more OOF DEV errors/abstentions than strong-only", "minimum OOF DEV errors under80percent of strong-only DEV generated tokens and no more abstentions", "minimum OOF DEV errors under90percent of strong-only DEV generated tokens and no more abstentions"],
+    "tie_break": "remaining metric lexicographic order then policy_id",
+    "before_TEST_grading": "persist all selected policy IDs, OOF predictions and full-DEV fitted weights",
+    "TEST": "all21 policy predictions generated before TEST labels enter scoring; retain full family and repairs/regressions against strong-only",
+    "infeasible_query": "null selection with explicit infeasible result"
+  },
+  "accounting": {
+    "small_bound": "selected small policy budget",
+    "strong_bound": 8192,
+    "cost_unit": "generated tokens, reported separately by model",
+    "reserve_strong_before_small": true,
+    "failed_action_charge": "full declared bound",
+    "wall_clock_or_dollar_savings_established": false
+  }
+}

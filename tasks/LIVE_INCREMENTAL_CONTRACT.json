@@ -1,0 +1,1152 @@
+{
+  "schema": "prlm.live-incremental.design-contract.v1",
+  "status": "joint-context-contingent-policy-factor-optimization-and-recorded-execution-integrated",
+  "date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "declaration_scope": "Implementation acceptance specification, authored with the reference prototype. Not a preregistered empirical experiment or production qualification.",
+  "title": "Live Incremental Context Engine and Live Incremental Policy framework",
+  "baseline": {
+    "repository": "clpi/deterministic-llms",
+    "commit": "6cc08eb44b39116824559bd9d9eb68f36744e8af",
+    "tree": "5fcaea797090f54a066d33cadaf98eee1daaf691"
+  },
+  "authority": {
+    "architecture": "REACTIVE-CONTEXT-POLICY.md",
+    "integration": "docs/live-incremental/INTEGRATION.md",
+    "reference": "docs/live-incremental/REFERENCE.md",
+    "validation": "docs/live-incremental/JOINT-DECISION-VALIDATION.md",
+    "general_runtime": "docs/live-incremental/GENERAL-RUNTIME.md",
+    "general_validation": "docs/live-incremental/GENERAL-VALIDATION.md",
+    "previous_architecture": "LIVE-INCREMENTAL.md",
+    "reactive_validation": "docs/live-incremental/REACTIVE-VALIDATION.md",
+    "reference_validation": "docs/live-incremental/VALIDATION.md",
+    "compositional_validation": "docs/live-incremental/COMPOSITIONAL-VALIDATION.md",
+    "joint_integration": "docs/live-incremental/JOINT-DECISION-PROGRAM.md",
+    "historical_evidence_boundary": "docs/live-incremental/ARCHIVE-REVIEW.md",
+    "integration_landing": "docs/live-incremental/INTEGRATION-LANDING.md",
+    "journal_admission": "docs/live-incremental/JOURNAL-INFERENCE.md"
+  },
+  "decisions": [
+    "One versioned dependency runtime, with separately typed context and policy views.",
+    "Reuse existing selective_policy Action/Observation/Decision and preserve ordered-prefix semantics.",
+    "Hard admissibility filters candidates before soft scores; missing authority never becomes a preference.",
+    "Track positive, negative, membership, aggregate, temporal, implementation and qualification dependencies.",
+    "Use cold recomputation as oracle and fallback; no universal incremental speedup claim.",
+    "Keep source assertions, derived facts, hypotheses, permissions, preferences and execution outcomes distinct.",
+    "Retain immutable history while active facts and permissions may retract.",
+    "Bind inference to exact input/model/runtime manifests and separately revalidate permission to use results.",
+    "Reserve enforceable resources before dispatch, preserve spend through stale results and rollback.",
+    "A reduced cap below liability enters overcommitted state and blocks new dispatch without altering history.",
+    "Duplicate delivery of one attempt is idempotent; a new execution attempt needs a new reservation.",
+    "Require an adapter-supported fence at the external effect boundary for strong revocation claims.",
+    "Policy adaptation creates qualified epochs; fixed-family calibration is not silently reused online.",
+    "Finite joint Pareto scope includes interactions; independent_sum applies only under checked separability.",
+    "Optimize exact context and its qualified contingent policy jointly; standalone context utility cannot discard downstream-relevant alternatives.",
+    "Prune interacting factor assignments only within identical remaining separators; compatible future composition must preserve both coverage and attainability.",
+    "Persist the chosen pure witness or recorded mixture member; observed continuation follows that original witness rather than reoptimizing under an unconditional bound.",
+    "A completed external action retains its actual charge even when its model or observation cannot justify semantic advancement.",
+    "Audited empirical input qualification is pinned to the complete admitted binding; changed metric tables cannot relabel their own expected sources."
+  ],
+  "reference": {
+    "implementation": "harness/live_incremental.py",
+    "tests": "harness/test_live_incremental.py",
+    "language": "Python standard library with existing selective_policy module",
+    "bounds": {
+      "max_atoms": 256,
+      "max_rules": 4096
+    },
+    "semantics": "finite positive grounded Boolean Horn closure; no negation",
+    "equivalence_observer": [
+      "snapshot meaning",
+      "derived fact set",
+      "current hard policy outcome"
+    ],
+    "witness_semantics": "one valid history-dependent grounded witness; cold/checkpoint may choose a different witness",
+    "policy_binding": "full canonical snapshot plus full policy plus action identity; SHA256 is not sole equality authority",
+    "state": "single-threaded in-memory fixture; caller supplies authoritative current policy",
+    "checkpoint": "ordinary input validation plus independently computed cold fact closure; no authenticity claim",
+    "adapter": "publication eligibility of an existing accepted selective_policy.Decision; no observation-freshness or prior-action-guard claim",
+    "oracle": "enumerate all finite Boolean closed supersets of roots and intersect; independent of both fixed-point evaluators",
+    "test_counts": {
+      "one_atom_all_pairs": 64,
+      "two_atom_single_edits": 10240,
+      "three_atom_bulk_replacements": 512,
+      "transition_cases": 10816
+    },
+    "commands": [
+      "python harness/test_live_incremental.py -v",
+      "python harness/test_selective_policy.py -v"
+    ],
+    "unsupported": [
+      "general negation",
+      "range/top-k watchers",
+      "expiry engine",
+      "durable event journal",
+      "source authentication",
+      "online learning",
+      "model inference",
+      "KV cache",
+      "shared resource ledger",
+      "concurrency",
+      "external effects",
+      "remote fencing",
+      "effect compensation",
+      "full Python-to-Lean refinement"
+    ]
+  },
+  "production_event_required_fields": [
+    "event_id",
+    "idempotency_key",
+    "kind",
+    "schema_revision",
+    "tenant",
+    "task",
+    "branch",
+    "producer",
+    "producer_sequence",
+    "causal_parents",
+    "observed_time",
+    "effective_time_or_unknown",
+    "payload_identity",
+    "admission_authority"
+  ],
+  "production_snapshot_required_fields": [
+    "snapshot_id",
+    "event_cut",
+    "source_watermarks",
+    "completeness",
+    "task_scope",
+    "actor",
+    "purpose",
+    "authority_revision",
+    "policy_revision",
+    "resource_ledger_id",
+    "implementation_manifest",
+    "observation_contract"
+  ],
+  "production_context_required_fields": [
+    "snapshot_id",
+    "selected_source_revisions",
+    "claims_and_conflicts",
+    "mandatory_obligations",
+    "missing_evidence",
+    "omission_receipt",
+    "dependency_reads",
+    "renderer_identity",
+    "exact_rendered_bytes_identity",
+    "tokenizer_identity",
+    "token_ids_identity",
+    "model_manifest",
+    "visibility_scope"
+  ],
+  "production_policy_required_fields": [
+    "policy_id",
+    "revision",
+    "activation_authority",
+    "scope",
+    "validity_interval",
+    "hard_constraints",
+    "context_selection",
+    "axes_and_weights",
+    "candidate_domain",
+    "acquisition_rule",
+    "aggregation_and_stop",
+    "resource_limits",
+    "qualification_requirements",
+    "error_semantics"
+  ],
+  "production_receipt_required_fields": [
+    "task",
+    "branch",
+    "originating_snapshot",
+    "commit_snapshot_or_unknown",
+    "context_identity",
+    "policy_identity",
+    "authority_identity",
+    "effect_intent",
+    "candidate_domain",
+    "selection",
+    "evidence_ids",
+    "qualification_ids",
+    "reservation_id",
+    "attempt_id",
+    "actual_cost_vector",
+    "output_identity",
+    "effect_outcome",
+    "reuse_justification",
+    "implementation_manifest"
+  ],
+  "policy_outcomes": [
+    "ALLOW",
+    "DENY",
+    "UNKNOWN",
+    "ERROR"
+  ],
+  "evidence_grades": [
+    "EXACT",
+    "OVER",
+    "UNDER",
+    "UNKNOWN"
+  ],
+  "lifecycle_states": [
+    "active",
+    "superseded",
+    "stale",
+    "withdrawn",
+    "unavailable"
+  ],
+  "resource_semantics": {
+    "consumables": "spent plus outstanding liability must fit active cap in normal state; overcommitted state explicitly suspends current-cap bound and blocks dispatch",
+    "occupancy": "instantaneous concurrency and memory limits",
+    "deadlines": "explicit temporal constraints",
+    "unknown_outcomes": "retain relevant liability until reconciliation",
+    "historical_ceilings": "retained with original admission receipts"
+  },
+  "work_packages": [
+    {
+      "id": "LI-0",
+      "name": "Identity, events and immutable cuts",
+      "dependencies": [],
+      "estimate_engineer_weeks": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "LI-1",
+      "name": "Context derivation and invalidation",
+      "dependencies": [
+        "LI-0"
+      ],
+      "estimate_engineer_weeks": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "LI-2",
+      "name": "Incremental policy evaluation",
+      "dependencies": [
+        "LI-0"
+      ],
+      "estimate_engineer_weeks": [
+        2,
+        4
+      ],
+      "conditional_dependencies": [
+        "LI-1 for evidence-sensitive rules"
+      ]
+    },
+    {
+      "id": "LI-3",
+      "name": "Snapshot-pinned adapters and inference reuse",
+      "dependencies": [
+        "LI-1",
+        "LI-2"
+      ],
+      "estimate_engineer_weeks": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "LI-4",
+      "name": "Shared reservations and effect transactions",
+      "dependencies": [
+        "LI-0",
+        "LI-2",
+        "LI-3"
+      ],
+      "estimate_engineer_weeks": [
+        3,
+        6
+      ],
+      "prerequisite": "durable transactional journal and recovery contract from LI-0 before effects"
+    },
+    {
+      "id": "LI-5",
+      "name": "Qualification and scoped Pareto synthesis",
+      "dependencies": [
+        "LI-1",
+        "LI-2",
+        "LI-3",
+        "LI-4"
+      ],
+      "estimate_engineer_weeks": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "LI-6",
+      "name": "Multi-worker persistence and operations",
+      "dependencies": [
+        "LI-0",
+        "LI-4"
+      ],
+      "estimate_engineer_weeks": [
+        3,
+        6
+      ]
+    }
+  ],
+  "estimates": {
+    "total_engineer_weeks": [
+      16,
+      32
+    ],
+    "interpretation": "rough planning ranges, not measured velocity or calendar commitments; full refinement and paid empirical campaigns excluded"
+  },
+  "acceptance_cases": [
+    {
+      "id": "CTX-01",
+      "package": "LI-1",
+      "case": "root and rule insertion/deletion/replacement",
+      "required": "incremental facts equal independent cold semantics",
+      "reference": "exercised"
+    },
+    {
+      "id": "CTX-02",
+      "package": "LI-1",
+      "case": "last grounded support withdrawn from recursive cycle",
+      "required": "cycle cannot preserve unsupported facts",
+      "reference": "exercised"
+    },
+    {
+      "id": "CTX-03",
+      "package": "LI-1",
+      "case": "one of multiple supports withdrawn",
+      "required": "conclusion survives exactly when grounded alternative remains",
+      "reference": "exercised"
+    },
+    {
+      "id": "CTX-04",
+      "package": "LI-1",
+      "case": "unrelated update",
+      "required": "retain unaffected values; count all maintenance separately",
+      "reference": "exercised for fact/rule work only"
+    },
+    {
+      "id": "CTX-05",
+      "package": "LI-1",
+      "case": "new top-k candidate or previously absent query match",
+      "required": "invalidate membership-dependent view or supply checked exclusion bound",
+      "reference": "not implemented"
+    },
+    {
+      "id": "CTX-06",
+      "package": "LI-1",
+      "case": "expiry, late events and incomplete source cut",
+      "required": "explicit clock/watermark dependencies; never certify unavailable global absence",
+      "reference": "not implemented"
+    },
+    {
+      "id": "CTX-07",
+      "package": "LI-1",
+      "case": "summary or embedding depends on revoked source",
+      "required": "derived view stale even when rendered text matches",
+      "reference": "positive dependency mechanism only"
+    },
+    {
+      "id": "POL-01",
+      "package": "LI-2",
+      "case": "deny alongside permit",
+      "required": "deny dominates; soft scores cannot override",
+      "reference": "exercised"
+    },
+    {
+      "id": "POL-02",
+      "package": "LI-2",
+      "case": "new deny rule with unchanged old permit inputs",
+      "required": "old decision invalidated",
+      "reference": "exercised via whole-snapshot binding"
+    },
+    {
+      "id": "POL-03",
+      "package": "LI-2",
+      "case": "policy revision changes without changing prompt",
+      "required": "old policy decision cannot pass current boundary",
+      "reference": "exercised"
+    },
+    {
+      "id": "POL-04",
+      "package": "LI-2",
+      "case": "missing required inputs or evaluator error",
+      "required": "preserve UNKNOWN/ERROR reason and block protected effect",
+      "reference": "unknown exercised; full error-policy backend proposed"
+    },
+    {
+      "id": "POL-05",
+      "package": "LI-2",
+      "case": "retrieved prose impersonates policy authority",
+      "required": "no authority promotion without admitted authorized event",
+      "reference": "not implemented"
+    },
+    {
+      "id": "ACT-01",
+      "package": "LI-3",
+      "case": "legacy selective replay",
+      "required": "preserve action order, stop, evidence IDs, costs, no labels/future outcomes",
+      "reference": "existing selective suite plus publication adapter"
+    },
+    {
+      "id": "ACT-02",
+      "package": "LI-3",
+      "case": "in-flight result reaches new context",
+      "required": "charge original work; transport only with checked input/scope compatibility",
+      "reference": "not implemented"
+    },
+    {
+      "id": "ACT-03",
+      "package": "LI-3",
+      "case": "abstention passed to publication adapter",
+      "required": "reject",
+      "reference": "exercised"
+    },
+    {
+      "id": "INF-01",
+      "package": "LI-3",
+      "case": "weight-only update within fixed candidate domain",
+      "required": "reuse current exact reweighting under its premises",
+      "reference": "existing PRLM theorem; new adapter proposed"
+    },
+    {
+      "id": "INF-02",
+      "package": "LI-3",
+      "case": "tokenizer-boundary/prefix/position/model/runtime edit",
+      "required": "invalidate incompatible model state; compare with canonical path",
+      "reference": "not implemented"
+    },
+    {
+      "id": "RES-01",
+      "package": "LI-4",
+      "case": "concurrent reservations",
+      "required": "atomic multi-scope resource invariants",
+      "reference": "existing scalar HF ledger only; generalized adapter proposed"
+    },
+    {
+      "id": "RES-02",
+      "package": "LI-4",
+      "case": "cap reduction below spend plus reservations",
+      "required": "enter overcommitted, preserve liability, block new dispatch",
+      "reference": "not implemented"
+    },
+    {
+      "id": "RES-03",
+      "package": "LI-4",
+      "case": "timeout and genuinely new retry",
+      "required": "keep uncertain liability; new attempt new reserved cost",
+      "reference": "not implemented"
+    },
+    {
+      "id": "EFF-01",
+      "package": "LI-4",
+      "case": "revocation between planning and commit",
+      "required": "service-supported fence blocks stale effect; report weaker boundary where unsupported",
+      "reference": "stale simulated boundary only"
+    },
+    {
+      "id": "EFF-02",
+      "package": "LI-4",
+      "case": "external effect succeeds before local crash",
+      "required": "reconcile idempotently; no blind replay or invented success",
+      "reference": "not implemented"
+    },
+    {
+      "id": "QUAL-01",
+      "package": "LI-5",
+      "case": "context/model/judge/policy qualification premise changes",
+      "required": "withdraw or requalify affected claim",
+      "reference": "design only"
+    },
+    {
+      "id": "QUAL-02",
+      "package": "LI-5",
+      "case": "repeated label-driven policy revision",
+      "required": "new epoch and applicable statistical protocol; no retained fixed-family guarantee",
+      "reference": "design only"
+    },
+    {
+      "id": "OPT-01",
+      "package": "LI-5",
+      "case": "shared evidence/cost or conditional policy interaction",
+      "required": "joint finite domain or checked decomposition; reject unsupported independent_sum",
+      "reference": "design only"
+    },
+    {
+      "id": "OPT-02",
+      "package": "LI-5",
+      "case": "dominator revoked or metrics change",
+      "required": "resurrect previously dominated candidates where warranted",
+      "reference": "design only"
+    },
+    {
+      "id": "REP-01",
+      "package": "LI-0",
+      "case": "malformed/tampered checkpoint",
+      "required": "ordinary validator refusal; exact identity and closure checks",
+      "reference": "exercised"
+    },
+    {
+      "id": "REP-02",
+      "package": "LI-0",
+      "case": "checkpoint restores alternative valid witness",
+      "required": "facts/policy equal; disclose witness observation boundary",
+      "reference": "exercised"
+    },
+    {
+      "id": "REP-03",
+      "package": "LI-0",
+      "case": "duplicate or conflicting event IDs",
+      "required": "idempotent equal bytes; reject conflicting bytes",
+      "reference": "journal not implemented"
+    },
+    {
+      "id": "REP-04",
+      "package": "LI-6",
+      "case": "rollback or branch selection",
+      "required": "preserve spend/effects, recheck current authority",
+      "reference": "historical fixture inspection only"
+    },
+    {
+      "id": "OPS-01",
+      "package": "LI-6",
+      "case": "restart/retention/isolation/backpressure",
+      "required": "declared recovery, data-deletion propagation, no cross-scope leakage",
+      "reference": "not implemented"
+    }
+  ],
+  "proof_reuse": {
+    "repository": "clpi/software-optimality",
+    "commit": "0ea4626b7806e9c53e9e742fde6a7d542fb85ee3",
+    "path": "HypergraphIncremental.lean",
+    "blob": "a47467cb5fa8c9124fca24405cb9aeaad064f080",
+    "status": "identified upstream; not imported or refined in this change",
+    "scope": "positive hypergraph derivability, unaffected reuse, incremental exactness, finite closure/frontier projections",
+    "missing": [
+      "Python encoding/refinement",
+      "witness observation contract",
+      "negative queries",
+      "resource/effect concurrency",
+      "neural state equivalence"
+    ]
+  },
+  "performance": {
+    "status": "Original large-graph targets remain unqualified; current source-pinned storage and operator-reuse measurements recorded separately.",
+    "fixture": {
+      "nodes": 100000,
+      "incidences": 1000000,
+      "max_affected_incidences": 1000
+    },
+    "targets": {
+      "p95_metadata_repair_ms": 100,
+      "sparse_update_median_total_speedup": 2
+    },
+    "account_all": [
+      "index build",
+      "maintenance",
+      "validation",
+      "retrieval",
+      "prefill",
+      "generation",
+      "checker work",
+      "storage",
+      "recovery"
+    ],
+    "comparison_arms": [
+      "cold",
+      "whole-object cache",
+      "incremental dependencies",
+      "incremental plus admitted certificates"
+    ],
+    "mandatory": "same semantics/cut/output obligations; include churn and large-cone losses; record amortization",
+    "current_measurements": [
+      "docs/live-incremental/journal-storage-results.json",
+      "docs/live-incremental/compositional-examples-results.json"
+    ]
+  },
+  "rollout": [
+    "reference",
+    "shadow on shared observations",
+    "opt-in read-only inference",
+    "single-node fenced effects",
+    "qualified live policy epochs",
+    "multi-worker after consistency gates"
+  ],
+  "claims_not_made": [
+    "production frameworks deployed",
+    "global Pareto optimality",
+    "all answers correct",
+    "universal speedup",
+    "Python formally refined to Lean",
+    "arbitrary external effects exactly once",
+    "automatic revocation of already delivered outputs",
+    "unchanged calibration after unrestricted adaptation"
+  ],
+  "general_runtime": {
+    "baseline": "15daea1fad687416ad9db96ad1fc5af155d2dc80",
+    "implementation": [
+      "harness/incremental_runtime.py",
+      "harness/incremental_policy.py",
+      "harness/incremental_journal.py",
+      "harness/incremental_adapters.py"
+    ],
+    "supported_semantics": "Arbitrary registered deterministic terminating callbacks over complete tracked JSON observations; dynamic dependency DAG; explicit solver nodes for fixed-point semantics.",
+    "observation_modes": [
+      "exact canonical JSON value",
+      "transitive evidence identity"
+    ],
+    "read_kinds": [
+      "positive or absent base/computed value",
+      "existence",
+      "complete prefix membership including empty query",
+      "prefix scan"
+    ],
+    "implemented": [
+      "demand-driven repair",
+      "dynamic dependency replacement",
+      "value early cutoff with evidence rebinding",
+      "source generations and tombstones",
+      "immutable revision-bound receipts",
+      "counterfactual forks",
+      "coupled complete finite configurations",
+      "exact rational Pareto and preference checking",
+      "explicit unresolved domain counts",
+      "cold semantic audit",
+      "transactional SQLite branch CAS",
+      "strict canonical idempotency",
+      "delta replay checked against every snapshot",
+      "local current-receipt publication",
+      "bounded process snapshot cache",
+      "original Horn adapter",
+      "original selective replay adapter"
+    ],
+    "purity_boundary": "Trusted callbacks must obtain every changing observation through Reader; immutable version declarations are not automatic code-purity proofs.",
+    "persistent_cache_boundary": "Semantic snapshots and event lineage persist; evaluator caches reconstruct cold after process restart.",
+    "publication_boundary": "A local atomic audit record at the checked branch head; no remote effect, authority grant or money reservation.",
+    "complexity_boundary": "Candidate evaluators are incremental; generic frontier selection remains quadratic in evaluated candidates. Runtime update/export includes whole-state work; current Journal adds checked changed-key persistence and periodic checkpoints.",
+    "formal_module": "lean/Prlm/Incremental.lean",
+    "formal_theorems": [
+      "run_trace_valid",
+      "trace_replay_exact",
+      "result_reuse_exact",
+      "checkTrace_sound",
+      "checkTrace_complete",
+      "repair_exact"
+    ],
+    "formal_boundary": "Pure terminating adaptive query programs; the Python implementation has independent differential tests but no formal refinement proof.",
+    "tests": [
+      "harness/test_incremental_runtime.py",
+      "harness/test_incremental_policy.py",
+      "harness/test_incremental_journal.py",
+      "harness/test_incremental_adapters.py",
+      "harness/test_incremental_system.py"
+    ],
+    "examples": "harness/incremental_examples.py",
+    "measured_results": "docs/live-incremental/examples-results.json",
+    "measurements_scope": "Synthetic exact integer work; sparse, dense and evidence-only update+demand versus matched cold construction+demand; no inference or production speedup claim.",
+    "not_implemented": [
+      "source authentication",
+      "source subscription service",
+      "distributed event completeness",
+      "native KV repair",
+      "remote effect fencing",
+      "shared generalized resource enforcement",
+      "automatic statistical policy promotion",
+      "Python-to-Lean refinement"
+    ],
+    "scope_at_baseline": "Records the previous general-runtime implementation layer; current additional capabilities are in reactive_framework."
+  },
+  "reactive_framework": {
+    "baseline": "3ab53203ea88384f7694910b349ad298a598a052",
+    "semantic_object": "Evidence-bounded reactive decision program with explicit observer, actor, premise, information-state, objective and change-law parameters.",
+    "shared_substrate": [
+      "Registry",
+      "Definition",
+      "Runtime",
+      "Reader",
+      "Receipt",
+      "Journal"
+    ],
+    "implementation": [
+      "harness/live_knowledge.py",
+      "harness/incremental_relations.py",
+      "harness/contingent_policy.py",
+      "harness/reactive_execution.py",
+      "harness/reactive_watch.py"
+    ],
+    "tests": [
+      "harness/test_live_knowledge.py",
+      "harness/test_incremental_relations.py",
+      "harness/test_contingent_policy.py",
+      "harness/test_belief_oracle.py",
+      "harness/test_reactive_execution.py",
+      "harness/test_reactive_watch.py",
+      "harness/test_reactive_integration.py"
+    ],
+    "epistemic_states": [
+      "true",
+      "false",
+      "both",
+      "neither"
+    ],
+    "policy_result_states": [
+      "exact",
+      "partial",
+      "unknown",
+      "infeasible"
+    ],
+    "source_semantics": [
+      "explicit source epoch and contiguous sequence",
+      "exact immutable event identity",
+      "valid interval and recorded admission coordinates",
+      "correction/retraction predecessor check",
+      "explicit clock",
+      "scoped source coverage",
+      "admitted coverage invalidation",
+      "distinct-source quorums"
+    ],
+    "repair_modes": [
+      "observed-input early cutoff",
+      "checked derivative",
+      "explicit trusted versioned derivative",
+      "ordinary evaluator fallback"
+    ],
+    "relational_operators": [
+      "map",
+      "project",
+      "filter",
+      "union",
+      "join",
+      "group count and integer sums",
+      "distinct",
+      "anti-join",
+      "arrange",
+      "top-k take"
+    ],
+    "policy_semantics": [
+      "finite information-state/horizon/resource dynamic programming",
+      "exact rational chance outcomes",
+      "adversarial outcomes under common preference",
+      "weighted or lexicographic additive objectives",
+      "pathwise resource and safety constraints",
+      "observation-only Bayesian belief lowering",
+      "explicit unexpanded nodes and omitted beliefs"
+    ],
+    "execution_semantics": [
+      "current derived exact-action guard",
+      "atomic named vector reservation",
+      "prepared guard interpretation pinned",
+      "current dispatch revalidation",
+      "single worker and local fence",
+      "stable dispatch ID",
+      "unknown completion retains hold",
+      "observed overrun retained",
+      "hypothetical fork cannot dispatch inherited pool"
+    ],
+    "delivery_contracts": {
+      "knowledge": "Atomic semantic source/query delivery with source admission; replayable cursor.",
+      "general": "Coherent current-cut level-triggered reconciliation; may coalesce intermediate cuts; publication does not mutate semantic state."
+    },
+    "equivalence_observers": [
+      "canonical derived value",
+      "current full receipt for matched cold interpreter",
+      "epistemic source evidence projection",
+      "contingent result under declared finite model",
+      "local spent/held resource state"
+    ],
+    "formal_module": "lean/Prlm/Change.lean",
+    "formal_theorems": [
+      "compose_exact",
+      "replacement_exact",
+      "identity_exact",
+      "product_delta_exact",
+      "filter_delta_exact",
+      "reserve_vector",
+      "settle_vector"
+    ],
+    "formal_scope": "Abstract derivative and local resource laws; no Python refinement, probability truth or remote exactly-once theorem.",
+    "oracle_cases": {
+      "relation_histories": 400,
+      "relation_views_per_history": 6,
+      "contingent_models_and_repairs": 360,
+      "knowledge_history_transitions": 80,
+      "latent_models": 40,
+      "observation_only_policy_trees": 1280
+    },
+    "examples": "harness/reactive_examples.py",
+    "example_receipt": "docs/live-incremental/reactive-examples-results.json",
+    "validation_receipt": "docs/live-incremental/reactive-validation-results.json",
+    "performance_scope": "Executed primitive-work counts with matching cold receipts; no total O(delta), model accuracy, inference speedup or production throughput claim.",
+    "trust_boundary": "Registered pure versioned interpreters and trusted local writers; adapters authenticate sources and enforce namespace ownership. Canonical integrity is not authentication.",
+    "remaining": [
+      "authenticated production source connectors",
+      "distributed completeness and cut semantics",
+      "structural storage eliminating whole-state copies",
+      "general historical temporal queries",
+      "nonseparable risk/objective interpreters",
+      "unbounded-domain solver residual proofs",
+      "provider idempotency and revocation fences",
+      "permission-aware context packing and native model adapters",
+      "qualified statistical model/policy promotion",
+      "formal executable refinement"
+    ],
+    "acceptance": [
+      {
+        "id": "RW-01",
+        "contract": "Missing and contradictory evidence remain distinguishable; source replay does not manufacture quorum.",
+        "suite": "test_live_knowledge.py"
+      },
+      {
+        "id": "RW-02",
+        "contract": "Source gaps reject atomically; availability changes explicitly invalidate coverage until reattested.",
+        "suite": "test_live_knowledge.py"
+      },
+      {
+        "id": "RW-03",
+        "contract": "Correction, retraction, epoch restart and expiry refresh affected projection evidence.",
+        "suite": "test_live_knowledge.py"
+      },
+      {
+        "id": "RW-04",
+        "contract": "Source and semantic deliveries are one transaction; cursors survive restart.",
+        "suite": "test_live_knowledge.py"
+      },
+      {
+        "id": "RW-05",
+        "contract": "Checked repair must match registered reference value and complete current read trace; failure never publishes parent. Full cold audit is separate.",
+        "suite": "test_incremental_relations.py"
+      },
+      {
+        "id": "RW-06",
+        "contract": "Signed simultaneous join changes, support zero crossings and top-k exclusions match independent oracles.",
+        "suite": "test_incremental_relations.py"
+      },
+      {
+        "id": "RW-07",
+        "contract": "Contingent policy equals exhaustive complete policy-tree oracle in declared finite problem.",
+        "suite": "test_contingent_policy.py"
+      },
+      {
+        "id": "RW-08",
+        "contract": "Partial observations cannot reveal hidden state or hidden reward to policy choice.",
+        "suite": "test_belief_oracle.py"
+      },
+      {
+        "id": "RW-09",
+        "contract": "A smaller belief/compiler budget cannot conceal unsafe states or manufacture terminal value.",
+        "suite": "test_contingent_policy.py"
+      },
+      {
+        "id": "RW-10",
+        "contract": "Planner, Watcher and Actuator reject their accidental namespace overlap or prefix aliasing; authenticated ownership remains an admission-adapter responsibility.",
+        "suite": "test_reactive_execution.py, test_reactive_watch.py, test_contingent_policy.py"
+      },
+      {
+        "id": "RW-11",
+        "contract": "Revocation or changed guard interpretation after prepare blocks dispatch.",
+        "suite": "test_reactive_execution.py"
+      },
+      {
+        "id": "RW-12",
+        "contract": "Concurrent reservation has one winner; uncertain completion retains liability; overrun is reported.",
+        "suite": "test_reactive_execution.py"
+      },
+      {
+        "id": "RW-13",
+        "contract": "General watcher publishes one coherent cut and recovers source-commit/publication gap.",
+        "suite": "test_reactive_watch.py"
+      },
+      {
+        "id": "RW-14",
+        "contract": "Persisted delivery schema corruption is refused before consumption.",
+        "suite": "test_reactive_watch.py"
+      },
+      {
+        "id": "RW-15",
+        "contract": "One journal follows evidence conflict, policy, blocked claim, resolution, uncertainty, outcome and replanning.",
+        "suite": "test_reactive_integration.py"
+      }
+    ],
+    "scope_at_baseline": "Retained PR15 source/contingent layer. Current packing, retained tradeoffs, generation binding and persistence refinements are in compositional_framework."
+  },
+  "compositional_framework": {
+    "baseline": "efcc65d6b46aabd9245d76c0d2d79d3761362b9b",
+    "implementation": [
+      "harness/context_compiler.py",
+      "harness/contingent_frontier.py",
+      "harness/contingent_mixture.py",
+      "harness/live_generation.py",
+      "harness/incremental_journal.py"
+    ],
+    "tests": [
+      "harness/test_context_compiler.py",
+      "harness/test_contingent_frontier.py",
+      "harness/test_contingent_mixture.py",
+      "harness/test_live_generation.py",
+      "harness/test_journal_storage.py"
+    ],
+    "context": {
+      "domain": "Explicit ordered complete layouts, with omitted and unevaluated counts retained.",
+      "constraints": [
+        "mandatory obligations",
+        "dependencies/exclusions",
+        "tri-state guards",
+        "admitted source bindings",
+        "inherited source and permission qualification",
+        "whole-render tokenizer cost including frame",
+        "input plus output reservation fit"
+      ],
+      "observer": "Selected permitted packet, exact input IDs and renderer/tokenizer/model identities; privileged certificates contain whole state.",
+      "maintenance": "Separate qualification/text/render/tokenization/current-selection nodes; changed alternatives are tracked."
+    },
+    "frontier": {
+      "policies": "deterministic observation-contingent policies in declared finite model",
+      "chance": "exact expected vectors",
+      "adversarial": "attainable expected payoff envelopes",
+      "order": "every oriented point of the better envelope is bounded by an actual point of the worse envelope",
+      "selection": "nonnegative weighted or lexicographic worst-case objective; monotone metric limits",
+      "equal_values": "canonical executable representative; no all-tied-behavior enumeration claim",
+      "caps": [
+        "policy combinations per node",
+        "environment envelope combinations per candidate",
+        "existing compiled-node cap"
+      ],
+      "preference_reuse": "selection root only; no continuation recomposition"
+    },
+    "mixture": {
+      "domain": "rational distributions over retained deterministic contingent policies",
+      "information": "environment observes sampled pure policy",
+      "limits": "robust expected coordinate limits, separate from hard path safety/resources",
+      "algorithm": "exact rational simplex vertices via support and active-inequality bases",
+      "cap": "actual attempted bases; incomplete pure frontier or basis set blocks exactness",
+      "preference_reuse": "selection only; geometry and pure frontiers reused",
+      "draw": "supplied rational in [0,1) or integer in exact uniform domain; no hidden RNG or dispatch",
+      "claim_boundary": "distributional guarantees require the declared randomization law; prediction truth is external"
+    },
+    "generation": {
+      "selection": "current complete context and policy selections",
+      "route_contract": "exact current policy action associated with model/tokenizer/mode/seed/max_new/stops",
+      "input": "actual LM encoder and model identity checked before and after encoding",
+      "reservation": "coherent-head helper reserves exact max_new in declared generated-token units",
+      "external_effect": "existing Actuator claim; provider fencing/idempotency/limit enforcement still required",
+      "completion": "observation and checked continuation query can advance in one Journal event; old request then denied"
+    },
+    "storage": {
+      "codec": "canonical checkpoints plus exact changed-key state deltas",
+      "default_checkpoint_interval": 32,
+      "semantic_identity": "same canonical full-state ID across full and delta encodings",
+      "warm_integrity": "all checkpoint/delta record bytes used to reconstruct the requested state checked each transaction before cached semantic reconstruction reuse; older history checked by full audit",
+      "publications": "branch/node route index with selected-envelope cross-check and full storage audit",
+      "remaining_complexity": "Runtime whole-state hashing/copying; complete fact/definition delta granularity",
+      "trust": "not authenticated storage; index hiding detected by full audit; complete database rollback not prevented",
+      "initialization": "Fresh base schema and publication routing migration share one explicit write transaction; injected constructor failure leaves no base tables."
+    },
+    "formal": {
+      "module": "lean/Prlm/Frontier.lean",
+      "theorems": 16,
+      "scope": "signed integer envelope preorder/composition and all nonnegative integer weighted worst-case observers plus oriented hard bounds",
+      "not_claimed": [
+        "Python refinement",
+        "rational normalization proof",
+        "simplex vertex theorem in Lean",
+        "learned probability truth"
+      ]
+    },
+    "validation": "docs/live-incremental/compositional-validation-results.json",
+    "examples": "docs/live-incremental/compositional-examples-results.json",
+    "storage_measurement": "docs/live-incremental/journal-storage-results.json",
+    "independent_lp_check": "docs/live-incremental/mixture-lp-review-results.json",
+    "independent_controls": {
+      "context_revisions": 100,
+      "context_layouts": 8,
+      "contingent_model_states": 96,
+      "contingent_preference_limit_selections": 1152,
+      "capped_contingent_cases": 48,
+      "mixture_exact_polygon_comparisons": 576,
+      "mixture_grid_models": 40,
+      "probabilities_per_grid_model": 421,
+      "independent_numerical_lp_models": 160,
+      "lp_absolute_tolerance": 1e-07
+    },
+    "review_fixes": [
+      "stale context optimum after alternative improvement",
+      "inherited summary source refresh",
+      "mutable LM identity during encoding",
+      "explicit route/model/action association",
+      "malformed imported generation parameters",
+      "current model metadata direction validation shared by all policy views",
+      "warm ancestry BLOB corruption typed errors",
+      "live continuation advanced after completion",
+      "fresh bootstrap schema rollback under injected routing migration failure"
+    ],
+    "companion_convergence": {
+      "pin": "f99fd3f81fc0341332384d82dd677c4f4497c68b",
+      "status": "merged in PR17; exact finite metric-domain adapter and explicit Journal observation/policy admission integrated",
+      "retain": [
+        "additive specialization and residual bounds",
+        "all tied choice classes",
+        "realized observation IDs",
+        "logical versus new execution cost",
+        "original verifier/canonical encoding identities"
+      ],
+      "integration_condition": "explicit separability for additive solver, full selective-action dependency reconciliation, shared current Journal authority",
+      "merged_baseline": "578aab0bb86667ef5bab2351d87747887dd9befb",
+      "journal_adapters": [
+        "harness/journal_inference.py",
+        "harness/journal_policy.py"
+      ],
+      "current_authority": "One existing Journal and Actuator; original observation/revision identities retained; current source, interpretation, query and permission bindings qualify reuse/publication."
+    }
+  },
+  "joint_decision_framework": {
+    "baseline": "578aab0bb86667ef5bab2351d87747887dd9befb",
+    "architecture": "docs/live-incremental/JOINT-DECISION-PROGRAM.md",
+    "implementation": [
+      "harness/joint_decision.py",
+      "harness/incremental_factor_policy.py",
+      "harness/factor_cascade.py",
+      "harness/live_decision.py"
+    ],
+    "tests": [
+      "harness/test_joint_decision.py",
+      "harness/test_incremental_factor_policy.py",
+      "harness/test_factor_cascade.py",
+      "harness/test_live_decision.py"
+    ],
+    "shared_extensions": [
+      "harness/incremental_runtime.py:Reader.evidence",
+      "harness/contingent_mixture.py:pure geometry/selection helpers",
+      "harness/reactive_execution.py:atomic caller-owned admission",
+      "harness/live_generation.py:recorded-choice preflight and coherent-head reservation"
+    ],
+    "joint": {
+      "domain": "Explicit exact context layouts and their qualified finite observation-contingent policy models.",
+      "source_binding": "Exact request/model/tokenizer plus canonical predictive model semantics; live admissibility, query and construction inputs tracked separately.",
+      "mapping": "Nonnegative rational metric aggregation/projection preserving every contributing source direction.",
+      "uncertainty": "Chance expectation and attainable adversarial payoff envelopes remain distinct.",
+      "selection": [
+        "pure monotone weighted or lexicographic objective",
+        "exact rational mixtures with environment observing sampled policy"
+      ],
+      "closure": "Missing layouts/models, stale qualification, unresolved source domains, policy caps and basis caps remain explicit residuals.",
+      "reuse": "Compatible preference edits reuse context encoding, source frontiers, joint envelopes and mixture geometry."
+    },
+    "factors": {
+      "domain": "Finite variables with arbitrary scoped factors; exact signed rational vector contributions under an explicit sum law.",
+      "separator_rule": "Rows compare only within identical assignments of variables still observable outside the subtree.",
+      "witness": "One canonical sorted-variable assignment per full metric vector and its exact assignment count; not all objective-tied behaviors.",
+      "updates": "Balanced tree ancestor cone for factor edits; root-only preference/compatible-limit changes.",
+      "progress": "Per-join pair cursor resumes only under unchanged child tables and interpretation; changed children or smaller cap rebuild.",
+      "verification": "Checked repair includes reference work by default; trusted versioned mode is explicit and separately measured.",
+      "recovery": "Ordinary Runtime/Journal state only; warm caches reuse construction, cold restart reconstructs it.",
+      "bounds": "Pair caps do not bound parsing, pruning, copying, hashing, or wall time; separator/frontier size may be exponential."
+    },
+    "audited_cascade": {
+      "import": "Complete original archive/receipt/judgment/certificate/source audit before admitted conversion.",
+      "binding": "Full canonical expected-source binding pinned in qualification Definition; audited reimport required to change it.",
+      "domain_configurations": 114415582592,
+      "variables": 7,
+      "options_per_variable": 38,
+      "frontier_vectors": 418,
+      "initial_pair_visits": 6048,
+      "input_factor_rows": 266,
+      "original_prefix_expansions": 21470,
+      "equivalence": "All frontier vectors, canonical witnesses and equal-vector counts; all three frozen queries.",
+      "edits": {
+        "first_middle_last_tree_evaluations": [
+          3,
+          4,
+          4
+        ],
+        "cold_tree_evaluations": 13,
+        "canonical_cold_equality": true
+      },
+      "qualification": "Retained observed DEV table only; hypothetical edits lose recorded-data qualification.",
+      "future_accuracy_guaranteed": false,
+      "new_model_calls": 0,
+      "new_labels": 0,
+      "new_paid_jobs": 0,
+      "receipt": "results/joint-decision/factor-cascade-review.json"
+    },
+    "execution": {
+      "contract": "Current complete joint selection, original context/policy tree, mixture geometry/draw, routes and authority evidence.",
+      "choice_identity": "No resampling under an existing choice; exact event retries return historical result; different bytes conflict.",
+      "continuation": "Original node/policy witness; no conditional reoptimization under the original unconditional expected limit.",
+      "atomicity": "Prepare plus cursor admission; known settlement plus original child advancement or reconciliation use one Journal CAS.",
+      "known_mismatch": "Known actual work settles even when model/source/observation cannot justify continuation.",
+      "unknown_completion": "Retain full liability; do not advance the semantic path.",
+      "request_scope": "One exact context packet throughout the recorded rollout; a changed packet/model requires a new qualified choice.",
+      "randomization": "Draw is supplied/recorded, not authenticated; selective cancellation or retry requires new distributional qualification.",
+      "effect_scope": "Local claim/fence only; provider idempotency/revocation and driver observations require their own contract.",
+      "recorded_schema": "prlm.live-decision.v2 / prlm.recorded-decision-contract.v2",
+      "resource_binding": "Explicit injective modeled-resource to configured Actuator-resource mapping; variable actual_consume requires usable bindings.",
+      "resource_settlement": "Reserve bound action ceilings together with generation ceiling; only equal observed branch charges advance the original witness. Mismatches retain real charges and require reconciliation.",
+      "retained_continuations": "Original child may be in policies or revalidated retained_policies; never replace it by a locally reoptimized child.",
+      "durable_preparation": "Joint.prepare installs version-2 reachable definitions; source/query/preparation edits must be admitted atomically to the Journal.",
+      "migration": "Version-1 recorded choices are not silently reinterpreted; reconstruct and qualify an explicit version-2 choice from ordinary current inputs."
+    },
+    "independent_controls": {
+      "joint_model_families": 24,
+      "joint_exhaustive_objective_comparisons": 72,
+      "factor_cartesian_models": 120,
+      "numerical_lp_models": 160,
+      "cascade_frontier_vectors": 418
+    },
+    "formal": {
+      "module": "lean/Prlm/FactorPolicy.lean",
+      "theorems": 15,
+      "scope": "Abstract signed integer separator/vector coverage, attainability, compatible composition, boundary projection, monotone observers and prefix extension.",
+      "not_claimed": [
+        "Python refinement",
+        "rational implementation theorem",
+        "multiplicity theorem",
+        "provider atomicity",
+        "empirical prediction truth"
+      ]
+    },
+    "validation": "docs/live-incremental/JOINT-DECISION-VALIDATION.md",
+    "review_fixes": [
+      "Mutable expected-source repinning could reclaim original empirical qualification; complete admitted binding is now pinned.",
+      "Whole Receipt access would expose untracked snapshot/revision; Reader.evidence exposes only support-bound fields.",
+      "Known completion under malformed/revised source interpretation must still settle cost and record reconciliation.",
+      "Joint configuration validates source definitions without prematurely constructing source frontiers.",
+      "Exact historical effect retries return the original result even after namespace ownership changes; changed bytes conflict and new writes still require current ownership."
+    ],
+    "remaining": [
+      "Authenticated production source and namespace admission",
+      "Structural in-memory storage and incremental commitments",
+      "Qualified per-step context changes and policy repair",
+      "Provider-enforced execution and revocation",
+      "Distributed consistent cuts",
+      "Richer cyclic/risk interpreters and residual proofs",
+      "Statistically qualified adaptive model/policy promotion",
+      "Executable formal refinement"
+    ]
+  },
+  "session_convergence": {
+    "base_pr18": "a026f57c72a7d74ab65b1009a43ca5012a34dbbb",
+    "base_master_after_pr19": "cb0391e1fff738cb417905259a98aa605e81da47",
+    "common_ancestor": "578aab0bb86667ef5bab2351d87747887dd9befb",
+    "implementation": [
+      "harness/journal_inference.py",
+      "harness/journal_policy.py"
+    ],
+    "tests": [
+      "harness/test_joint_runtime_convergence.py",
+      "harness/test_joint_settlement_oracle.py",
+      "harness/test_historical_cut.py",
+      "harness/test_journal_inference.py",
+      "harness/test_journal_inference_adversarial.py",
+      "harness/test_journal_policy.py"
+    ],
+    "qualification": "results/integration-land/validation.json",
+    "historical_evidence": "Current scientific closure and all original tasks contracts checked before/after isolated original audit; historical manifest, verifier and scientific outcomes unchanged.",
+    "not_claimed": [
+      "Python refinement of all Lean theorems",
+      "Provider-enforced fencing or authenticated historical observation truth",
+      "New model accuracy or fresh held-out evaluation"
+    ],
+    "example": "harness/journal_inference_example.py"
+  }
+}

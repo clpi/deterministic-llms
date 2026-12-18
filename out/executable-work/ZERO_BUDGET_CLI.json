@@ -1,0 +1,75 @@
+{
+  "answer": {
+    "provider_pending": false,
+    "resources": {
+      "fixture_proposal_units": {
+        "available": 997,
+        "capacity": 1000,
+        "held": 0,
+        "spent": 3
+      },
+      "generated_tokens": {
+        "available": 0,
+        "capacity": 0,
+        "held": 0,
+        "spent": 0
+      }
+    },
+    "result": {
+      "answer": {
+        "approved": 1,
+        "headroom": [
+          150802,
+          525
+        ],
+        "subtotal": [
+          37,
+          7
+        ],
+        "total": [
+          6698,
+          525
+        ]
+      },
+      "reasons": [],
+      "status": "ready"
+    },
+    "revision": 8,
+    "task": "procurement"
+  },
+  "audit": {
+    "events": 9,
+    "heads": 1,
+    "publications": 0,
+    "replay_equal": true,
+    "schema": "prlm.journal-storage-audit.v1",
+    "states": 9,
+    "verified": true
+  },
+  "init": {
+    "provider_pending": false,
+    "resources": {
+      "fixture_proposal_units": {
+        "available": 1000,
+        "capacity": 1000,
+        "held": 0,
+        "spent": 0
+      },
+      "generated_tokens": {
+        "available": 0,
+        "capacity": 0,
+        "held": 0,
+        "spent": 0
+      }
+    },
+    "result": {
+      "answer": null,
+      "reasons": [
+        "no-admitted-program"
+      ],
+      "status": "needs_model"
+    },
+    "revision": 2,
+    "task": "procurement"
+  }
+}

@@ -1,0 +1,135 @@
+required group field_id=-1 schema {
+  optional binary field_id=-1 benchmark (String);
+  optional binary field_id=-1 problem (String);
+  optional group field_id=-1 responses (List) {
+    repeated group field_id=-1 list {
+      optional binary field_id=-1 element (String);
+    }
+  }
+  optional group field_id=-1 results (List) {
+    repeated group field_id=-1 list {
+      optional double field_id=-1 element;
+    }
+  }
+  optional group field_id=-1 extra_info {
+    optional binary field_id=-1 id (String);
+    optional int32 field_id=-1 n;
+    optional binary field_id=-1 gold_answer (String);
+    optional binary field_id=-1 answer_type (String);
+    optional group field_id=-1 messages (List) {
+      repeated group field_id=-1 list {
+        optional group field_id=-1 element {
+          optional binary field_id=-1 role (String);
+          optional binary field_id=-1 content (String);
+        }
+      }
+    }
+    optional group field_id=-1 finish_reasons (List) {
+      repeated group field_id=-1 list {
+        optional binary field_id=-1 element (String);
+      }
+    }
+    optional int64 field_id=-1 completion_tokens_total;
+    optional int32 field_id=-1 num_correct;
+    optional boolean field_id=-1 majority_correct;
+    optional group field_id=-1 pass_at_k {
+      optional double field_id=-1 pass@1;
+      optional double field_id=-1 pass@2;
+      optional double field_id=-1 pass@4;
+      optional double field_id=-1 pass@8;
+      optional double field_id=-1 pass@16;
+      optional double field_id=-1 pass@32;
+    }
+    optional group field_id=-1 predictions (List) {
+      repeated group field_id=-1 list {
+        optional binary field_id=-1 element (String);
+      }
+    }
+    optional binary field_id=-1 category (String);
+    optional binary field_id=-1 subcategory (String);
+    optional binary field_id=-1 source_meta_json (String);
+    optional group field_id=-1 hle_judge (List) {
+      repeated group field_id=-1 list {
+        optional group field_id=-1 element {
+          optional binary field_id=-1 extracted_final_answer (String);
+          optional binary field_id=-1 reasoning (String);
+          optional binary field_id=-1 correct (String);
+          optional int32 field_id=-1 confidence;
+          optional binary field_id=-1 judge_finish (String);
+        }
+      }
+    }
+    optional group field_id=-1 ifbench {
+      optional group field_id=-1 instruction_id_list (List) {
+        repeated group field_id=-1 list {
+          optional binary field_id=-1 element (String);
+        }
+      }
+      optional group field_id=-1 strict_prompt (List) {
+        repeated group field_id=-1 list {
+          optional boolean field_id=-1 element;
+        }
+      }
+      optional group field_id=-1 loose_prompt (List) {
+        repeated group field_id=-1 list {
+          optional boolean field_id=-1 element;
+        }
+      }
+      optional group field_id=-1 strict_per_instruction (List) {
+        repeated group field_id=-1 list {
+          optional group field_id=-1 element (List) {
+            repeated group field_id=-1 list {
+              optional boolean field_id=-1 element;
+            }
+          }
+        }
+      }
+      optional group field_id=-1 loose_per_instruction (List) {
+        repeated group field_id=-1 list {
+          optional group field_id=-1 element (List) {
+            repeated group field_id=-1 list {
+              optional boolean field_id=-1 element;
+            }
+          }
+        }
+      }
+    }
+    optional group field_id=-1 lcb_code (List) {
+      repeated group field_id=-1 list {
+        optional binary field_id=-1 element (String);
+      }
+    }
+    optional group field_id=-1 benchmark_metrics {
+      optional double field_id=-1 problems;
+      optional double field_id=-1 n;
+      optional binary field_id=-1 primary_metric (String);
+      optional double field_id=-1 primary;
+      optional double field_id=-1 avg@n;
+      optional double field_id=-1 maj@n;
+      optional double field_id=-1 pass@1;
+      optional double field_id=-1 pass@2;
+      optional double field_id=-1 pass@4;
+      optional double field_id=-1 pass@8;
+      optional double field_id=-1 pass@16;
+      optional double field_id=-1 pass@32;
+      optional double field_id=-1 truncated_frac;
+      optional double field_id=-1 mean_completion_tokens;
+      optional double field_id=-1 no_answer_frac;
+      optional double field_id=-1 harmonic_mean_adj;
+      optional double field_id=-1 micro_avg;
+      optional double field_id=-1 macro_avg;
+      optional double field_id=-1 mini_micro_avg;
+      optional double field_id=-1 prompt_loose;
+      optional double field_id=-1 prompt_strict;
+      optional double field_id=-1 inst_loose;
+      optional double field_id=-1 inst_strict;
+      optional double field_id=-1 lcb_pass@1;
+      optional double field_id=-1 lcb_pass@5;
+      optional double field_id=-1 no_code_frac;
+      optional double field_id=-1 calibration_error;
+      optional double field_id=-1 judge_error_frac;
+      optional double field_id=-1 judge_truncated_frac;
+    }
+    optional binary field_id=-1 benchmark_breakdown_json (String);
+  }
+}

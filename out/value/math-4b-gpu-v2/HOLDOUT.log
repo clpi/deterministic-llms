@@ -1,0 +1,1 @@
+{"output": "out/value/math-4b-gpu-v2/HOLDOUT.json", "rows": {"math:Qwen/Qwen3-4B-Base": {"frozen_decoder": 0.64, "training_selected_floor": 0.64, "observational_test_best_floor": 0.8}}}

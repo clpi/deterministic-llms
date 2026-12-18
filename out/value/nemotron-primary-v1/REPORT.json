@@ -1,0 +1,122 @@
+{
+  "schema": "prlm.nemotron-capability-report.v1",
+  "phase": "primary",
+  "complete": true,
+  "model": {
+    "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "revision": "dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f",
+    "dtype": "bfloat16",
+    "trust_remote_code": true,
+    "download_token": false
+  },
+  "dataset": {
+    "repo": "HuggingFaceH4/MATH-500",
+    "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "filename": "test.jsonl",
+    "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+    "population": "indices 0..499 exactly once; already reused benchmark",
+    "generation_input": "index, unique_id and problem only; gold and solutions never passed to backend"
+  },
+  "source_sha": "7b0649f6335c6134854c318f7598ef89f8cbadaf",
+  "effective_contract_sha256": "bbf2dbc495933ba945749a1084c283819c1f6b9413e9fdca05fb74aee91bdb55",
+  "metrics": {
+    "greedy": {
+      "expected": 500,
+      "observed": 500,
+      "correct": 454,
+      "observed_accuracy": 0.908,
+      "truncated": 15,
+      "missing_final_answer": 15,
+      "judge_errors": 0,
+      "generated_tokens": 579752,
+      "prompt_tokens": 57835
+    }
+  },
+  "generated_token_cap": 4096000,
+  "generated_token_charge": 579752,
+  "prompt_tokens": 57835,
+  "total_returned_processed_tokens": 637587,
+  "model_loading_wall_seconds": 65.12438095300001,
+  "generation_batch_wall_seconds": 1880.7581236709989,
+  "batch_count": 16,
+  "batch_replay_diagnostic": {
+    "scope": "Four predeclared greedy overlaps: batch4 smoke versus batch32 primary; no gold consulted.",
+    "questions": 4,
+    "rows": [
+      {
+        "index": 0,
+        "smoke_generated_tokens": 286,
+        "primary_generated_tokens": 283,
+        "smoke_batch_size": 4,
+        "primary_batch_size": 32,
+        "token_sequence_identical": false,
+        "first_token_divergence": 244,
+        "answer_text_identical": true,
+        "both_have_answers": true,
+        "answer_math_equivalent": true,
+        "smoke_row_sha256": "c8682cb706926adc8089b02e5994c6a779aa156479ece11d0356257bde9323e1",
+        "primary_row_sha256": "4398b077838a36ac4694192e97cc13b84ab9da8644b9f050d9471d6766f5970e"
+      },
+      {
+        "index": 127,
+        "smoke_generated_tokens": 663,
+        "primary_generated_tokens": 645,
+        "smoke_batch_size": 4,
+        "primary_batch_size": 32,
+        "token_sequence_identical": false,
+        "first_token_divergence": 214,
+        "answer_text_identical": false,
+        "both_have_answers": true,
+        "answer_math_equivalent": true,
+        "smoke_row_sha256": "bcb50de84f565cffacfbb0d372f2ec1b7c8b85112ab7d03d8e4ad89a7678c586",
+        "primary_row_sha256": "93df3aaf8edddb5706eb574309c43e938e8769583fdae948e579faf6699fe831"
+      },
+      {
+        "index": 255,
+        "smoke_generated_tokens": 371,
+        "primary_generated_tokens": 377,
+        "smoke_batch_size": 4,
+        "primary_batch_size": 32,
+        "token_sequence_identical": false,
+        "first_token_divergence": 145,
+        "answer_text_identical": true,
+        "both_have_answers": true,
+        "answer_math_equivalent": true,
+        "smoke_row_sha256": "64fa38b340ed2ad9816f58926f2e739f195d8498cb100f559aeeb3e92104d137",
+        "primary_row_sha256": "6193b42aa993fff7260cd0058181a808fef8503cb4ba55c689cea1f315e361dd"
+      },
+      {
+        "index": 383,
+        "smoke_generated_tokens": 425,
+        "primary_generated_tokens": 395,
+        "smoke_batch_size": 4,
+        "primary_batch_size": 32,
+        "token_sequence_identical": false,
+        "first_token_divergence": 17,
+        "answer_text_identical": true,
+        "both_have_answers": true,
+        "answer_math_equivalent": true,
+        "smoke_row_sha256": "584cf379b1541bf03575f39fb8d3f5bff90e2e4640f4b0be7db2246738febc8b",
+        "primary_row_sha256": "76be9d70931b8c06294d48c31aedd5ff2ea85396dffe7d266c82c39571c24f93"
+      }
+    ],
+    "identical_token_sequences": 0,
+    "equivalent_answers": 4,
+    "same_runtime_receipt": true,
+    "global_batch_invariance_established": false,
+    "performance_equivalence_established": false,
+    "smoke_run_sha256": "56053a4539283e2b50f39984b2d120c1bb1ee583424f9e9d1b87c382c4af6c4b",
+    "primary_run_sha256": "fa91818faa4f00e4bd1ee4b69bb17cabe8c5c9b725e91655a3dec036a0bee10a"
+  },
+  "raw_bundle_sha256": "47e8de0a48eb15a59b8c83aa2bcd06c5ca98b15c67323fbe03028db12b750181",
+  "raw_member_count": 23,
+  "pinned_grader_source_sha": "7b0649f6335c6134854c318f7598ef89f8cbadaf",
+  "current_validator_sha256": "b6111a76a8451ff53ea74c9465c1701ab5dffc5f826e260841408e4bfe1ab893",
+  "report_builder_sha256": "b22bd7f9abf0d8df1b3306d6a28cb8eac4648ba0555bdd464a82d93286de3556",
+  "actual_provider_charge_usd": null,
+  "reservation_is_spending": false,
+  "scope": "Separate new-model capability evaluation on reused MATH-500; primary500 and sampled secondary100 are distinct from the original250-question heldout comparison.",
+  "fresh_benchmark": false,
+  "SOTA_established": false,
+  "new_model_generations_by_report": 0
+}

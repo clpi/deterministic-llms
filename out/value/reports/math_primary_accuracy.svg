@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="570" viewBox="0 0 1120 570" role="img" aria-labelledby="primary-title primary-desc">
+<title id="primary-title">Original held-out MATH accuracy: 250 problems</title><desc id="primary-desc">Accuracy uses all original held-out problems. The strongest floor is a test-selected comparison ceiling, not a deployed policy.</desc>
+<metadata>{&quot;model&quot;: &quot;Qwen/Qwen3-1.7B-Base&quot;, &quot;population&quot;: 250, &quot;sources&quot;: {&quot;CORRECTED.json&quot;: &quot;4b8517481fc21047abba888b49658dba8656831042aa96186e1b964ea19f225c&quot;}}</metadata>
+<rect width="1120" height="570" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="36.00" y="38.00" font-size="26" fill="#182b3a" text-anchor="start" font-weight="700" >Original held-out accuracy</text>
+<text x="36.00" y="66.00" font-size="14" fill="#536573" text-anchor="start" font-weight="400" >Qwen/Qwen3-1.7B-Base · CPU generation · 250 original odd-index evaluation problems</text>
+<text x="36.00" y="88.00" font-size="14" fill="#536573" text-anchor="start" font-weight="400" >Correct answers / all held-out problems; failed extractions remain in the denominator.</text>
+<line x1="300.0" y1="112" x2="300.0" y2="451" stroke="#dce3e8"/>
+<text x="300.00" y="478.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >0%</text>
+<line x1="394.2857142857143" y1="112" x2="394.2857142857143" y2="451" stroke="#dce3e8"/>
+<text x="394.29" y="478.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >10%</text>
+<line x1="488.57142857142856" y1="112" x2="488.57142857142856" y2="451" stroke="#dce3e8"/>
+<text x="488.57" y="478.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >20%</text>
+<line x1="582.8571428571429" y1="112" x2="582.8571428571429" y2="451" stroke="#dce3e8"/>
+<text x="582.86" y="478.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >30%</text>
+<line x1="677.1428571428571" y1="112" x2="677.1428571428571" y2="451" stroke="#dce3e8"/>
+<text x="677.14" y="478.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >40%</text>
+<line x1="771.4285714285714" y1="112" x2="771.4285714285714" y2="451" stroke="#dce3e8"/>
+<text x="771.43" y="478.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >50%</text>
+<line x1="865.7142857142858" y1="112" x2="865.7142857142858" y2="451" stroke="#dce3e8"/>
+<text x="865.71" y="478.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >60%</text>
+<line x1="960.0" y1="112" x2="960.0" y2="451" stroke="#dce3e8"/>
+<text x="960.00" y="478.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >70%</text>
+<text x="284.00" y="139.00" font-size="15" fill="#182b3a" text-anchor="end" font-weight="600" >CoT greedy</text>
+<text x="284.00" y="156.00" font-size="11" fill="#536573" text-anchor="end" font-weight="400" >Fixed baseline</text>
+<rect x="300" y="123" width="411.086" height="27" rx="2" fill="#255b86" stroke="#255b86" stroke-width="1.4"/>
+<text x="723.09" y="141.00" font-size="16" fill="#255b86" text-anchor="start" font-weight="700" >43.6%</text>
+<text x="1082.00" y="141.00" font-size="13" fill="#536573" text-anchor="end" font-weight="400" >109 / 250</text>
+<text x="284.00" y="187.00" font-size="15" fill="#182b3a" text-anchor="end" font-weight="600" >PAL greedy</text>
+<text x="284.00" y="204.00" font-size="11" fill="#536573" text-anchor="end" font-weight="400" >Fixed baseline</text>
+<rect x="300" y="171" width="301.714" height="27" rx="2" fill="#255b86" stroke="#255b86" stroke-width="1.4"/>
+<text x="613.71" y="189.00" font-size="16" fill="#255b86" text-anchor="start" font-weight="700" >32.0%</text>
+<text x="1082.00" y="189.00" font-size="13" fill="#536573" text-anchor="end" font-weight="400" >80 / 250</text>
+<text x="284.00" y="235.00" font-size="15" fill="#182b3a" text-anchor="end" font-weight="600" >CoT plurality · 8 samples</text>
+<text x="284.00" y="252.00" font-size="11" fill="#536573" text-anchor="end" font-weight="400" >Fixed baseline · F0</text>
+<rect x="300" y="219" width="467.657" height="27" rx="2" fill="#255b86" stroke="#255b86" stroke-width="1.4"/>
+<text x="779.66" y="237.00" font-size="16" fill="#255b86" text-anchor="start" font-weight="700" >49.6%</text>
+<text x="1082.00" y="237.00" font-size="13" fill="#536573" text-anchor="end" font-weight="400" >124 / 250</text>
+<text x="284.00" y="283.00" font-size="15" fill="#182b3a" text-anchor="end" font-weight="600" >Frozen decoder base</text>
+<text x="284.00" y="300.00" font-size="11" fill="#536573" text-anchor="end" font-weight="400" >DEV selected · F4@16</text>
+<rect x="300" y="267" width="543.086" height="27" rx="2" fill="#255b86" stroke="#255b86" stroke-width="1.4"/>
+<text x="855.09" y="285.00" font-size="16" fill="#255b86" text-anchor="start" font-weight="700" >57.6%</text>
+<text x="1082.00" y="285.00" font-size="13" fill="#536573" text-anchor="end" font-weight="400" >144 / 250</text>
+<text x="284.00" y="331.00" font-size="15" fill="#182b3a" text-anchor="end" font-weight="600" >Certified override</text>
+<text x="284.00" y="348.00" font-size="11" fill="#536573" text-anchor="end" font-weight="400" >Amendment-15 decoder</text>
+<rect x="300" y="315" width="524.229" height="27" rx="2" fill="#ad502e" stroke="#ad502e" stroke-width="1.4"/>
+<text x="836.23" y="333.00" font-size="16" fill="#ad502e" text-anchor="start" font-weight="700" >55.6%</text>
+<text x="1082.00" y="333.00" font-size="13" fill="#536573" text-anchor="end" font-weight="400" >139 / 250</text>
+<text x="284.00" y="379.00" font-size="15" fill="#182b3a" text-anchor="end" font-weight="600" >DEV-selected search · 16</text>
+<text x="284.00" y="396.00" font-size="11" fill="#536573" text-anchor="end" font-weight="400" >Frozen before TEST</text>
+<rect x="300" y="363" width="539.314" height="27" rx="2" fill="#255b86" stroke="#255b86" stroke-width="1.4"/>
+<text x="851.31" y="381.00" font-size="16" fill="#255b86" text-anchor="start" font-weight="700" >57.2%</text>
+<text x="1082.00" y="381.00" font-size="13" fill="#536573" text-anchor="end" font-weight="400" >143 / 250</text>
+<text x="284.00" y="427.00" font-size="15" fill="#182b3a" text-anchor="end" font-weight="600" >Strongest floor on TEST</text>
+<text x="284.00" y="444.00" font-size="11" fill="#536573" text-anchor="end" font-weight="400" >Comparison ceiling · F1@16</text>
+<rect x="300" y="411" width="558.171" height="27" rx="2" fill="#edf0f2" stroke="#536573" stroke-width="1.4"/>
+<text x="870.17" y="429.00" font-size="16" fill="#536573" text-anchor="start" font-weight="700" >59.2%</text>
+<text x="1082.00" y="429.00" font-size="13" fill="#536573" text-anchor="end" font-weight="400" >148 / 250</text>
+<text x="36.00" y="518.00" font-size="16" fill="#ad502e" text-anchor="start" font-weight="700" >Override vs strongest floor: -3.6 percentage points · McNemar p = 0.03516 · LOSS</text>
+<text x="36.00" y="545.00" font-size="13" fill="#536573" text-anchor="start" font-weight="400" >Filled bars: declared methods. Outlined floor: TEST comparison ceiling; it is not a newly selected deployment rule.</text>
+</g></svg>

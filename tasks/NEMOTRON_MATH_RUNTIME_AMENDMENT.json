@@ -1,0 +1,13 @@
+{
+  "amendment": "prlm-nemotron-math-runtime-a1",
+  "base_contract_sha256": "ef4e697a8cfadac7244081b88ed9bef4cfb3bbd743eaffca696d26ce2d945693",
+  "declared_at_utc": "2026-12-06T03:26:38Z",
+  "before_any_new_model_generation": true,
+  "overrides": {"generation": {"max_num_seqs": 32, "batch_size": 32}},
+  "reason": "Use the available A100 80GB more effectively while retaining fixed token, prompt, phase, and model contracts.",
+  "architecture_memory_estimate": {"attention_layers": 4, "key_value_heads": 8, "attention_head_dim": 128, "kv_dtype_bytes": 2, "kv_bytes_per_sequence_at_16384_tokens": 268435456, "mamba_layers": 21, "mamba_heads": 96, "mamba_head_dim": 80, "mamba_state_size": 128, "ssm_dtype_bytes": 4, "ssm_bytes_per_sequence": 82575360, "persistent_kv_plus_ssm_bytes_for_32_sequences": 11232346112, "weights_file_bytes_approx": 7950000000, "excluded": ["convolution state", "activation workspace", "allocator rounding", "CUDA runtime", "temporary loading buffers"], "measured": false, "capacity_guarantee": false},
+  "sources": ["https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/blob/dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f/config.json", "https://huggingface.co/blog/nvidia/nemotron-3-nano-4b", "https://docs.vllm.ai/en/v0.15.1/api/vllm/config/cache/"],
+  "smoke_scope": "The original four fixed questions per regime are unchanged. Timing at batch4 does not establish batch32 throughput or worst-case full-cohort completion time.",
+  "launch_semantics": "HF Jobs runs the full supplied command directly; HfApi.run_job has no entrypoint argument. Run the offline Python worker and expose no ports.",
+  "launch_source": "https://huggingface.co/docs/hub/jobs-serving"
+}

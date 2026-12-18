@@ -1,0 +1,52 @@
+{
+  "schema": "prlm.public-trace-metadata.v1",
+  "dataset": {
+    "repo": "ChuGyouk/Qwen3.5-4B-nothink-benchmarks",
+    "revision": "67f877409d2b2ebbf5ac63d78d41f03457791462",
+    "path": "data/math500-000.parquet",
+    "bytes": 21354154,
+    "sha256": "fae7515c235f5d600b1bb47e2109f0b9a37be8e1e4f1600e062b050b8ffb9082",
+    "last_changed_revision": "33d12c3bbc8b92500631e048973e474feb7b1fee",
+    "license_declared": "apache-2.0"
+  },
+  "parquet_footer": {
+    "rows": 500,
+    "row_groups": 8,
+    "columns": 65,
+    "read_bytes": 110877,
+    "records_read": 0
+  },
+  "available": [
+    "question ID",
+    "original ordered response text",
+    "finish reason per draw",
+    "aggregate tokens over32draws",
+    "published response correctness labels",
+    "public category/source metadata"
+  ],
+  "absent": [
+    "original token IDs",
+    "per-response completion lengths",
+    "original per-draw RNG state",
+    "original generation source/lock identity"
+  ],
+  "provenance_limit": "Later reconstruction pins model851bf6e..., but original nonthinking MATH file predates that reconstruction. No historical weight identity is inferred.",
+  "sources": {
+    "card": "https://huggingface.co/datasets/ChuGyouk/Qwen3.5-4B-nothink-benchmarks/blob/67f877409d2b2ebbf5ac63d78d41f03457791462/README.md",
+    "files": "https://huggingface.co/datasets/ChuGyouk/Qwen3.5-4B-nothink-benchmarks/tree/67f877409d2b2ebbf5ac63d78d41f03457791462/data",
+    "audit": "https://huggingface.co/datasets/ChuGyouk/Qwen3.5-4B-nothink-benchmarks/blob/67f877409d2b2ebbf5ac63d78d41f03457791462/reproduction/AUDIT.md",
+    "provenance": "https://huggingface.co/datasets/ChuGyouk/Qwen3.5-4B-nothink-benchmarks/blob/67f877409d2b2ebbf5ac63d78d41f03457791462/reproduction/provenance.json"
+  },
+  "downloaded_metadata_sha256": {
+    "DATASET_API.json": "a696f52d156f9e1e4fad016310338128def71e7679d4355cbb7bdd5d5e2950b7",
+    "DATA_TREE.json": "6e8579a6ba25be670983b4bf8d90960fa9eff76e0de6d7359a14ac237bf04e4b",
+    "PARQUET_SCHEMA.txt": "96adcd570799dbbe2c34e8c4318a51eea9fec4fb52430e69c8b3039b49cf0504",
+    "README.md": "2656d9e3d993b44172b29811ea4cd6118042823faafb18fa3d7c4ac28e8b733b",
+    "reproduction/AUDIT.md": "36cfc4b79f65b32c739de6470d91f11048b715b20ff8cb09e68e98b00c88be5a",
+    "reproduction/common.py": "539aa32a664c8c26e48b715904eea658cf5b703bf03e811bdfacf4b629b124cd",
+    "reproduction/export_results.py": "e022987f1c67178e44888840fe493713166ea98158435ecb68a6a2ca1885b70c",
+    "reproduction/generate.py": "9a75d711dadb238d25c58714c1d4d1bf385732ae2a9526a9f73fa9dfdb8a67e5",
+    "reproduction/provenance.json": "894a399a937df0e4cd671a605ae36513df07963a67aef07d5d0ae398bd93bb00"
+  },
+  "replay_contract_sha256": "077bfc1ba2bf020d2137d2d4e4049a8668f17187421f5fc3f31787a8e375bb4f"
+}

@@ -1,0 +1,111 @@
+{
+  "all_passed": true,
+  "artifacts": {
+    "results/joint-decision/archive-compatibility-audit.json": {
+      "bytes": 3646,
+      "sha256": "a18038819e35eb99a4b4e36d8c5d5ac27f00fe4a6ec2bbe1a98f389fb76ea1fe"
+    },
+    "results/joint-decision/archive-compatibility-tests.log": {
+      "bytes": 2424,
+      "sha256": "9a5c8df3a73e87a3806a626143af028d90d311afb6fb569cccc8e149f34bba83"
+    }
+  },
+  "current_scientific_closure": {
+    "bytes": 22538252,
+    "current_source_paths": [
+      "harness/adaptive_archive.py",
+      "harness/cascade_analysis.py",
+      "harness/frozen_cascade.py",
+      "harness/hybrid_solver.py",
+      "harness/nemotron_evidence.py",
+      "harness/paired_escalation.py",
+      "harness/pareto_policy.py",
+      "harness/selective_math.py",
+      "harness/selective_policy.py",
+      "tasks/HYBRID_CASCADE_CONTRACT.json",
+      "tasks/PAIRED_ESCALATION_CONTRACT.json"
+    ],
+    "files": 117
+  },
+  "excluded_self": "results/joint-decision/archive-compatibility.json",
+  "finished_utc": "2026-12-07T03:24:35.349637+00:00",
+  "historical_cut": {
+    "bytes": 36184440,
+    "files": 469,
+    "frozen_cascade_replayed": true,
+    "mathematical_judgments_independently_regraded": false,
+    "paired_analysis_replayed": true,
+    "scientific_controls_passed": false,
+    "source_members": 225
+  },
+  "input_files": {
+    "harness/test_verify_hf_reviewed_cut.py": {
+      "bytes": 8652,
+      "sha256": "b4461b0a1a9e5eb176a70d9f71abaec134e389b87a926d21831311737bd8dbbb"
+    },
+    "harness/verify_hf_reviewed_cut.py": {
+      "bytes": 10362,
+      "sha256": "e277c51ef6bfe69d234b1e635cda43087bb4be4a7e3cbdfa9ccf46bbc7b23762"
+    },
+    "out/value/hf-completion/SHA256SUMS.json": {
+      "bytes": 75512,
+      "sha256": "19147f8c92f3d22b4ef2ace667a0e33743f51a87d98fe2c709366be141e8c962"
+    },
+    "out/value/hf-completion/verify.py": {
+      "bytes": 11191,
+      "sha256": "ef65cb4b2191dd412eaaa620662474fd21f512decb3e71bce25c7411187e4377"
+    },
+    "out/value/hf-reviewed-cut/REVIEWED_CUT.json": {
+      "bytes": 36024,
+      "sha256": "b271611970860935e1eec2968165e8ed800d53bf04f3d756ac1750327329633a"
+    },
+    "out/value/hf-reviewed-cut/REVIEWED_SOURCE.json": {
+      "bytes": 2675443,
+      "sha256": "3c7db3e212669f150708d77d4d0dd46ecb0bce7ed7ef601bfa8f7ccaa2300764"
+    }
+  },
+  "inputs_unchanged_during_validation": true,
+  "network_calls": 0,
+  "new_model_calls": 0,
+  "phase": "supplemental-final-archive-compatibility",
+  "phases": {
+    "audit": {
+      "actual_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "harness/verify_hf_reviewed_cut.py",
+        "--audit"
+      ],
+      "command": "python harness/verify_hf_reviewed_cut.py --audit",
+      "elapsed_seconds": 28.24504243899719,
+      "exit_status": 0,
+      "finished_utc": "2026-12-07T03:24:35.342014+00:00",
+      "started_utc": "2026-12-07T03:24:07.096983+00:00",
+      "stderr": "",
+      "stdout": "results/joint-decision/archive-compatibility-audit.json",
+      "working_directory": "."
+    },
+    "tests": {
+      "actual_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "test_verify_hf_reviewed_cut",
+        "-v"
+      ],
+      "combined_output": "results/joint-decision/archive-compatibility-tests.log",
+      "command": "python -m unittest test_verify_hf_reviewed_cut -v",
+      "elapsed_seconds": 25.67905369400978,
+      "exit_status": 0,
+      "finished_utc": "2026-12-07T03:24:07.096853+00:00",
+      "observed_test_count": 13,
+      "started_utc": "2026-12-07T03:23:41.417810+00:00",
+      "working_directory": "harness"
+    }
+  },
+  "python": "3.12.16",
+  "reviewed_commit": "578aab0bb86667ef5bab2351d87747887dd9befb",
+  "reviewed_tree": "f8a5b5f2840d7fe1b4f1939d2d5874749b5c2ff2",
+  "schema": "prlm.joint-decision-archive-compatibility-validation.v1",
+  "scope": "Final wrapper source cut: current scientific closure and unchanged historical HF archive verification. This supplemental phase does not replace or amend the earlier 498-test validation phase.",
+  "started_utc": "2026-12-07T03:23:41.417790+00:00"
+}

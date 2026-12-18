@@ -2,7 +2,7 @@
 16 and 17 on one GPU, many paths decoded at once, then the unchanged scorers on those rows.
 
   python gpu_gen.py all OUTDIR [--hub REPO] [--limit N] [--batch B]   every model, rewards, scoring
-  python gpu_gen.py model MODEL OUTDIR [--bench B] [--limit N] [--batch B]  one model's generation
+  python gpu_gen.py model MODEL OUTDIR [--bench B] [--limit N] [--batch B] [--with-prm] one cohort
   python gpu_gen.py prm OUTDIR                                        rewards for every stackgen file
   python gpu_gen.py score OUTDIR                                      amendments 15, 16, 17 on OUTDIR
 
@@ -14,7 +14,7 @@ for in the whole decoded path) and the token limit end a path. Confidences (amen
 come from the logits of the forward passes that chose the tokens. Output files keep the CPU runs'
 names and fields, so the existing scorers read them unchanged.
 """
-import glob, json, os, sys, threading, time
+import glob, hashlib, json, os, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import value as V
@@ -23,12 +23,28 @@ EOS_IDS = (151643, 151645)
 EOS_TEXT = ("<|endoftext|>", "<|im_end|>")
 K_TOP, QSCALE, BOUND = 20, 256, 4
 MODELS = ("Qwen/Qwen3-0.6B-Base", "Qwen/Qwen3-1.7B-Base", "Qwen/Qwen3-4B-Base")
-WORKERS = max(4, (os.cpu_count() or 4))
+WORKERS = min(8, max(1, len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)))
 T0 = time.time()
+CHUNK = 32
+CHECKPOINT_VERSION = "prlm-gpu-chunks-v1"
+MAX_BATCH_POSITIONS = 65536
 
 
 def log(*a):
     print(f"[{time.time() - T0:7.0f}s]", *a, flush=True)
+
+
+def batch_plan(items, max_new, batch):
+    """Deterministic left-padding plan with a bounded live token-position envelope."""
+    if batch <= 0 or max_new <= 0 or any(not p for p, _, _ in items):
+        raise ValueError("positive batch/token limits and nonempty prompts required")
+    order = sorted(range(len(items)), key=lambda i: -len(items[i][0]))
+    start = 0
+    while start < len(order):
+        width = len(items[order[start]][0]) + max_new
+        count = min(batch, max(1, MAX_BATCH_POSITIONS // width))
+        yield order[start:start + count]
+        start += count
 
 
 class LM:
@@ -70,13 +86,20 @@ class LM:
     def generate(self, items, stops, max_new, batch=64):
         """items: (prompt ids, "greedy" | "sample", seed). Returns per item (tokens, stats); stats per
         token (C, SC, LP, AM, CERT) as value_conf.score_paths computes them."""
-        order = sorted(range(len(items)), key=lambda i: -len(items[i][0]))
         out = [None] * len(items)
-        for s in range(0, len(order), batch):
-            idx = order[s:s + batch]
+        for idx in batch_plan(items, max_new, batch):
             for i, r in zip(idx, self._batch([items[i] for i in idx], stops, max_new)):
                 out[i] = r
         return out
+
+    def replay(self, items, selected, stops, max_new, batch):
+        """Repeat the exact original sorted batches, including their nonselected paths."""
+        wanted, result = set(selected), {}
+        for ids in batch_plan(items, max_new, batch):
+            if wanted.intersection(ids):
+                got = self._batch([items[i] for i in ids], stops, max_new)
+                result.update({i: r for i, r in zip(ids, got) if i in wanted})
+        return result
 
     def _batch(self, items, stops, max_new):
         torch = self.torch
@@ -160,6 +183,11 @@ def finish_all(lm, token_lists, fin):
     def one(t):
         p = V.Path(list(t), [], None)
         fin(sh, p)
+        # An overflowed numeric completion is an invalid answer, never a JSON
+        # NaN/Infinity or a reason to discard the other problems in its chunk.
+        if isinstance(p.answer, (float, np.floating)) and not np.isfinite(p.answer):
+            p.answer = None
+            p.invalid_numeric_answer = True
         return p
     with ThreadPoolExecutor(WORKERS) as ex:
         return list(ex.map(one, token_lists))
@@ -178,6 +206,8 @@ def bench_spec(bench):
         return "question", "VALUE_AMEND_12", [
             ("cot", lambda q: V.PREFIX + f"Q: {q}\nA:", V.STOPS, V.finish, 1000, 256),
             ("pal", lambda q: PAL.PAL_PREFIX + f"Q: {q}\n\n{PAL.HEAD}", ("\nQ:",), PAL.pal_finish, 2000, 256)]
+    if bench != "math":
+        raise ValueError(f"unknown benchmark: {bench}")
     import value_math as M
     return "problem", "VALUE_AMEND_15", [
         ("cot", lambda q: M.COT_PREFIX + f"Problem:\n{q}\n\nSolution:\n", M.STOPS, M.cot_finish, 1000, M.MAX_NEW),
@@ -213,8 +243,9 @@ def gen_rows(lm, bench, probs, batch, replay=3):
             rows[i]["conf"].setdefault(name, []).append(conf_of(t, st))
         # determinism record: greedy of the first problems again in an identical batch, and alone
         g = [k for k in range(len(items)) if keys[k][1] < 0][:replay]
-        again = lm.generate([items[k] for k in g], stops, mx, batch)
-        for k, (t2, _) in zip(g, again):
+        again = lm.replay(items, g, stops, mx, batch)
+        for k in g:
+            t2, _ = again[k]
             i, t = keys[k][0], res[k][0]
             alone = lm.generate([items[k]], stops, mx, 1)[0][0]
             rows[i].setdefault("replay_identical", {})[side] = t2 == t
@@ -223,14 +254,14 @@ def gen_rows(lm, bench, probs, batch, replay=3):
     return [rows[pr["index"]] for pr in probs]
 
 
-def gen_verify(lm, bench, rows, Q, batch):
+def gen_verify(lm, bench, rows, Q, batch, all_rows=None, all_clusters=None):
     """Amendment 16 rows: 8 problem-only checkers (seeds 3000*i+j) and one CSV program per CoT trace."""
     import value_verify as W
     ck_pre, ck_head, cv_pre, cv_head, stops = W.prompts(bench)
     clus = W.gsm_clusters if bench == "gsm8k" else W.math_clusters
-    R = {r["index"]: r for r in rows}
-    idx = sorted(R)
-    nxt = {i: idx[(k + 1) % len(idx)] for k, i in enumerate(idx)}
+    R = {r["index"]: r for r in (all_rows if all_rows is not None else rows)}
+    global_idx, idx = sorted(R), sorted(r["index"] for r in rows)
+    nxt = {i: global_idx[(k + 1) % len(global_idx)] for k, i in enumerate(global_idx)}
     items, keys = [], []
     for i in idx:
         ids = lm.encode(ck_pre + ck_head(Q[i]))
@@ -242,7 +273,8 @@ def gen_verify(lm, bench, rows, Q, batch):
             keys.append((i, "cv", j))
     res = lm.generate(items, stops, W.MAX_NEW, batch)
     body = {k: (len(t), W.cut(lm.decode(t), stops)) for k, (t, _) in zip(keys, res)}
-    cl = {i: clus(R[i]) for i in idx}                       # math-verify parsing stays in this thread
+    needed = set(idx) | {nxt[i] for i in idx}
+    cl = all_clusters if all_clusters is not None else {i: clus(R[i]) for i in needed}
     jobs = []
     for i in idx:
         for j in range(W.N_CHECK):
@@ -298,12 +330,50 @@ def read(path):
     return [json.loads(l) for l in open(path) if l.strip()]
 
 
-def write(path, rows, hub=None):
+def write(path, rows, hub=None, chunk_start=None):
     with open(path + ".tmp", "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     os.replace(path + ".tmp", path)
     push(path, hub)
+    if CHECKPOINT_STREAM and chunk_start is not None:
+        from hf_checkpoint_stream import emit_checkpoint
+        emit_checkpoint(path, chunk_start)
+
+
+CHECKPOINT_STREAM = False
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def atomic_json(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w") as f:
+        json.dump(value, f, sort_keys=True, allow_nan=False)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(path + ".tmp", path)
+
+
+def checkpointed(path, inputs, expected_ids, build):
+    """Reuse only a complete chunk bound to this exact execution recipe and row IDs."""
+    key = digest(inputs)
+    if os.path.exists(path):
+        with open(path) as f:
+            saved = json.load(f)
+        if saved.get("input_sha256") != key or saved.get("row_sha256") != digest(saved.get("rows")):
+            raise ValueError(f"checkpoint identity or content mismatch: {path}")
+        rows = saved["rows"]
+    else:
+        rows = build()
+        if [r.get("index") for r in rows] != list(expected_ids):
+            raise ValueError("checkpoint builder returned missing, duplicate, or reordered rows")
+        atomic_json(path, {"input_sha256": key, "row_sha256": digest(rows), "rows": rows})
+    if [r.get("index") for r in rows] != list(expected_ids):
+        raise ValueError(f"checkpoint ID mismatch: {path}")
+    return rows
 
 
 def push(path, hub):
@@ -329,37 +399,75 @@ def questions(bench):
 
 def plan(model):
     """(bench, number of problems, dtype) per model, as the CPU runs."""
+    if model not in MODELS:
+        raise ValueError(f"undeclared model: {model}")
     if "0.6B" in model:
         return [("gsm8k", 400)], "float32"
     if "1.7B" in model:
-        return [("gsm8k", 400), ("math", 500)], "float32"
+        return [("math", 500), ("gsm8k", 400)], "float32"
     return [("math", 100)], "bfloat16"
 
 
-def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None, only=None):
+def run_model(model, outdir, limit=None, batch=64, hub=None, lm=None, only_bench=None):
+    if batch <= 0 or (limit is not None and limit <= 0):
+        raise ValueError("positive batch and smoke limit required")
+    from evaluation_integrity import validate_phase
     os.makedirs(outdir, exist_ok=True)
     tag = model.replace("/", "_")
     benches, dtype = plan(model)
-    benches = [x for x in benches if only is None or x[0] == only]
-    todo = [(b, n) for b, n in benches if not os.path.exists(os.path.join(outdir, f"stackgen-{b}-{tag}-gpu.jsonl"))]
+    todo = [(b, n) for b, n in benches if only_bench is None or b == only_bench]
     if not todo:
-        return
+        raise ValueError(f"{model} has no preregistered {only_bench} benchmark")
     lm = lm or LM.hub(model, dtype)
     log("loaded", model, lm.inputs.get("device"))
     for bench, n in todo:
         probs = questions(bench)[:limit or n]
         Q = {p["index"]: p["question" if bench == "gsm8k" else "problem"] for p in probs}
+        recipe = {"version": CHECKPOINT_VERSION, "model_inputs": lm.inputs, "bench": bench,
+                  "problem_sha256": digest(probs), "ids": [p["index"] for p in probs],
+                  "batch": batch, "chunk": CHUNK, "max_batch_positions": MAX_BATCH_POSITIONS,
+                  "source_sha256": V.sha256_file(__file__),
+                  "harness_sha256": {os.path.basename(p): V.sha256_file(p) for p in sorted(glob.glob(os.path.join(V.HERE, "*.py")))},
+                  "partial": limit is not None, "planned_problems": n}
+        mp = os.path.join(outdir, f"manifest-{bench}-{tag}.json")
+        if os.path.exists(mp) and json.load(open(mp)) != recipe:
+            raise ValueError(f"refusing to mix incompatible run recipes: {mp}")
+        atomic_json(mp, recipe)
+        ck = os.path.join(outdir, "checkpoints", f"{bench}-{tag}")
+        os.makedirs(ck, exist_ok=True)
         rp = os.path.join(outdir, f"{'fresh' if bench == 'gsm8k' else 'math'}-{tag}-gpu.jsonl")
-        rows = read(rp) if os.path.exists(rp) else None
-        if rows is None or len(rows) != len(probs):
-            rows = gen_rows(lm, bench, probs, batch)
-            write(rp, rows, hub)
+        rows = []
+        for start in range(0, len(probs), CHUNK):
+            block = probs[start:start + CHUNK]
+            ids = [p["index"] for p in block]
+            portion = checkpointed(os.path.join(ck, f"base-{start}.json"),
+                        {"recipe": recipe, "stage": "base", "start": start}, ids,
+                        lambda: gen_rows(lm, bench, block, batch, replay=3 if start == 0 else 0))
+            control = validate_phase(portion, bench, model, ids, "base", require_provenance=True)
+            if not control["complete"]:
+                raise ValueError(f"invalid base checkpoint: {control}")
+            rows.extend(portion)
+            write(rp, rows, hub, chunk_start=start)
+            log(bench, model, "base checkpoint", len(rows), "/", len(probs))
         vp = os.path.join(outdir, f"verify-{bench}-{tag}-gpu.jsonl")
-        if not os.path.exists(vp):
-            write(vp, gen_verify(lm, bench, rows, Q, batch), hub)
         sp = os.path.join(outdir, f"stackgen-{bench}-{tag}-gpu.jsonl")
-        if not os.path.exists(sp):
-            write(sp, gen_extra(lm, bench, rows, Q, batch), hub)
+        import value_verify as W
+        clusters = {r["index"]: (W.gsm_clusters if bench == "gsm8k" else W.math_clusters)(r) for r in rows}
+        source = digest(rows)
+        for stage, target in (("verify", vp), ("extra", sp)):
+            completed = []
+            for start in range(0, len(rows), CHUNK):
+                block = rows[start:start + CHUNK]
+                ids = [r["index"] for r in block]
+                build = (lambda: gen_verify(lm, bench, block, Q, batch, rows, clusters)) if stage == "verify" else (lambda: gen_extra(lm, bench, block, Q, batch))
+                portion = checkpointed(os.path.join(ck, f"{stage}-{start}.json"),
+                                 {"recipe": recipe, "source": source, "stage": stage, "start": start}, ids, build)
+                control = validate_phase(portion, bench, model, ids, stage, require_provenance=True)
+                if not control["complete"]:
+                    raise ValueError(f"invalid {stage} checkpoint: {control}")
+                completed.extend(portion)
+                write(target, completed, hub, chunk_start=start)
+                log(bench, model, stage, "checkpoint", len(completed), "/", len(rows))
     del lm
     import gc, torch
     gc.collect()
@@ -370,44 +478,79 @@ def run_prm(outdir, hub=None, batch=32):
     """Reward-model scores of the 16 CoT traces of every stackgen row -> the stack-*.jsonl rows of amendment 17."""
     import torch
     import value_stack as ST
-    todo = [p for p in sorted(glob.glob(os.path.join(outdir, "stackgen-*-gpu.jsonl")))
-            if not os.path.exists(p.replace("stackgen-", "stack-"))]
+    from evaluation_integrity import validate_phase
+    todo = sorted(glob.glob(os.path.join(outdir, "stackgen-*-gpu.jsonl")))
     if not todo:
         return
     prm = ST.PRM()
     prm.m = prm.m.to("cuda")
     w, b = prm.w.to("cuda"), prm.b.to("cuda")
+    reward_inputs = dict(prm.inputs, device=torch.cuda.get_device_name(0), batched=True,
+                         dtype="float32", torch=torch.__version__, batch=batch, chunk=CHUNK)
     for gp in todo:
         rows = read(gp)
+        if not rows:
+            raise ValueError(f"empty reward source: {gp}")
         bench = rows[0]["bench"]
-        Q = {p["index"]: p["question" if bench == "gsm8k" else "problem"] for p in questions(bench)}
-        work = [(k, j, *prm.prepare(Q[r["index"]], t)) for k, r in enumerate(rows) for j, t in enumerate(r["texts16"])]
-        work.sort(key=lambda x: -len(x[2]))
-        score = {}
-        for s in range(0, len(work), batch):
-            chunk = work[s:s + batch]
-            L = max(len(x[2]) for x in chunk)
-            ids = torch.full((len(chunk), L), prm.tok.pad_token_id or 0, dtype=torch.long)
-            att = torch.zeros((len(chunk), L), dtype=torch.long)
-            for r_, x in enumerate(chunk):
-                ids[r_, :len(x[2])] = torch.tensor(x[2])
-                att[r_, :len(x[2])] = 1
-            with torch.inference_mode():
-                h = prm.m(input_ids=ids.to("cuda"), attention_mask=att.to("cuda")).last_hidden_state
-                rr = torch.sigmoid(h.float() @ w.T + b).squeeze(-1).tolist()
-            for r_, x in enumerate(chunk):
-                steps = [v for v, f in zip(rr[r_][:len(x[2])], x[3]) if f]
-                score[(x[0], x[1])] = ((sum(steps) / len(steps)) if steps else None, steps)
-        out = []
-        for k, r in enumerate(rows):
-            r = dict(r)
-            n16 = len(r.pop("texts16"))
-            r["prm_inputs"] = dict(prm.inputs, device="cuda", batched=True)
-            r["prm16"] = [score[(k, j)][0] for j in range(n16)]
-            r["prm16_steps"] = [score[(k, j)][1] for j in range(n16)]
-            out.append(r)
-        write(gp.replace("stackgen-", "stack-"), out, hub)
-        log("rewards", os.path.basename(gp), len(work), "traces")
+        repo = rows[0]["repo"]
+        tag = f"{bench}-{repo.replace('/', '_')}"
+        manifest_path = os.path.join(outdir, f"manifest-{tag}.json")
+        with open(manifest_path) as stream:
+            manifest = json.load(stream)
+        control = validate_phase(rows, bench, repo, manifest["ids"], "extra", require_provenance=True)
+        if not control["complete"]:
+            raise ValueError(f"invalid reward source: {control}")
+        all_questions = {p["index"]: p for p in questions(bench)}
+        reward_questions = [all_questions[i] for i in manifest["ids"]]
+        if digest(reward_questions) != manifest["problem_sha256"]:
+            raise ValueError("reward questions changed after base generation")
+        Q = {p["index"]: p["question" if bench == "gsm8k" else "problem"] for p in reward_questions}
+
+        def build(block):
+            work = [(k, j, *prm.prepare(Q[r["index"]], t)) for k, r in enumerate(block) for j, t in enumerate(r["texts16"])]
+            work.sort(key=lambda x: -len(x[2]))
+            scores, token_lengths = {}, {}
+            for s in range(0, len(work), batch):
+                chunk = work[s:s + batch]
+                L = max(len(x[2]) for x in chunk)
+                ids = torch.full((len(chunk), L), prm.tok.pad_token_id or 0, dtype=torch.long)
+                att = torch.zeros((len(chunk), L), dtype=torch.long)
+                for row_number, x in enumerate(chunk):
+                    ids[row_number, :len(x[2])] = torch.tensor(x[2])
+                    att[row_number, :len(x[2])] = 1
+                with torch.inference_mode():
+                    h = prm.m(input_ids=ids.to("cuda"), attention_mask=att.to("cuda")).last_hidden_state
+                    rr = torch.sigmoid(h.float() @ w.T + b).squeeze(-1).tolist()
+                for row_number, x in enumerate(chunk):
+                    steps = [v for v, f in zip(rr[row_number][:len(x[2])], x[3]) if f]
+                    scores[(x[0], x[1])] = ((sum(steps) / len(steps)) if steps else None, steps)
+                    token_lengths[(x[0], x[1])] = len(x[2])
+            out = []
+            for k, source in enumerate(block):
+                r = dict(source)
+                n16 = len(r.pop("texts16"))
+                r["prm_inputs"] = reward_inputs
+                r["reward_source_sha256"] = digest(source)
+                r["prm16"] = [scores[(k, j)][0] for j in range(n16)]
+                r["prm16_steps"] = [scores[(k, j)][1] for j in range(n16)]
+                r["prm16_input_tokens"] = [token_lengths[(k, j)] for j in range(n16)]
+                out.append(r)
+            return out
+
+        completed = []
+        for start in range(0, len(rows), CHUNK):
+            block = rows[start:start + CHUNK]
+            ids = [r["index"] for r in block]
+            portion = checkpointed(os.path.join(outdir, "checkpoints", tag, f"reward-{start}.json"),
+                          {"source": digest(block), "reward": reward_inputs, "code": V.sha256_file(__file__),
+                           "prepare_code": V.sha256_file(ST.__file__), "questions": manifest["problem_sha256"]}, ids,
+                          lambda: build(block))
+            control = validate_phase(portion, bench, repo, ids, "stack", require_provenance=True)
+            if not control["complete"]:
+                raise ValueError(f"invalid reward checkpoint: {control}")
+            completed.extend(portion)
+            write(gp.replace("stackgen-", "stack-"), completed, hub, chunk_start=start)
+            log("rewards", tag, "checkpoint", len(completed), "/", len(rows))
 
 
 def score(outdir, hub=None):
@@ -433,19 +576,27 @@ def score(outdir, hub=None):
             import traceback
             traceback.print_exc()
             res[name] = {"error": repr(e)}
+            atomic_json(os.path.join(outdir, "SCORING_ERRORS.json"), res)
+            raise
         print(f"=== end {name} ===", flush=True)
     return res
 
 
 def main():
+    global CHECKPOINT_STREAM
     a = sys.argv[1:]
+    CHECKPOINT_STREAM = "--checkpoint-stream" in a
     if not a:
         raise SystemExit(__doc__)
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     limit = int(opt("--limit")) if opt("--limit") else None
     batch, hub = int(opt("--batch", 64)), opt("--hub")
     if a[0] == "model":
-        return run_model(a[1], a[2], limit, batch, hub, only=opt("--bench"))
+        run_model(a[1], a[2], limit, batch, hub, only_bench=opt("--bench"))
+        if "--with-prm" in a:
+            run_prm(a[2], hub)
+        log("cohort done", a[1], opt("--bench", "all-declared"))
+        return
     if a[0] == "prm":
         return run_prm(a[1], hub)
     if a[0] == "score":
@@ -459,7 +610,9 @@ def main():
                 snapshot_download(hub, repo_type="dataset", local_dir=out, allow_patterns=["*.jsonl"])
             except Exception as e:
                 log("no earlier files", repr(e)[:200])
-        for m in MODELS:
+        # Finish the requested MATH primary work first; seeds and per-model
+        # recipes are independent of execution order.
+        for m in (MODELS[1], MODELS[2], MODELS[0]):
             run_model(m, out, limit, batch, hub)
         run_prm(out, hub)
         if limit is None:

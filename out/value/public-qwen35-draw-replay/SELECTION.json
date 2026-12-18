@@ -1,0 +1,182 @@
+{
+  "contract_sha256": "077bfc1ba2bf020d2137d2d4e4049a8668f17187421f5fc3f31787a8e375bb4f",
+  "evaluation_labels_used": false,
+  "queries": {
+    "draw-cap-2": {
+      "certificate_sha256": "d89f4c85823b7f0169e240c9e8d850dce444c5ce00f7832836027830645a692b",
+      "domain_sha256": "a797beeedf58305155f8193f9ca55150fdf37bafc22172ce41dea421f462f0c8",
+      "feasible": true,
+      "feasible_frontier_vectors": 2,
+      "finite_domain_optimum_established": true,
+      "query": {
+        "lexicographic_minimize": [
+          "errors",
+          "completed_draws",
+          "abstentions"
+        ],
+        "upper_bounds": [
+          {
+            "coefficients": [
+              1,
+              0,
+              0
+            ],
+            "maximum": 500
+          },
+          {
+            "coefficients": [
+              0,
+              0,
+              1
+            ],
+            "maximum": 1
+          }
+        ]
+      },
+      "selected": {
+        "choices": [
+          "majority-1"
+        ],
+        "equivalent_count": 1,
+        "values": [
+          250,
+          19,
+          1
+        ]
+      },
+      "statistical_or_universal_optimality": false
+    },
+    "draw-cap-4": {
+      "certificate_sha256": "d89f4c85823b7f0169e240c9e8d850dce444c5ce00f7832836027830645a692b",
+      "domain_sha256": "a797beeedf58305155f8193f9ca55150fdf37bafc22172ce41dea421f462f0c8",
+      "feasible": true,
+      "feasible_frontier_vectors": 3,
+      "finite_domain_optimum_established": true,
+      "query": {
+        "lexicographic_minimize": [
+          "errors",
+          "completed_draws",
+          "abstentions"
+        ],
+        "upper_bounds": [
+          {
+            "coefficients": [
+              1,
+              0,
+              0
+            ],
+            "maximum": 1000
+          },
+          {
+            "coefficients": [
+              0,
+              0,
+              1
+            ],
+            "maximum": 1
+          }
+        ]
+      },
+      "selected": {
+        "choices": [
+          "majority-4"
+        ],
+        "equivalent_count": 1,
+        "values": [
+          1000,
+          13,
+          0
+        ]
+      },
+      "statistical_or_universal_optimality": false
+    },
+    "draw-cap-8": {
+      "certificate_sha256": "d89f4c85823b7f0169e240c9e8d850dce444c5ce00f7832836027830645a692b",
+      "domain_sha256": "a797beeedf58305155f8193f9ca55150fdf37bafc22172ce41dea421f462f0c8",
+      "feasible": true,
+      "feasible_frontier_vectors": 4,
+      "finite_domain_optimum_established": true,
+      "query": {
+        "lexicographic_minimize": [
+          "errors",
+          "completed_draws",
+          "abstentions"
+        ],
+        "upper_bounds": [
+          {
+            "coefficients": [
+              1,
+              0,
+              0
+            ],
+            "maximum": 2000
+          },
+          {
+            "coefficients": [
+              0,
+              0,
+              1
+            ],
+            "maximum": 1
+          }
+        ]
+      },
+      "selected": {
+        "choices": [
+          "majority-8"
+        ],
+        "equivalent_count": 1,
+        "values": [
+          2000,
+          8,
+          0
+        ]
+      },
+      "statistical_or_universal_optimality": false
+    },
+    "match-first-draw": {
+      "certificate_sha256": "d89f4c85823b7f0169e240c9e8d850dce444c5ce00f7832836027830645a692b",
+      "domain_sha256": "a797beeedf58305155f8193f9ca55150fdf37bafc22172ce41dea421f462f0c8",
+      "feasible": true,
+      "feasible_frontier_vectors": 5,
+      "finite_domain_optimum_established": true,
+      "query": {
+        "lexicographic_minimize": [
+          "completed_draws",
+          "errors",
+          "abstentions"
+        ],
+        "upper_bounds": [
+          {
+            "coefficients": [
+              0,
+              1,
+              0
+            ],
+            "maximum": 19
+          },
+          {
+            "coefficients": [
+              0,
+              0,
+              1
+            ],
+            "maximum": 1
+          }
+        ]
+      },
+      "selected": {
+        "choices": [
+          "majority-1"
+        ],
+        "equivalent_count": 1,
+        "values": [
+          250,
+          19,
+          1
+        ]
+      },
+      "statistical_or_universal_optimality": false
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "all_json_exact": true,
+  "command": [
+    "python",
+    "out/value/gsm-1p7b-gpu-v2/reproduce.py"
+  ],
+  "execution_manifest": "EXECUTION_MANIFEST.json",
+  "execution_reproducer": "EXECUTION_REPRODUCER.py",
+  "exit_code": 0,
+  "log_sha256": "7c1f3e3d74a36f6bde3a2e52b33fc5cd5b964186c964d7a46335ee35211fd376",
+  "manifest_sha256": "70dbd4f007478953d11b5f33d537d77f89fad3d484f8a008fc3e053f7dd7c5b2",
+  "model_inference_performed": false,
+  "negative_controls": {
+    "path_escape:../outside": true,
+    "path_escape:/absolute": true,
+    "path_escape:nested/../../escape": true,
+    "path_escape:x\\outside": true,
+    "tampered_raw_digest_rejected": true,
+    "tampered_saved_result_rejected": true,
+    "tampered_source_snapshot_rejected": true
+  },
+  "observed_at": "2026-12-06T22:39:13.244462+00:00",
+  "post_replay_metadata_change": "Separate worker runtime recorded and runtime precheck added; raw data, scorer snapshot and all score JSON unchanged.",
+  "reproduced_results": [
+    "FIXED_BASELINES.json",
+    "VERIFY.json",
+    "STACK.json",
+    "HOLDOUT.json"
+  ],
+  "required_output_inventory_controls": "Deleting any of the four score JSON bindings or VALIDATION.json is rejected before hash validation.",
+  "schema": "prlm.offline-reproduction.v1",
+  "verified_current_manifest_sha256": "7f566c4234cdfff9f5e67b7d37b9ec13ff27accb367a26798a98e4fbe457ec2b",
+  "worker_environment_guard_checked": true,
+  "worker_environment_negative_control": "A manifest demanding isolated-worker NumPy0.0.0 is rejected by --check-runtime before evaluation; recorded worker versions pass."
+}

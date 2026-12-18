@@ -1,0 +1,28 @@
+{
+  "protocol": "prlm.paired-escalation.v1",
+  "source_hashes": {
+    "harness/paired_escalation.py": "12a44320e9bed76397292b209f30ec3f7cad5493da9672346166789ea8713de0",
+    "harness/cascade_analysis.py": "63728e94840c6ad337bf85f9d74270f1e2451ca93c0da35fca27e307e2c4fc16",
+    "harness/hybrid_solver.py": "512a5cf0b319b8791cfb04dba7b77fdcfd28ac378c09f20ffa6a882019d564ae",
+    "harness/selective_policy.py": "7b0cdecbcb6fbdaee39d97771898651876a1fa0566e132d574c7208c768cbe61",
+    "harness/selective_math.py": "80ffc25dd0bfa1178574ae12489a6a1416884eff399a132c909ca6260923435c",
+    "harness/adaptive_archive.py": "222394f5815a6702420426eb364d8b71081bed6cf7de4974218ab272e8b1b151"
+  },
+  "outputs": {
+    "REPORT.json": "7b714ffa327e0e7fbc35f053cfbb4037ac8b27b04ec427db9f4ea9da47de1b1b",
+    "CONTRACT.json": "3b050202c7a7cdb836736aa1db9a8631ebd47373327dc75da1f94203cb17973c",
+    "DEV_TRAINING.json": "bbfe1be3b6fa32eac6f44f88a1843994fa99b47c512e0f681317d9f0d8365ce5",
+    "JUDGMENTS.json": "fc00f5c44928421d0908aee479bd7d0334a44069902cc0f9bb247d60e910b38f",
+    "OOF_FITS.json": "405c8b6ae1f45ec77d23b78ace4b9aad7c7452204202735dba639e7ec50fc5ff",
+    "EVENTS.json": "6b3071f76fe223a6c5b8299caf170455a7a6e587f90ed12ae2dcfb0cf0e209f5",
+    "SELECTION.json": "bd8eb25c1616fde64745a8b54620ccc00aa2ebb074f686effc5f45000ccad361",
+    "FULL_DEV_FITS.json": "dc2d0c92725038f62895ddbb08c73cb9353e4df31508dc70b0474d11b79c66bd",
+    "oof/decisions.archive.json": "a02202d46c2142b09ecf286d9a98b4dc5209a9c0b80bd5878a699102f9472cd9",
+    "oof/decisions.jsonl.xz.part-0000": "5aaabb8343ac93224b32ceb9a0cd10bffe87a291697925f5c67737dd87c12ea1",
+    "test/decisions.archive.json": "9643ed4975a8dfec7822242bf8cf87627e72d2ba115dcdfeacc94d9d7cefa5e8",
+    "test/decisions.jsonl.xz.part-0000": "73c7e546a901ebd684d23d59b70d000b8565922abeab4bfea10067767b8c2106",
+    "baselines/decisions.archive.json": "f733d5d7e1ec7e388ea5446aa5b5ebc244ff2eb76250c1d9ebf914a6253eb9f2",
+    "baselines/decisions.jsonl.xz.part-0000": "352ac703dd990eff219aea20aba7df70e73e7885593ba6d2b1e4ecb5dced018e",
+    "AUDIT.json": "fa05ed56d5cccc041a058d7bc2bc4de417af8b2be0a8e33ccc54f4a9fa31e134"
+  }
+}

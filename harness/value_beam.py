@@ -1,4 +1,4 @@
-"""Value amendment 19 (tasks/VALUE_AMEND_19.json, record 5015): process-reward-guided step search.
+"""Value amendment 19 (tasks/VALUE_AMEND_19_STEP.json, record 5015): process-reward-guided step search.
 
   python value_beam.py run BENCH MODEL OUTDIR --shard K --nshards N     generation (resumable)
   python value_beam.py todo PRIORDIR                                    shards still missing rows (JSON)

@@ -1,0 +1,16 @@
+{
+  "empirical_data_checked_inside_lean": false,
+  "files_sha256": {
+    "PARETO-CHECK.log": "0361d8d125ad4319533e2e7863afbc6dd799799c863b7dfab7a094726dd9509b",
+    "Prlm/ParetoPolicy.lean": "3dcd1877112a4ac02386bac77b0d8240b4ce06a9412bdc0b42c220bd5ecf4d7e",
+    "check.sh": "e19b46927f57a135c6c6b7bf0a24ab47d6aa978eee748d4a6bed4a4761dfc7bb",
+    "lakefile.lean": "165e19c38bb456934bc51adb1b261726e6e06d1eb18c45a7c6863fd72e22d82f"
+  },
+  "formal_python_refinement_claimed": false,
+  "new_theorems": 35,
+  "nonstandard_axioms": false,
+  "source_identity_scope": "Reconstructed source freshly checked; no byte-identity claim for the lost local proof.",
+  "status": "PASSED_COLD_GATE",
+  "toolchain": "Lean4.19.0, commit6caaee842e94",
+  "warnings_as_errors": true
+}

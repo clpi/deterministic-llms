@@ -1,0 +1,5 @@
+{
+  "checked": 12000,
+  "differences": [],
+  "scope": "reconstructed runtime using only archived observed inputs; unchanged answers, actions, costs, stopping and policy hashes; new fit digest and event hashes intentionally differ"
+}

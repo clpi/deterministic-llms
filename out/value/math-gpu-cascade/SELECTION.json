@@ -1,0 +1,293 @@
+{
+  "protocol": "prlm.hybrid-cascade-analysis.v1",
+  "complete_search": true,
+  "queries": {
+    "match-strong-calibration": {
+      "choice": {
+        "domain_sha256": "a6e21163f44a5026ff11407a6efd24dfa159706cac9466f233148e74196a549a",
+        "certificate_sha256": "d3b52e63ab931092db209814deb9a28dded225e4b5e92996e25c35d10ffd2a1d",
+        "query": {
+          "upper_bounds": [
+            {
+              "coefficients": [
+                0,
+                1,
+                0
+              ],
+              "maximum": 24
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 9
+            }
+          ],
+          "lexicographic_minimize": [
+            "generated_tokens",
+            "errors",
+            "abstentions"
+          ]
+        },
+        "feasible_frontier_vectors": 2,
+        "selected": {
+          "values": [
+            321237,
+            24,
+            9
+          ],
+          "choices": [
+            "strong_only",
+            "strong_only",
+            "strong_only",
+            "strong_only",
+            "strong_only",
+            "strong_only",
+            "strong_only"
+          ],
+          "equivalent_count": 1
+        },
+        "finite_domain_optimum_established": true,
+        "feasible": true,
+        "statistical_or_universal_optimality": false
+      },
+      "route": {
+        "Algebra": "strong_only",
+        "Counting & Probability": "strong_only",
+        "Geometry": "strong_only",
+        "Intermediate Algebra": "strong_only",
+        "Number Theory": "strong_only",
+        "Prealgebra": "strong_only",
+        "Precalculus": "strong_only"
+      },
+      "global_choice": {
+        "domain_sha256": "05186899b96beeb4e9920a37145100395643683b1143b97013c4efc50c152333",
+        "certificate_sha256": "323b85667ca43da05f7cc212256528874756340ebbaa8725bad9e43e27c7a769",
+        "query": {
+          "upper_bounds": [
+            {
+              "coefficients": [
+                0,
+                1,
+                0
+              ],
+              "maximum": 24
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 9
+            }
+          ],
+          "lexicographic_minimize": [
+            "generated_tokens",
+            "errors",
+            "abstentions"
+          ]
+        },
+        "feasible_frontier_vectors": 2,
+        "selected": {
+          "values": [
+            321237,
+            24,
+            9
+          ],
+          "choices": [
+            "strong_only"
+          ],
+          "equivalent_count": 1
+        },
+        "finite_domain_optimum_established": true,
+        "feasible": true,
+        "statistical_or_universal_optimality": false
+      },
+      "global_policy_id": "strong_only",
+      "per_question_budget_by_subject": {
+        "Algebra": 8192,
+        "Counting & Probability": 8192,
+        "Geometry": 8192,
+        "Intermediate Algebra": 8192,
+        "Number Theory": 8192,
+        "Prealgebra": 8192,
+        "Precalculus": 8192
+      }
+    },
+    "eighty-percent-tokens": {
+      "choice": {
+        "domain_sha256": "a6e21163f44a5026ff11407a6efd24dfa159706cac9466f233148e74196a549a",
+        "certificate_sha256": "d3b52e63ab931092db209814deb9a28dded225e4b5e92996e25c35d10ffd2a1d",
+        "query": {
+          "upper_bounds": [
+            {
+              "coefficients": [
+                1,
+                0,
+                0
+              ],
+              "maximum": 256989
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 9
+            }
+          ],
+          "lexicographic_minimize": [
+            "errors",
+            "generated_tokens",
+            "abstentions"
+          ]
+        },
+        "feasible_frontier_vectors": 0,
+        "selected": null,
+        "finite_domain_optimum_established": false,
+        "feasible": false,
+        "statistical_or_universal_optimality": false
+      },
+      "route": null,
+      "global_choice": {
+        "domain_sha256": "05186899b96beeb4e9920a37145100395643683b1143b97013c4efc50c152333",
+        "certificate_sha256": "323b85667ca43da05f7cc212256528874756340ebbaa8725bad9e43e27c7a769",
+        "query": {
+          "upper_bounds": [
+            {
+              "coefficients": [
+                1,
+                0,
+                0
+              ],
+              "maximum": 256989
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 9
+            }
+          ],
+          "lexicographic_minimize": [
+            "errors",
+            "generated_tokens",
+            "abstentions"
+          ]
+        },
+        "feasible_frontier_vectors": 0,
+        "selected": null,
+        "finite_domain_optimum_established": false,
+        "feasible": false,
+        "statistical_or_universal_optimality": false
+      },
+      "global_policy_id": null,
+      "per_question_budget_by_subject": null
+    },
+    "ninety-percent-tokens": {
+      "choice": {
+        "domain_sha256": "a6e21163f44a5026ff11407a6efd24dfa159706cac9466f233148e74196a549a",
+        "certificate_sha256": "d3b52e63ab931092db209814deb9a28dded225e4b5e92996e25c35d10ffd2a1d",
+        "query": {
+          "upper_bounds": [
+            {
+              "coefficients": [
+                1,
+                0,
+                0
+              ],
+              "maximum": 289113
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 9
+            }
+          ],
+          "lexicographic_minimize": [
+            "errors",
+            "generated_tokens",
+            "abstentions"
+          ]
+        },
+        "feasible_frontier_vectors": 0,
+        "selected": null,
+        "finite_domain_optimum_established": false,
+        "feasible": false,
+        "statistical_or_universal_optimality": false
+      },
+      "route": null,
+      "global_choice": {
+        "domain_sha256": "05186899b96beeb4e9920a37145100395643683b1143b97013c4efc50c152333",
+        "certificate_sha256": "323b85667ca43da05f7cc212256528874756340ebbaa8725bad9e43e27c7a769",
+        "query": {
+          "upper_bounds": [
+            {
+              "coefficients": [
+                1,
+                0,
+                0
+              ],
+              "maximum": 289113
+            },
+            {
+              "coefficients": [
+                0,
+                0,
+                1
+              ],
+              "maximum": 9
+            }
+          ],
+          "lexicographic_minimize": [
+            "errors",
+            "generated_tokens",
+            "abstentions"
+          ]
+        },
+        "feasible_frontier_vectors": 0,
+        "selected": null,
+        "finite_domain_optimum_established": false,
+        "feasible": false,
+        "statistical_or_universal_optimality": false
+      },
+      "global_policy_id": null,
+      "per_question_budget_by_subject": null
+    }
+  },
+  "strong_DEV": {
+    "population_sha256": "d42f29f05f0713e5c6033310520937b9f73d1400cdc007d415360c42c4c008ad",
+    "problems": 250,
+    "accepted": 241,
+    "correct": 217,
+    "errors": 24,
+    "abstentions": 9,
+    "coverage": 0.964,
+    "conditional_risk": 0.0995850622406639,
+    "correct_overall": 0.868,
+    "generated_tokens": 321237,
+    "small_model_tokens": 0,
+    "strong_model_tokens": 321237,
+    "mean_generated_tokens": 1284.948,
+    "origins": {
+      "None": 9,
+      "strong": 241
+    },
+    "stop_reasons": {
+      "strong_abstained": 9,
+      "strong_accepted": 241
+    }
+  },
+  "TEST_grading_started": false,
+  "selected_from": "DEV even indices only",
+  "statistical_risk_certified": false
+}

@@ -1,0 +1,219 @@
+{
+  "finished_epoch": 1796636750.2428355,
+  "git_head": "1e35124699d714aa606b64b6fa3f0ed1a46ffa81",
+  "lean_binary_sha256": "095c7c78afca05a98dba7454f38e7ea9fcd8e0fdb72e8f032c5ac6cd4c314983",
+  "lean_sources_sha256": {
+    "lean/Main.lean": "edd5946b4b8c39aa7c5dd1f1bd0bd31687efb16194968fc396f830aaa5be0d0f",
+    "lean/Prlm/AlgoSearch.lean": "55cd97df733e227293adc0cada8177d605c22821b0cddefe454ba62a130b1a1e",
+    "lean/Prlm/Budget.lean": "bfd1869d08b96a299963bb5e04ea00638a761984196893849e45be6a62a9441d",
+    "lean/Prlm/Certify.lean": "0ed80c0d864d9fd5ffdf96f346d2dfe521f42d51f79ce52c077d81a7dc0582c4",
+    "lean/Prlm/Change.lean": "5458bdcb4d1253448cee4062f02675bf8dc39c43ce48103304b89d4ee51929f8",
+    "lean/Prlm/Core.lean": "0e29cdcfd91d9c43e640703aa5bbd8f4faee95b25d35234fbf24c4d5fa456b55",
+    "lean/Prlm/FactorPlan.lean": "06c408f6516f109726602a185fb7e370e2bcea049ac89ca73f751c6cf3bc42c6",
+    "lean/Prlm/FactorPolicy.lean": "6df19a0144b41909c308b7f11ccb8e053c97f76cee652d8b572cd126769ce962",
+    "lean/Prlm/Fix.lean": "9285692217bc78426e4c095a74c4def35d00b04481e3276b7c4c319709885006",
+    "lean/Prlm/Frontier.lean": "a2949681212ce88e93bc3d30549fc28ed9d24525ea0819e888af56f0ed21d9d3",
+    "lean/Prlm/Incremental.lean": "0b4cff350604ecaa3239331deb0c7c946526a486b289e5c868c2d0ca29b43985",
+    "lean/Prlm/Lazy.lean": "2a8d4302599d89950b865a22771f76060d8df6614bc88f763ad43cdb86cd9ef2",
+    "lean/Prlm/Loop.lean": "97d5eb46d48819606ede01dc53044b08e82cbdc793c73338cef4be06dce4622a",
+    "lean/Prlm/ParetoPolicy.lean": "3dcd1877112a4ac02386bac77b0d8240b4ce06a9412bdc0b42c220bd5ecf4d7e",
+    "lean/Prlm/Portfolio.lean": "88aa2f75cf24e9f3c79d82cc7c6865ed29b36cdbdc33b2615eee89b90e33b553",
+    "lean/Prlm/Robust.lean": "54d843f27d23c1a9f33a39742307ca9dcb60dca49c219c8612b3c2c172c88c3f",
+    "lean/Prlm/Search.lean": "b0e265198f7ed59ca81443b0946c2612d068ad5ccddb4e9bba9525a94fe0c820",
+    "lean/Prlm/Select.lean": "a0650d2b6cab9cb720183023c5f16c777550fe9741faa6aafa884a2fed44b963",
+    "lean/Prlm/Skip.lean": "c81536a493cf1eee37418883ddab933c82f275b0d20fb900f1308ec0f9006b4d",
+    "lean/Prlm/Sparse.lean": "0ecad353c01d40736f4647d8373216b6a4707f849a9739825238b28023796afe",
+    "lean/Prlm/Struct.lean": "d92df2c1a7dbca1657780b4fba6e774ecfc5a4567e16b6ea981cfb1a6d23ec7a",
+    "lean/lakefile.lean": "0b654506ac0803955b33406fdaa4dbd48c49e12e7696afc74316ae8454e438e6"
+  },
+  "log_sha256": "e5eb1ce31e42d6facd67f4da1b4f1ca100c1eccfbbecc96cc512ae236fe80c38",
+  "passed": true,
+  "printed_axiom_lists": 233,
+  "schema": "prlm.idol-hf.lean-gate.v1",
+  "seconds": 23.597,
+  "started_epoch": 1796636726.6454928,
+  "steps": [
+    {
+      "actual_exit": 0,
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "expected_exit": 0,
+      "name": "lean-version",
+      "output_sha256": "5362a246ce2545424db10a77de8fd4694f4cf8b0170dfd43fa727acf7f7f259b",
+      "passed": true,
+      "seconds": 0.049
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "bash",
+        "lean/check.sh"
+      ],
+      "expected_exit": 0,
+      "name": "cold-lean-gate",
+      "output_sha256": "a5ca170d9928288602dddcfa4c0bf8538d2d9b15e0bcda614c56d8a34d8d7b65",
+      "passed": true,
+      "seconds": 16.779
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "lean/.lake/build/bin/prlm",
+        "decide",
+        "tests/fixture.bin",
+        "--expect",
+        "3"
+      ],
+      "expected_exit": 0,
+      "name": "fixture-3-records",
+      "output_sha256": "40e1de42a8a6421ed1e66a2d4b7d1d450eb14c7b262447ab2f6cbe8f30890078",
+      "passed": true,
+      "seconds": 0.238
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "python3",
+        "tests/robust_replay_controls.py",
+        "lean/.lake/build/bin/prlm",
+        "tests/fixture.bin"
+      ],
+      "expected_exit": 0,
+      "name": "fixture-identity-radii-boundaries",
+      "output_sha256": "24d0e64059a9c00611ff3931872a3eef9cd24998b4e9ea2bd2072ee5153db01a",
+      "passed": true,
+      "seconds": 4.804
+    },
+    {
+      "actual_exit": 1,
+      "argv": [
+        "lean/.lake/build/bin/prlm",
+        "decide",
+        "tests/fixture-tampered.bin"
+      ],
+      "expected_exit": 1,
+      "name": "tampered-pick-refused",
+      "output_sha256": "ac4b9a5be3752cbb71fd4204b2aaa7fed5c71036fbd729b27ada6478343b8abd",
+      "passed": true,
+      "seconds": 0.251
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json\nprev,n=\"0\"*64,0\nfor line in open(\"out/log.jsonl\",\"rb\"):\n    line=line.rstrip(b\"\\n\"); r=json.loads(line)\n    assert r[\"prev\"] == prev and r[\"id\"] == n, f\"chain broken at {n}\"\n    prev,n=hashlib.sha256(line).hexdigest(),n+1\nprint(json.dumps({\"log_records\":n,\"head\":prev}))\n"
+      ],
+      "expected_exit": 0,
+      "name": "historical-log-hash-chain",
+      "output_sha256": "ab1579f5613219ea13b85c1a222476ed588cba8a5d8266a16ef366c15367827a",
+      "passed": true,
+      "seconds": 0.43
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "expected_exit": 0,
+      "name": "relative-gpt2-sha256s",
+      "output_sha256": "02527ecf7f9fb71cb669accefa53ce114bef7d13b710bbc7ca81f4dae7146d31",
+      "passed": true,
+      "seconds": 0.014
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "python3",
+        "harness/verify_relative_report.py",
+        "/tmp/idol-lean-gate-relative-gpt2.json",
+        "/workspace/scratch/3117d8917dd0/deterministic-llms/out/relative-gpt2/historical-asset-sha256.json"
+      ],
+      "expected_exit": 0,
+      "name": "relative-gpt2-semantic-verifier",
+      "output_sha256": "177bf64d4600effdfcb6d41ddac4eb82bb015bd4e15d81e8200168427c2591e3",
+      "passed": true,
+      "seconds": 0.118
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "expected_exit": 0,
+      "name": "verified-draft-sha256s",
+      "output_sha256": "dce19292185b00be2b0ea8d456f69168b1fe97eff239c859895b6e12c4c027a6",
+      "passed": true,
+      "seconds": 0.012
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "python3",
+        "harness/verify_live_draft.py",
+        "/tmp/idol-lean-gate-verified-draft.json"
+      ],
+      "expected_exit": 0,
+      "name": "verified-draft-semantic-verifier",
+      "output_sha256": "acfd4ff91310561b1b68fc34dc593c8a561bb091de3a65757daecd68eeb3ce51",
+      "passed": true,
+      "seconds": 0.128
+    },
+    {
+      "name": "verified-draft-exact-summary",
+      "passed": true
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "expected_exit": 0,
+      "name": "head-projection-sha256s",
+      "output_sha256": "6816054dba364c31bee8800b7521e93693a87da65237e015ab70dbf48290a1c5",
+      "passed": true,
+      "seconds": 0.006
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "python3",
+        "harness/verify_head.py",
+        "/tmp/idol-lean-gate-head-projection.json"
+      ],
+      "expected_exit": 0,
+      "name": "head-projection-semantic-verifier",
+      "output_sha256": "365b49abbb47b045c0c54ad81a954a138135edfcca41af8a6561d44ca2d89f4a",
+      "passed": true,
+      "seconds": 0.086
+    },
+    {
+      "name": "head-projection-exact-summary",
+      "passed": true
+    },
+    {
+      "actual_exit": 0,
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_idol_lean_replay"
+      ],
+      "expected_exit": 0,
+      "name": "idol-native-lean-bridge",
+      "output_sha256": "020301d7a70a103f72138418ec2a99ba9b14ced71e6bb4b1554989106630e335",
+      "passed": true,
+      "seconds": 0.645
+    }
+  ],
+  "toolchain": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)"
+}

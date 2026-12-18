@@ -1,0 +1,1806 @@
+{
+  "protocol": "prlm-adaptive-math-v1",
+  "status": "RECOVERED_PREDICTIONS_INDEPENDENTLY_RESCORED",
+  "original_inference_bytes_preserved": true,
+  "original_report_bytes_recovered": false,
+  "historical_report_sha256": "3abc70ae9be1b1f78b68c201471b0ef38e30e8d315ccc3d79ef766573ce0b189",
+  "contract_sha256": "323e6d33e9b4cf1bab0ed722e7331e6ecfbcc53513a7c1eea907286e8a6d4b1b",
+  "original_decision_payload_sha256": "0abb1b7c03a4ed14e51a35220caebc66507aa7b301605116e114bfd578dfec2e",
+  "policies": [
+    {
+      "policy_id": "b1024-interleave-confidence",
+      "budget": 1024,
+      "route": "interleave",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b1024-interleave-signed",
+      "budget": 1024,
+      "route": "interleave",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b1024-information-confidence",
+      "budget": 1024,
+      "route": "information",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b1024-information-signed",
+      "budget": 1024,
+      "route": "information",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b2048-interleave-confidence",
+      "budget": 2048,
+      "route": "interleave",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b2048-interleave-signed",
+      "budget": 2048,
+      "route": "interleave",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b2048-information-confidence",
+      "budget": 2048,
+      "route": "information",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b2048-information-signed",
+      "budget": 2048,
+      "route": "information",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b4096-interleave-confidence",
+      "budget": 4096,
+      "route": "interleave",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b4096-interleave-signed",
+      "budget": 4096,
+      "route": "interleave",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b4096-information-confidence",
+      "budget": 4096,
+      "route": "information",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "b4096-information-signed",
+      "budget": 4096,
+      "route": "information",
+      "aggregator": "signed",
+      "max_actions": 16
+    }
+  ],
+  "controls": [
+    {
+      "policy_id": "control-b1024-cot-only-confidence",
+      "budget": 1024,
+      "route": "cot_only",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b1024-cot-only-signed",
+      "budget": 1024,
+      "route": "cot_only",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b1024-pal-only-confidence",
+      "budget": 1024,
+      "route": "pal_only",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b1024-pal-only-signed",
+      "budget": 1024,
+      "route": "pal_only",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b2048-cot-only-confidence",
+      "budget": 2048,
+      "route": "cot_only",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b2048-cot-only-signed",
+      "budget": 2048,
+      "route": "cot_only",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b2048-pal-only-confidence",
+      "budget": 2048,
+      "route": "pal_only",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b2048-pal-only-signed",
+      "budget": 2048,
+      "route": "pal_only",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b4096-cot-only-confidence",
+      "budget": 4096,
+      "route": "cot_only",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b4096-cot-only-signed",
+      "budget": 4096,
+      "route": "cot_only",
+      "aggregator": "signed",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b4096-pal-only-confidence",
+      "budget": 4096,
+      "route": "pal_only",
+      "aggregator": "confidence",
+      "max_actions": 16
+    },
+    {
+      "policy_id": "control-b4096-pal-only-signed",
+      "budget": 4096,
+      "route": "pal_only",
+      "aggregator": "signed",
+      "max_actions": 16
+    }
+  ],
+  "metrics": {
+    "dev_even250": {
+      "b1024-interleave-confidence": {
+        "problems": 250,
+        "accepted": 246,
+        "correct": 121,
+        "coverage": 0.984,
+        "correct_overall": 0.484,
+        "conditional_risk": 0.508130081300813,
+        "total_cost": 151527,
+        "mean_cost": 606.108,
+        "actions": 1481,
+        "mean_actions": 5.924,
+        "invariance_stops": 7,
+        "terminal_reasons": {
+          "budget_guard": 243,
+          "winner_invariant": 7
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b1024-interleave-signed": {
+        "problems": 250,
+        "accepted": 109,
+        "correct": 68,
+        "coverage": 0.436,
+        "correct_overall": 0.272,
+        "conditional_risk": 0.3761467889908257,
+        "total_cost": 151587,
+        "mean_cost": 606.348,
+        "actions": 1486,
+        "mean_actions": 5.944,
+        "invariance_stops": 8,
+        "terminal_reasons": {
+          "budget_guard": 242,
+          "winner_invariant": 8
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b1024-information-confidence": {
+        "problems": 250,
+        "accepted": 246,
+        "correct": 114,
+        "coverage": 0.984,
+        "correct_overall": 0.456,
+        "conditional_risk": 0.5365853658536586,
+        "total_cost": 149660,
+        "mean_cost": 598.64,
+        "actions": 1575,
+        "mean_actions": 6.3,
+        "invariance_stops": 14,
+        "terminal_reasons": {
+          "budget_guard": 236,
+          "winner_invariant": 14
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b1024-information-signed": {
+        "problems": 250,
+        "accepted": 112,
+        "correct": 66,
+        "coverage": 0.448,
+        "correct_overall": 0.264,
+        "conditional_risk": 0.4107142857142857,
+        "total_cost": 150610,
+        "mean_cost": 602.44,
+        "actions": 1600,
+        "mean_actions": 6.4,
+        "invariance_stops": 8,
+        "terminal_reasons": {
+          "budget_guard": 242,
+          "winner_invariant": 8
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b2048-interleave-confidence": {
+        "problems": 250,
+        "accepted": 249,
+        "correct": 138,
+        "coverage": 0.996,
+        "correct_overall": 0.552,
+        "conditional_risk": 0.4457831325301205,
+        "total_cost": 333726,
+        "mean_cost": 1334.904,
+        "actions": 2963,
+        "mean_actions": 11.852,
+        "invariance_stops": 86,
+        "terminal_reasons": {
+          "budget_guard": 130,
+          "winner_invariant": 86,
+          "action_limit": 34
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b2048-interleave-signed": {
+        "problems": 250,
+        "accepted": 124,
+        "correct": 70,
+        "coverage": 0.496,
+        "correct_overall": 0.28,
+        "conditional_risk": 0.43548387096774194,
+        "total_cost": 341897,
+        "mean_cost": 1367.588,
+        "actions": 3086,
+        "mean_actions": 12.344,
+        "invariance_stops": 39,
+        "terminal_reasons": {
+          "budget_guard": 132,
+          "winner_invariant": 39,
+          "action_limit": 79
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b2048-information-confidence": {
+        "problems": 250,
+        "accepted": 249,
+        "correct": 135,
+        "coverage": 0.996,
+        "correct_overall": 0.54,
+        "conditional_risk": 0.4578313253012048,
+        "total_cost": 330101,
+        "mean_cost": 1320.404,
+        "actions": 3033,
+        "mean_actions": 12.132,
+        "invariance_stops": 87,
+        "terminal_reasons": {
+          "budget_guard": 124,
+          "winner_invariant": 87,
+          "action_limit": 39
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b2048-information-signed": {
+        "problems": 250,
+        "accepted": 125,
+        "correct": 70,
+        "coverage": 0.5,
+        "correct_overall": 0.28,
+        "conditional_risk": 0.44,
+        "total_cost": 341200,
+        "mean_cost": 1364.8,
+        "actions": 3131,
+        "mean_actions": 12.524,
+        "invariance_stops": 38,
+        "terminal_reasons": {
+          "budget_guard": 128,
+          "winner_invariant": 38,
+          "action_limit": 84
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b4096-interleave-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 140,
+        "coverage": 1.0,
+        "correct_overall": 0.56,
+        "conditional_risk": 0.44,
+        "total_cost": 464666,
+        "mean_cost": 1858.664,
+        "actions": 3648,
+        "mean_actions": 14.592,
+        "invariance_stops": 126,
+        "terminal_reasons": {
+          "winner_invariant": 126,
+          "action_limit": 102,
+          "budget_guard": 22
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b4096-interleave-signed": {
+        "problems": 250,
+        "accepted": 133,
+        "correct": 74,
+        "coverage": 0.532,
+        "correct_overall": 0.296,
+        "conditional_risk": 0.44360902255639095,
+        "total_cost": 479586,
+        "mean_cost": 1918.344,
+        "actions": 3824,
+        "mean_actions": 15.296,
+        "invariance_stops": 48,
+        "terminal_reasons": {
+          "winner_invariant": 48,
+          "action_limit": 180,
+          "budget_guard": 22
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b4096-information-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 141,
+        "coverage": 1.0,
+        "correct_overall": 0.564,
+        "conditional_risk": 0.436,
+        "total_cost": 458470,
+        "mean_cost": 1833.88,
+        "actions": 3658,
+        "mean_actions": 14.632,
+        "invariance_stops": 123,
+        "terminal_reasons": {
+          "winner_invariant": 123,
+          "action_limit": 108,
+          "budget_guard": 19
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "b4096-information-signed": {
+        "problems": 250,
+        "accepted": 133,
+        "correct": 74,
+        "coverage": 0.532,
+        "correct_overall": 0.296,
+        "conditional_risk": 0.44360902255639095,
+        "total_cost": 476429,
+        "mean_cost": 1905.716,
+        "actions": 3829,
+        "mean_actions": 15.316,
+        "invariance_stops": 50,
+        "terminal_reasons": {
+          "winner_invariant": 50,
+          "action_limit": 182,
+          "budget_guard": 18
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b1024-cot-only-confidence": {
+        "problems": 250,
+        "accepted": 245,
+        "correct": 113,
+        "coverage": 0.98,
+        "correct_overall": 0.452,
+        "conditional_risk": 0.5387755102040817,
+        "total_cost": 150921,
+        "mean_cost": 603.684,
+        "actions": 1089,
+        "mean_actions": 4.356,
+        "invariance_stops": 36,
+        "terminal_reasons": {
+          "budget_guard": 209,
+          "winner_invariant": 36,
+          "actions_exhausted": 5
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b1024-cot-only-signed": {
+        "problems": 250,
+        "accepted": 94,
+        "correct": 58,
+        "coverage": 0.376,
+        "correct_overall": 0.232,
+        "conditional_risk": 0.3829787234042553,
+        "total_cost": 152697,
+        "mean_cost": 610.788,
+        "actions": 1116,
+        "mean_actions": 4.464,
+        "invariance_stops": 16,
+        "terminal_reasons": {
+          "budget_guard": 215,
+          "actions_exhausted": 19,
+          "winner_invariant": 16
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b1024-pal-only-confidence": {
+        "problems": 250,
+        "accepted": 238,
+        "correct": 94,
+        "coverage": 0.952,
+        "correct_overall": 0.376,
+        "conditional_risk": 0.6050420168067226,
+        "total_cost": 114401,
+        "mean_cost": 457.604,
+        "actions": 1561,
+        "mean_actions": 6.244,
+        "invariance_stops": 64,
+        "terminal_reasons": {
+          "budget_guard": 105,
+          "winner_invariant": 64,
+          "actions_exhausted": 81
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b1024-pal-only-signed": {
+        "problems": 250,
+        "accepted": 105,
+        "correct": 66,
+        "coverage": 0.42,
+        "correct_overall": 0.264,
+        "conditional_risk": 0.37142857142857144,
+        "total_cost": 116272,
+        "mean_cost": 465.088,
+        "actions": 1605,
+        "mean_actions": 6.42,
+        "invariance_stops": 33,
+        "terminal_reasons": {
+          "budget_guard": 105,
+          "winner_invariant": 33,
+          "actions_exhausted": 112
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b2048-cot-only-confidence": {
+        "problems": 250,
+        "accepted": 249,
+        "correct": 123,
+        "coverage": 0.996,
+        "correct_overall": 0.492,
+        "conditional_risk": 0.5060240963855421,
+        "total_cost": 275468,
+        "mean_cost": 1101.872,
+        "actions": 1728,
+        "mean_actions": 6.912,
+        "invariance_stops": 85,
+        "terminal_reasons": {
+          "winner_invariant": 85,
+          "actions_exhausted": 100,
+          "budget_guard": 65
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b2048-cot-only-signed": {
+        "problems": 250,
+        "accepted": 101,
+        "correct": 55,
+        "coverage": 0.404,
+        "correct_overall": 0.22,
+        "conditional_risk": 0.45544554455445546,
+        "total_cost": 284136,
+        "mean_cost": 1136.544,
+        "actions": 1808,
+        "mean_actions": 7.232,
+        "invariance_stops": 26,
+        "terminal_reasons": {
+          "winner_invariant": 26,
+          "actions_exhausted": 158,
+          "budget_guard": 66
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b2048-pal-only-confidence": {
+        "problems": 250,
+        "accepted": 246,
+        "correct": 95,
+        "coverage": 0.984,
+        "correct_overall": 0.38,
+        "conditional_risk": 0.6138211382113821,
+        "total_cost": 155174,
+        "mean_cost": 620.696,
+        "actions": 1863,
+        "mean_actions": 7.452,
+        "invariance_stops": 82,
+        "terminal_reasons": {
+          "actions_exhausted": 161,
+          "winner_invariant": 82,
+          "budget_guard": 7
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b2048-pal-only-signed": {
+        "problems": 250,
+        "accepted": 113,
+        "correct": 70,
+        "coverage": 0.452,
+        "correct_overall": 0.28,
+        "conditional_risk": 0.3805309734513274,
+        "total_cost": 158352,
+        "mean_cost": 633.408,
+        "actions": 1925,
+        "mean_actions": 7.7,
+        "invariance_stops": 36,
+        "terminal_reasons": {
+          "actions_exhausted": 207,
+          "winner_invariant": 36,
+          "budget_guard": 7
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b4096-cot-only-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 124,
+        "coverage": 1.0,
+        "correct_overall": 0.496,
+        "conditional_risk": 0.504,
+        "total_cost": 321341,
+        "mean_cost": 1285.364,
+        "actions": 1869,
+        "mean_actions": 7.476,
+        "invariance_stops": 92,
+        "terminal_reasons": {
+          "winner_invariant": 92,
+          "actions_exhausted": 158
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b4096-cot-only-signed": {
+        "problems": 250,
+        "accepted": 103,
+        "correct": 54,
+        "coverage": 0.412,
+        "correct_overall": 0.216,
+        "conditional_risk": 0.47572815533980584,
+        "total_cost": 332253,
+        "mean_cost": 1329.012,
+        "actions": 1957,
+        "mean_actions": 7.828,
+        "invariance_stops": 27,
+        "terminal_reasons": {
+          "winner_invariant": 27,
+          "actions_exhausted": 223
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b4096-pal-only-confidence": {
+        "problems": 250,
+        "accepted": 247,
+        "correct": 95,
+        "coverage": 0.988,
+        "correct_overall": 0.38,
+        "conditional_risk": 0.6153846153846154,
+        "total_cost": 158762,
+        "mean_cost": 635.048,
+        "actions": 1876,
+        "mean_actions": 7.504,
+        "invariance_stops": 83,
+        "terminal_reasons": {
+          "actions_exhausted": 167,
+          "winner_invariant": 83
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      },
+      "control-b4096-pal-only-signed": {
+        "problems": 250,
+        "accepted": 113,
+        "correct": 70,
+        "coverage": 0.452,
+        "correct_overall": 0.28,
+        "conditional_risk": 0.3805309734513274,
+        "total_cost": 162231,
+        "mean_cost": 648.924,
+        "actions": 1939,
+        "mean_actions": 7.756,
+        "invariance_stops": 36,
+        "terminal_reasons": {
+          "actions_exhausted": 214,
+          "winner_invariant": 36
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "70099702cdb89a4c8c55609fae0ade39064f98bb666aa651175615d500ea6a1b"
+      }
+    },
+    "evaluation_odd250": {
+      "b1024-interleave-confidence": {
+        "problems": 250,
+        "accepted": 243,
+        "correct": 131,
+        "coverage": 0.972,
+        "correct_overall": 0.524,
+        "conditional_risk": 0.4609053497942387,
+        "total_cost": 150033,
+        "mean_cost": 600.132,
+        "actions": 1526,
+        "mean_actions": 6.104,
+        "invariance_stops": 17,
+        "terminal_reasons": {
+          "budget_guard": 233,
+          "winner_invariant": 17
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b1024-interleave-signed": {
+        "problems": 250,
+        "accepted": 109,
+        "correct": 74,
+        "coverage": 0.436,
+        "correct_overall": 0.296,
+        "conditional_risk": 0.3211009174311927,
+        "total_cost": 150985,
+        "mean_cost": 603.94,
+        "actions": 1550,
+        "mean_actions": 6.2,
+        "invariance_stops": 7,
+        "terminal_reasons": {
+          "budget_guard": 240,
+          "winner_invariant": 7,
+          "action_limit": 3
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b1024-information-confidence": {
+        "problems": 250,
+        "accepted": 243,
+        "correct": 128,
+        "coverage": 0.972,
+        "correct_overall": 0.512,
+        "conditional_risk": 0.4732510288065844,
+        "total_cost": 148848,
+        "mean_cost": 595.392,
+        "actions": 1607,
+        "mean_actions": 6.428,
+        "invariance_stops": 19,
+        "terminal_reasons": {
+          "budget_guard": 231,
+          "winner_invariant": 19
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b1024-information-signed": {
+        "problems": 250,
+        "accepted": 107,
+        "correct": 72,
+        "coverage": 0.428,
+        "correct_overall": 0.288,
+        "conditional_risk": 0.32710280373831774,
+        "total_cost": 150082,
+        "mean_cost": 600.328,
+        "actions": 1650,
+        "mean_actions": 6.6,
+        "invariance_stops": 9,
+        "terminal_reasons": {
+          "budget_guard": 237,
+          "winner_invariant": 9,
+          "action_limit": 4
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b2048-interleave-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 138,
+        "coverage": 1.0,
+        "correct_overall": 0.552,
+        "conditional_risk": 0.448,
+        "total_cost": 330516,
+        "mean_cost": 1322.064,
+        "actions": 3009,
+        "mean_actions": 12.036,
+        "invariance_stops": 96,
+        "terminal_reasons": {
+          "budget_guard": 120,
+          "winner_invariant": 96,
+          "action_limit": 34
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b2048-interleave-signed": {
+        "problems": 250,
+        "accepted": 123,
+        "correct": 70,
+        "coverage": 0.492,
+        "correct_overall": 0.28,
+        "conditional_risk": 0.43089430894308944,
+        "total_cost": 338399,
+        "mean_cost": 1353.596,
+        "actions": 3153,
+        "mean_actions": 12.612,
+        "invariance_stops": 47,
+        "terminal_reasons": {
+          "budget_guard": 123,
+          "winner_invariant": 47,
+          "action_limit": 80
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b2048-information-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 134,
+        "coverage": 1.0,
+        "correct_overall": 0.536,
+        "conditional_risk": 0.464,
+        "total_cost": 324513,
+        "mean_cost": 1298.052,
+        "actions": 3015,
+        "mean_actions": 12.06,
+        "invariance_stops": 97,
+        "terminal_reasons": {
+          "budget_guard": 118,
+          "winner_invariant": 97,
+          "action_limit": 35
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b2048-information-signed": {
+        "problems": 250,
+        "accepted": 126,
+        "correct": 74,
+        "coverage": 0.504,
+        "correct_overall": 0.296,
+        "conditional_risk": 0.4126984126984127,
+        "total_cost": 335613,
+        "mean_cost": 1342.452,
+        "actions": 3164,
+        "mean_actions": 12.656,
+        "invariance_stops": 48,
+        "terminal_reasons": {
+          "budget_guard": 120,
+          "winner_invariant": 48,
+          "action_limit": 82
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b4096-interleave-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 148,
+        "coverage": 1.0,
+        "correct_overall": 0.592,
+        "conditional_risk": 0.408,
+        "total_cost": 448445,
+        "mean_cost": 1793.78,
+        "actions": 3626,
+        "mean_actions": 14.504,
+        "invariance_stops": 130,
+        "terminal_reasons": {
+          "winner_invariant": 130,
+          "action_limit": 101,
+          "budget_guard": 19
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b4096-interleave-signed": {
+        "problems": 250,
+        "accepted": 132,
+        "correct": 75,
+        "coverage": 0.528,
+        "correct_overall": 0.3,
+        "conditional_risk": 0.4318181818181818,
+        "total_cost": 461332,
+        "mean_cost": 1845.328,
+        "actions": 3819,
+        "mean_actions": 15.276,
+        "invariance_stops": 52,
+        "terminal_reasons": {
+          "action_limit": 179,
+          "winner_invariant": 52,
+          "budget_guard": 19
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b4096-information-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 148,
+        "coverage": 1.0,
+        "correct_overall": 0.592,
+        "conditional_risk": 0.408,
+        "total_cost": 443971,
+        "mean_cost": 1775.884,
+        "actions": 3623,
+        "mean_actions": 14.492,
+        "invariance_stops": 126,
+        "terminal_reasons": {
+          "winner_invariant": 126,
+          "action_limit": 106,
+          "budget_guard": 18
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "b4096-information-signed": {
+        "problems": 250,
+        "accepted": 131,
+        "correct": 75,
+        "coverage": 0.524,
+        "correct_overall": 0.3,
+        "conditional_risk": 0.42748091603053434,
+        "total_cost": 461060,
+        "mean_cost": 1844.24,
+        "actions": 3819,
+        "mean_actions": 15.276,
+        "invariance_stops": 52,
+        "terminal_reasons": {
+          "action_limit": 180,
+          "winner_invariant": 52,
+          "budget_guard": 18
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b1024-cot-only-confidence": {
+        "problems": 250,
+        "accepted": 247,
+        "correct": 120,
+        "coverage": 0.988,
+        "correct_overall": 0.48,
+        "conditional_risk": 0.5141700404858299,
+        "total_cost": 147925,
+        "mean_cost": 591.7,
+        "actions": 1131,
+        "mean_actions": 4.524,
+        "invariance_stops": 42,
+        "terminal_reasons": {
+          "budget_guard": 201,
+          "winner_invariant": 42,
+          "actions_exhausted": 7
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b1024-cot-only-signed": {
+        "problems": 250,
+        "accepted": 100,
+        "correct": 67,
+        "coverage": 0.4,
+        "correct_overall": 0.268,
+        "conditional_risk": 0.33,
+        "total_cost": 150038,
+        "mean_cost": 600.152,
+        "actions": 1163,
+        "mean_actions": 4.652,
+        "invariance_stops": 22,
+        "terminal_reasons": {
+          "budget_guard": 205,
+          "winner_invariant": 22,
+          "actions_exhausted": 23
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b1024-pal-only-confidence": {
+        "problems": 250,
+        "accepted": 233,
+        "correct": 115,
+        "coverage": 0.932,
+        "correct_overall": 0.46,
+        "conditional_risk": 0.5064377682403434,
+        "total_cost": 112840,
+        "mean_cost": 451.36,
+        "actions": 1544,
+        "mean_actions": 6.176,
+        "invariance_stops": 77,
+        "terminal_reasons": {
+          "actions_exhausted": 72,
+          "winner_invariant": 77,
+          "budget_guard": 101
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b1024-pal-only-signed": {
+        "problems": 250,
+        "accepted": 93,
+        "correct": 53,
+        "coverage": 0.372,
+        "correct_overall": 0.212,
+        "conditional_risk": 0.43010752688172044,
+        "total_cost": 115579,
+        "mean_cost": 462.316,
+        "actions": 1600,
+        "mean_actions": 6.4,
+        "invariance_stops": 37,
+        "terminal_reasons": {
+          "actions_exhausted": 111,
+          "winner_invariant": 37,
+          "budget_guard": 102
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b2048-cot-only-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 123,
+        "coverage": 1.0,
+        "correct_overall": 0.492,
+        "conditional_risk": 0.508,
+        "total_cost": 259690,
+        "mean_cost": 1038.76,
+        "actions": 1703,
+        "mean_actions": 6.812,
+        "invariance_stops": 105,
+        "terminal_reasons": {
+          "winner_invariant": 105,
+          "budget_guard": 59,
+          "actions_exhausted": 86
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b2048-cot-only-signed": {
+        "problems": 250,
+        "accepted": 104,
+        "correct": 64,
+        "coverage": 0.416,
+        "correct_overall": 0.256,
+        "conditional_risk": 0.38461538461538464,
+        "total_cost": 270951,
+        "mean_cost": 1083.804,
+        "actions": 1803,
+        "mean_actions": 7.212,
+        "invariance_stops": 41,
+        "terminal_reasons": {
+          "actions_exhausted": 149,
+          "winner_invariant": 41,
+          "budget_guard": 60
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b2048-pal-only-confidence": {
+        "problems": 250,
+        "accepted": 243,
+        "correct": 115,
+        "coverage": 0.972,
+        "correct_overall": 0.46,
+        "conditional_risk": 0.5267489711934157,
+        "total_cost": 154279,
+        "mean_cost": 617.116,
+        "actions": 1837,
+        "mean_actions": 7.348,
+        "invariance_stops": 91,
+        "terminal_reasons": {
+          "actions_exhausted": 144,
+          "winner_invariant": 91,
+          "budget_guard": 15
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b2048-pal-only-signed": {
+        "problems": 250,
+        "accepted": 99,
+        "correct": 59,
+        "coverage": 0.396,
+        "correct_overall": 0.236,
+        "conditional_risk": 0.40404040404040403,
+        "total_cost": 158240,
+        "mean_cost": 632.96,
+        "actions": 1910,
+        "mean_actions": 7.64,
+        "invariance_stops": 40,
+        "terminal_reasons": {
+          "actions_exhausted": 195,
+          "winner_invariant": 40,
+          "budget_guard": 15
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b4096-cot-only-confidence": {
+        "problems": 250,
+        "accepted": 250,
+        "correct": 124,
+        "coverage": 1.0,
+        "correct_overall": 0.496,
+        "conditional_risk": 0.504,
+        "total_cost": 297088,
+        "mean_cost": 1188.352,
+        "actions": 1832,
+        "mean_actions": 7.328,
+        "invariance_stops": 110,
+        "terminal_reasons": {
+          "winner_invariant": 110,
+          "actions_exhausted": 140
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b4096-cot-only-signed": {
+        "problems": 250,
+        "accepted": 108,
+        "correct": 66,
+        "coverage": 0.432,
+        "correct_overall": 0.264,
+        "conditional_risk": 0.3888888888888889,
+        "total_cost": 310048,
+        "mean_cost": 1240.192,
+        "actions": 1938,
+        "mean_actions": 7.752,
+        "invariance_stops": 41,
+        "terminal_reasons": {
+          "actions_exhausted": 209,
+          "winner_invariant": 41
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b4096-pal-only-confidence": {
+        "problems": 250,
+        "accepted": 243,
+        "correct": 116,
+        "coverage": 0.972,
+        "correct_overall": 0.464,
+        "conditional_risk": 0.522633744855967,
+        "total_cost": 162204,
+        "mean_cost": 648.816,
+        "actions": 1865,
+        "mean_actions": 7.46,
+        "invariance_stops": 92,
+        "terminal_reasons": {
+          "actions_exhausted": 158,
+          "winner_invariant": 92
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      },
+      "control-b4096-pal-only-signed": {
+        "problems": 250,
+        "accepted": 99,
+        "correct": 59,
+        "coverage": 0.396,
+        "correct_overall": 0.236,
+        "conditional_risk": 0.40404040404040403,
+        "total_cost": 166374,
+        "mean_cost": 665.496,
+        "actions": 1939,
+        "mean_actions": 7.756,
+        "invariance_stops": 40,
+        "terminal_reasons": {
+          "actions_exhausted": 210,
+          "winner_invariant": 40
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "0218e42425d7ca6ead00f36f82680d64e3aac9842a3106164dc4d12bdb704174"
+      }
+    },
+    "previous_final125_reused": {
+      "b1024-interleave-confidence": {
+        "problems": 125,
+        "accepted": 118,
+        "correct": 69,
+        "coverage": 0.944,
+        "correct_overall": 0.552,
+        "conditional_risk": 0.4152542372881356,
+        "total_cost": 75632,
+        "mean_cost": 605.056,
+        "actions": 727,
+        "mean_actions": 5.816,
+        "invariance_stops": 6,
+        "terminal_reasons": {
+          "winner_invariant": 6,
+          "budget_guard": 119
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b1024-interleave-signed": {
+        "problems": 125,
+        "accepted": 61,
+        "correct": 42,
+        "coverage": 0.488,
+        "correct_overall": 0.336,
+        "conditional_risk": 0.3114754098360656,
+        "total_cost": 75816,
+        "mean_cost": 606.528,
+        "actions": 731,
+        "mean_actions": 5.848,
+        "invariance_stops": 4,
+        "terminal_reasons": {
+          "winner_invariant": 4,
+          "budget_guard": 121
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b1024-information-confidence": {
+        "problems": 125,
+        "accepted": 118,
+        "correct": 62,
+        "coverage": 0.944,
+        "correct_overall": 0.496,
+        "conditional_risk": 0.4745762711864407,
+        "total_cost": 75704,
+        "mean_cost": 605.632,
+        "actions": 765,
+        "mean_actions": 6.12,
+        "invariance_stops": 6,
+        "terminal_reasons": {
+          "winner_invariant": 6,
+          "budget_guard": 119
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b1024-information-signed": {
+        "problems": 125,
+        "accepted": 57,
+        "correct": 40,
+        "coverage": 0.456,
+        "correct_overall": 0.32,
+        "conditional_risk": 0.2982456140350877,
+        "total_cost": 75895,
+        "mean_cost": 607.16,
+        "actions": 768,
+        "mean_actions": 6.144,
+        "invariance_stops": 5,
+        "terminal_reasons": {
+          "winner_invariant": 5,
+          "budget_guard": 119,
+          "action_limit": 1
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b2048-interleave-confidence": {
+        "problems": 125,
+        "accepted": 125,
+        "correct": 74,
+        "coverage": 1.0,
+        "correct_overall": 0.592,
+        "conditional_risk": 0.408,
+        "total_cost": 167327,
+        "mean_cost": 1338.616,
+        "actions": 1482,
+        "mean_actions": 11.856,
+        "invariance_stops": 52,
+        "terminal_reasons": {
+          "winner_invariant": 52,
+          "budget_guard": 58,
+          "action_limit": 15
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b2048-interleave-signed": {
+        "problems": 125,
+        "accepted": 65,
+        "correct": 41,
+        "coverage": 0.52,
+        "correct_overall": 0.328,
+        "conditional_risk": 0.36923076923076925,
+        "total_cost": 171226,
+        "mean_cost": 1369.808,
+        "actions": 1546,
+        "mean_actions": 12.368,
+        "invariance_stops": 27,
+        "terminal_reasons": {
+          "winner_invariant": 27,
+          "budget_guard": 61,
+          "action_limit": 37
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b2048-information-confidence": {
+        "problems": 125,
+        "accepted": 125,
+        "correct": 72,
+        "coverage": 1.0,
+        "correct_overall": 0.576,
+        "conditional_risk": 0.424,
+        "total_cost": 165518,
+        "mean_cost": 1324.144,
+        "actions": 1491,
+        "mean_actions": 11.928,
+        "invariance_stops": 49,
+        "terminal_reasons": {
+          "winner_invariant": 49,
+          "budget_guard": 59,
+          "action_limit": 17
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b2048-information-signed": {
+        "problems": 125,
+        "accepted": 70,
+        "correct": 44,
+        "coverage": 0.56,
+        "correct_overall": 0.352,
+        "conditional_risk": 0.37142857142857144,
+        "total_cost": 170923,
+        "mean_cost": 1367.384,
+        "actions": 1555,
+        "mean_actions": 12.44,
+        "invariance_stops": 28,
+        "terminal_reasons": {
+          "winner_invariant": 28,
+          "budget_guard": 60,
+          "action_limit": 37
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b4096-interleave-confidence": {
+        "problems": 125,
+        "accepted": 125,
+        "correct": 80,
+        "coverage": 1.0,
+        "correct_overall": 0.64,
+        "conditional_risk": 0.36,
+        "total_cost": 230533,
+        "mean_cost": 1844.264,
+        "actions": 1811,
+        "mean_actions": 14.488,
+        "invariance_stops": 67,
+        "terminal_reasons": {
+          "winner_invariant": 67,
+          "budget_guard": 9,
+          "action_limit": 49
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b4096-interleave-signed": {
+        "problems": 125,
+        "accepted": 72,
+        "correct": 44,
+        "coverage": 0.576,
+        "correct_overall": 0.352,
+        "conditional_risk": 0.3888888888888889,
+        "total_cost": 237832,
+        "mean_cost": 1902.656,
+        "actions": 1903,
+        "mean_actions": 15.224,
+        "invariance_stops": 29,
+        "terminal_reasons": {
+          "winner_invariant": 29,
+          "budget_guard": 9,
+          "action_limit": 87
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b4096-information-confidence": {
+        "problems": 125,
+        "accepted": 125,
+        "correct": 80,
+        "coverage": 1.0,
+        "correct_overall": 0.64,
+        "conditional_risk": 0.36,
+        "total_cost": 229184,
+        "mean_cost": 1833.472,
+        "actions": 1810,
+        "mean_actions": 14.48,
+        "invariance_stops": 64,
+        "terminal_reasons": {
+          "winner_invariant": 64,
+          "budget_guard": 9,
+          "action_limit": 52
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "b4096-information-signed": {
+        "problems": 125,
+        "accepted": 72,
+        "correct": 44,
+        "coverage": 0.576,
+        "correct_overall": 0.352,
+        "conditional_risk": 0.3888888888888889,
+        "total_cost": 237483,
+        "mean_cost": 1899.864,
+        "actions": 1901,
+        "mean_actions": 15.208,
+        "invariance_stops": 29,
+        "terminal_reasons": {
+          "winner_invariant": 29,
+          "budget_guard": 9,
+          "action_limit": 87
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b1024-cot-only-confidence": {
+        "problems": 125,
+        "accepted": 123,
+        "correct": 60,
+        "coverage": 0.984,
+        "correct_overall": 0.48,
+        "conditional_risk": 0.5121951219512195,
+        "total_cost": 75655,
+        "mean_cost": 605.24,
+        "actions": 549,
+        "mean_actions": 4.392,
+        "invariance_stops": 19,
+        "terminal_reasons": {
+          "winner_invariant": 19,
+          "budget_guard": 102,
+          "actions_exhausted": 4
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b1024-cot-only-signed": {
+        "problems": 125,
+        "accepted": 54,
+        "correct": 35,
+        "coverage": 0.432,
+        "correct_overall": 0.28,
+        "conditional_risk": 0.35185185185185186,
+        "total_cost": 76291,
+        "mean_cost": 610.328,
+        "actions": 558,
+        "mean_actions": 4.464,
+        "invariance_stops": 11,
+        "terminal_reasons": {
+          "winner_invariant": 11,
+          "budget_guard": 103,
+          "actions_exhausted": 11
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b1024-pal-only-confidence": {
+        "problems": 125,
+        "accepted": 113,
+        "correct": 59,
+        "coverage": 0.904,
+        "correct_overall": 0.472,
+        "conditional_risk": 0.4778761061946903,
+        "total_cost": 57852,
+        "mean_cost": 462.816,
+        "actions": 751,
+        "mean_actions": 6.008,
+        "invariance_stops": 38,
+        "terminal_reasons": {
+          "winner_invariant": 38,
+          "budget_guard": 57,
+          "actions_exhausted": 30
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b1024-pal-only-signed": {
+        "problems": 125,
+        "accepted": 55,
+        "correct": 34,
+        "coverage": 0.44,
+        "correct_overall": 0.272,
+        "conditional_risk": 0.38181818181818183,
+        "total_cost": 59288,
+        "mean_cost": 474.304,
+        "actions": 778,
+        "mean_actions": 6.224,
+        "invariance_stops": 19,
+        "terminal_reasons": {
+          "winner_invariant": 19,
+          "budget_guard": 58,
+          "actions_exhausted": 48
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b2048-cot-only-confidence": {
+        "problems": 125,
+        "accepted": 125,
+        "correct": 65,
+        "coverage": 1.0,
+        "correct_overall": 0.52,
+        "conditional_risk": 0.48,
+        "total_cost": 132559,
+        "mean_cost": 1060.472,
+        "actions": 843,
+        "mean_actions": 6.744,
+        "invariance_stops": 53,
+        "terminal_reasons": {
+          "winner_invariant": 53,
+          "budget_guard": 33,
+          "actions_exhausted": 39
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b2048-cot-only-signed": {
+        "problems": 125,
+        "accepted": 56,
+        "correct": 34,
+        "coverage": 0.448,
+        "correct_overall": 0.272,
+        "conditional_risk": 0.39285714285714285,
+        "total_cost": 137784,
+        "mean_cost": 1102.272,
+        "actions": 886,
+        "mean_actions": 7.088,
+        "invariance_stops": 23,
+        "terminal_reasons": {
+          "winner_invariant": 23,
+          "budget_guard": 34,
+          "actions_exhausted": 68
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b2048-pal-only-confidence": {
+        "problems": 125,
+        "accepted": 119,
+        "correct": 58,
+        "coverage": 0.952,
+        "correct_overall": 0.464,
+        "conditional_risk": 0.5126050420168067,
+        "total_cost": 80240,
+        "mean_cost": 641.92,
+        "actions": 913,
+        "mean_actions": 7.304,
+        "invariance_stops": 49,
+        "terminal_reasons": {
+          "winner_invariant": 49,
+          "budget_guard": 7,
+          "actions_exhausted": 69
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b2048-pal-only-signed": {
+        "problems": 125,
+        "accepted": 58,
+        "correct": 37,
+        "coverage": 0.464,
+        "correct_overall": 0.296,
+        "conditional_risk": 0.3620689655172414,
+        "total_cost": 82518,
+        "mean_cost": 660.144,
+        "actions": 954,
+        "mean_actions": 7.632,
+        "invariance_stops": 21,
+        "terminal_reasons": {
+          "winner_invariant": 21,
+          "budget_guard": 7,
+          "actions_exhausted": 97
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b4096-cot-only-confidence": {
+        "problems": 125,
+        "accepted": 125,
+        "correct": 66,
+        "coverage": 1.0,
+        "correct_overall": 0.528,
+        "conditional_risk": 0.472,
+        "total_cost": 152544,
+        "mean_cost": 1220.352,
+        "actions": 917,
+        "mean_actions": 7.336,
+        "invariance_stops": 54,
+        "terminal_reasons": {
+          "winner_invariant": 54,
+          "actions_exhausted": 71
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b4096-cot-only-signed": {
+        "problems": 125,
+        "accepted": 58,
+        "correct": 35,
+        "coverage": 0.464,
+        "correct_overall": 0.28,
+        "conditional_risk": 0.39655172413793105,
+        "total_cost": 158099,
+        "mean_cost": 1264.792,
+        "actions": 962,
+        "mean_actions": 7.696,
+        "invariance_stops": 23,
+        "terminal_reasons": {
+          "winner_invariant": 23,
+          "actions_exhausted": 102
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b4096-pal-only-confidence": {
+        "problems": 125,
+        "accepted": 119,
+        "correct": 59,
+        "coverage": 0.952,
+        "correct_overall": 0.472,
+        "conditional_risk": 0.5042016806722689,
+        "total_cost": 84683,
+        "mean_cost": 677.464,
+        "actions": 927,
+        "mean_actions": 7.416,
+        "invariance_stops": 49,
+        "terminal_reasons": {
+          "winner_invariant": 49,
+          "actions_exhausted": 76
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      },
+      "control-b4096-pal-only-signed": {
+        "problems": 125,
+        "accepted": 58,
+        "correct": 37,
+        "coverage": 0.464,
+        "correct_overall": 0.296,
+        "conditional_risk": 0.3620689655172414,
+        "total_cost": 86961,
+        "mean_cost": 695.688,
+        "actions": 968,
+        "mean_actions": 7.744,
+        "invariance_stops": 21,
+        "terminal_reasons": {
+          "winner_invariant": 21,
+          "actions_exhausted": 104
+        },
+        "cost_unit": "generated_solution_tokens",
+        "population_sha256": "a8c0419ae1983feb8f4a5af26575f2d297db18506d486f0901277856699a874e"
+      }
+    }
+  },
+  "paired": {
+    "dev_even250": {
+      "b1024-information-confidence": {
+        "control": "b1024-interleave-confidence",
+        "problems": 250,
+        "both_correct": 103,
+        "information_only": 11,
+        "interleave_only": 18,
+        "neither_correct": 118,
+        "mean_cost_difference": -7.467999999999961
+      },
+      "b1024-information-signed": {
+        "control": "b1024-interleave-signed",
+        "problems": 250,
+        "both_correct": 55,
+        "information_only": 11,
+        "interleave_only": 13,
+        "neither_correct": 171,
+        "mean_cost_difference": -3.9079999999999018
+      },
+      "b2048-information-confidence": {
+        "control": "b2048-interleave-confidence",
+        "problems": 250,
+        "both_correct": 129,
+        "information_only": 6,
+        "interleave_only": 9,
+        "neither_correct": 106,
+        "mean_cost_difference": -14.5
+      },
+      "b2048-information-signed": {
+        "control": "b2048-interleave-signed",
+        "problems": 250,
+        "both_correct": 69,
+        "information_only": 1,
+        "interleave_only": 1,
+        "neither_correct": 179,
+        "mean_cost_difference": -2.788000000000011
+      },
+      "b4096-information-confidence": {
+        "control": "b4096-interleave-confidence",
+        "problems": 250,
+        "both_correct": 139,
+        "information_only": 2,
+        "interleave_only": 1,
+        "neither_correct": 108,
+        "mean_cost_difference": -24.783999999999878
+      },
+      "b4096-information-signed": {
+        "control": "b4096-interleave-signed",
+        "problems": 250,
+        "both_correct": 74,
+        "information_only": 0,
+        "interleave_only": 0,
+        "neither_correct": 176,
+        "mean_cost_difference": -12.628000000000156
+      }
+    },
+    "evaluation_odd250": {
+      "b1024-information-confidence": {
+        "control": "b1024-interleave-confidence",
+        "problems": 250,
+        "both_correct": 121,
+        "information_only": 7,
+        "interleave_only": 10,
+        "neither_correct": 112,
+        "mean_cost_difference": -4.739999999999895
+      },
+      "b1024-information-signed": {
+        "control": "b1024-interleave-signed",
+        "problems": 250,
+        "both_correct": 67,
+        "information_only": 5,
+        "interleave_only": 7,
+        "neither_correct": 171,
+        "mean_cost_difference": -3.61200000000008
+      },
+      "b2048-information-confidence": {
+        "control": "b2048-interleave-confidence",
+        "problems": 250,
+        "both_correct": 133,
+        "information_only": 1,
+        "interleave_only": 5,
+        "neither_correct": 111,
+        "mean_cost_difference": -24.01200000000017
+      },
+      "b2048-information-signed": {
+        "control": "b2048-interleave-signed",
+        "problems": 250,
+        "both_correct": 70,
+        "information_only": 4,
+        "interleave_only": 0,
+        "neither_correct": 176,
+        "mean_cost_difference": -11.144000000000005
+      },
+      "b4096-information-confidence": {
+        "control": "b4096-interleave-confidence",
+        "problems": 250,
+        "both_correct": 148,
+        "information_only": 0,
+        "interleave_only": 0,
+        "neither_correct": 102,
+        "mean_cost_difference": -17.895999999999958
+      },
+      "b4096-information-signed": {
+        "control": "b4096-interleave-signed",
+        "problems": 250,
+        "both_correct": 75,
+        "information_only": 0,
+        "interleave_only": 0,
+        "neither_correct": 175,
+        "mean_cost_difference": -1.0879999999999654
+      }
+    },
+    "previous_final125_reused": {
+      "b1024-information-confidence": {
+        "control": "b1024-interleave-confidence",
+        "problems": 125,
+        "both_correct": 62,
+        "information_only": 0,
+        "interleave_only": 7,
+        "neither_correct": 56,
+        "mean_cost_difference": 0.5759999999999081
+      },
+      "b1024-information-signed": {
+        "control": "b1024-interleave-signed",
+        "problems": 125,
+        "both_correct": 38,
+        "information_only": 2,
+        "interleave_only": 4,
+        "neither_correct": 81,
+        "mean_cost_difference": 0.6319999999999482
+      },
+      "b2048-information-confidence": {
+        "control": "b2048-interleave-confidence",
+        "problems": 125,
+        "both_correct": 71,
+        "information_only": 1,
+        "interleave_only": 3,
+        "neither_correct": 50,
+        "mean_cost_difference": -14.47199999999998
+      },
+      "b2048-information-signed": {
+        "control": "b2048-interleave-signed",
+        "problems": 125,
+        "both_correct": 41,
+        "information_only": 3,
+        "interleave_only": 0,
+        "neither_correct": 81,
+        "mean_cost_difference": -2.423999999999978
+      },
+      "b4096-information-confidence": {
+        "control": "b4096-interleave-confidence",
+        "problems": 125,
+        "both_correct": 80,
+        "information_only": 0,
+        "interleave_only": 0,
+        "neither_correct": 45,
+        "mean_cost_difference": -10.791999999999916
+      },
+      "b4096-information-signed": {
+        "control": "b4096-interleave-signed",
+        "problems": 125,
+        "both_correct": 44,
+        "information_only": 0,
+        "interleave_only": 0,
+        "neither_correct": 81,
+        "mean_cost_difference": -2.7919999999999163
+      }
+    }
+  },
+  "strongest_observed_baseline": {
+    "policy_id": "F1@16",
+    "population": "evaluation_odd250",
+    "accuracy": 0.592,
+    "problems": 250,
+    "correct": 148,
+    "mean_cost": 1934.096,
+    "cost_unit": "generated_solution_tokens",
+    "budget_matched": false,
+    "source": "out/value/math-primary-cpu/CORRECTED.json",
+    "source_sha256": "4b8517481fc21047abba888b49658dba8656831042aa96186e1b964ea19f225c"
+  },
+  "policy_selection": null,
+  "generalization_established": false,
+  "fresh_benchmark": false,
+  "correctness_certified": false,
+  "cost_excludes": [
+    "prompt and prefill tokens",
+    "teacher-forced confidence computation",
+    "reward model computation",
+    "program execution",
+    "symbolic comparison",
+    "offline calibrator fitting",
+    "collection cost already incurred"
+  ],
+  "historical_collection_cost_refunded": false,
+  "reconstruction_wall_seconds": 130.199621287,
+  "reconstruction_audit_sha256": "c359ae8ea5a64063fed68cd9f7168ea3acb70a041e783885acb5f09bbcb40eb8"
+}

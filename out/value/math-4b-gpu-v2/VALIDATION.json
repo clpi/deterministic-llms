@@ -1,0 +1,328 @@
+{
+  "cohorts": {
+    "math:Qwen/Qwen3-4B-Base": {
+      "attempts": {
+        "math-4b-100-v2": {
+          "elapsed_seconds": 1689.1244337558746,
+          "exit_code": 0,
+          "scope_complete": true,
+          "status": "completed"
+        }
+      },
+      "checkpoint_reconstruction": {
+        "reconstructed_sha256": "2ed50c0ea718fab8b6e93a3bb2cecd742c2a6f72a3727c3f9cbac7672b3d9224",
+        "verified": 16
+      },
+      "cohort": "math:Qwen/Qwen3-4B-Base",
+      "control_passed": false,
+      "controls": {
+        "greedy_argmax": {
+          "expected": 200,
+          "failures": [],
+          "missing": [],
+          "observed": 200,
+          "status": "passed"
+        },
+        "replay_alone_identical": {
+          "expected": 6,
+          "failures": [
+            [
+              1,
+              "cot"
+            ],
+            [
+              2,
+              "cot"
+            ]
+          ],
+          "missing": [],
+          "observed": 6,
+          "status": "failed"
+        },
+        "replay_identical": {
+          "expected": 6,
+          "failures": [],
+          "missing": [],
+          "observed": 6,
+          "status": "passed"
+        }
+      },
+      "cost": {
+        "actual_billing_usd": null,
+        "base_generated_tokens": 159429,
+        "checker_cpu_seconds": null,
+        "checker_generated_tokens": 36044,
+        "checker_result_slots": 8816,
+        "csv_generated_tokens": 35428,
+        "csv_result_slots": 800,
+        "extra_generated_tokens": 104009,
+        "padded_compute_tokens": null,
+        "prompt_prefill_tokens": null,
+        "replay_generation_tokens": null,
+        "retained_generation_tokens": 334910,
+        "reward_input_tokens": 305603,
+        "reward_scored_steps": 3406,
+        "reward_sequences": 1600,
+        "total_compute": null
+      },
+      "errors": [],
+      "expected_problems": 100,
+      "files": {
+        "ARTIFACT_MANIFEST.json": {
+          "bytes": 1043,
+          "sha256": "67704e0c7e6bee681e23e5a71e746008a034fc72b625667669c1a4f67a67cd67"
+        },
+        "CHECKPOINT_IDENTITIES.json": {
+          "bytes": 5240,
+          "sha256": "b76bd487d9113e60291d4104f1710888324ffd0899bcb0b59aa139143d1ff5c5"
+        },
+        "JOB_RECEIPT.json": {
+          "bytes": 16059,
+          "sha256": "e9bdf3efd9013da8302629277eebc3c7fd5625b8fa44b5bfbfafd9c3465e6728"
+        },
+        "manifest-math-Qwen_Qwen3-4B-Base.json": {
+          "bytes": 9805,
+          "sha256": "fd4536b7f23120f4e339912e6f66071c7ba6b66f48d49782fc795375b947df4f"
+        },
+        "math-Qwen_Qwen3-4B-Base-gpu.jsonl": {
+          "bytes": 1550352,
+          "sha256": "9ebab6582e6c9f2f35a589c8339142b13fb13101a57a18fdc02d847491a52020"
+        },
+        "stack-math-Qwen_Qwen3-4B-Base-gpu.jsonl": {
+          "bytes": 1010589,
+          "sha256": "1570d92fcb5e6e4ed0cbd53c41812b026854d1e59c83c1cd9d75c5e723871079"
+        },
+        "stackgen-math-Qwen_Qwen3-4B-Base-gpu.jsonl": {
+          "bytes": 1339721,
+          "sha256": "fffc44e6833bc0378ea6a30b56d9effee6feb8ba101c57182ed7f3f2b60aeacb"
+        },
+        "verify-math-Qwen_Qwen3-4B-Base-gpu.jsonl": {
+          "bytes": 438897,
+          "sha256": "0c02ba3cd8e308fc8e2729fbd38e2a438855016138d5be3cdd8a2a3e6bcd4bb7"
+        }
+      },
+      "generation_complete": true,
+      "model_inputs": {
+        "amendment": "VALUE_AMEND_18",
+        "batched": true,
+        "commit": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "device": "NVIDIA A100-SXM4-80GB",
+        "dtype": "bfloat16",
+        "repo": "Qwen/Qwen3-4B-Base",
+        "torch": "2.15.0+cu132",
+        "weights_sha256": {
+          "model-00001-of-00003.safetensors": "4c807e2503d68ae373d508689d00a41f4b33f33c2536da97ab81a20caddc1241",
+          "model-00002-of-00003.safetensors": "f4707585548b2fc75a6b1d732e8465c62040a8699903c32850781beeb9b27826",
+          "model-00003-of-00003.safetensors": "c7b1aa8fb672de2e00423c99876926022e50b18d4f0d140670788510a27f9965"
+        }
+      },
+      "phases": {
+        "base": {
+          "complete": true,
+          "dataset_identities": [
+            "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+          ],
+          "issues": [],
+          "missing_ids": [],
+          "model_identities": [
+            "{\"batched\":true,\"commit\":\"906bfd4b4dc7f14ee4320094d8b41684abff8539\",\"device\":\"NVIDIA A100-SXM4-80GB\",\"dtype\":\"bfloat16\",\"repo\":\"Qwen/Qwen3-4B-Base\"}"
+          ],
+          "rows": 100,
+          "unexpected_ids": []
+        },
+        "extra": {
+          "complete": true,
+          "dataset_identities": [],
+          "issues": [],
+          "missing_ids": [],
+          "model_identities": [
+            "{\"batched\":true,\"commit\":\"906bfd4b4dc7f14ee4320094d8b41684abff8539\",\"device\":\"NVIDIA A100-SXM4-80GB\",\"dtype\":\"bfloat16\",\"repo\":\"Qwen/Qwen3-4B-Base\"}"
+          ],
+          "rows": 100,
+          "unexpected_ids": []
+        },
+        "stack": {
+          "complete": true,
+          "dataset_identities": [],
+          "issues": [],
+          "missing_ids": [],
+          "model_identities": [
+            "{\"batched\":true,\"commit\":\"906bfd4b4dc7f14ee4320094d8b41684abff8539\",\"device\":\"NVIDIA A100-SXM4-80GB\",\"dtype\":\"bfloat16\",\"repo\":\"Qwen/Qwen3-4B-Base\"}"
+          ],
+          "rows": 100,
+          "unexpected_ids": []
+        },
+        "verify": {
+          "complete": true,
+          "dataset_identities": [],
+          "issues": [],
+          "missing_ids": [],
+          "model_identities": [
+            "{\"batched\":true,\"commit\":\"906bfd4b4dc7f14ee4320094d8b41684abff8539\",\"device\":\"NVIDIA A100-SXM4-80GB\",\"dtype\":\"bfloat16\",\"repo\":\"Qwen/Qwen3-4B-Base\"}"
+          ],
+          "rows": 100,
+          "unexpected_ids": []
+        }
+      },
+      "problem_sha256": "8345e6a493a2bdb8b0a9f12b6b9b72796d55032ced6563e38eaaca0de610d66a",
+      "provider": {
+        "command": [
+          "uv",
+          "run",
+          "-p",
+          "3.13",
+          "https://raw.githubusercontent.com/clpi/deterministic-llms/96f91c67d8d8ad0fb3221836a8e429a668f51b70/harness/hf_run.py",
+          "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+          "--model",
+          "Qwen/Qwen3-4B-Base",
+          "--bench",
+          "math",
+          "--batch",
+          "64",
+          "--seconds",
+          "5100",
+          "--attempt-id",
+          "math-4b-100-v2",
+          "--export-mode",
+          "checkpoints"
+        ],
+        "created_at": "2026-12-06T03:35:43.265Z",
+        "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+        "finished_at": "2026-12-06T04:05:52.583Z",
+        "flavor": "a100-large",
+        "id": "6b14d80f5f905d98005e82a9",
+        "owner": {
+          "id": "647185a23f8330ec73c7c706",
+          "name": "clpi",
+          "type": "user"
+        },
+        "status": {
+          "message": null,
+          "stage": "COMPLETED"
+        },
+        "timeout_seconds": 5400
+      },
+      "provider_attempts": [
+        {
+          "arch": "amd64",
+          "arguments": [],
+          "command": [
+            "uv",
+            "run",
+            "-p",
+            "3.13",
+            "https://raw.githubusercontent.com/clpi/deterministic-llms/96f91c67d8d8ad0fb3221836a8e429a668f51b70/harness/hf_run.py",
+            "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+            "--model",
+            "Qwen/Qwen3-4B-Base",
+            "--bench",
+            "math",
+            "--batch",
+            "64",
+            "--seconds",
+            "5100",
+            "--attempt-id",
+            "math-4b-100-v2",
+            "--export-mode",
+            "checkpoints"
+          ],
+          "created_at": "2026-12-06T03:35:43.265Z",
+          "created_by": {
+            "id": "647185a23f8330ec73c7c706",
+            "name": "clpi"
+          },
+          "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+          "environment_variable_names": [],
+          "finished_at": "2026-12-06T04:05:52.583Z",
+          "flavor": "a100-large",
+          "id": "6b14d80f5f905d98005e82a9",
+          "labels": {
+            "name": "prlm-math100-4b-v2"
+          },
+          "owner": {
+            "id": "647185a23f8330ec73c7c706",
+            "name": "clpi",
+            "type": "user"
+          },
+          "scheduling_timeout_seconds": 300,
+          "secret_names": [],
+          "status": {
+            "message": null,
+            "stage": "COMPLETED"
+          },
+          "timeout_seconds": 5400
+        }
+      ],
+      "receipt": {
+        "campaign_complete": false,
+        "complete": false,
+        "cuda": "13.2",
+        "device": "NVIDIA A100-SXM4-80GB",
+        "elapsed_seconds": 1689.1244337558746,
+        "exit_code": 0,
+        "gpu_memory_bytes": 85094825984,
+        "packages": {
+          "huggingface_hub": "2.6.0",
+          "math-verify": "0.8.0",
+          "numpy": "2.5.3",
+          "pyarrow": "26.0.1",
+          "safetensors": "0.8.0",
+          "sympy": "1.14.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        },
+        "production": true,
+        "scope_complete": true,
+        "source_sha": "96f91c67d8d8ad0fb3221836a8e429a668f51b70"
+      },
+      "reward_inputs": {
+        "batch": 32,
+        "batched": true,
+        "bos": "<|im_start|>",
+        "chunk": 32,
+        "commit": "98d69606595eedbdbbbf0a7d28efdcd462ba6a67",
+        "device": "NVIDIA A100-SXM4-80GB",
+        "dtype": "float32",
+        "repo": "Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B",
+        "torch": "2.15.0+cu132",
+        "weights_sha256": "c1de1109b83e4835855daf766ae4281bd1be38a0a4fd165820b5a3a1498d3ceb"
+      }
+    }
+  },
+  "complete": false,
+  "completion_scope": "Four complete, provenance-checked retained generation cohorts; scientific controls and scorer results are separate.",
+  "control_passed": false,
+  "cost_scope": "Recorded generated tokens and reward input lengths only. Replay, prompt prefill, padding, checker CPU time, total compute and billed dollars are unmeasured. Wrapper elapsed time excludes later archive emission and provider startup.",
+  "datasets": {
+    "gsm8k": {
+      "bytes": 419088,
+      "filename": "main/test-00000-of-00001.parquet",
+      "repo": "openai/gsm8k",
+      "resolved_snapshot_revision": "740312add88f781978c0658806c59bc2815b9866",
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    "math": {
+      "bytes": 446564,
+      "filename": "test.jsonl",
+      "repo": "HuggingFaceH4/MATH-500",
+      "resolved_snapshot_revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    }
+  },
+  "eligible_for_scoring": false,
+  "errors": [
+    "provider cohorts differ: missing=['gsm8k:Qwen/Qwen3-0.6B-Base', 'gsm8k:Qwen/Qwen3-1.7B-Base', 'math:Qwen/Qwen3-1.7B-Base'], unexpected=[]",
+    "missing campaign cohorts: ['gsm8k:Qwen/Qwen3-0.6B-Base', 'gsm8k:Qwen/Qwen3-1.7B-Base', 'math:Qwen/Qwen3-1.7B-Base']"
+  ],
+  "generation_complete": false,
+  "manifest_sha256": "481a5636e0fe690d66c156a36b3b3266091bb7f92e97900ce40136dc30a59272",
+  "pinned_source_files_sha256": "b1a8d0ee7f20371f7b5a8af6e94bc4bd08aa951bf54f3893fc1d70cea95c9175",
+  "schema": "prlm.hf.campaign.v1",
+  "scientific_claims_established": false,
+  "source_pin": "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+  "source_profile": "persistent-v2",
+  "validator_dependencies_sha256": {
+    "evaluation_integrity.py": "54da99f72bdf04becf5add282eef4cebeb562e6f2e476fc914c88b9a47071437"
+  },
+  "validator_sha256": "a2cee2c9689f81c7cf0f2d3c638156716624cb2020266b167ddc1f67e2c9e93d"
+}

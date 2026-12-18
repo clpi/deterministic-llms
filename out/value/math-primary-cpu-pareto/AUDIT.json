@@ -1,0 +1,21 @@
+{
+  "adapter_source_sha256": "a122cc41ea5daa07e0782e351b70d2cead225d8629e3be52915b3ef123e61cfc",
+  "certificate_check": {
+    "complete": true,
+    "domain_configurations": 893871739,
+    "equivalent_frontier_configurations": 158,
+    "expanded_pairs": 6289,
+    "frontier_vectors": 150,
+    "groups_checked": 7,
+    "verified": true
+  },
+  "constrained_choices_rechecked": 2,
+  "correctness_judgments_independently_recomputed": false,
+  "decision_records": 4500,
+  "domain_configurations": 893871739,
+  "metric_options_recounted": 152,
+  "optimizer_source_sha256": "cf75f3a567a1bdcf3381cb1bb82aaa1c0df6f124c6722dd5e1677a62fe68e4cb",
+  "selection_sha256": "c4ecc2306d4cfbda08be537c515888679a3e8410a25e280240a096bbfbc4f621",
+  "split_score_rows_recounted": 4,
+  "verified": true
+}

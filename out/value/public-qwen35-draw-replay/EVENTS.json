@@ -1,0 +1,19 @@
+[
+  {
+    "event": "all_predictions_saved",
+    "payload_sha256": "305725a580e34e73887ea24c1cd623f63b491520c7ef034fb175cce05a0bd435",
+    "records": 18500
+  },
+  {
+    "event": "calibration_graded",
+    "problems": 250
+  },
+  {
+    "event": "selection_frozen",
+    "sha256": "38e9f1fe4d3858986c364f08c11a99af2f85877d4ff39aec5d65f7c76b6672ee"
+  },
+  {
+    "event": "evaluation_graded",
+    "problems": 250
+  }
+]

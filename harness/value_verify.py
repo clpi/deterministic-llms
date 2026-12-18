@@ -11,7 +11,8 @@ verification program per CoT sample trace (Zhou et al. 2023), each executed in t
 summary: F7 (verification-weighted vote) joins the floor; D16 (CodeT dual agreement, Chen et
 al. 2022, with the problem-only checkers) is scored against the per-row best floor rule.
 """
-import glob, json, os, resource, secrets, subprocess, sys, tempfile
+import glob, json, os, secrets, subprocess, sys, tempfile
+from program_limits import limited_source
 import numpy as np
 import value as V
 
@@ -139,15 +140,13 @@ _main()
 
 
 def _sandbox(spec, n):
-    def lim():
-        resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
-        resource.setrlimit(resource.RLIMIT_CPU, (5 * (n + 2), 5 * (n + 2)))
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "p.py")
-        open(f, "w").write(RUNNER)
+        with open(f, "w") as stream:
+            stream.write(limited_source(RUNNER, 5 * (n + 2)))
         try:
             r = subprocess.run([sys.executable, "-I", f], cwd=d, env={}, input=json.dumps(spec), capture_output=True,
-                               timeout=10 + 6 * n, preexec_fn=lim, text=True)
+                               timeout=10 + 6 * n, text=True)
             return r.stdout
         except subprocess.TimeoutExpired:
             return ""

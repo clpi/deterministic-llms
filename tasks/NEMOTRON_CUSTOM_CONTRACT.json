@@ -1,0 +1,13 @@
+{
+  "protocol": "prlm-nemotron-custom-input-v1",
+  "base_math_contract_sha256": "ef4e697a8cfadac7244081b88ed9bef4cfb3bbd743eaffca696d26ce2d945693",
+  "runtime_amendment_sha256": "084e62227f737efb875aa94a1290cec607141ee9f1e98db36cef14d7f02789a0",
+  "purpose": "Reuse the pinned offline reasoning backend on user questions through the shared bounded Action contract.",
+  "input": {"format": "UTF-8 JSONL", "exact_fields": ["id", "problem"], "id": "distinct nonempty string", "problem": "nonempty string", "maximum_records": 500, "maximum_file_bytes": 8388608, "labels_and_solutions": "rejected, including any unexpected field"},
+  "generation": "Same source/model/runtime/prompt/token contracts as the frozen capability run; choose greedy or sampled before execution; per-question seed is 1729 + zero-based input ordinal.",
+  "identity": "Bind exact input file SHA256, canonical ordered question population SHA256, chosen regime, record count and custom protocol into provenance. Custom input is never identified as MATH-500.",
+  "budget": "Reserve 8192 generated tokens per question before invocation; successful charge is actual generated tokens; failure charges full reservation. Prompt tokens are retained separately. At most 500 questions and 4096000 generated tokens per run.",
+  "answer_key": "Exact stripped final boxed answer; no gold-dependent symbolic equivalence or correctness is available to the backend.",
+  "scoring": "No benchmark accuracy or MATH completeness assertion. The MATH grading command rejects this protocol.",
+  "authorization": "This interface launches no provider jobs. Every paid invocation still requires its own budget reservation."
+}

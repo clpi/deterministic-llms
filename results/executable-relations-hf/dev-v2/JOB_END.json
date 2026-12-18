@@ -1,0 +1,56 @@
+{
+  "artifact_export_complete": false,
+  "artifact_export_status": "failed",
+  "attempt_id": "relations-dev-v2",
+  "child_command": [
+    "/usr/bin/python3",
+    "-u",
+    "/tmp/idol-hf-source-tuj4f7u_/harness/executable_relations_hf.py",
+    "--outdir",
+    "/tmp/relations-output/experiment",
+    "--contract",
+    "/tmp/idol-hf-source-tuj4f7u_/tasks/EXECUTABLE_RELATIONS_EXPERIMENT.json",
+    "--seconds",
+    "499",
+    "--phase",
+    "dev",
+    "--source-commit",
+    "6b37cd69f79c86ec653c734b4474f54cabf3fcd8"
+  ],
+  "child_exit_code": 0,
+  "child_seconds": 529,
+  "completion": {
+    "contracts": 6,
+    "independent_scientific_validation_required": true,
+    "path": "experiment/RUN.json",
+    "sha256": "cfcd5238dd7b6cf0ac1dd764f69eac3244db0c893b7ddc468448580cb1ee2e67",
+    "states_per_method": 6,
+    "worker_phase": "dev"
+  },
+  "contract_sha256": "06c07ce5fe5212d875828c1d55c2fb07b0d3835bf143b70a1454d142c40603dc",
+  "credentials_injected": false,
+  "credentials_removed_names": [],
+  "declared_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+  "export_failure": {
+    "message": "checkpoint transport reached its bounded deadline",
+    "type": "DeadlineExceeded"
+  },
+  "final_export_budget": {
+    "available_seconds": 45.0,
+    "deadline_at_wall_seconds": 423.508131698,
+    "qualified_completed_main": false,
+    "started_at_wall_seconds": 378.508131698,
+    "unused_body_headroom_admitted": false
+  },
+  "launcher_exit_code": 1,
+  "phase": "smoke",
+  "provider_image_independently_verified": false,
+  "schema": "prlm.idol-hf.job.v1",
+  "scope_complete": true,
+  "seconds": 539,
+  "shutdown_export_allowance_seconds": 60,
+  "source_sha": "6b37cd69f79c86ec653c734b4474f54cabf3fcd8",
+  "status": "CHILD_COMPLETED",
+  "total_wall_seconds_limit": 599,
+  "wall_seconds": 422.750019358
+}

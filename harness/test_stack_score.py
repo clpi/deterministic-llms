@@ -89,6 +89,26 @@ if __name__ == "__main__":
         Ps[j].ok = lambda k: False
         dec2, _ = SS.nested(Ps, Ms, train, test)
         assert {i: dec[i][0] for i in test} == {i: dec2[i][0] for i in test}
+        # MATH's base is a fitted component too: the held-out labels must not
+        # affect its outer base, any inner base, or final decisions.
+        for p in Ps:
+            p.bench = "math"
+        visited = []
+        original_training_members = SS.training_members
+        def observed_training_members(ps, ms, training):
+            visited.append(set(training))
+            return original_training_members(ps, ms, training)
+        SS.training_members = observed_training_members
+        math_dec, math_choice = SS.nested(Ps, Ms, train, test)
+        assert len(visited) == SS.FOLDS + 1
+        assert visited[0] == set(train)
+        assert all(v < set(train) and v.isdisjoint(test) for v in visited[1:])
+        for i in test:
+            Ps[i].ok = lambda k: False
+        math_dec2, math_choice2 = SS.nested(Ps, Ms, train, test)
+        SS.training_members = original_training_members
+        assert math_choice == math_choice2
+        assert math_dec == math_dec2
         # the full summary
         o = os.path.join(d, "o.json")
         SS.main(o, stk, ver, fresh)
@@ -96,5 +116,12 @@ if __name__ == "__main__":
         assert len(r["rows"]) == 2 and all(x["problems"] == 40 for x in r["rows"].values())
         assert all(x["agreement"]["S17_differs_from_unanimous"] == 0 for x in r["rows"].values())
         assert all(x["tokens"]["S17"] <= x["tokens"]["F0@24"] for x in r["rows"].values())
-        assert isinstance(r["S17_primary"], bool) and isinstance(r["S17_compute"], bool)
+        assert isinstance(r["S17_primary"], bool) and r["S17_compute"] is None
+        assert r["complete"] is False and r["S17_solution_token_bound"] is False
+        assert r["evaluation_amendment"] == "VALUE_AMEND_19"
+        assert r["primary_claim_admissible"] is False and r["generalization_established"] is False
+        assert isinstance(r["historical_pooled_mcnemar_criterion"], bool)
+        assert all(v["selection_bound"]["valid_confidence_bound_for_this_cross_fit"] is False for v in r["rows"].values())
+        assert all(v["empirical_solution_token_frontier"]["frontier"] for v in r["rows"].values())
+        assert all(v["empirical_solution_token_frontier"]["population_identity_checked"] for v in r["rows"].values())
         print("ok", choice, {k: (v["accuracy"], v["fold_choices"]) for k, v in r["rows"].items()})

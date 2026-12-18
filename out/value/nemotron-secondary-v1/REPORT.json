@@ -1,0 +1,54 @@
+{
+  "schema": "prlm.nemotron-capability-report.v1",
+  "phase": "secondary",
+  "complete": true,
+  "model": {
+    "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "revision": "dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f",
+    "dtype": "bfloat16",
+    "trust_remote_code": true,
+    "download_token": false
+  },
+  "dataset": {
+    "repo": "HuggingFaceH4/MATH-500",
+    "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "filename": "test.jsonl",
+    "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+    "population": "indices 0..499 exactly once; already reused benchmark",
+    "generation_input": "index, unique_id and problem only; gold and solutions never passed to backend"
+  },
+  "source_sha": "7b0649f6335c6134854c318f7598ef89f8cbadaf",
+  "effective_contract_sha256": "bbf2dbc495933ba945749a1084c283819c1f6b9413e9fdca05fb74aee91bdb55",
+  "metrics": {
+    "sampled": {
+      "expected": 100,
+      "observed": 100,
+      "correct": 90,
+      "observed_accuracy": 0.9,
+      "truncated": 1,
+      "missing_final_answer": 1,
+      "judge_errors": 0,
+      "generated_tokens": 112994,
+      "prompt_tokens": 11341
+    }
+  },
+  "generated_token_cap": 819200,
+  "generated_token_charge": 112994,
+  "prompt_tokens": 11341,
+  "total_returned_processed_tokens": 124335,
+  "model_loading_wall_seconds": 85.43442569199999,
+  "generation_batch_wall_seconds": 378.8102603880001,
+  "batch_count": 4,
+  "batch_replay_diagnostic": null,
+  "raw_bundle_sha256": "f706e9e5c7d96621f1dae7d017dffe5f46ce4091198f4f1cbdf744ca0ebcee51",
+  "raw_member_count": 23,
+  "pinned_grader_source_sha": "7b0649f6335c6134854c318f7598ef89f8cbadaf",
+  "current_validator_sha256": "b6111a76a8451ff53ea74c9465c1701ab5dffc5f826e260841408e4bfe1ab893",
+  "report_builder_sha256": "b22bd7f9abf0d8df1b3306d6a28cb8eac4648ba0555bdd464a82d93286de3556",
+  "actual_provider_charge_usd": null,
+  "reservation_is_spending": false,
+  "scope": "Separate new-model capability evaluation on reused MATH-500; primary500 and sampled secondary100 are distinct from the original250-question heldout comparison.",
+  "fresh_benchmark": false,
+  "SOTA_established": false,
+  "new_model_generations_by_report": 0
+}

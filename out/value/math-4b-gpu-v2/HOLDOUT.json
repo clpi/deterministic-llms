@@ -1,0 +1,1052 @@
+{
+  "protocol": "prlm-frozen-even-odd-holdout-v1",
+  "rows": {
+    "math:Qwen/Qwen3-4B-Base": {
+      "protocol": "prlm-frozen-even-odd-holdout-v1",
+      "benchmark": "math",
+      "model": "Qwen/Qwen3-4B-Base",
+      "designation": "EXPLORATORY_REUSED_BENCHMARK_INTERNAL_HOLDOUT",
+      "fresh_external_confirmation": false,
+      "test_labels_used_for_selection": false,
+      "split": {
+        "train_ids": [
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            0
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            2
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            4
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            6
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            8
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            10
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            12
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            14
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            16
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            18
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            20
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            22
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            24
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            26
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            28
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            30
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            32
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            34
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            36
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            38
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            40
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            42
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            44
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            46
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            48
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            50
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            52
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            54
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            56
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            58
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            60
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            62
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            64
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            66
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            68
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            70
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            72
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            74
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            76
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            78
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            80
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            82
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            84
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            86
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            88
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            90
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            92
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            94
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            96
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            98
+          ]
+        ],
+        "test_ids": [
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            1
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            3
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            5
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            7
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            9
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            11
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            13
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            15
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            17
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            19
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            21
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            23
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            25
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            27
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            29
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            31
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            33
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            35
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            37
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            39
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            41
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            43
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            45
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            47
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            49
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            51
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            53
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            55
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            57
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            59
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            61
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            63
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            65
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            67
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            69
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            71
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            73
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            75
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            77
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            79
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            81
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            83
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            85
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            87
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            89
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            91
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            93
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            95
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            97
+          ],
+          [
+            "math",
+            "Qwen/Qwen3-4B-Base",
+            99
+          ]
+        ],
+        "train_digest": "ef0b40d0787624279775496ac13fdf85b19b1e1a29e5329ea318eb168166dc21",
+        "test_digest": "97bba94e590831e3569666d7d55cc477b33147c83c46b78df0072cb5440a666a",
+        "rule": "even original question indices train; odd original question indices test"
+      },
+      "configuration": {
+        "protocol": "prlm-frozen-even-odd-holdout-v1",
+        "kind": "member",
+        "choice": "F4",
+        "base_rule": "F4",
+        "feature_confidences": [
+          "mean",
+          "bottom10",
+          "lowest",
+          "tail",
+          "selfcert",
+          "cert_share",
+          "cert_low"
+        ],
+        "inner_folds": 5,
+        "implementation_sha256": {
+          "frozen_holdout.py": "c0bcdb7f80e752834e797d43d9769787126891efec3521413f539287417ed58a",
+          "stack_score.py": "a4a3f3d4102487659d2ce78609d168975a2e3dcdbc5a1b978fb9017be17b7621",
+          "value_search.py": "04419ddf2ec499215c9b876abb4828bc38738a664a2f5f4c03690f66022e4695",
+          "value_verify.py": "847de3342b33e49b1eb3a49cab6c186498584d386ed630e283858d51c6855488",
+          "value_certify.py": "485d2bd177859c3e644f777149efc5d1dcca2873b589d73954bd05bb4142431e",
+          "value.py": "58d31664ccf173ddfa64c1c77196dbb08f83dafbac2e43f85eee8471a29e6bc4"
+        },
+        "training_population_digest": "ef0b40d0787624279775496ac13fdf85b19b1e1a29e5329ea318eb168166dc21",
+        "frozen_floor_rule": "F4"
+      },
+      "configuration_sha256": "d3c49d66799220da55c3a548b10368f61652efbef2a2683c79bc9556838c3a65",
+      "configuration_replay_identical": true,
+      "accuracy": {
+        "frozen_decoder": 0.64,
+        "training_selected_floor": 0.64,
+        "observational_test_best_floor": 0.8
+      },
+      "correct": {
+        "frozen_decoder": 32,
+        "training_selected_floor": 32,
+        "observational_test_best_floor": 40
+      },
+      "test_problems": 50,
+      "comparators": {
+        "training_selected_floor": "F4",
+        "observational_test_best_floor": "F2@24",
+        "test_best_is_deployable_selection": false
+      },
+      "paired_vs_training_selected_floor": {
+        "problems": 50,
+        "a_only_correct": 0,
+        "b_only_correct": 0,
+        "both_correct": 32,
+        "both_incorrect": 18,
+        "accuracy_difference": 0.0,
+        "conditional_exact_mcnemar_p": 1.0,
+        "interpretation": "Per-row exploratory statistic conditional on a fixed training-selected policy and IID paired test questions; benchmark reuse prevents fresh-confirmation claims."
+      },
+      "observed_difference_vs_test_best_floor": -0.16,
+      "mean_solution_tokens": {
+        "frozen_decoder": 1039.8,
+        "training_selected_floor": 1039.8
+      },
+      "total_inference_cost_measured": false,
+      "predictions": [
+        {
+          "index": 1,
+          "candidate_key": 4.0,
+          "solution_tokens": 2251,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 4.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 3,
+          "candidate_key": 0.0,
+          "solution_tokens": 543,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 5,
+          "candidate_key": 1.0,
+          "solution_tokens": 377,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 7,
+          "candidate_key": 3.0,
+          "solution_tokens": 2352,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 3.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 9,
+          "candidate_key": 1.0,
+          "solution_tokens": 1674,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 11,
+          "candidate_key": 2.0,
+          "solution_tokens": 2007,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 13,
+          "candidate_key": 1.0,
+          "solution_tokens": 441,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 15,
+          "candidate_key": 1.0,
+          "solution_tokens": 1801,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 17,
+          "candidate_key": 0.0,
+          "solution_tokens": 364,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 19,
+          "candidate_key": 0.0,
+          "solution_tokens": 1928,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 21,
+          "candidate_key": 7.0,
+          "solution_tokens": 1778,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 7.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 23,
+          "candidate_key": 0.0,
+          "solution_tokens": 943,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 25,
+          "candidate_key": 2.0,
+          "solution_tokens": 2343,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 27,
+          "candidate_key": 0.0,
+          "solution_tokens": 782,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 29,
+          "candidate_key": 0.0,
+          "solution_tokens": 753,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 31,
+          "candidate_key": 0.0,
+          "solution_tokens": 490,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 33,
+          "candidate_key": 3.0,
+          "solution_tokens": 954,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 3.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 35,
+          "candidate_key": 0.0,
+          "solution_tokens": 652,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 37,
+          "candidate_key": 0.0,
+          "solution_tokens": 444,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 39,
+          "candidate_key": 0.0,
+          "solution_tokens": 422,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 41,
+          "candidate_key": 0.0,
+          "solution_tokens": 1146,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 43,
+          "candidate_key": 0.0,
+          "solution_tokens": 1712,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 45,
+          "candidate_key": 0.0,
+          "solution_tokens": 507,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 47,
+          "candidate_key": 0.0,
+          "solution_tokens": 814,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 49,
+          "candidate_key": 0.0,
+          "solution_tokens": 454,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 51,
+          "candidate_key": 0.0,
+          "solution_tokens": 955,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 53,
+          "candidate_key": 1.0,
+          "solution_tokens": 553,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 55,
+          "candidate_key": 0.0,
+          "solution_tokens": 847,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 57,
+          "candidate_key": 0.0,
+          "solution_tokens": 643,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 59,
+          "candidate_key": 0.0,
+          "solution_tokens": 676,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 61,
+          "candidate_key": 0.0,
+          "solution_tokens": 1402,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 63,
+          "candidate_key": 0.0,
+          "solution_tokens": 1676,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 65,
+          "candidate_key": 0.0,
+          "solution_tokens": 250,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 67,
+          "candidate_key": 0.0,
+          "solution_tokens": 725,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 69,
+          "candidate_key": 2.0,
+          "solution_tokens": 2291,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 71,
+          "candidate_key": 3.0,
+          "solution_tokens": 1200,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 3.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 73,
+          "candidate_key": 0.0,
+          "solution_tokens": 749,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 75,
+          "candidate_key": 3.0,
+          "solution_tokens": 1314,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 3.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 77,
+          "candidate_key": 0.0,
+          "solution_tokens": 389,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 79,
+          "candidate_key": 1.0,
+          "solution_tokens": 673,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 81,
+          "candidate_key": 2.0,
+          "solution_tokens": 991,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 83,
+          "candidate_key": 2.0,
+          "solution_tokens": 919,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 85,
+          "candidate_key": 0.0,
+          "solution_tokens": 905,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 87,
+          "candidate_key": 1.0,
+          "solution_tokens": 598,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 89,
+          "candidate_key": 1.0,
+          "solution_tokens": 895,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 1.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 91,
+          "candidate_key": 2.0,
+          "solution_tokens": 901,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 93,
+          "candidate_key": 0.0,
+          "solution_tokens": 495,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 95,
+          "candidate_key": 0.0,
+          "solution_tokens": 1705,
+          "used_extra_samples": false,
+          "correct": true,
+          "frozen_floor_candidate_key": 0.0,
+          "frozen_floor_correct": true
+        },
+        {
+          "index": 97,
+          "candidate_key": 2.0,
+          "solution_tokens": 527,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 2.0,
+          "frozen_floor_correct": false
+        },
+        {
+          "index": 99,
+          "candidate_key": 6.0,
+          "solution_tokens": 1779,
+          "used_extra_samples": false,
+          "correct": false,
+          "frozen_floor_candidate_key": 6.0,
+          "frozen_floor_correct": false
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "groups": {
+          "Qwen/Qwen3-4B-Base": {
+            "observed": 100,
+            "expected": 100,
+            "missing_ids": [],
+            "unexpected_ids": []
+          }
+        }
+      }
+    }
+  },
+  "pooled_significance_computed": false,
+  "scope": "One frozen even/odd internal holdout per model/domain; all data belong to previously used benchmarks. No fresh external or universal no-regression claim.",
+  "source_sha256": {
+    "frozen_holdout.py": "c0bcdb7f80e752834e797d43d9769787126891efec3521413f539287417ed58a",
+    "stack_score.py": "a4a3f3d4102487659d2ce78609d168975a2e3dcdbc5a1b978fb9017be17b7621",
+    "evaluation_integrity.py": "54da99f72bdf04becf5add282eef4cebeb562e6f2e476fc914c88b9a47071437"
+  }
+}

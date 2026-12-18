@@ -1,0 +1,41 @@
+{
+  "cap_usd": "30.00",
+  "reservations": {
+    "a100-smoke-01": {
+      "actual_usd": null,
+      "ceiling_usd": "1.05",
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14ad17dccc34da9455f6f2",
+      "timeout_seconds": 1500
+    },
+    "gsm-0p6b-400": {
+      "actual_usd": null,
+      "ceiling_usd": "3.96",
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14b0c2dccc34da9456068f",
+      "timeout_seconds": 5700
+    },
+    "gsm-1p7b-400": {
+      "actual_usd": null,
+      "ceiling_usd": "5.21",
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14b0bddccc34da94560673",
+      "timeout_seconds": 7500
+    },
+    "math-1p7b-500": {
+      "actual_usd": null,
+      "ceiling_usd": "7.71",
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14b0b1dccc34da94560650",
+      "timeout_seconds": 11100
+    },
+    "math-4b-100": {
+      "actual_usd": null,
+      "ceiling_usd": "3.96",
+      "hourly_rate_usd": "2.50",
+      "job_id": "6b14b0c6dccc34da94560698",
+      "timeout_seconds": 5700
+    }
+  },
+  "schema": "prlm.hf.budget.v1"
+}

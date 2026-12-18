@@ -1,0 +1,110 @@
+{
+  "schema": "prlm.nemotron-evidence-bundle.v1",
+  "compression": "xz",
+  "part_bytes": 1048576,
+  "compressed": {
+    "bytes": 1013316,
+    "sha256": "47e8de0a48eb15a59b8c83aa2bcd06c5ca98b15c67323fbe03028db12b750181"
+  },
+  "parts": [
+    {
+      "name": "worker-and-grader.tar.xz.part-0000",
+      "bytes": 1013316,
+      "sha256": "47e8de0a48eb15a59b8c83aa2bcd06c5ca98b15c67323fbe03028db12b750181"
+    }
+  ],
+  "members": {
+    "inputs/math-test.jsonl": {
+      "bytes": 446564,
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    },
+    "source/harness/hf_checkpoint_stream.py": {
+      "bytes": 12053,
+      "sha256": "fa631f4ce8bbab632c6119e546e440e560ecded1956a1d2a85d17e124535d6e2"
+    },
+    "source/harness/hf_receipts.py": {
+      "bytes": 29795,
+      "sha256": "9597c4f298408e3ea6aa4694dbf1b4eeede87ddd56df958b550f2da58c1133ec"
+    },
+    "source/harness/hf_run.py": {
+      "bytes": 21705,
+      "sha256": "db21b67652f4103c6f7b5688bcc53ebd5371f9777d83aa53cb173a312463af8d"
+    },
+    "source/harness/nemotron_eval.py": {
+      "bytes": 53415,
+      "sha256": "92bc43003379277d15a71e6cd97b3687849989018cf242968ec7606ac14599c0"
+    },
+    "source/harness/nemotron_run.py": {
+      "bytes": 4728,
+      "sha256": "75759cab1eaf38c1419c07a248fd5ec4d296dd5413247bb06bdeb08b1ffd0436"
+    },
+    "source/harness/selective_policy.py": {
+      "bytes": 14861,
+      "sha256": "7b0cdecbcb6fbdaee39d97771898651876a1fa0566e132d574c7208c768cbe61"
+    },
+    "source/tasks/NEMOTRON_CUSTOM_CONTRACT.json": {
+      "bytes": 1667,
+      "sha256": "7b8d97c1c9a3fab9ea1f6ff3cb2f68153f94999f0032df886b6b48593b3f9ef7"
+    },
+    "source/tasks/NEMOTRON_IMAGE_RECEIPT.json": {
+      "bytes": 725,
+      "sha256": "de0a3a3747a58fbcb3418a2c5cd660708f353a422accd984f0baf694b192902e"
+    },
+    "source/tasks/NEMOTRON_MATH_CONTRACT.json": {
+      "bytes": 4604,
+      "sha256": "ef4e697a8cfadac7244081b88ed9bef4cfb3bbd743eaffca696d26ce2d945693"
+    },
+    "source/tasks/NEMOTRON_MATH_RUNTIME_AMENDMENT.json": {
+      "bytes": 1695,
+      "sha256": "084e62227f737efb875aa94a1290cec607141ee9f1e98db36cef14d7f02789a0"
+    },
+    "worker/ARTIFACT_FILES.json": {
+      "bytes": 716,
+      "sha256": "d93566d86d39e64765e5354824cb4bc096fa4cd8e0dd8ca7bf812715640a85e2"
+    },
+    "worker/ARTIFACT_MANIFEST.json": {
+      "bytes": 1381,
+      "sha256": "44b3a7871497761973b1787c65c96f2e089b20a45e015dde7ae54e390baf2255"
+    },
+    "worker/CHECKPOINT_IDENTITIES.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "worker/CUDA_DRIVER_PROBE.json": {
+      "bytes": 9438,
+      "sha256": "a8ba9784e9bc426607aa4c5938ac2a82c8a23979daefb676939f62e90f743370"
+    },
+    "worker/EFFECTIVE_CONTRACT.json": {
+      "bytes": 5424,
+      "sha256": "37be62061b368cdbe41191df7ca609af3ff9aa643738ea9e65c9b137f3b1535d"
+    },
+    "worker/JOB_RECEIPT.json": {
+      "bytes": 1178,
+      "sha256": "b9cbf95f842ae208416c124d635e8a8102caf982d27587c0ea2d1c6ed85720c2"
+    },
+    "worker/MODEL_FILES.json": {
+      "bytes": 1469,
+      "sha256": "b9821f4fcc2a6ea643a2961828012be3053a51d31afc0d4eb7c1a9761ba41618"
+    },
+    "worker/PROVENANCE.json": {
+      "bytes": 2450,
+      "sha256": "3799d17e85929d5cddfe5479bdbe1e1b356aa785d6b411621b8832164f2776e8"
+    },
+    "worker/RUN.json": {
+      "bytes": 72611,
+      "sha256": "fa91818faa4f00e4bd1ee4b69bb17cabe8c5c9b725e91655a3dec036a0bee10a"
+    },
+    "worker/RUNTIME.json": {
+      "bytes": 417,
+      "sha256": "74a4875768d924e5fc9191c8d0f8aac59bb7b78094c1811057341e6e056f9519"
+    },
+    "worker/SOURCE.json": {
+      "bytes": 1164,
+      "sha256": "8c7f55ca915acb81203d4de15d56f4428fc74a452a0abacca009e9b165b67c64"
+    },
+    "worker/nemotron.jsonl": {
+      "bytes": 6306782,
+      "sha256": "a46c7e48ea61e692b53925ee25a5b80fa97ecbb0145c1fd14344c65ca2d1589f"
+    }
+  }
+}

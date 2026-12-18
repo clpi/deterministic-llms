@@ -1,0 +1,36 @@
+{
+  "base_commit": "578aab0bb86667ef5bab2351d87747887dd9befb",
+  "excluded_self": "MANIFEST.json",
+  "files": {
+    "HISTORICAL-GATE.log.gz": {
+      "bytes": 1285,
+      "sha256": "0959f4078436551e28bd66b3e95159ea9af5c8d56cfe12797558c97d6463a2c1"
+    },
+    "LEAN-GATE.log.gz": {
+      "bytes": 1816,
+      "sha256": "5d94931e2314562e99598c639db4650ad94067a488ace1d886ba1909f0bd5af2"
+    },
+    "PYTHON-GATE.json": {
+      "bytes": 9068,
+      "sha256": "8c13267ed3baaa05543757e72706f171d1e66f2710d98d4cd925c09c73149272"
+    },
+    "PYTHON-GATE.log.gz": {
+      "bytes": 10306,
+      "sha256": "a9e27f47c905520106e6dab05e355e1b3f35c32c4103db90b160d331686be0a4"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 24794,
+      "sha256": "82513411f6c79f262106253ba62a50a241bee52e94af4c955369a57c3273fdb1"
+    },
+    "README.md": {
+      "bytes": 8309,
+      "sha256": "0d20aaac1eb6a6fd534ab235a5776afc97c1d632e99780f725b5a76f659c2214"
+    },
+    "REPORT.json.gz": {
+      "bytes": 1027705,
+      "sha256": "6a487ebd2f65fb4ed2ce1213ed268d235d933ef8a462cdb6f2725f5e847fbddf"
+    }
+  },
+  "schema": "prlm.residual-qualification-bundle.v1",
+  "scope": "Integrity inventory; reviewed Git revision supplies the provenance anchor, not this self-hash inventory."
+}

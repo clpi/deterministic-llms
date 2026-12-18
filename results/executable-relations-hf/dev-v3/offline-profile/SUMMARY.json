@@ -1,0 +1,84 @@
+{
+  "archive_manifest_sha256": "7ee46ae64ce517f267ba1aeddaf967b96aa24411c75d2be79da8f15f6b98d04f",
+  "interpretation": "cProfile adds overhead. Cumulative times are nested and must not be summed. Function self times separate observed local CPU paths; they do not allocate the original HF worker's unallocated timers.",
+  "new_model_calls": 0,
+  "original_main_files_unchanged": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "process_cpu_soft_limit_seconds": 240,
+  "profiles": [
+    {
+      "journal": "orders-0-retained_repair.sqlite",
+      "original_main_file": {
+        "bytes": 9297920,
+        "sha256": "7b2c505b744dc404ebdb536b67a4aa60472e72bad6bb5fca9cd099b219fee21d"
+      },
+      "profile_total_self_seconds": 18.511295250999993,
+      "profiled_process_cpu_seconds": 18.444326522,
+      "profiled_wall_seconds": 18.515054540002893,
+      "total_function_calls": 48013102,
+      "unchanged_journal_checks": {
+        "branch_replay_equal": true,
+        "current_answer_sha256": "2f0fd0abe3cbdbe3408db8e297b45c54f7035b8045024c55b029b9117a5f9e3f",
+        "seconds": 18.51131116400211,
+        "status": "needs_model",
+        "storage_audit": {
+          "events": 15,
+          "heads": 1,
+          "publications": 0,
+          "schema": "prlm.journal-storage-audit.v1",
+          "states": 15,
+          "verified": true
+        }
+      }
+    },
+    {
+      "journal": "ranking-0-retained_repair.sqlite",
+      "original_main_file": {
+        "bytes": 3063808,
+        "sha256": "c1855dea7fd69afbd861bcb8a833ba8f90d2e7fc4fe4ac32913df72d5938ecdd"
+      },
+      "profile_total_self_seconds": 2.940693708999999,
+      "profiled_process_cpu_seconds": 2.900856333,
+      "profiled_wall_seconds": 2.942259481002111,
+      "total_function_calls": 7526758,
+      "unchanged_journal_checks": {
+        "branch_replay_equal": true,
+        "current_answer_sha256": "0bd71b35017c09dcd693fe19e4013520a679f7ad236062225c5b265d224236bb",
+        "seconds": 2.9407663749952917,
+        "status": "ready",
+        "storage_audit": {
+          "events": 9,
+          "heads": 1,
+          "publications": 0,
+          "schema": "prlm.journal-storage-audit.v1",
+          "states": 9,
+          "verified": true
+        }
+      }
+    }
+  ],
+  "python": "3.12.16",
+  "schema": "prlm.journal-checks-local-profile.v1",
+  "scope": "Local instrumented audit_storage + branch replay + current-answer checks on copies; no original worker/hot-path timing attribution.",
+  "source_commit": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
+  "source_sha256": {
+    "harness/analyze_executable_relations_cost.py": "ab7df7f8624264e5b47d22b52f8ffd1c6e3126c56cfc260b2adc25f3015983c1",
+    "harness/executable_program.py": "2530bc965ec6bf791f122a86df3711e88b542c24ea1b277e6748bd7809bf1f4b",
+    "harness/executable_relations.py": "8f74d4dd84b519df2f03453f37b8e11e5f3cb3919b746931b7f2470a633dc41d",
+    "harness/executable_relations_benchmark.py": "b4869a7823331f0489cb26789b155f33fb096a7b67b2e02cbc0d041ebf49d5f6",
+    "harness/executable_work.py": "6cb062276f258e98ae83af62aff57a4ff09d6dba85b7e1f20b2c7e1214b2d709",
+    "harness/incremental_adapters.py": "670bd54c85d41d71f1818a94f090f877b05f186b47c2d5b833b46bc3dfeb8edc",
+    "harness/incremental_journal.py": "d196e772d13f483e958e141a4d9f3ef8eba66e2e83963315a777e003c3e94795",
+    "harness/incremental_policy.py": "895d7f95cceba83abc168d237e4dd67385edde25a2af6a14613a4319ee1ef07b",
+    "harness/incremental_relations.py": "2aa8e9f9b7cc3f541622754d9501a152e787d5f7323ed39a4b49a6fff558c2db",
+    "harness/incremental_runtime.py": "7f44eae344788667335c03fedf6a4a792e4ca755ac58ce7cf02614c902c7b3eb",
+    "harness/journal_inference.py": "53d3b6f2c4d6fb604a5cb65275f8cf3246d67ae9b46112cb7d114f229d8aa1ae",
+    "harness/journal_payloads.py": "c3cce8dd3103af67b5d547ed6a76847283862f067ee49560290bcc01322c3160",
+    "harness/live_context.py": "531cc542787ff6b71d8019fe0daa285f3e12737eddea51167f34644430c7c1e3",
+    "harness/measure_journal_payloads.py": "11bd65b68ebfe3629702c80168dde1504b1a6b961fd0d0c63a4f817a29628925",
+    "harness/profile_journal_checks.py": "1ff3d882be6bb66c01a44405018206c80f4d6ca8fc1a427b4639593e94c19240",
+    "harness/reactive_execution.py": "62807d08adf7ccf48f15c59385b63bab75f9aff60c1900012ce0c098c711cc00",
+    "harness/residual_bounds.py": "2f35e03aa4ac7cc2c58d865d59efcf0fc3ffb9be50ce0fb9659e5b71aa209483",
+    "harness/selective_policy.py": "7b0cdecbcb6fbdaee39d97771898651876a1fa0566e132d574c7208c768cbe61"
+  }
+}

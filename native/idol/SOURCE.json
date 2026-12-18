@@ -1,0 +1,110 @@
+{
+  "abi": {
+    "features": "token-major rows, axis-major columns; no padding",
+    "function": "idol_select__select",
+    "imports": "wasi_snapshot_preview1 fd_write/proc_exit/fd_read/args_sizes_get/args_get; each host implementation always traps",
+    "name": "prlm.idol-selector.i64.v1",
+    "outputs": [
+      "token",
+      "score",
+      "runner_up_token",
+      "runner_up_score",
+      "margin",
+      "visited"
+    ],
+    "parameter_type": "i64",
+    "parameters": [
+      "base_pointer",
+      "features_pointer",
+      "weights_pointer",
+      "token_count",
+      "axis_count",
+      "output_pointer"
+    ],
+    "pointers": "byte offsets into exported linear memory; little-endian signed i64 cells; one-based source projection",
+    "result_type": "i64 status: 0 success; 1 count; 2 weight; 3 base; 4 feature",
+    "singleton": "runner_up_token=-1; wrapper exposes absent runner-up score and margin as null",
+    "token_ids": "zero-based, stable lowest ID on score ties"
+  },
+  "artifact": {
+    "exports": [
+      "memory",
+      "idol_select__select"
+    ],
+    "format": "WebAssembly core module",
+    "path": "select.wasm",
+    "sha256": "84618d68bab1d4adcaee008ac0b2a82924fe6fc6acd378721b255640963e66d5",
+    "size_bytes": 4805
+  },
+  "claim_scope": "Exact integer scores and stable top two over supplied quantized logits and axis features. No model inference, feature truth, floating-point reproducibility, empirical task utility, or compiler self-hosting claim.",
+  "command": [
+    "idol",
+    "compile",
+    "select.id",
+    "--backend=wasm",
+    "--lib",
+    "--no-cache",
+    "-o",
+    "select.wasm"
+  ],
+  "compiler": {
+    "observed_checkout_dirty": true,
+    "observed_checkout_head": "65b3899fb43f61793679cac036acd2a893bd79de",
+    "observed_status": [
+      "M  .github/workflows/depid.yml",
+      "M  docs/bootstrap.md",
+      "M  docs/bootstrap/plan.md",
+      "A  docs/bootstrap/zig.json",
+      "M  ext/tree-sitter-idol/grammar.js",
+      "M  ext/tree-sitter-idol/src/grammar.json",
+      "M  gaps/GAP-045.md",
+      "M  gate/depid.sh",
+      "M  gate/generated.depid",
+      "M  gate/generated.manifest",
+      "M  gate/layers.manifest",
+      "M  gate/token/read.sh",
+      "M  gate/treesitter/literal.sh",
+      "M  lib/compiler/parser.id",
+      "M  scripts/treesitteremit.id",
+      "M  src/parser.zig",
+      "M  src/parser/projection.c",
+      "M  tools/node/dev/grammar/emit",
+      "M  tools/node/dev/parser/artifact",
+      "M  tools/node/dev/parser/decisions"
+    ],
+    "observed_worktree_diff_sha256": "964a990f2f86fec4963b63a7dca09998988ab6bbe75820063467d267adb34e67",
+    "sha256": "792fa1ba228bded0f4d22ba9fd4e7fc46e58706671eacabd0fd969e18f10fbe6",
+    "size_bytes": 321172658,
+    "source_binary_mapping": "unverified: existing executable; observed checkout contains uncommitted changes",
+    "source_law_authority": {
+      "schema": "idol.authority.projection.v1",
+      "source_law": {
+        "card": "one",
+        "family": "idol",
+        "schema": "idol.source.law.v1",
+        "sha256": "5ebfddeec15e1621b3c2aa09a173509c9d2b2a8d0807ba77773fe50e3a1bd957"
+      }
+    },
+    "source_repository": "https://github.com/clpi/idol"
+  },
+  "limits": {
+    "base_absolute": 1099511627776,
+    "feature_absolute": 1048576,
+    "margin_upper_bound": 142936511610880,
+    "maximum_axes": 64,
+    "maximum_input_cells": 16777216,
+    "maximum_tokens": 1048576,
+    "score_absolute_upper_bound": 71468255805440,
+    "weight_absolute": 1048576
+  },
+  "observed_at_utc": "2026-12-07T09:21:48.773173+00:00",
+  "runtime": {
+    "package": "wasmtime",
+    "version": "51.0.0"
+  },
+  "schema": "prlm.idol-selector-build.v1",
+  "source": {
+    "path": "select.id",
+    "sha256": "025bea3ce331da6b5d10d58b9215051d1de90808c2c796af30aab790edfbf625"
+  }
+}

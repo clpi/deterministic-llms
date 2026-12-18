@@ -1,0 +1,254 @@
+{
+  "canonical_validation": {
+    "controls_checked": [
+      "greedy_argmax",
+      "replay_alone_identical",
+      "replay_identical"
+    ],
+    "path": "out/value/hf-completion/VALIDATION.json",
+    "seed_independence_checked": false,
+    "sha256": "a3a5e10c0e5bfb3b05bce5182464420fea911302f8905928aedc994572f65bfd"
+  },
+  "cohorts": {
+    "gsm8k:Qwen/Qwen3-0.6B-Base": {
+      "all_eight_answer_values_equal": true,
+      "all_eight_token_paths_equal": true,
+      "confidence_arrays_exactly_equal": false,
+      "differing_draw_indices": [],
+      "draws_per_phase": 8,
+      "exact_matching_draw_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "exact_matching_token_path_count": 8,
+      "frozen_holdout_index_zero_in_test": false,
+      "frozen_holdout_index_zero_in_training": true,
+      "original_raw_identities": {
+        "extra_generation": {
+          "gzip_sha256": "c0788c6dadc1ee3228a5d7587f1702c37a8f492d72d83c4a4c4ca0158de5bb84",
+          "original_bytes": 4931164,
+          "original_file": "stackgen-gsm8k-Qwen_Qwen3-0.6B-Base-gpu.jsonl",
+          "original_sha256": "afebca3d5bd93d04d43fe8a06db569e8b26977714001dcc85e0509b07af30033",
+          "retained_gzip_path": "out/value/gsm-0p6b-gpu-v2/raw/stackgen-gsm8k-Qwen_Qwen3-0.6B-Base-gpu.jsonl.gz"
+        },
+        "original_base": {
+          "gzip_sha256": "a1f1999cd546be14d1e693e95e6d8291cdee34d4d96ec49d749f4c4f80b7b853",
+          "original_bytes": 5394651,
+          "original_file": "fresh-Qwen_Qwen3-0.6B-Base-gpu.jsonl",
+          "original_sha256": "c18734cf97e2940366cf4790060aef69d6d0f2a6693102577bca9d5b0eca343f",
+          "retained_gzip_path": "out/value/gsm-0p6b-gpu-v2/raw/fresh-Qwen_Qwen3-0.6B-Base-gpu.jsonl.gz"
+        },
+        "stack_observation": {
+          "gzip_sha256": "69b2a63605ad2d14e3384885934e4c730a8c048b9287358f98777dd4b8cbf736",
+          "original_bytes": 3416475,
+          "original_file": "stack-gsm8k-Qwen_Qwen3-0.6B-Base-gpu.jsonl",
+          "original_sha256": "2ada862cfabbd340b3d6f96fee3e7bf2c7483461f8ff4338d1552e79fb922dba",
+          "retained_gzip_path": "out/value/gsm-0p6b-gpu-v2/raw/stack-gsm8k-Qwen_Qwen3-0.6B-Base-gpu.jsonl.gz"
+        }
+      },
+      "problem_index": 0,
+      "stack_extra_paths_and_answers_equal_extra_generation": true
+    },
+    "gsm8k:Qwen/Qwen3-1.7B-Base": {
+      "all_eight_answer_values_equal": true,
+      "all_eight_token_paths_equal": true,
+      "confidence_arrays_exactly_equal": false,
+      "differing_draw_indices": [],
+      "draws_per_phase": 8,
+      "exact_matching_draw_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "exact_matching_token_path_count": 8,
+      "frozen_holdout_index_zero_in_test": false,
+      "frozen_holdout_index_zero_in_training": true,
+      "original_raw_identities": {
+        "extra_generation": {
+          "gzip_sha256": "0a05547a803a8fa3c112fafaa7404802ff8d800bd2bf7d5a1db31b5adbb74fc7",
+          "original_bytes": 4651128,
+          "original_file": "stackgen-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "original_sha256": "c25dc1b842c590c3de738e73985325ee21ce7706488dbf74730069a60c8dd771",
+          "retained_gzip_path": "out/value/gsm-1p7b-gpu-v2/raw/stackgen-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl.gz"
+        },
+        "original_base": {
+          "gzip_sha256": "6917cf19ece48daccc11578e0013e832ab2e529668a4b1f6ae95d7c451df858f",
+          "original_bytes": 5155395,
+          "original_file": "fresh-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "original_sha256": "c3bdea9362a760aa26e31440bd7194c09760a052ca76d398a0320aa8279f3ed8",
+          "retained_gzip_path": "out/value/gsm-1p7b-gpu-v2/raw/fresh-Qwen_Qwen3-1.7B-Base-gpu.jsonl.gz"
+        },
+        "stack_observation": {
+          "gzip_sha256": "8a53df55ce46820bed4e00b7f5302f7a27e299ee3194ba493884ee0030b4eda1",
+          "original_bytes": 3299319,
+          "original_file": "stack-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "original_sha256": "057aa3bc2e84325002e8c1adbcd86f0c731193fecd56340a72e9470ad3a33b7c",
+          "retained_gzip_path": "out/value/gsm-1p7b-gpu-v2/raw/stack-gsm8k-Qwen_Qwen3-1.7B-Base-gpu.jsonl.gz"
+        }
+      },
+      "problem_index": 0,
+      "stack_extra_paths_and_answers_equal_extra_generation": true
+    },
+    "math:Qwen/Qwen3-1.7B-Base": {
+      "all_eight_answer_values_equal": true,
+      "all_eight_token_paths_equal": true,
+      "confidence_arrays_exactly_equal": false,
+      "differing_draw_indices": [],
+      "draws_per_phase": 8,
+      "exact_matching_draw_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "exact_matching_token_path_count": 8,
+      "frozen_holdout_index_zero_in_test": false,
+      "frozen_holdout_index_zero_in_training": true,
+      "original_raw_identities": {
+        "extra_generation": {
+          "gzip_sha256": "5c23ca53e5e21105dfa12e2c30c0b640fd0f5d45d7fa351e9aa0404ce137cc3c",
+          "original_bytes": 7977960,
+          "original_file": "stackgen-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "original_sha256": "bc24b236d46b68473b81e14e1696e62b9d795524faaba98e98734d970b26535e",
+          "retained_gzip_path": "out/value/math-1p7b-gpu-v2/raw/stackgen-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl.gz"
+        },
+        "original_base": {
+          "gzip_sha256": "e7106a7351c3dd662c8e8439a313c8bfdd46fbb7d287ce68c89c2d192596a7ef",
+          "original_bytes": 9589507,
+          "original_file": "math-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "original_sha256": "df654fc6737847d071ad52e7ece1c4c73e303b65e273ad7a9294eea4177d2316",
+          "retained_gzip_path": "out/value/math-1p7b-gpu-v2/raw/math-Qwen_Qwen3-1.7B-Base-gpu.jsonl.gz"
+        },
+        "stack_observation": {
+          "gzip_sha256": "8ed899bba056cbb01f683b8f493d2907c58a78374da4f9b357f7c4e42f41353c",
+          "original_bytes": 5644743,
+          "original_file": "stack-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl",
+          "original_sha256": "4ef90666d92e68b7cd0d34c34e6bec105a1ac9212c5bfaf9b910258173cfcc35",
+          "retained_gzip_path": "out/value/math-1p7b-gpu-v2/raw/stack-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl.gz"
+        }
+      },
+      "problem_index": 0,
+      "stack_extra_paths_and_answers_equal_extra_generation": true
+    },
+    "math:Qwen/Qwen3-4B-Base": {
+      "all_eight_answer_values_equal": false,
+      "all_eight_token_paths_equal": false,
+      "confidence_arrays_exactly_equal": false,
+      "differing_draw_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "draws_per_phase": 8,
+      "exact_matching_draw_indices": [
+        0,
+        5,
+        6,
+        7
+      ],
+      "exact_matching_token_path_count": 4,
+      "frozen_holdout_index_zero_in_test": false,
+      "frozen_holdout_index_zero_in_training": true,
+      "original_raw_identities": {
+        "extra_generation": {
+          "gzip_sha256": "5a311619bfd9959b24f048422b40b3d3ababbc6511d3c7b06822401edf18b202",
+          "original_bytes": 1339721,
+          "original_file": "stackgen-math-Qwen_Qwen3-4B-Base-gpu.jsonl",
+          "original_sha256": "fffc44e6833bc0378ea6a30b56d9effee6feb8ba101c57182ed7f3f2b60aeacb",
+          "retained_gzip_path": "out/value/math-4b-gpu-v2/raw/stackgen-math-Qwen_Qwen3-4B-Base-gpu.jsonl.gz"
+        },
+        "original_base": {
+          "gzip_sha256": "f4d466f2dd18f394da23d51ca3d130d50ad8df167a0118a512b32631579871f9",
+          "original_bytes": 1550352,
+          "original_file": "math-Qwen_Qwen3-4B-Base-gpu.jsonl",
+          "original_sha256": "9ebab6582e6c9f2f35a589c8339142b13fb13101a57a18fdc02d847491a52020",
+          "retained_gzip_path": "out/value/math-4b-gpu-v2/raw/math-Qwen_Qwen3-4B-Base-gpu.jsonl.gz"
+        },
+        "stack_observation": {
+          "gzip_sha256": "24c98a6d3dba7dd0c15f83b53d65e521e987df18177d68358f71883f2b92fb76",
+          "original_bytes": 1010589,
+          "original_file": "stack-math-Qwen_Qwen3-4B-Base-gpu.jsonl",
+          "original_sha256": "1570d92fcb5e6e4ed0cbd53c41812b026854d1e59c83c1cd9d75c5e723871079",
+          "retained_gzip_path": "out/value/math-4b-gpu-v2/raw/stack-math-Qwen_Qwen3-4B-Base-gpu.jsonl.gz"
+        }
+      },
+      "problem_index": 0,
+      "stack_extra_paths_and_answers_equal_extra_generation": true
+    }
+  },
+  "existing_disclosure": {
+    "json_pointer": "/seed_reuse",
+    "path": "out/value/hf-completion/STACK_AMEND19.json",
+    "scope": "The existing note describes seed reuse; per-cohort exact path comparisons are recorded here.",
+    "sha256": "eb606eca5a820a7d51ba828678d0ebce8ce8a80ec79b5d31326cd9404ca3c865"
+  },
+  "generation_source_pin": "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+  "generator_source": {
+    "path": "harness/gpu_gen.py",
+    "sha256_at_generation_pin": "037fc31e9d28aea2370aa2d358e4b4c3a6d795257b0b23a4e5d11b8099a8b4cb"
+  },
+  "holdout_split_source": {
+    "path": "out/value/hf-completion/FROZEN_HOLDOUT.json",
+    "sha256": "71d3d149d3738a79ce8c27f0276d2466ccaa5d14ac45d699598ac4f5e20455c1"
+  },
+  "method": "Parse hash-verified original JSONL bytes. At index 0, compare original methods.cot-8.paths[j] with extra-generation extra.paths[j] as exact complete integer-token lists, without truncation or normalization. Verify stack observations carry the same extra paths and answers, and check actual saved holdout split identities.",
+  "model_inference_performed": false,
+  "observed_at": "2026-12-06T23:20:06.016672+00:00",
+  "schema": "prlm.hf-seed-reuse-diagnostic.v1",
+  "scope": {
+    "all_four_cohorts_reuse_eight_seeds_at_index_zero": true,
+    "index_zero_is_training_in_every_saved_even_odd_holdout": true,
+    "index_zero_occurs_in_any_saved_odd_holdout_test": false,
+    "interpretation": "Preserve the original generation and scoring. The index-zero collision can affect training and all-question cross-fitting, but these records are absent from odd-index holdout evaluation. Four differing Qwen4B paths do not make reused seed assignments independent. This diagnostic does not audit independence at other indices or alter reported scores.",
+    "sixteen_independently_seeded_cot_draws_at_index_zero": false
+  },
+  "scoring_outputs_modified": false,
+  "sealed_scoring_manifest_sha256": "739f586d88359ea628e2f2868ea59e522eda6965790365d3b2bffbe3e9890d8a",
+  "seed_formulas": {
+    "draw_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "extra_cot": "4000 * problem_index + draw_index",
+    "index_zero_reused_seed_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "original_cot": "1000 * problem_index + draw_index"
+  },
+  "summary": {
+    "cohorts_with_all_eight_paths_equal": 3,
+    "count_scope": "Matching corresponding path pairs, not a count of distinct outputs or independent samples.",
+    "matching_original_extra_path_pairs": 28,
+    "model_question_records_with_seed_collision": 4,
+    "original_extra_path_pairs_compared": 32
+  }
+}

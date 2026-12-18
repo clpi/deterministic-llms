@@ -1,0 +1,30 @@
+{
+  "historical-gate.json": {
+    "bytes": 4424,
+    "sha256": "331bd392fd5b539e4adff6005d502dd2b06a8fe9042f9df5a7c4fadc1973a829"
+  },
+  "journal-inference-example.json": {
+    "bytes": 2123,
+    "sha256": "cf1a64ccddf8318288305cb94a0ad304cf56778597878d57fca0b116e1c17b64"
+  },
+  "lean-gate.log.gz": {
+    "bytes": 1921,
+    "sha256": "ba7339a52582c4cb20819402054b82b3c867d6b1ee70aea2f52277e7ad5e5a30"
+  },
+  "python-gate.log.gz": {
+    "bytes": 9734,
+    "sha256": "2cec0254b6ebadd3a02731864b3a00319c925ae72180d9270385235a63f70bf6"
+  },
+  "replay.log": {
+    "bytes": 132,
+    "sha256": "40e1de42a8a6421ed1e66a2d4b7d1d450eb14c7b262447ab2f6cbe8f30890078"
+  },
+  "robust-replay.log": {
+    "bytes": 1221,
+    "sha256": "19f44aef72462a279d9ce9205eff1029f0889c87562c45bfa6b8ea349763e453"
+  },
+  "validation.json": {
+    "bytes": 31816,
+    "sha256": "44acf7b9b2279b3e62debf5edb9ca21af4a869c45586227f89c38d6e218a4fb0"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "prlm.gpu-primary-raw-bundle.v1",
+  "source_pin": "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+  "generation_complete": true,
+  "control_passed": true,
+  "cohort": "math:Qwen/Qwen3-1.7B-Base",
+  "provider": {
+    "command": [
+      "uv",
+      "run",
+      "-p",
+      "3.13",
+      "https://raw.githubusercontent.com/clpi/deterministic-llms/96f91c67d8d8ad0fb3221836a8e429a668f51b70/harness/hf_run.py",
+      "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+      "--model",
+      "Qwen/Qwen3-1.7B-Base",
+      "--bench",
+      "math",
+      "--batch",
+      "64",
+      "--seconds",
+      "10500",
+      "--attempt-id",
+      "math-1p7b-500-v2",
+      "--export-mode",
+      "checkpoints"
+    ],
+    "created_at": "2026-12-06T03:35:17.620Z",
+    "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+    "finished_at": "2026-12-06T06:20:06.966Z",
+    "flavor": "a100-large",
+    "id": "6b14d7f55f905d98005e8226",
+    "owner": {
+      "id": "647185a23f8330ec73c7c706",
+      "name": "clpi",
+      "type": "user"
+    },
+    "status": {
+      "message": null,
+      "stage": "COMPLETED"
+    },
+    "timeout_seconds": 10800
+  },
+  "inputs": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1058,
+      "sha256": "42f0c31d89932087eb6bd249dcf57964225fa11c6e8574206d518196cccf8611",
+      "gzip_bytes": 561,
+      "gzip_sha256": "6d2f9fe950797fe77b4a3f33c3314488a29ef4feb4f4e258f1e19e3a3cec29f1"
+    },
+    "CHECKPOINT_IDENTITIES.json": {
+      "bytes": 24468,
+      "sha256": "12fb90971e65b3802a97d2792c99aff5e0007f08a405238dc43d10a3f82e0a72",
+      "gzip_bytes": 6793,
+      "gzip_sha256": "063c07b58fd1eea5cbf6ca68da2be6d2c8d3080385882623d23765c9cbff9c04"
+    },
+    "JOB_RECEIPT.json": {
+      "bytes": 16065,
+      "sha256": "3ede1abc9215446eb09ca9f75771eeeebd050b8fe1c672619258d51892c27fa4",
+      "gzip_bytes": 7646,
+      "gzip_sha256": "0f693657fc0ac237e2353ef6250c034dab3f80c793354378b53bcc1065b17500"
+    },
+    "manifest-math-Qwen_Qwen3-1.7B-Base.json": {
+      "bytes": 11583,
+      "sha256": "49cc870947b1f048ab842c6ada298ddd0bf4c25194611770c84c86bd44f41090",
+      "gzip_bytes": 6106,
+      "gzip_sha256": "aef4ca6986119df8257467d543e3c91905252ef72a1e55bd0b2261ec5a499065"
+    },
+    "math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+      "bytes": 9589507,
+      "sha256": "df654fc6737847d071ad52e7ece1c4c73e303b65e273ad7a9294eea4177d2316",
+      "gzip_bytes": 1763792,
+      "gzip_sha256": "e7106a7351c3dd662c8e8439a313c8bfdd46fbb7d287ce68c89c2d192596a7ef"
+    },
+    "stack-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+      "bytes": 5644743,
+      "sha256": "4ef90666d92e68b7cd0d34c34e6bec105a1ac9212c5bfaf9b910258173cfcc35",
+      "gzip_bytes": 1110731,
+      "gzip_sha256": "8ed899bba056cbb01f683b8f493d2907c58a78374da4f9b357f7c4e42f41353c"
+    },
+    "stackgen-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+      "bytes": 7977960,
+      "sha256": "bc24b236d46b68473b81e14e1696e62b9d795524faaba98e98734d970b26535e",
+      "gzip_bytes": 1488951,
+      "gzip_sha256": "5c23ca53e5e21105dfa12e2c30c0b640fd0f5d45d7fa351e9aa0404ce137cc3c"
+    },
+    "verify-math-Qwen_Qwen3-1.7B-Base-gpu.jsonl": {
+      "bytes": 2665084,
+      "sha256": "17d5a2126bfeffa63eae19f81ef29a6ee8d919b2f1fb9850d991d4fbc3f66f72",
+      "gzip_bytes": 338104,
+      "gzip_sha256": "45e3ec78d6c7c2e93666e9ab98658ef84433aaaa108665ef94c671c06dc1fe9d"
+    }
+  }
+}

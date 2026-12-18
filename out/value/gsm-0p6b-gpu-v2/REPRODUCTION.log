@@ -1,0 +1,5 @@
+FIXED_BASELINES: exact JSON match
+VERIFY: exact JSON match
+STACK: exact JSON match
+HOLDOUT: exact JSON match
+All four complete GSM cohort analyses reproduce exactly without model inference.

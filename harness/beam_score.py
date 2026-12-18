@@ -1,4 +1,4 @@
-"""Scoring of amendment 19 (tasks/VALUE_AMEND_19.json) from stored rows; no model is run.
+"""Scoring of amendment 19 (tasks/VALUE_AMEND_19_STEP.json) from stored rows; no model is run.
 
   python beam_score.py OUTFILE BEAMDIR [ROWSDIR]     ROWSDIR: amendment 12/15/17 rows for the replay record
 """

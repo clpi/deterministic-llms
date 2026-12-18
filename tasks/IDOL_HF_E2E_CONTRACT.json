@@ -1,0 +1,349 @@
+{
+  "acceptance": {
+    "all_native_online_selections_equal_independent_oracle": true,
+    "all_predeclared_raw_audits_replay": true,
+    "controls": [
+      "actual model outputs",
+      "unrelated edit reuse",
+      "Journal restart reuse",
+      "authority revocation blocks dispatch",
+      "policy edit withdraws eligibility until recertification",
+      "query-only recertification zero new expansions",
+      "source edit fresh generation equals cold model run in same fixed batch1 environment",
+      "known-result storage fault preserves reservation and recovers without another generation",
+      "conditional same-prefix axis rewrite needs no model call"
+    ],
+    "empirical_advantage_is_separate_outcome": true,
+    "every_callback_claimed_and_settled": true,
+    "primary_rows": 1280
+  },
+  "accounting": {
+    "batch_seconds": "wholebatch elapsed divided byoriginalrows; audits/selector overhead included",
+    "hardware_ceiling_scope": "separate source-bound HF BudgetLedger; token ledger does not attest dollars",
+    "logical_replay": "original observation cost; no new physical charge",
+    "physical_token_unit": "all emitted outputtokens includingEOS and stop suffix"
+  },
+  "audit": {
+    "full_online_native_numpy_check": true,
+    "question_ids": [
+      "gsm8k:1125",
+      "gsm8k:797"
+    ],
+    "raw_scope": "first2 existing output steps for first2DEVquestions x2models x2native methods; controls firststep. All other steps retain qscore hash and live oracle comparison, not offline full-vector replay.",
+    "steps": [
+      0,
+      1
+    ]
+  },
+  "axes": {
+    "noloop": "-1 for a token that previously followed the current last two prefix tokens; otherwise0",
+    "rep": "negative token count in last64 prefix tokens, including prompt"
+  },
+  "batch": 8,
+  "datasets": {
+    "gsm8k": {
+      "file": "main/test-00000-of-00001.parquet",
+      "population": 1319,
+      "repo": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    "math": {
+      "file": "test.jsonl",
+      "population": 500,
+      "repo": "HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    }
+  },
+  "generation": {
+    "gsm8k": {
+      "max_new": 256,
+      "prompt": "existing value.PREFIX8-shot CoT; Q: problem newline A:",
+      "stops": [
+        "\nQ:",
+        "\n\n"
+      ]
+    },
+    "math": {
+      "max_new": 512,
+      "prompt": "existing value_math.COT_PREFIX4-shot plus Problem and Solution",
+      "stops": [
+        "\n\nProblem:"
+      ]
+    }
+  },
+  "limits": [
+    "No global sequence optimum theorem",
+    "No source-to-compiler executable refinement claim",
+    "No neural universal determinism claim across hardware or batching",
+    "No fullvector offline replay for unretained logits",
+    "No fresh-question MATH or unseen-model SOTA claim",
+    "No accuracy improvement assumed; losses retained"
+  ],
+  "methods": {
+    "greedy": {
+      "rule": "raw-float argmax, lowest token ID ties",
+      "weights": [
+        0,
+        0
+      ]
+    },
+    "prlm_axes": {
+      "rule": "compiled Idol qscore+32*rep+256*noloop, lowest ID ties",
+      "weights": [
+        32,
+        256
+      ]
+    },
+    "prlm_zero": {
+      "rule": "compiled Idol argmax of ties-to-even round(float32 logits*256), lowest ID ties",
+      "weights": [
+        0,
+        0
+      ]
+    },
+    "sample": {
+      "rule": "full-vocabulary float64 softmax temperature0.7 and per-path seeded numpy Generator.choice",
+      "weights": [
+        0,
+        0
+      ]
+    }
+  },
+  "models": {
+    "qwen0p6b": {
+      "repo": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "weights_sha256": {
+        "model.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+      }
+    },
+    "qwen1p7b": {
+      "repo": "Qwen/Qwen3-1.7B-Base",
+      "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "weights_sha256": {
+        "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+      }
+    }
+  },
+  "native": {
+    "artifact_path": "native/idol/select.wasm",
+    "artifact_sha256": "84618d68bab1d4adcaee008ac0b2a82924fe6fc6acd378721b255640963e66d5",
+    "build_record_path": "native/idol/SOURCE.json",
+    "build_record_sha256": "af5d66e86e1bd4676f730a2fd18fb5f095ed47f156eb78cd1862601837d4643d",
+    "source_path": "native/idol/select.id",
+    "source_sha256": "025bea3ce331da6b5d10d58b9215051d1de90808c2c796af30aab790edfbf625"
+  },
+  "policy": {
+    "accuracy_guarantee": false,
+    "coverage": "all8 fixed configurations; one route selected onDEV only, executed first onEVAL; remaining fixed baselines are additional research work",
+    "development_questions": 32,
+    "evaluation_questions": 96,
+    "freeze_before_eval": true,
+    "ordering": [
+      "errors",
+      "generated_tokens",
+      "option_id"
+    ]
+  },
+  "population_scope": {
+    "gsm8k": "Positions800:928 of numpy default_rng(20261127).permutation(1319); excludes first800 historical questions. First32 are development, remaining96 heldout for this experiment. This is not proof of absence from pretrained model data.",
+    "math": "First32 benchmark questions previously evaluated; fresh generations, no fresh-question/generalization claim."
+  },
+  "purpose": "Fresh actual HF inference, compiled Idol full-vocabulary PRLM selection, current ContextCompiler/Journal/Actuator integration, DEV-frozen route evaluation and real inference controls.",
+  "questions": {
+    "gsm8k": {
+      "dev": [
+        1125,
+        797,
+        998,
+        1215,
+        418,
+        721,
+        259,
+        436,
+        362,
+        943,
+        656,
+        673,
+        160,
+        1296,
+        1046,
+        193,
+        344,
+        127,
+        206,
+        250,
+        596,
+        312,
+        845,
+        156,
+        138,
+        37,
+        539,
+        512,
+        830,
+        32,
+        474,
+        521
+      ],
+      "eval": [
+        499,
+        851,
+        924,
+        397,
+        591,
+        99,
+        991,
+        352,
+        666,
+        247,
+        280,
+        701,
+        887,
+        291,
+        503,
+        1147,
+        1306,
+        733,
+        447,
+        824,
+        748,
+        587,
+        653,
+        162,
+        602,
+        176,
+        520,
+        571,
+        1276,
+        1016,
+        1086,
+        50,
+        1115,
+        737,
+        604,
+        1191,
+        696,
+        1305,
+        542,
+        648,
+        1198,
+        1073,
+        314,
+        1246,
+        627,
+        1235,
+        1172,
+        963,
+        651,
+        879,
+        243,
+        909,
+        1149,
+        1173,
+        403,
+        251,
+        1179,
+        414,
+        230,
+        592,
+        220,
+        821,
+        1081,
+        1153,
+        578,
+        755,
+        325,
+        488,
+        1256,
+        494,
+        307,
+        1260,
+        950,
+        876,
+        1036,
+        292,
+        107,
+        736,
+        603,
+        526,
+        942,
+        581,
+        859,
+        919,
+        649,
+        137,
+        729,
+        856,
+        263,
+        1159,
+        190,
+        684,
+        638,
+        546,
+        346,
+        932
+      ]
+    },
+    "math": {
+      "reused": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    }
+  },
+  "runtime": {
+    "attention": "sdpa",
+    "dependencies": {
+      "pyarrow": "26.0.1",
+      "wasmtime": "51.0.0"
+    },
+    "dtype": "float32",
+    "image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+    "tf32": false
+  },
+  "schema": "prlm.idol-hf.contract.v1",
+  "smoke": {
+    "max_new": 24,
+    "questions": {
+      "gsm8k": {
+        "smoke": [
+          769,
+          1266
+        ]
+      }
+    }
+  }
+}

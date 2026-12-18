@@ -1,0 +1,11 @@
+{
+  "schema": "prlm.idol-hf-account-observation.v1",
+  "observed_at_utc": "2026-12-07T10:50:14Z",
+  "account": "clpi",
+  "account_url": "https://huggingface.co/clpi",
+  "is_pro": true,
+  "observation_source": "Connected Hugging Face identity tool",
+  "paid_jobs_namespace": "clpi",
+  "credentials_published": false,
+  "scope": "Observed account identity and Pro subscription; this is not a billing invoice or a cryptographically provider-signed receipt."
+}

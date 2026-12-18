@@ -1,0 +1,11 @@
+{
+  "attempt_id": "math-1p7b-500-v2",
+  "files": 8,
+  "new_frames": 22,
+  "original_provider_job": "6b14d7f55f905d98005e8226",
+  "recovery_provider_job": "6b15e2e1dccc34da945b7c57",
+  "source_sha": "96f91c67d8d8ad0fb3221836a8e429a668f51b70",
+  "terminal": true,
+  "terminal_manifest": "71b1a1fc81775e137ca3fee3dd3ad74ac5cf1ee505365883d99f7e183e902ae5",
+  "unassembled_partial_logical_records": []
+}

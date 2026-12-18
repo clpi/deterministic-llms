@@ -1,0 +1,5 @@
+Timeout during comparison
+Timeout during comparison
+Timeout during comparison
+Timeout during comparison
+{"output": "out/value/hf-completion/FROZEN_HOLDOUT.json", "rows": {"gsm8k:Qwen/Qwen3-0.6B-Base": {"frozen_decoder": 0.7806122448979592, "training_selected_floor": 0.7448979591836735, "observational_test_best_floor": 0.75}, "gsm8k:Qwen/Qwen3-1.7B-Base": {"frozen_decoder": 0.7755102040816326, "training_selected_floor": 0.7755102040816326, "observational_test_best_floor": 0.7857142857142857}, "math:Qwen/Qwen3-1.7B-Base": {"frozen_decoder": 0.656, "training_selected_floor": 0.604, "observational_test_best_floor": 0.624}, "math:Qwen/Qwen3-4B-Base": {"frozen_decoder": 0.64, "training_selected_floor": 0.64, "observational_test_best_floor": 0.8}}}

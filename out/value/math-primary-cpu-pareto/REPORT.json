@@ -1,0 +1,93 @@
+{
+  "SOTA_established": false,
+  "actual_new_model_generations": 0,
+  "certificate_check": {
+    "complete": true,
+    "domain_configurations": 893871739,
+    "equivalent_frontier_configurations": 158,
+    "expanded_pairs": 6289,
+    "frontier_vectors": 150,
+    "groups_checked": 7,
+    "verified": true
+  },
+  "designation": "EXPLORATORY_REUSED_BENCHMARK",
+  "domain_configurations": 893871739,
+  "equivalent_frontier_configurations": 158,
+  "expanded_pairs": 6289,
+  "fresh_external_confirmation": false,
+  "frontier_vectors": 150,
+  "limitations": [
+    "Exact optimality is limited to the declared additive calibration metric table and query.",
+    "Evaluation outcomes are excluded from optimization; benchmark reuse remains exploratory.",
+    "An aggregate mean-token cap is not a per-question or future-population limit.",
+    "Policy per-question reservation limits remain1024/2048/4096 tokens.",
+    "Stored mathematical judgments are reused, not independently regraded."
+  ],
+  "new_paid_compute_usd": 0,
+  "reused_stages": 1,
+  "schema": "prlm.pareto-policy.v1",
+  "scores": {
+    "calibration": {
+      "global": {
+        "accepted": 35,
+        "conditional_risk": 0.08571428571428572,
+        "correct": 32,
+        "correct_overall": 0.256,
+        "coverage": 0.28,
+        "errors": 3,
+        "generated_tokens": 65749,
+        "mean_generated_tokens": 525.992,
+        "problems": 125
+      },
+      "route": {
+        "accepted": 42,
+        "conditional_risk": 0.09523809523809523,
+        "correct": 38,
+        "correct_overall": 0.304,
+        "coverage": 0.336,
+        "errors": 4,
+        "generated_tokens": 81985,
+        "mean_generated_tokens": 655.88,
+        "problems": 125
+      }
+    },
+    "evaluation": {
+      "global": {
+        "accepted": 38,
+        "conditional_risk": 0.05263157894736842,
+        "correct": 36,
+        "correct_overall": 0.288,
+        "coverage": 0.304,
+        "errors": 2,
+        "generated_tokens": 65945,
+        "mean_generated_tokens": 527.56,
+        "problems": 125
+      },
+      "route": {
+        "accepted": 43,
+        "conditional_risk": 0.09302325581395349,
+        "correct": 39,
+        "correct_overall": 0.312,
+        "coverage": 0.344,
+        "errors": 4,
+        "generated_tokens": 76589,
+        "mean_generated_tokens": 612.712,
+        "problems": 125
+      }
+    }
+  },
+  "search_complete": true,
+  "selected_global_policy": "b1024-v3-s2_3",
+  "selected_route": {
+    "Algebra": "b2048-v2-s2_3",
+    "Counting & Probability": "abstain",
+    "Geometry": "b1024-v3-s2_3",
+    "Intermediate Algebra": "b1024-v3-s1",
+    "Number Theory": "b2048-v3-s2_3",
+    "Prealgebra": "b1024-v2-s2_3",
+    "Precalculus": "b1024-v2-s2_3"
+  },
+  "selection_sha256": "c4ecc2306d4cfbda08be537c515888679a3e8410a25e280240a096bbfbc4f621",
+  "statistical_risk_certified": false,
+  "universal_pareto_optimality": false
+}

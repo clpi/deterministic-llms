@@ -262,3 +262,108 @@ The bound is a property of the engine: a 1.6-bit Inkling 2 Mini under
 llama.cpp moved scores by 1524 units between x86 and Arm, and B = 4 certified
 steps that then changed. A deployment has to measure B for its engine and
 quantization before trusting the certificate.
+
+## 13. Live incremental context and policy
+
+[LIVE-INCREMENTAL.md](LIVE-INCREMENTAL.md) extends the architecture from fixed
+content and weights to versioned context, policy, authority, resource state,
+and qualification. Its target is equality between incremental repair and cold
+materialization for the same lawful event cut and declared observation
+contract. Context and policy are typed views over the same dependency system.
+
+For this extension, hard admissibility filters candidates before ranking.
+The large negative `ban` weight described in sections 2 and 5 remains the
+historical model-specific experiment; it is not a general prohibition under
+arbitrary base scores. Changed candidate domains, rule membership, authority,
+expiry, and interpretation versions are dependencies even when token bytes
+or previously cited facts stay unchanged.
+
+The [general runtime](docs/live-incremental/GENERAL-RUNTIME.md) admits arbitrary
+versioned deterministic computations whose changing reads pass through a tracked
+Reader. Dynamic dependencies include values, absence, query membership and
+evidence. Value-based early cutoff refreshes transitive provenance; evidence-aware
+consumers react to support changes. A durable journal supplies atomic branch
+updates, idempotency, replay and local current-receipt publication.
+
+The policy view evaluates complete finite configurations with arbitrary coupled
+metrics, checks exact rational Pareto/selection certificates, and refuses a
+full-domain claim while alternatives remain unknown or unenumerated. The additive
+optimizer is now included as a specialized companion under a separability law;
+its inference evidence store and policy controller remain separate from the
+general Runtime and Journal pending an explicit adapter (see
+[the convergence boundary](REACTIVE-CONTEXT-POLICY.md#7-prlm-integration)).
+
+`Prlm.Incremental.trace_replay_exact` proves equality of result and adaptive trace
+for a pure terminating program when current observations agree on its old reads.
+`repair_exact` proves checked reuse with fallback equals current execution.
+These are generic operational results; Python refinement, model-state equivalence
+and remote-effect atomicity remain separate obligations. The original positive
+Horn reference is also retained and reusable as a registered solver operation.
+
+## 14. Reactive information and policy programs
+
+[REACTIVE-CONTEXT-POLICY.md](REACTIVE-CONTEXT-POLICY.md) establishes the current
+integration: a context is an observer-relative interpretation of admitted evidence,
+and a policy is a program mapping information/resource state to an action and
+observation-dependent continuation. The behavior model, information available
+to each actor, authority premises, objective and change laws are explicit.
+
+Source support and refutation are independent. Source epochs, contiguous
+sequences, valid intervals, clock events and scoped coverage qualify an absence
+conclusion. Source changes and semantic knowledge deliveries commit together.
+General graph observers publish coherent current-cut bundles without changing
+their own semantic inputs.
+
+Registered computations may supply a derivative under an exact update law.
+The default mode checks its current value and full tracked trace against the
+ordinary evaluator; accepted trusted derivatives provide a faster specialized
+path. Signed-bag operators implement joins, groups, exclusions and retained
+top-k. `Prlm.Change` proves derivative composition, replacement and identity
+laws, product/filter deltas, and vector reservation/settlement invariants.
+
+Contingent policies compile finite information state, horizon and remaining
+resource combinations into the same computation graph. Exact rational chance
+and adversarial outcomes, hard path constraints and common additive weighted
+or lexicographic objectives support compositional evaluation. Bayesian lowering
+merges indistinguishable observations before subsequent choice. Unknown safety,
+omitted beliefs and unexpanded nodes cannot be promoted to exact results by a
+smaller computation budget or a declared horizon boundary.
+
+The local execution protocol atomically reserves named capacities, rechecks a
+derived decision at dispatch, fences a worker claim and records actual/unknown
+completion. A hypothetical fork cannot dispatch against the inherited
+branch/scope-bound resource configuration. Unknown completion holds the
+reservation. Remote drivers, authenticated
+source admission, distributed cuts, statistical qualification and formal
+implementation refinement retain their separately stated contracts.
+
+### 14.1 Retained tradeoffs and compiled invocations
+
+`contingent_frontier.Frontier` interprets the same Planner facts into retained
+deterministic contingent policies. Chance outcomes compose expected metric
+vectors; adversarial outcomes retain attainable payoff envelopes. Preference and
+monotone limit edits are root observations and do not recompose continuations.
+Construction caps expose unresolved policy/environment combinations. The robust
+envelope order and its composition/observer laws are formalized in
+`Prlm.Frontier`, separately from concrete implementation refinement.
+
+`contingent_mixture.Mixture` solves exact rational distributions over that policy
+frontier under robust expected limits. Its geometry is independent of preference
+and enumerates finite simplex/limit bases with explicit work caps. Its adversary
+observes the sampled pure policy; a supplied recorded draw selects the actual
+continuation. The distribution's expected bound is separate from per-path hard
+resource and safety constraints.
+
+`context_compiler.Compiler` evaluates complete layouts with coupled feasibility,
+declared additive item metrics, required obligations, inherited source/permission
+qualification, and whole-prompt tokenization. Its live selection and existing
+Controller share one selection implementation. A packet identifies exact model inputs and output
+reservation. `live_generation` binds that packet, a current policy and an explicit
+route-to-invocation premise into a derived action guard, validates the actual
+LM encoder, and offers preparation with an exact generated-token reservation.
+
+The Journal stores checked state deltas between periodic canonical checkpoints.
+Semantic state IDs remain independent of that storage encoding. Every checkpoint
+and delta record used to reconstruct the requested state is verified before warm
+reuse; full audits cover older transitions, routes and
+historical receipts. Runtime copying/hashing still includes complete state.

@@ -1,0 +1,43 @@
+[
+  {
+    "sequence": 0,
+    "event": "protocol_declared",
+    "timestamp_utc": "2026-12-06T00:49:52.105112+00:00",
+    "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+    "contract_sha256": "22f98a30df74dea7b4925c578b0e8d41c533f2ecc0631a2d935d85237c5229cb",
+    "sha256": "807ca408ee05d58350f9fda804fe860a49b0f8a293c07c4be6b6fb4002097a58"
+  },
+  {
+    "sequence": 1,
+    "event": "calibration_decisions_complete",
+    "timestamp_utc": "2026-12-06T00:50:06.152084+00:00",
+    "previous": "807ca408ee05d58350f9fda804fe860a49b0f8a293c07c4be6b6fb4002097a58",
+    "sha256": "4fa04ca052f9959be7d30c50fc0e6c052147856c951a4f3d2a8cc8dd7f281bdc"
+  },
+  {
+    "sequence": 2,
+    "event": "selection_frozen_before_evaluation",
+    "timestamp_utc": "2026-12-06T00:50:06.265993+00:00",
+    "previous": "4fa04ca052f9959be7d30c50fc0e6c052147856c951a4f3d2a8cc8dd7f281bdc",
+    "selection_sha256": "76b528c123913df067aeb7c5849fe9f31d768381a26ef2f3ace74a0923e738e6",
+    "selected_policy_id": null,
+    "sha256": "33b3f01d7cd1c3d9286f2bb338e079de9bd23b03e604f769124372e8d03c9624"
+  },
+  {
+    "sequence": 3,
+    "event": "evaluation_decisions_complete",
+    "timestamp_utc": "2026-12-06T00:50:25.799982+00:00",
+    "previous": "33b3f01d7cd1c3d9286f2bb338e079de9bd23b03e604f769124372e8d03c9624",
+    "frozen_selection_sha256": "76b528c123913df067aeb7c5849fe9f31d768381a26ef2f3ace74a0923e738e6",
+    "sha256": "009f6c7215e85a2a4140716ae6d34d4d6e30df08ca7784dbe0d87c7568310b8b"
+  },
+  {
+    "sequence": 4,
+    "event": "evaluation_scored",
+    "timestamp_utc": "2026-12-06T00:50:49.685035+00:00",
+    "previous": "009f6c7215e85a2a4140716ae6d34d4d6e30df08ca7784dbe0d87c7568310b8b",
+    "report_sha256": "892a67a56ba5cc694c088bc558c257bbe31ba8a3cddc660830043f88292a25b8",
+    "decisions_sha256": "51faf65a272be0903f393b67e1cd16e965a228624f13c9a0c1168f5645591e42",
+    "sha256": "74295b58fbd5e7a3afde09aa39d50210141843cb3eb048a0d8f624f2e6fedf2d"
+  }
+]

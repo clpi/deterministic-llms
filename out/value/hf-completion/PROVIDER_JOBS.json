@@ -1,0 +1,435 @@
+{
+  "account": "clpi",
+  "active_jobs": 0,
+  "claim_scope": "Authenticated provider job state, not independent proof that campaign contract passed. Secrets omitted; names only retained.",
+  "jobs": [
+    {
+      "arch": "amd64",
+      "command_sha256": "5268ef96d0136cfad742ad5af49e345b639ccbe633ba2ca547d5b2fe561f9384",
+      "created_at": "2026-12-06T04:45:48.538Z",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T04:55:36.271Z",
+      "flavor": "l40sx1",
+      "id": "6b14e87cdccc34da94571bc6",
+      "labels": {
+        "name": "prlm-nemotron-secondary-v1"
+      },
+      "provider_metadata_sha256": "e6bdac695ecd84f5f51547ef984a31641a5ecf0ceea01c7f4e52d99c4395f688",
+      "scheduling_timeout_seconds": 3600,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 1800,
+      "url": "https://huggingface.co/jobs/clpi/6b14e87cdccc34da94571bc6"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "15ae3df0432e2bc9effed9ef14a064555d34ef134c14e60314c00e61f31b9054",
+      "created_at": "2026-12-06T04:40:13.279Z",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T04:44:52.124Z",
+      "flavor": "l40sx1",
+      "id": "6b14e72d5f905d98005ec28f",
+      "labels": {
+        "name": "prlm-hybrid-live-smoke-v1"
+      },
+      "provider_metadata_sha256": "79b914cdf076021009543fcda8694c02a9bb18f80f80dbe12dbe6993ac6d758a",
+      "scheduling_timeout_seconds": 3600,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 1200,
+      "url": "https://huggingface.co/jobs/clpi/6b14e72d5f905d98005ec28f"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "81193c83cde157aca83009d11377cb04cf83f8033f8dea7e91844078a2d7c1c3",
+      "created_at": "2026-12-06T04:34:11.774Z",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T05:06:50.413Z",
+      "flavor": "l40sx1",
+      "id": "6b14e5c35f905d98005ebd61",
+      "labels": {
+        "name": "prlm-nemotron-primary-v1"
+      },
+      "provider_metadata_sha256": "4cea43691fd703f5b1ce51ad9d072581b90aafefa5bdba8e81e6a76b30436b9c",
+      "scheduling_timeout_seconds": 3600,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 4500,
+      "url": "https://huggingface.co/jobs/clpi/6b14e5c35f905d98005ebd61"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "42135a4fc076257e5f6cea36c3e235ae4be3446388ea8316166baeb48b04ec06",
+      "created_at": "2026-12-06T04:18:04.112Z",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T04:25:40.117Z",
+      "flavor": "l40sx1",
+      "id": "6b14e1fc5f905d98005eacf0",
+      "labels": {
+        "name": "prlm-nemotron-smoke-v3"
+      },
+      "provider_metadata_sha256": "966965133d3ee55d8b8b297d8de3c1beb9f3b77fb6f793b6d16c03b0c6077f00",
+      "scheduling_timeout_seconds": 3600,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 900,
+      "url": "https://huggingface.co/jobs/clpi/6b14e1fc5f905d98005eacf0"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "e01ed12a694a0254eab78909f035e06f0648c6511a797b42fb00b60eb5261578",
+      "created_at": "2026-12-06T04:00:11.232Z",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T04:02:37.807Z",
+      "flavor": "l40sx1",
+      "id": "6b14ddcbdccc34da9456eb29",
+      "labels": {
+        "name": "prlm-nemotron-smoke-v2"
+      },
+      "provider_metadata_sha256": "70c9066f0a27a2cf234db51ee2ec5e56919bf5fcbfc26529d19d3afdbeaa19ac",
+      "scheduling_timeout_seconds": 3600,
+      "secret_names": [],
+      "status": {
+        "message": "Job failed with exit code: 1. Reason: Error",
+        "stage": "ERROR"
+      },
+      "timeout_seconds": 900,
+      "url": "https://huggingface.co/jobs/clpi/6b14ddcbdccc34da9456eb29"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "eec6a1f8feb1ec4efcfe2cbff36868c40a6f424c3b5102c5f646d6a7dba1cf69",
+      "created_at": "2026-12-06T03:53:35.955Z",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T03:59:10.228Z",
+      "flavor": "l40sx1",
+      "id": "6b14dc3f5f905d98005e91e0",
+      "labels": {
+        "name": "prlm-nemotron-smoke-v1"
+      },
+      "provider_metadata_sha256": "db9e32be8f3fe059af849b564d1a85e5a5c0c876e89bae0e91340a573e3df3bd",
+      "scheduling_timeout_seconds": 3600,
+      "secret_names": [],
+      "status": {
+        "message": "Job container failed to start: failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"python\": executable file not found in $PATH",
+        "stage": "ERROR"
+      },
+      "timeout_seconds": 900,
+      "url": "https://huggingface.co/jobs/clpi/6b14dc3f5f905d98005e91e0"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "2a1982589bfefcec9e00a331dec5bd0224211a77d7e1eb52400a59abe6693516",
+      "created_at": "2026-12-06T03:44:23.683Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T04:41:05.502Z",
+      "flavor": "a100-large",
+      "id": "6b14da17dccc34da9456dd9b",
+      "labels": {
+        "name": "prlm-gsm400-0p6b-v2q"
+      },
+      "provider_metadata_sha256": "8e7625e2a12154aa0b7747e097fab48388ffce6c89bdebb06b55e09defeedd0c",
+      "scheduling_timeout_seconds": 3600,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 5400,
+      "url": "https://huggingface.co/jobs/clpi/6b14da17dccc34da9456dd9b"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "02c425234ec7c685345f5cfcab2a2510fec35d26c94b25728937ab2dd6de084d",
+      "created_at": "2026-12-06T03:35:43.265Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T04:05:52.583Z",
+      "flavor": "a100-large",
+      "id": "6b14d80f5f905d98005e82a9",
+      "labels": {
+        "name": "prlm-math100-4b-v2"
+      },
+      "provider_metadata_sha256": "d156112f962849c5ef688465badf2d1fc2b4616eb9d346e86173fcdebdb7fb2b",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 5400,
+      "url": "https://huggingface.co/jobs/clpi/6b14d80f5f905d98005e82a9"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "b7b61895a10143f85cf504aed12d5c3ba9c9e84bf3a3b162cc5ab25f6cdea02f",
+      "created_at": "2026-12-06T03:35:38.925Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T03:40:39.083Z",
+      "flavor": "a100-large",
+      "id": "6b14d80adccc34da9456d609",
+      "labels": {
+        "name": "prlm-gsm400-0p6b-v2"
+      },
+      "provider_metadata_sha256": "83a31aa6f6d424cee9e086badf855a50e755e55db30b2034334aedf07a29ec6d",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": "Job could not be scheduled: no a100-large machine became available within 5 min. Try again later or select a different hardware flavor.",
+        "stage": "ERROR"
+      },
+      "timeout_seconds": 5400,
+      "url": "https://huggingface.co/jobs/clpi/6b14d80adccc34da9456d609"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "99da6a9d39b01fc1f487588700f4478c6e8a40cd66818ce3a73d0dc65355d40f",
+      "created_at": "2026-12-06T03:35:34.811Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T04:59:27.069Z",
+      "flavor": "a100-large",
+      "id": "6b14d806dccc34da9456d5f2",
+      "labels": {
+        "name": "prlm-gsm400-1p7b-v2"
+      },
+      "provider_metadata_sha256": "6641ce2b5f00791b125a6b8dea975b8a321ddfecd08efb5bd713ce9a95094f2f",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 7200,
+      "url": "https://huggingface.co/jobs/clpi/6b14d806dccc34da9456d5f2"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "ebcef503efb3d044a34c67452f8133c1130968b1e901c8d0f0302e5bdd636fcd",
+      "created_at": "2026-12-06T03:35:17.620Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T06:20:06.966Z",
+      "flavor": "a100-large",
+      "id": "6b14d7f55f905d98005e8226",
+      "labels": {
+        "name": "prlm-math500-1p7b-v2"
+      },
+      "provider_metadata_sha256": "29c446450e28240c9173ab74cd96a5331ed153bba1ab60e7b913870ff1541008",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 10800,
+      "url": "https://huggingface.co/jobs/clpi/6b14d7f55f905d98005e8226"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "8f7c554f20dca2b1c7cc3cc37570e57b130f7185d858d1c77a2ac7868ec658fa",
+      "created_at": "2026-12-06T03:30:15.910Z",
+      "docker_image": "python:3.12",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T03:32:06.530Z",
+      "flavor": "cpu-basic",
+      "id": "6b14d6c7dccc34da9456cfe3",
+      "labels": {
+        "name": "prlm-checkpoint-stream-v2"
+      },
+      "provider_metadata_sha256": "19cc8cc49a3ed4be9db51f41a1d8adb401102bf7aab9e3fa9b16d1cf0a0a00b7",
+      "scheduling_timeout_seconds": 120,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 180,
+      "url": "https://huggingface.co/jobs/clpi/6b14d6c7dccc34da9456cfe3"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "dbda8fafc393235949f0af6088022bcba1bfeeac69be27e5049d8ed200ad6f04",
+      "created_at": "2026-12-06T03:19:15.177Z",
+      "docker_image": "python:3.12",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T03:19:19.884Z",
+      "flavor": "cpu-basic",
+      "id": "6b14d4335f905d98005e697d",
+      "labels": {
+        "name": "prlm-log-transport-v2"
+      },
+      "provider_metadata_sha256": "74bf2c5fa6108297162d63a7db5d55cc55779a31159370ece6a517687e849b52",
+      "scheduling_timeout_seconds": 120,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 180,
+      "url": "https://huggingface.co/jobs/clpi/6b14d4335f905d98005e697d"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "2b8adc2838f0f25353fe453b84b86c557fc0b5f4c22060578b0019d23476c71b",
+      "created_at": "2026-12-06T00:48:06.310Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": null,
+      "flavor": "a100-large",
+      "id": "6b14b0c6dccc34da94560698",
+      "labels": {
+        "name": "prlm-math100-4b-01"
+      },
+      "provider_metadata_sha256": "471b61c33e60e78a126e295662ecd091ce138480c49a344fe069e6aa3bd99c8d",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "CANCELED"
+      },
+      "timeout_seconds": 5400,
+      "url": "https://huggingface.co/jobs/clpi/6b14b0c6dccc34da94560698"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "9edef6c6928c6f0aa30e72d29b28c27038cd55f69bb6be1c8b9fa0c0abc2380a",
+      "created_at": "2026-12-06T00:48:02.007Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": null,
+      "flavor": "a100-large",
+      "id": "6b14b0c2dccc34da9456068f",
+      "labels": {
+        "name": "prlm-gsm400-0p6b-01"
+      },
+      "provider_metadata_sha256": "b57da5aff08045ba41c17a606ea767e1d2eabd2edaffdc1235cdde9dbfe3bb12",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "CANCELED"
+      },
+      "timeout_seconds": 5400,
+      "url": "https://huggingface.co/jobs/clpi/6b14b0c2dccc34da9456068f"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "ef5f533739e965bcf3141842b911f8b875d18734c4059de0ae59001ab7226d60",
+      "created_at": "2026-12-06T00:47:57.288Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": null,
+      "flavor": "a100-large",
+      "id": "6b14b0bddccc34da94560673",
+      "labels": {
+        "name": "prlm-gsm400-1p7b-01"
+      },
+      "provider_metadata_sha256": "247984772e20fb2c02689d800185cac1e433dae58782b44c3432af96964debec",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "CANCELED"
+      },
+      "timeout_seconds": 7200,
+      "url": "https://huggingface.co/jobs/clpi/6b14b0bddccc34da94560673"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "cf98ffe816e7d270beb1ca6289baf5103b49ce19893bfe47dfdd56caa7de1131",
+      "created_at": "2026-12-06T00:47:45.668Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": null,
+      "flavor": "a100-large",
+      "id": "6b14b0b1dccc34da94560650",
+      "labels": {
+        "name": "prlm-math500-1p7b-01"
+      },
+      "provider_metadata_sha256": "6cfe983953c697a0a9558fe6ede8453c520b02b57fab52b652e2c2ab9dcaf342",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "CANCELED"
+      },
+      "timeout_seconds": 10800,
+      "url": "https://huggingface.co/jobs/clpi/6b14b0b1dccc34da94560650"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "7f3be350ace2744716fd608a7f883838f576c51a61540456c526ff4bf89fd252",
+      "created_at": "2026-12-06T00:32:23.186Z",
+      "docker_image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T00:41:41.226Z",
+      "flavor": "a100-large",
+      "id": "6b14ad17dccc34da9455f6f2",
+      "labels": {
+        "name": "prlm-math500-smoke-01"
+      },
+      "provider_metadata_sha256": "8800d276bf55eb641a16751dddb34aff29d2a1f146ec256d899a997422cc6d80",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 1200,
+      "url": "https://huggingface.co/jobs/clpi/6b14ad17dccc34da9455f6f2"
+    },
+    {
+      "arch": "amd64",
+      "command_sha256": "538aade6ee77e045e84af8fbcb9b72e7b966ed73391ef23adb808a0df45cf750",
+      "created_at": "2026-12-06T22:34:09.734Z",
+      "docker_image": "python:3.12",
+      "environment_variable_names": [],
+      "finished_at": "2026-12-06T22:34:26.052Z",
+      "flavor": "cpu-basic",
+      "id": "6b15e2e1dccc34da945b7c57",
+      "labels": {
+        "name": "prlm-original-math-log-recovery"
+      },
+      "provider_metadata_sha256": "2cde143ed552eee394c6785175593533acf9990e04cec9ae76c3d943fa6da106",
+      "scheduling_timeout_seconds": 300,
+      "secret_names": [
+        "HF_TOKEN"
+      ],
+      "status": {
+        "message": null,
+        "stage": "COMPLETED"
+      },
+      "timeout_seconds": 300,
+      "url": "https://huggingface.co/jobs/clpi/6b15e2e1dccc34da945b7c57"
+    }
+  ],
+  "observed_at_utc": "2026-12-06T22:37:09.164789+00:00",
+  "schema": "prlm.hf.provider-jobs.v1",
+  "terminal_counts": {
+    "CANCELED": 4,
+    "COMPLETED": 12,
+    "ERROR": 3
+  },
+  "total_jobs": 19
+}

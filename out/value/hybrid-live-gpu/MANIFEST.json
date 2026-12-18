@@ -1,0 +1,19 @@
+{
+  "files": {
+    "AUDIT.json": "e1700e8ceb82cfbb2d32b7b52d01e263a4cde355631c88ef500f01926ff0f826",
+    "PROVIDER.json": "eac4a8c13d2a06312d7f55677fd553bc2c022d0cbefe43c38a358004a21bc7b2",
+    "README.md": "4523d3d479d466972d340fbc5c7466bed866b4c6436b8a658fc1c75656ab7e61",
+    "SOURCE_SNAPSHOT.tar.gz": "c76d108ea181071786f88f7a299594d681800841f70e7e75f8d09ca2f9de916b",
+    "raw/ARTIFACT_MANIFEST.json.gz": "2166705fe795473d12c1b786878fa6240c016ecadecbae889161ea1b1b964246",
+    "raw/AUDIT.json.gz": "19ad2fb4478724dca38c8deea06b7b07cd6cb538772fdc16176df8ff7a586329",
+    "raw/CHECKPOINT_IDENTITIES.json.gz": "694735d2026dd25f1fcedb44649393c5ae6c3644b717e84d9cc9f44750c50e2a",
+    "raw/CUDA_DRIVER_PROBE.json.gz": "9cea5caf48b0e6dc653a6174395202826bc0b077c8db3a977407dcbb9776fbb7",
+    "raw/JOB_RECEIPT.json.gz": "489e7b08ccdc411890080f9d6ef8ad8da317501700b56cddad6652c6544e44cb",
+    "raw/SMOKE_PLAN.json.gz": "8074e80de4bebaf20f6e210d54d2722fc1dce6182721b5dbe981e6966a4c6359",
+    "raw/SOURCE.json.gz": "ad4acdacccc882655fbaa6f3650fc5e33c928ad3ed99f5047889257f2c3d6dc1",
+    "raw/hybrid.jsonl.gz": "c7d971fb143111ba6e4eb37693dc77c5c859f3cbd52556825acaf0c5b37b72fe",
+    "reproduce.py": "59ed0e2faf875de8fbf3076d92bdc70fe269ba86dc66387b3fb61b5fcebb7418"
+  },
+  "schema": "prlm.hybrid-gpu.evidence.v1",
+  "source_sha": "9c89ab695aa4d6019821c6d0a2048a63557ba951"
+}

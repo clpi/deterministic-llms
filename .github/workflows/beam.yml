@@ -1,5 +1,5 @@
 name: beam
-# Value amendment 19 (tasks/VALUE_AMEND_19.json, record 5015): process-reward-guided step search
+# Value amendment 19 (tasks/VALUE_AMEND_19_STEP.json, record 5015): process-reward-guided step search
 # (B19 beam search, D19 DVTS, R19 random-score control) and the 16 independent samples W16.
 # Generation only; beam-score.yml scores. Sources: out/value/beam-runs.json.
 on:

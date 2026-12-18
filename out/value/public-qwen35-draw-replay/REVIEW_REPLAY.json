@@ -1,0 +1,20 @@
+{
+  "artifact_byte_identity": {
+    "CALIBRATION_JUDGMENTS.json": true,
+    "CERTIFICATE.json": true,
+    "CONTRACT.json": true,
+    "DOMAIN.json": true,
+    "DRAW_GRADES.jsonl.gz": true,
+    "EVALUATION_JUDGMENTS.json": true,
+    "EVENTS.json": true,
+    "GRADER_CHECK.json": true,
+    "POPULATION.json": true,
+    "SELECTION.json": true,
+    "decisions.archive.json": true,
+    "decisions.jsonl.xz.part-0000": true
+  },
+  "final_adapter_sha256": "f2242c99fd469f72ebd7fcfb668f428e483fd4d461e8dec7b9a6ffcac4b44875",
+  "first_run_adapter_sha256": "4b06df753ffd6ee3c94bab22d6e37b4eeb8cb4ed84dfacdef879907f2f6c052e",
+  "inference_selection_judgments_metrics_identical": true,
+  "reason": "Independent review required every non-abstain decision to retain its shared runtime receipt. The producer algorithm and frozen policy family were unchanged."
+}

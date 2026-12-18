@@ -1,0 +1,35 @@
+{
+  "id": "6b17899ad4e4160c762050b4",
+  "created_at": "2026-12-08T04:37:46.271Z",
+  "finished_at": "2026-12-08T05:57:24.078Z",
+  "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "-c",
+    "import hashlib,math,os,pathlib,sys,tempfile,time,urllib.request\nstarted=time.monotonic()\nsource=\"97cbc219c347a1391e72ef439aaef3a9ef7b9e7d\"\npins={\"harness/hf_idol_run.py\":\"444bc37870d075ba3b438b167341b2a2b2ee5d5ebb07fbd9a481fe5c09ba85c7\",\"harness/hf_executable_run.py\":\"237a6977553906fca3c30848fd642c8c08cfc22f336a419514080fb19b8ec898\"}\ndirectory=pathlib.Path(tempfile.mkdtemp(prefix=\"prlm-relations-bootstrap-\"))\nfor name,expected in pins.items():\n    request=urllib.request.Request(\"https://raw.githubusercontent.com/clpi/deterministic-llms/\"+source+\"/\"+name,headers={\"User-Agent\":\"PRLM-source-pinned-experiment\"})\n    with urllib.request.urlopen(request,timeout=30) as response:\n        data=response.read(2*1024*1024+1)\n    if len(data)>2*1024*1024 or hashlib.sha256(data).hexdigest()!=expected:\n        raise RuntimeError(\"bootstrap source identity mismatch\")\n    (directory/pathlib.Path(name).name).write_bytes(data)\nseconds=4485-math.ceil(time.monotonic()-started)\nif seconds<36: raise RuntimeError(\"bootstrap exhausted body allowance\")\nos.execv(sys.executable,[sys.executable,\"-u\",str(directory/\"hf_executable_run.py\"),source,\"--contract-sha256\",\"daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646\",\"--attempt-id\",\"relations-eval-v1\",\"--phase\",\"eval\",\"--outdir\",\"/tmp/relations-output\",\"--seconds\",str(seconds),\"--export-every-seconds\",\"60\"])\n"
+  ],
+  "arguments": [],
+  "environment_variable_names": [
+    "MKL_NUM_THREADS",
+    "OMP_NUM_THREADS"
+  ],
+  "secret_names": [],
+  "flavor": "l40sx1",
+  "arch": "amd64",
+  "status": {
+    "stage": "ERROR",
+    "message": "Job failed with exit code: 124. Reason: Error"
+  },
+  "owner": {
+    "id": "647185a23f8330ec73c7c706",
+    "name": "clpi",
+    "type": "user"
+  },
+  "created_by": {
+    "id": "647185a23f8330ec73c7c706",
+    "name": "clpi"
+  },
+  "labels": {},
+  "timeout_seconds": 4800
+}

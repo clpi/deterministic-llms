@@ -1,0 +1,19 @@
+{
+  "archive_filename": "verify-summary.zip",
+  "artifact_digest_verified": true,
+  "artifact_id": 15962225076,
+  "artifact_name": "verify-summary",
+  "evidence_scope": "Original CI summary only; verification raw rows not independently rescored here; MATH excluded.",
+  "github_reported_artifact_digest": "sha256:a35d9f7f5bcb6a5a41c52eab6b24b3501df5433584b079c59f1648e52207a96d",
+  "independently_rescored": false,
+  "math_included": false,
+  "population": "GSM8K, 400 problems per model; Qwen3-0.6B-Base and Qwen3-1.7B-Base",
+  "raw_verification_rows_included": false,
+  "retrieval_date_utc": "2026-12-06",
+  "source_commit": "850e34702ac6ef8d41abb3b7302f0018da599a1c",
+  "source_run_id": 47520196231,
+  "source_run_url": "https://github.com/clpi/deterministic-llms/actions/runs/47520196231",
+  "summary_filename": "VERIFY.json",
+  "summary_sha256": "c5c565f7559ed4ec71365c028316d5e72b9d256fa30d95f01ee2451ea200b66d",
+  "zip_sha256": "a35d9f7f5bcb6a5a41c52eab6b24b3501df5433584b079c59f1648e52207a96d"
+}

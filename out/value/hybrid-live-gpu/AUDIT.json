@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "answer": "42",
+      "cache_hits": 0,
+      "logical_generated_tokens": 68,
+      "name": "small-cold",
+      "new_generated_tokens": 68,
+      "origin": "small",
+      "small_generations": 3,
+      "status": "accepted",
+      "strong_generations": 0,
+      "wall_seconds": 17.48804618400004
+    },
+    {
+      "answer": "7",
+      "cache_hits": 0,
+      "logical_generated_tokens": 342,
+      "name": "cascade-cold",
+      "new_generated_tokens": 342,
+      "origin": "strong",
+      "small_generations": 1,
+      "status": "accepted",
+      "strong_generations": 1,
+      "wall_seconds": 119.79535307900005
+    },
+    {
+      "answer": "7",
+      "cache_hits": 2,
+      "logical_generated_tokens": 342,
+      "name": "cascade-warm",
+      "new_generated_tokens": 0,
+      "origin": "strong",
+      "small_generations": 0,
+      "status": "accepted",
+      "strong_generations": 0,
+      "wall_seconds": 0.0024099269999169337
+    }
+  ],
+  "hashes_are_authenticated_attestation": false,
+  "mathematical_correctness_certified": false,
+  "production_pins_checked": true,
+  "schema": "prlm.hybrid-smoke.audit.v1",
+  "scope": "three custom integration cases; no benchmark or future accuracy claim",
+  "verified": true
+}

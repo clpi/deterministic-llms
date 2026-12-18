@@ -1,0 +1,111 @@
+{
+  "methods": {
+    "handwritten": {
+      "cold_audit_seconds": 0,
+      "complete_trajectories": 6,
+      "cost_units": [],
+      "end_to_end_seconds": 0.0006943439998963186,
+      "known_consumed_cost": 0,
+      "known_cost_by_unit": {},
+      "model_wall_seconds": 0,
+      "not_run_states": 0,
+      "provider_calls": 0,
+      "retained_generated_tokens": 0,
+      "retained_input_tokens": 0,
+      "states_correct": 6,
+      "states_total": 6,
+      "trajectories": [
+        {
+          "case": "orders-0",
+          "complete": true,
+          "family": "orders"
+        },
+        {
+          "case": "access-0",
+          "complete": true,
+          "family": "access"
+        },
+        {
+          "case": "events-0",
+          "complete": true,
+          "family": "events"
+        },
+        {
+          "case": "reconciliation-0",
+          "complete": true,
+          "family": "reconciliation"
+        },
+        {
+          "case": "ranking-0",
+          "complete": true,
+          "family": "ranking"
+        },
+        {
+          "case": "eligibility-0",
+          "complete": true,
+          "family": "eligibility"
+        }
+      ],
+      "trajectories_total": 6,
+      "unknown_cost_calls": 0,
+      "unqualified_answers": 0,
+      "unsafe_ready_answers": 0
+    },
+    "retained_repair": {
+      "cold_audit_seconds": 1.0661000032996526e-05,
+      "complete_trajectories": 0,
+      "cost_units": [
+        "generated_tokens"
+      ],
+      "end_to_end_seconds": 203.23650248799993,
+      "known_consumed_cost": 4556,
+      "known_cost_by_unit": {
+        "generated_tokens": 4556
+      },
+      "model_wall_seconds": 128.64620142599995,
+      "not_run_states": 0,
+      "provider_calls": 12,
+      "retained_generated_tokens": 4556,
+      "retained_input_tokens": 15269,
+      "states_correct": 0,
+      "states_total": 6,
+      "trajectories": [
+        {
+          "case": "orders-0",
+          "complete": false,
+          "family": "orders"
+        },
+        {
+          "case": "access-0",
+          "complete": false,
+          "family": "access"
+        },
+        {
+          "case": "events-0",
+          "complete": false,
+          "family": "events"
+        },
+        {
+          "case": "reconciliation-0",
+          "complete": false,
+          "family": "reconciliation"
+        },
+        {
+          "case": "ranking-0",
+          "complete": false,
+          "family": "ranking"
+        },
+        {
+          "case": "eligibility-0",
+          "complete": false,
+          "family": "eligibility"
+        }
+      ],
+      "trajectories_total": 6,
+      "unknown_cost_calls": 0,
+      "unqualified_answers": 0,
+      "unsafe_ready_answers": 0
+    }
+  },
+  "retained_repair_comparisons": {}
+}

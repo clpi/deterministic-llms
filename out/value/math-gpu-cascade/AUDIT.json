@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "analysis_complete": true,
+  "decision_records": 19000,
+  "observations_replayed": 172857,
+  "finite_metric_options_recounted": 304,
+  "route_configurations": 114415582592,
+  "certificate_check": {
+    "verified": true,
+    "complete": true,
+    "groups_checked": 7,
+    "domain_configurations": 114415582592,
+    "expanded_pairs": 21470,
+    "frontier_vectors": 418,
+    "equivalent_frontier_configurations": 418
+  },
+  "frozen_queries_rechecked": 3,
+  "mathematical_judgments_independently_recomputed": false,
+  "answer_equivalence_independently_recomputed": false,
+  "selection_sha256": "43168adc97f904c05ffa826b49bb1b1d99720d1a76be3ad07e3e0c28ebf22fbe",
+  "auditor_source_sha256": "63728e94840c6ad337bf85f9d74270f1e2451ca93c0da35fca27e307e2c4fc16",
+  "scope": "Complete declared family, saved online observations, shared runtime, model token charges, DEV metric table, independent frontier certificate/query check, frozen paired results; mathematical judgments are retained."
+}

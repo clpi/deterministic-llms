@@ -1,0 +1,750 @@
+{
+  "certificate_sha256": "fdae037b0a72c56fb8fd9de74bbf36c2d73ba11ff1f1bba7ce81f432e35c4602",
+  "claim_scope": "Exact nondominated metric vectors and all tied policy classes in this declared finite additive domain only.",
+  "complete": true,
+  "covered_prefix_configurations": 19,
+  "domain": {
+    "composition": "independent_sum",
+    "context": {
+      "calibration_population_sha256": "67d6b640151a417063734ec3c3004d0f93f8067c541f19b15ad9064ca28f3e8e",
+      "decision_archive_sha256": "51faf65a272be0903f393b67e1cd16e965a228624f13c9a0c1168f5645591e42",
+      "metadata_archive_sha256": "1581c73c412f8f1bd11a4e8489379af176d2fe7a9a00becfc0113207f8f762ae",
+      "scope": "Additive observed calibration tokens/errors/abstentions on original125 IDs only; no statistical correction for19^7 family.",
+      "source_contract_sha256": "22f98a30df74dea7b4925c578b0e8d41c533f2ecc0631a2d935d85237c5229cb"
+    },
+    "groups": [
+      {
+        "id": "all_subjects",
+        "options": [
+          {
+            "id": "abstain",
+            "payload": {
+              "policy": null
+            },
+            "values": [
+              0,
+              0,
+              125
+            ]
+          },
+          {
+            "id": "b1024-v2-s1",
+            "payload": {
+              "policy": {
+                "budget": 1024,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 2,
+                "policy_id": "b1024-v2-s1"
+              }
+            },
+            "values": [
+              63640,
+              5,
+              94
+            ]
+          },
+          {
+            "id": "b1024-v2-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 1024,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 2,
+                "policy_id": "b1024-v2-s2_3"
+              }
+            },
+            "values": [
+              58040,
+              12,
+              74
+            ]
+          },
+          {
+            "id": "b1024-v3-s1",
+            "payload": {
+              "policy": {
+                "budget": 1024,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 3,
+                "policy_id": "b1024-v3-s1"
+              }
+            },
+            "values": [
+              68833,
+              1,
+              106
+            ]
+          },
+          {
+            "id": "b1024-v3-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 1024,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 3,
+                "policy_id": "b1024-v3-s2_3"
+              }
+            },
+            "values": [
+              65749,
+              3,
+              90
+            ]
+          },
+          {
+            "id": "b1024-v4-s1",
+            "payload": {
+              "policy": {
+                "budget": 1024,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 4,
+                "policy_id": "b1024-v4-s1"
+              }
+            },
+            "values": [
+              70305,
+              0,
+              108
+            ]
+          },
+          {
+            "id": "b1024-v4-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 1024,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 4,
+                "policy_id": "b1024-v4-s2_3"
+              }
+            },
+            "values": [
+              68060,
+              2,
+              93
+            ]
+          },
+          {
+            "id": "b2048-v2-s1",
+            "payload": {
+              "policy": {
+                "budget": 2048,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 2,
+                "policy_id": "b2048-v2-s1"
+              }
+            },
+            "values": [
+              144227,
+              5,
+              93
+            ]
+          },
+          {
+            "id": "b2048-v2-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 2048,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 2,
+                "policy_id": "b2048-v2-s2_3"
+              }
+            },
+            "values": [
+              121514,
+              18,
+              66
+            ]
+          },
+          {
+            "id": "b2048-v3-s1",
+            "payload": {
+              "policy": {
+                "budget": 2048,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 3,
+                "policy_id": "b2048-v3-s1"
+              }
+            },
+            "values": [
+              158058,
+              1,
+              106
+            ]
+          },
+          {
+            "id": "b2048-v3-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 2048,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 3,
+                "policy_id": "b2048-v3-s2_3"
+              }
+            },
+            "values": [
+              144894,
+              6,
+              84
+            ]
+          },
+          {
+            "id": "b2048-v4-s1",
+            "payload": {
+              "policy": {
+                "budget": 2048,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 4,
+                "policy_id": "b2048-v4-s1"
+              }
+            },
+            "values": [
+              160764,
+              0,
+              108
+            ]
+          },
+          {
+            "id": "b2048-v4-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 2048,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 4,
+                "policy_id": "b2048-v4-s2_3"
+              }
+            },
+            "values": [
+              149052,
+              3,
+              87
+            ]
+          },
+          {
+            "id": "b4096-v2-s1",
+            "payload": {
+              "policy": {
+                "budget": 4096,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 2,
+                "policy_id": "b4096-v2-s1"
+              }
+            },
+            "values": [
+              196701,
+              5,
+              93
+            ]
+          },
+          {
+            "id": "b4096-v2-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 4096,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 2,
+                "policy_id": "b4096-v2-s2_3"
+              }
+            },
+            "values": [
+              160752,
+              18,
+              66
+            ]
+          },
+          {
+            "id": "b4096-v3-s1",
+            "payload": {
+              "policy": {
+                "budget": 4096,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 3,
+                "policy_id": "b4096-v3-s1"
+              }
+            },
+            "values": [
+              214549,
+              1,
+              106
+            ]
+          },
+          {
+            "id": "b4096-v3-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 4096,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 3,
+                "policy_id": "b4096-v3-s2_3"
+              }
+            },
+            "values": [
+              197204,
+              7,
+              83
+            ]
+          },
+          {
+            "id": "b4096-v4-s1",
+            "payload": {
+              "policy": {
+                "budget": 4096,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "1",
+                "min_votes": 4,
+                "policy_id": "b4096-v4-s1"
+              }
+            },
+            "values": [
+              217276,
+              0,
+              108
+            ]
+          },
+          {
+            "id": "b4096-v4-s2_3",
+            "payload": {
+              "policy": {
+                "budget": 4096,
+                "cost_unit": "generated_tokens",
+                "max_actions": 16,
+                "min_margin": 1,
+                "min_share": "2/3",
+                "min_votes": 4,
+                "policy_id": "b4096-v4-s2_3"
+              }
+            },
+            "values": [
+              203702,
+              4,
+              86
+            ]
+          }
+        ]
+      }
+    ],
+    "metrics": [
+      "generated_tokens",
+      "errors",
+      "abstentions"
+    ],
+    "schema": "prlm.pareto-policy.v1"
+  },
+  "domain_configurations": 19,
+  "domain_sha256": "2c3f7b314e713d76e859da93941584f616344674acc8f518cf5d77071f6c038c",
+  "frontier": [
+    {
+      "choices": [
+        "abstain"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        0,
+        0,
+        125
+      ]
+    },
+    {
+      "choices": [
+        "b1024-v2-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        58040,
+        12,
+        74
+      ]
+    },
+    {
+      "choices": [
+        "b1024-v2-s1"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        63640,
+        5,
+        94
+      ]
+    },
+    {
+      "choices": [
+        "b1024-v3-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        65749,
+        3,
+        90
+      ]
+    },
+    {
+      "choices": [
+        "b1024-v4-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        68060,
+        2,
+        93
+      ]
+    },
+    {
+      "choices": [
+        "b1024-v3-s1"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        68833,
+        1,
+        106
+      ]
+    },
+    {
+      "choices": [
+        "b1024-v4-s1"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        70305,
+        0,
+        108
+      ]
+    },
+    {
+      "choices": [
+        "b2048-v2-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        121514,
+        18,
+        66
+      ]
+    },
+    {
+      "choices": [
+        "b2048-v3-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        144894,
+        6,
+        84
+      ]
+    },
+    {
+      "choices": [
+        "b2048-v4-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        149052,
+        3,
+        87
+      ]
+    },
+    {
+      "choices": [
+        "b4096-v3-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        197204,
+        7,
+        83
+      ]
+    },
+    {
+      "choices": [
+        "b4096-v4-s2_3"
+      ],
+      "equivalent_count": 1,
+      "values": [
+        203702,
+        4,
+        86
+      ]
+    }
+  ],
+  "new_expansions": 19,
+  "remaining_coordinate_bounds": {
+    "lower_added": [
+      0,
+      0,
+      0
+    ],
+    "scope": "Coordinate bounds for a completion of each retained prefix; optimistic coordinates need not be jointly attainable.",
+    "upper_added": [
+      0,
+      0,
+      0
+    ]
+  },
+  "reused_stages": 0,
+  "schema": "prlm.pareto-policy.v1",
+  "stages": [
+    {
+      "candidate_count": 19,
+      "cover": [
+        0,
+        2,
+        1,
+        5,
+        3,
+        6,
+        4,
+        3,
+        7,
+        5,
+        8,
+        6,
+        9,
+        9,
+        7,
+        5,
+        10,
+        6,
+        11
+      ],
+      "equivalent_candidates": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          10
+        ],
+        [
+          12
+        ],
+        [
+          16
+        ],
+        [
+          18
+        ]
+      ],
+      "frontier": [
+        {
+          "choices": [
+            "abstain"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            0,
+            0,
+            125
+          ]
+        },
+        {
+          "choices": [
+            "b1024-v2-s2_3"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            58040,
+            12,
+            74
+          ]
+        },
+        {
+          "choices": [
+            "b1024-v2-s1"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            63640,
+            5,
+            94
+          ]
+        },
+        {
+          "choices": [
+            "b1024-v3-s2_3"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            65749,
+            3,
+            90
+          ]
+        },
+        {
+          "choices": [
+            "b1024-v4-s2_3"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            68060,
+            2,
+            93
+          ]
+        },
+        {
+          "choices": [
+            "b1024-v3-s1"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            68833,
+            1,
+            106
+          ]
+        },
+        {
+          "choices": [
+            "b1024-v4-s1"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            70305,
+            0,
+            108
+          ]
+        },
+        {
+          "choices": [
+            "b2048-v2-s2_3"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            121514,
+            18,
+            66
+          ]
+        },
+        {
+          "choices": [
+            "b2048-v3-s2_3"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            144894,
+            6,
+            84
+          ]
+        },
+        {
+          "choices": [
+            "b2048-v4-s2_3"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            149052,
+            3,
+            87
+          ]
+        },
+        {
+          "choices": [
+            "b4096-v3-s2_3"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            197204,
+            7,
+            83
+          ]
+        },
+        {
+          "choices": [
+            "b4096-v4-s2_3"
+          ],
+          "equivalent_count": 1,
+          "values": [
+            203702,
+            4,
+            86
+          ]
+        }
+      ],
+      "group_id": "all_subjects",
+      "kept_indices": [
+        0,
+        2,
+        1,
+        4,
+        6,
+        3,
+        5,
+        8,
+        10,
+        12,
+        16,
+        18
+      ]
+    }
+  ],
+  "status": "closed",
+  "total_expansions": 19,
+  "unresolved_groups": []
+}

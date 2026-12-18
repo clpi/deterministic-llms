@@ -1,0 +1,265 @@
+{
+  "all_python": {
+    "command": "python harness/check_python.py",
+    "exit_code": 0,
+    "gate_sets_threads": {
+      "MKL_NUM_THREADS": 2,
+      "OMP_NUM_THREADS": 2
+    },
+    "runner": "GitHub Actions ubuntu-24.04, Python 3.13",
+    "scripts_passed": 90,
+    "scripts_total": 90,
+    "seconds": 327.1
+  },
+  "date": "2026-12-07",
+  "earlier_gate_correction": "An earlier 83/84 run exposed a race-test setup problem: the test synchronized claim contenders before ensuring one prepared attempt. The corrected test prepares once, then races dispatch claims; ten repetitions passed. This final complete 90/90 run includes that corrected test and the concurrently landed Idol integration.",
+  "environment": {
+    "dependencies": {
+      "huggingface-hub": "2.6.0",
+      "math-verify": "0.8.0",
+      "numpy": "2.5.3",
+      "pyarrow": "26.0.1",
+      "safetensors": "0.8.0",
+      "sympy": "1.14.0",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1",
+      "wasmtime": "51.0.0"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "github_actions": {
+    "jobs": [
+      {
+        "completed_at": "2026-12-07T10:23:10Z",
+        "conclusion": "success",
+        "id": 146558086858,
+        "name": "python",
+        "started_at": "2026-12-07T10:16:25Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install pinned evaluator dependencies"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run every evaluator test script, including negative controls"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify complete Hugging Face evidence at its immutable historical code cut"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ],
+        "url": "https://github.com/clpi/deterministic-llms/actions/runs/47798461080/job/146558086858"
+      },
+      {
+        "completed_at": "2026-12-07T10:17:05Z",
+        "conclusion": "success",
+        "id": 146558087319,
+        "name": "lean",
+        "started_at": "2026-12-07T10:16:25Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install Lean 4.19.0 (GitHub release)"
+          },
+          {
+            "conclusion": "success",
+            "name": "Cold gate (warnings as errors, no sorry, no custom axiom, escape scan)"
+          },
+          {
+            "conclusion": "success",
+            "name": "Replay recorded GPT-2 steps through the proved functions"
+          },
+          {
+            "conclusion": "success",
+            "name": "Check fixture identity, exact score radii, and replay boundaries"
+          },
+          {
+            "conclusion": "success",
+            "name": "Standing control, a tampered pick must fail"
+          },
+          {
+            "conclusion": "success",
+            "name": "Log hash chain intact"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify recorded live GPT-2 comparison"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify live draft comparison evidence"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify GPT-2 projection and comparator records"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ],
+        "url": "https://github.com/clpi/deterministic-llms/actions/runs/47798461080/job/146558087319"
+      }
+    ],
+    "run_id": 47798461080,
+    "source_head": "4fcb828dfba2344a324bf12463a4fa7af57f0343",
+    "url": "https://github.com/clpi/deterministic-llms/actions/runs/47798461080"
+  },
+  "historical": {
+    "command": "python harness/verify_historical_cut.py --audit --scoring",
+    "current_implementation_qualified_by_historical_results": false,
+    "exit_code": 0,
+    "historical_commit": "578aab0bb86667ef5bab2351d87747887dd9befb",
+    "network_calls": 0,
+    "new_model_calls": 0,
+    "original_files": 469,
+    "scoring_bundle_verified": true,
+    "verified": true
+  },
+  "integrated_master_commit": "d2d815ddf426d6f0599dff587f6e3e367a1592a0",
+  "lean": {
+    "cold_build": true,
+    "command": "bash lean/check.sh",
+    "exit_code": 0,
+    "proof_scope": "Existing Lean kernel proofs only; this does not assert a complete refinement proof for the new Python product layer.",
+    "version": "4.19.0",
+    "warnings_as_errors": true
+  },
+  "logs": {
+    "all_python": {
+      "path": "all_python.log.gz",
+      "sha256": "2ab7f815356de53deaf36f88464528a77759ffd4c2b6746710f94f7ca210ed26",
+      "uncompressed_bytes": 140195,
+      "uncompressed_sha256": "7d4296786d591db5f72adf3a9e33ed9021e7cf50e8d96228f157c8c8284a68c8"
+    },
+    "cold_lean": {
+      "path": "cold_lean.log.gz",
+      "sha256": "9b2a2bd86cbb4f69e2794ac57fa3215c715e721954f27e3216e2b7d4e90d878d",
+      "uncompressed_bytes": 16955,
+      "uncompressed_sha256": "a5ca170d9928288602dddcfa4c0bf8538d2d9b15e0bcda614c56d8a34d8d7b65"
+    },
+    "github_lean": {
+      "path": "github_lean.log.gz",
+      "sha256": "77a4ba2a152b4c59c3fd2dfb6135d9ca130af10d324b8b932075468dd2dbf6df",
+      "uncompressed_bytes": 46696,
+      "uncompressed_sha256": "97b63bd62e6d6e852bcf7bff859253a3924eec074e6abc669a7c7553fbb4cdb2"
+    },
+    "historical_and_scoring": {
+      "path": "historical_and_scoring.log.gz",
+      "sha256": "da1147c17a7d67095249aee38e561bbd76726bda23d0a42bf064e4b6599ec7fa",
+      "uncompressed_bytes": 4424,
+      "uncompressed_sha256": "331bd392fd5b539e4adff6005d502dd2b06a8fe9042f9df5a7c4fadc1973a829"
+    },
+    "idol_integration_focused": {
+      "path": "idol_integration_focused.log.gz",
+      "sha256": "c1da0d117ea582ebf5d4eefc6e92a0e9a47e6198cdc0fe41d78571e8feac4c0d",
+      "uncompressed_bytes": 169,
+      "uncompressed_sha256": "bc6f674d6bd8e33e1f654ed1c614e55a2d2b7ea951af9d996f9eb4d05ffdd462"
+    },
+    "product_focused": {
+      "path": "product_focused.log.gz",
+      "sha256": "95acdc9342ef866f38984e1e345d6ba5a400ae36d5d53031a7921ef97d081b11",
+      "uncompressed_bytes": 127,
+      "uncompressed_sha256": "4c4bdec42e28a3a5c2604a213b2cdf5d8c64e459bc31fcfd98ccd9da96338130"
+    },
+    "provider_focused": {
+      "path": "provider_focused.log.gz",
+      "sha256": "20f103c520ab6cc8215b0fb4505047cc405718130a7434162eab40f5325e46ab",
+      "uncompressed_bytes": 113,
+      "uncompressed_sha256": "32a27b91dbe73443cb9379a8ca5a686fc4ba232c08fa0f0007b776d1ab0c8cc7"
+    },
+    "replay_controls": {
+      "path": "replay_controls.log.gz",
+      "sha256": "a7920f0af21aa9bfbbdba4bc233f3cf65beeb0f0c3760d09913c78aed0c6623b",
+      "uncompressed_bytes": 1755,
+      "uncompressed_sha256": "09ccbf9099a5e2b3d9b48897a4491d4d5c53df4e3416549b652a1fdc325c8276"
+    }
+  },
+  "new_focused_tests": {
+    "examples": 5,
+    "program": 14,
+    "provider": 14,
+    "total": 60,
+    "work": 27
+  },
+  "qualified_source_commit": "4fcb828dfba2344a324bf12463a4fa7af57f0343",
+  "qualified_source_tree": "640293cdb4fe3f7e12ac90114b0668b57fed8ec3",
+  "replay": {
+    "exact_three_token_pairs": 15625,
+    "fixture_boundary_cases": 20,
+    "recorded_steps_equal": 3,
+    "sealed_score_rows": 6,
+    "tampered_fixture_exit_code": 1
+  },
+  "repository_identity_scope": "The commit/tree bind the entire tracked repository. SOURCE.json adds SHA-256 for harness, Lean, task and workflow files. The evidence-only delivery commit adds receipts and documentation; executable source remains identical.",
+  "review_dispositions": [
+    {
+      "disposition": "False positive: ContractError subclasses ValueError, which is already caught. Existing regression asserts one invocation, spent=3 and held=0.",
+      "finding": "ContractError omitted from the post-invocation handler"
+    },
+    {
+      "disposition": "Intentional nonnegative budget contract. Zero refuses positive model reservations and leaves the separate fixture budget usable. CLI smoke and documentation make the behavior explicit.",
+      "finding": "A zero generated-token budget must be rejected"
+    }
+  ],
+  "schema": "prlm.executable-work.validation.v1",
+  "selected_source_files_checked_unchanged": 359,
+  "source_manifest": "SOURCE.json",
+  "source_manifest_sha256": "4300e2ed5f2147fffdd3b57d6b191bdf724b9f8e395e50ffce7fdba56d93453a",
+  "timezone": "America/Los_Angeles",
+  "workload": {
+    "complete_lifecycle_callback_ratio": 87,
+    "conventional_program_provider_calls": 0,
+    "fresh_neural_calls": 0,
+    "implementation_hashes_match_qualified_source": true,
+    "main_callback_ratio": 129,
+    "path": "RESULTS.json",
+    "provider_kind": "deterministic authored fixtures",
+    "sha256": "40b4e7d3a5cd673cb5ffe7e95ab3b7fbeb3e0f644b08d5ff7fbcba82118c99a2"
+  },
+  "zero_budget_cli": {
+    "generated_tokens_spent": 0,
+    "path": "ZERO_BUDGET_CLI.json",
+    "status": "ready"
+  }
+}

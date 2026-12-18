@@ -1,0 +1,64 @@
+{
+  "schema": "prlm.executable-work.contract.v1",
+  "date": "2026-12-07",
+  "timezone": "America/Los_Angeles",
+  "declaration_scope": "Implementation acceptance contract written with the implementation and fixture workload. Not an externally preregistered model experiment.",
+  "baseline_commit": "3358060175dabd2cce1ede46012c00b5d5f492b0",
+  "goal": "Maintain an executable answer across new source values without regenerating its admitted program, while rechecking current authority and an independently supplied task checker.",
+  "integration": {
+    "runtime": "existing versioned Runtime and Registry",
+    "durability": "existing Journal",
+    "provider_observations": "existing journal_inference Bridge and selective_policy Observation",
+    "resource_accounting": "existing Actuator reservation, claim and settlement",
+    "program_language": "existing residual_bounds exact-rational expressions with logical input names",
+    "checker_authority": "caller-supplied pinned operation/version; never supplied or replaced by a provider proposal"
+  },
+  "acceptance": [
+    "One admitted program produces multiple named outputs on new source values.",
+    "Program requests bind task intent, logical input mapping, outputs, checker operation/version/parameters and permission guards.",
+    "Every ready answer passes the caller's checker at the current source cut.",
+    "Missing required sources and missing authority remain unknown; revoked authority blocks publication and proposal dispatch.",
+    "Unrelated source edits preserve current answer evidence when no tracked dependency changes.",
+    "Changed contracts require new program admission; the old provider observation cannot be relabeled under a new contract.",
+    "Restart retains admitted programs, source state, provider observations and actual resource charges.",
+    "Publication admits only a current ready receipt.",
+    "Ambiguous provider completion retains liability and does not silently retry or charge a fabricated observation.",
+    "The examples compare every ready answer with a separate imperative Fraction oracle and the current Runtime's cold result.",
+    "The default examples execute at least 128 never-before-seen source updates in each of two domains.",
+    "Comparisons include a full-request exact response cache and conventional programs supplied before the first request.",
+    "Initial proposal admission cost, re-admission cost, journal work and checker work remain visible.",
+    "The all-input-change control remains correct without claiming local-repair savings."
+  ],
+  "workload": {
+    "domains": ["procurement totals and budget admission", "release-aware sequential scheduling"],
+    "default_updates_per_domain": 128,
+    "provider": "deterministic fixture callback returning a fixed parametric expression program",
+    "fixture_maximum_cost": 5,
+    "fixture_actual_cost": 3,
+    "cost_unit": "fixture_proposal_units",
+    "measurements": [
+      "actual fixture provider callback count",
+      "distinct full-request cache keys and cache hits",
+      "fixture resource reservations and settled charges",
+      "ready answers equal to independent reference answers",
+      "current receipts equal to cold receipts",
+      "wall time of local lifecycle execution including journal and verification",
+      "separate local wall time of request-cache and conventional-program controls",
+      "restart, publication, storage-audit and replay results"
+    ]
+  },
+  "claim_boundaries": [
+    "Fixture callbacks are not neural model inference, token costs, provider invoices or measured LLM latency.",
+    "A large fixture callback ratio is not evidence that PRLM is faster than a conventional deterministic program.",
+    "The compiled-from-start control is expected to need zero provider callbacks and can be much faster on CPU.",
+    "Current-value checker acceptance is not a universal proof of a proposed program or natural-language intent.",
+    "The caller is responsible for the checker, source authenticity, operation versions and permission facts.",
+    "The finite exact-rational expression subset does not cover arbitrary text generation, external effects or arbitrary program execution.",
+    "Dependency tracking, durable workflows, prompt caching and program compilation have prior art; this landing establishes a repository integration and executable product contract, not priority over those mechanisms.",
+    "No fresh Hugging Face or other model-provider execution is part of this fixture qualification."
+  ],
+  "commands": [
+    "python harness/test_executable_work_examples.py -v",
+    "python harness/executable_work_examples.py"
+  ]
+}

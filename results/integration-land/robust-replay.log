@@ -1,0 +1,82 @@
+[
+  {
+    "case": "recorded_pass",
+    "candidate_exit": 0
+  },
+  {
+    "case": "empty",
+    "candidate_exit": 1
+  },
+  {
+    "case": "missing_whole_record",
+    "candidate_exit": 1
+  },
+  {
+    "case": "partial_header",
+    "candidate_exit": 1
+  },
+  {
+    "case": "missing_last_byte",
+    "candidate_exit": 1
+  },
+  {
+    "case": "missing_picks",
+    "candidate_exit": 1
+  },
+  {
+    "case": "negative_token",
+    "candidate_exit": 1
+  },
+  {
+    "case": "wide_token",
+    "candidate_exit": 1
+  },
+  {
+    "case": "negative_axis",
+    "candidate_exit": 1
+  },
+  {
+    "case": "wide_axis",
+    "candidate_exit": 1
+  },
+  {
+    "case": "bad_pick",
+    "candidate_exit": 1
+  },
+  {
+    "case": "zero_vocabulary",
+    "candidate_exit": 1
+  },
+  {
+    "case": "out_of_range_pick",
+    "candidate_exit": 1
+  },
+  {
+    "case": "trailing_1",
+    "candidate_exit": 1
+  },
+  {
+    "case": "trailing_2",
+    "candidate_exit": 1
+  },
+  {
+    "case": "trailing_3",
+    "candidate_exit": 1
+  },
+  {
+    "case": "trailing_4",
+    "candidate_exit": 1
+  },
+  {
+    "case": "trailing_5",
+    "candidate_exit": 1
+  },
+  {
+    "case": "trailing_6",
+    "candidate_exit": 1
+  },
+  {
+    "case": "trailing_7",
+    "candidate_exit": 1
+  }
+]

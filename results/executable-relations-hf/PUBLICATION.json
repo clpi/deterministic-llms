@@ -1,0 +1,23 @@
+{
+  "schema": "prlm.executable-relations-publication.v1",
+  "runs": [
+    {
+      "id": "relations-dev-v2",
+      "kind": "partial-negative",
+      "phase": "dev",
+      "source_sha": "6b37cd69f79c86ec653c734b4474f54cabf3fcd8",
+      "contract_sha256": "06c07ce5fe5212d875828c1d55c2fb07b0d3835bf143b70a1454d142c40603dc",
+      "evidence_path": "results/executable-relations-hf/dev-v2/evidence",
+      "manifest_sha256": "13327575ec6517708fa7c08ea707796167390b3c5fa5b89bb7702ff1795046e4"
+    },
+    {
+      "id": "relations-dev-v3",
+      "kind": "complete",
+      "phase": "dev",
+      "source_sha": "97cbc219c347a1391e72ef439aaef3a9ef7b9e7d",
+      "contract_sha256": "daac459acb3b68063fcac8b70abad0c975fa24649ef66d9acea44edca29ef646",
+      "evidence_path": "results/executable-relations-hf/dev-v3/evidence",
+      "manifest_sha256": "7ee46ae64ce517f267ba1aeddaf967b96aa24411c75d2be79da8f15f6b98d04f"
+    }
+  ]
+}

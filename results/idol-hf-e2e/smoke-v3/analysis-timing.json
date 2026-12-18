@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "harness/analyze_idol_hf.py",
+    "/tmp/idol-smoke-complete/restored/bundle",
+    "--outdir",
+    "/tmp/idol-hf-analysis/smoke-v3-clean",
+    "--source-sha",
+    "01316facc448341f18f22365a2775c7a33c35d8f",
+    "--contract-sha256",
+    "71523a1c73f5d08368b5294b46491f2c132f15be47eac8b19edbd1fd4df551a5",
+    "--source-root",
+    "/workspace/scratch/3117d8917dd0/idol-smoke-source-01316f",
+    "--workers",
+    "4",
+    "--dataset",
+    "gsm8k=/tmp/idol-hf-pinned-data/gsm8k.parquet"
+  ],
+  "elapsed_seconds": 40.066214680991834,
+  "exit_code": 0,
+  "finished_at": "2026-12-07T10:47:12.937704+00:00",
+  "journal_workers": 4,
+  "schema": "prlm.offline-analysis-timing.v1",
+  "scope": "Measured outer subprocess wall time including interpreter startup, independent verification and output serialization. No new inference.",
+  "started_at": "2026-12-07T10:46:32.871461+00:00"
+}

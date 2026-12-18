@@ -1,0 +1,178 @@
+{
+  "completed_rollout": {
+    "choice_and_intent_same_input_generation": true,
+    "event_id": "child-observed",
+    "live_phase": "terminal",
+    "observed_path": [
+      "branch",
+      "completion"
+    ],
+    "resources": {
+      "generated_tokens": {
+        "available": 14,
+        "capacity": 16,
+        "held": 0,
+        "spent": 2
+      }
+    },
+    "status": "completed"
+  },
+  "final_resources": {
+    "generated_tokens": {
+      "available": 13,
+      "capacity": 16,
+      "held": 0,
+      "spent": 3
+    }
+  },
+  "first_observation": {
+    "choice_and_intent_same_input_generation": true,
+    "event_id": "inspection-observed",
+    "fresh_child_optimization_under_old_limit": "costly",
+    "live_phase": "ready",
+    "remaining_modeled_hard_resources": {
+      "steps": 1
+    },
+    "resources": {
+      "generated_tokens": {
+        "available": 15,
+        "capacity": 16,
+        "held": 0,
+        "spent": 1
+      }
+    },
+    "selected_original_child": "cheap",
+    "status": "completed"
+  },
+  "initial_selection": {
+    "attainable_metrics": {
+      "cost": 4,
+      "loss": 6
+    },
+    "context_request_sha256": "66a71e37323354a55708e38c5f0df74df8466fa1fa5fd1d3bfb93e7eb9d0a5f0",
+    "mixture": [
+      {
+        "first_action": "inspect",
+        "original_child": "cheap",
+        "weight": [
+          3,
+          5
+        ]
+      },
+      {
+        "first_action": "inspect",
+        "original_child": "costly",
+        "weight": [
+          2,
+          5
+        ]
+      }
+    ],
+    "mode": "mixture",
+    "randomness_authenticated": false,
+    "recorded_draw": {
+      "interval": [
+        0,
+        [
+          3,
+          5
+        ]
+      ],
+      "kind": "rational",
+      "probability": [
+        3,
+        5
+      ],
+      "rational": [
+        3,
+        10
+      ],
+      "uniform_index_bound": null,
+      "value": [
+        3,
+        10
+      ]
+    },
+    "robust_expected_limits": {
+      "loss": 6
+    },
+    "selected_original_envelope": [
+      {
+        "id": "b6bb2c4c83f682c48ab2a8db38b606234ff9dfe1278e886ea347bdb565e32041",
+        "metrics": {
+          "cost": 0,
+          "loss": 10
+        },
+        "witness": {
+          "branches": [
+            {
+              "observation": "branch",
+              "point": "16f7b220e075555b57e3c4283a5de3c781cd26a618e142fc2184da86522a4ec7"
+            }
+          ],
+          "kind": "chance"
+        }
+      }
+    ]
+  },
+  "late_completion_after_source_revision": {
+    "choice_and_intent_same_input_generation": true,
+    "event_id": "late-observed",
+    "live_phase": "reconciliation-needed",
+    "observed_path": [],
+    "reconciliation": [
+      "source-or-choice-revised"
+    ],
+    "resources": {
+      "generated_tokens": {
+        "available": 13,
+        "capacity": 16,
+        "held": 0,
+        "spent": 3
+      }
+    },
+    "status": "completed"
+  },
+  "model_quality_measured": false,
+  "real_LM_generate_interface_calls": 3,
+  "remote_calls": 0,
+  "replay_equal": true,
+  "schema": "prlm.recorded-joint-example.v1",
+  "scope": "one supplied exact context packet throughout each rollout; fixture predictions and supplied draw are premises",
+  "source_kind": "declared deterministic fixture",
+  "source_sha256": {
+    "compositional_examples.py": "92768d97e475466c246d576c55b118e42326add382c84f58373a4f57306a1102",
+    "context_compiler.py": "e997238e61ed1d88914b7e6df0af871bd520484b9e07edff5aa8308230c2246c",
+    "contingent_frontier.py": "997609df4e9919ddc0ba6d4d76d67f5b2010f7bf6b1f81f06d29ab5af24bc9bf",
+    "contingent_mixture.py": "5a64f4fe2dd2f88d3eeb3bd6e6c50d93112ea24b7081c618590ed90610b4f0ee",
+    "contingent_policy.py": "a0862c4634a58b53e0da7fe74dbbde92d4e69b3db39af21a2676a95f98aad8e2",
+    "gpu_gen.py": "037fc31e9d28aea2370aa2d358e4b4c3a6d795257b0b23a4e5d11b8099a8b4cb",
+    "incremental_journal.py": "b63a91388169cf3ab5feae5d4ebaecd1e1707053eedbd871867e8e050e8c6666",
+    "incremental_runtime.py": "7f44eae344788667335c03fedf6a4a792e4ca755ac58ce7cf02614c902c7b3eb",
+    "joint_decision.py": "1acbd368ab6463733544b829d8c41d3a2cf7f60e62fe50e09e9edd2af5d3f7e2",
+    "joint_decision_examples.py": "8affe1a1eba42ba7ae0d1ac4ccdc58d7f141f6b64c3e0f3f1e893db437eae244",
+    "live_decision.py": "491f3aac7d54725d422e7213bae1e55e664afe91c2093f86ecf235eece778c31",
+    "live_generation.py": "9252cb63d7d4e5abc3d9ac6f5060d09516df61d6442fa8fb19f0ce51241589ea",
+    "reactive_execution.py": "62807d08adf7ccf48f15c59385b63bab75f9aff60c1900012ce0c098c711cc00"
+  },
+  "storage_audit": {
+    "events": 15,
+    "heads": 1,
+    "publications": 0,
+    "schema": "prlm.journal-storage-audit.v1",
+    "states": 15,
+    "verified": true
+  },
+  "unknown_completion": {
+    "path_advanced": false,
+    "resources": {
+      "generated_tokens": {
+        "available": 10,
+        "capacity": 16,
+        "held": 4,
+        "spent": 2
+      }
+    },
+    "status": "uncertain"
+  }
+}

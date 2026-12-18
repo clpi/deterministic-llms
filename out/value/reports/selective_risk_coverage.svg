@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="selective-title selective-desc">
+<title id="selective-title">Selective replay: calibration and evaluation remain separate</title><desc id="selective-desc">All policy observations are shown. Marker area scales with mean replayed generated tokens per problem. Calibration lines reach simultaneous upper error bounds; evaluation is exploratory and cannot select a policy.</desc>
+<metadata>{&quot;CONTRACT.json&quot;: &quot;22f98a30df74dea7b4925c578b0e8d41c533f2ecc0631a2d935d85237c5229cb&quot;, &quot;REPORT.json&quot;: &quot;892a67a56ba5cc694c088bc558c257bbe31ba8a3cddc660830043f88292a25b8&quot;}</metadata>
+<rect width="1200" height="680" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="36.00" y="39.00" font-size="25" fill="#182b3a" text-anchor="start" font-weight="700" >No policy passed the calibration gate</text>
+<text x="36.00" y="66.00" font-size="14" fill="#536573" text-anchor="start" font-weight="400" >18 fixed policies · target conditional error ≤ 10% · marker area = mean generated tokens / problem</text>
+<circle cx="42" cy="96" r="6" fill="#087e8b"/>
+<text x="55.00" y="101.00" font-size="13" fill="#536573" text-anchor="start" font-weight="400" >Cap 1,024 tokens</text>
+<circle cx="212" cy="96" r="6" fill="#7256a6"/>
+<text x="225.00" y="101.00" font-size="13" fill="#536573" text-anchor="start" font-weight="400" >Cap 2,048 tokens</text>
+<circle cx="382" cy="96" r="6" fill="#bd6825"/>
+<text x="395.00" y="101.00" font-size="13" fill="#536573" text-anchor="start" font-weight="400" >Cap 4,096 tokens</text>
+<text x="655.00" y="101.00" font-size="13" fill="#536573" text-anchor="start" font-weight="400" >Grey diamonds: fixed evaluation baselines</text>
+<text x="82.00" y="135.00" font-size="18" fill="#182b3a" text-anchor="start" font-weight="700" >Calibration · n = 125</text>
+<line x1="82.0" y1="162" x2="82.0" y2="512" stroke="#dce3e8"/>
+<text x="82.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >0%</text>
+<line x1="172.0" y1="162" x2="172.0" y2="512" stroke="#dce3e8"/>
+<text x="172.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >20%</text>
+<line x1="262.0" y1="162" x2="262.0" y2="512" stroke="#dce3e8"/>
+<text x="262.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >40%</text>
+<line x1="352.0" y1="162" x2="352.0" y2="512" stroke="#dce3e8"/>
+<text x="352.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >60%</text>
+<line x1="442.0" y1="162" x2="442.0" y2="512" stroke="#dce3e8"/>
+<text x="442.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >80%</text>
+<line x1="532.0" y1="162" x2="532.0" y2="512" stroke="#dce3e8"/>
+<text x="532.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >100%</text>
+<line x1="82" y1="512.0" x2="532" y2="512.0" stroke="#dce3e8"/>
+<text x="72.00" y="516.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >0%</text>
+<line x1="82" y1="462.0" x2="532" y2="462.0" stroke="#dce3e8"/>
+<text x="72.00" y="466.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >10%</text>
+<line x1="82" y1="412.0" x2="532" y2="412.0" stroke="#dce3e8"/>
+<text x="72.00" y="416.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >20%</text>
+<line x1="82" y1="362.0" x2="532" y2="362.0" stroke="#dce3e8"/>
+<text x="72.00" y="366.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >30%</text>
+<line x1="82" y1="312.0" x2="532" y2="312.0" stroke="#dce3e8"/>
+<text x="72.00" y="316.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >40%</text>
+<line x1="82" y1="262.0" x2="532" y2="262.0" stroke="#dce3e8"/>
+<text x="72.00" y="266.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >50%</text>
+<line x1="82" y1="211.99999999999997" x2="532" y2="211.99999999999997" stroke="#dce3e8"/>
+<text x="72.00" y="216.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >60%</text>
+<line x1="82" y1="162.0" x2="532" y2="162.0" stroke="#dce3e8"/>
+<text x="72.00" y="166.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >70%</text>
+<line x1="82" y1="462.0" x2="532" y2="462.0" stroke="#ad502e" stroke-dasharray="6 5"/>
+<text x="529.00" y="455.00" font-size="11" fill="#ad502e" text-anchor="end" font-weight="400" >Target</text>
+<text x="307.00" y="563.00" font-size="14" fill="#536573" text-anchor="middle" font-weight="400" >Coverage · accepted / all problems</text>
+<text x="34.00" y="337.00" font-size="13" fill="#536573" text-anchor="middle" font-weight="400" transform="rotate(-90 34 337.0)">Conditional error · errors / accepted</text>
+<path d="M 143.2 512.0 V 365.6708522874884 M 139.2 365.6708522874884 H 147.2" fill="none" stroke="#bd6825" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="143.200" cy="512.000" r="13.758" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v4-s1: accepted 17/125; errors 0; coverage 13.6%; conditional error 0.00%; mean tokens 1738.208; calibration upper error 29.27%</title></circle>
+<path d="M 150.39999999999998 485.6842105263158 V 334.63464859042585 M 146.39999999999998 334.63464859042585 H 154.39999999999998" fill="none" stroke="#bd6825" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="150.400" cy="485.684" r="13.672" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v3-s1: accepted 19/125; errors 1; coverage 15.2%; conditional error 5.26%; mean tokens 1716.392; calibration upper error 35.47%</title></circle>
+<path d="M 222.4 460.71794871794873 V 359.6785442939736 M 218.4 359.6785442939736 H 226.4" fill="none" stroke="#bd6825" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="222.400" cy="460.718" r="13.322" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v4-s2_3: accepted 39/125; errors 4; coverage 31.2%; conditional error 10.26%; mean tokens 1629.616; calibration upper error 30.46%</title></circle>
+<path d="M 233.20000000000002 428.66666666666663 V 323.9680670412548 M 229.20000000000002 323.9680670412548 H 237.20000000000002" fill="none" stroke="#bd6825" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="233.200" cy="428.667" r="13.107" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v3-s2_3: accepted 42/125; errors 7; coverage 33.6%; conditional error 16.67%; mean tokens 1577.632; calibration upper error 37.61%</title></circle>
+<path d="M 197.2 433.875 V 311.81810804165775 M 193.2 311.81810804165775 H 201.2" fill="none" stroke="#bd6825" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="197.200" cy="433.875" r="13.091" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v2-s1: accepted 32/125; errors 5; coverage 25.6%; conditional error 15.62%; mean tokens 1573.608; calibration upper error 40.04%</title></circle>
+<path d="M 143.2 512.0 V 365.6708522874884 M 139.2 365.6708522874884 H 147.2" fill="none" stroke="#7256a6" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="143.200" cy="512.000" r="11.835" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v4-s1: accepted 17/125; errors 0; coverage 13.6%; conditional error 0.00%; mean tokens 1286.112; calibration upper error 29.27%</title></circle>
+<path d="M 294.4 359.45762711864404 V 266.00032090514776 M 290.4 266.00032090514776 H 298.4" fill="none" stroke="#bd6825" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="294.400" cy="359.458" r="11.834" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v2-s2_3: accepted 59/125; errors 18; coverage 47.2%; conditional error 30.51%; mean tokens 1286.016; calibration upper error 49.20%</title></circle>
+<path d="M 150.39999999999998 485.6842105263158 V 334.63464859042585 M 146.39999999999998 334.63464859042585 H 154.39999999999998" fill="none" stroke="#7256a6" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="150.400" cy="485.684" r="11.735" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v3-s1: accepted 19/125; errors 1; coverage 15.2%; conditional error 5.26%; mean tokens 1264.464; calibration upper error 35.47%</title></circle>
+<path d="M 218.79999999999998 472.52631578947364 V 374.19301416534404 M 214.79999999999998 374.19301416534404 H 222.79999999999998" fill="none" stroke="#7256a6" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="218.800" cy="472.526" r="11.395" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v4-s2_3: accepted 38/125; errors 3; coverage 30.4%; conditional error 7.89%; mean tokens 1192.416; calibration upper error 27.56%</title></circle>
+<path d="M 229.6 438.8292682926829 V 334.81807715537036 M 225.6 334.81807715537036 H 233.6" fill="none" stroke="#7256a6" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="229.600" cy="438.829" r="11.235" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v3-s2_3: accepted 41/125; errors 6; coverage 32.8%; conditional error 14.63%; mean tokens 1159.152; calibration upper error 35.44%</title></circle>
+<path d="M 197.2 433.875 V 311.81810804165775 M 193.2 311.81810804165775 H 201.2" fill="none" stroke="#7256a6" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="197.200" cy="433.875" r="11.209" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v2-s1: accepted 32/125; errors 5; coverage 25.6%; conditional error 15.62%; mean tokens 1153.816; calibration upper error 40.04%</title></circle>
+<path d="M 294.4 359.45762711864404 V 266.00032090514776 M 290.4 266.00032090514776 H 298.4" fill="none" stroke="#7256a6" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="294.400" cy="359.458" r="10.289" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v2-s2_3: accepted 59/125; errors 18; coverage 47.2%; conditional error 30.51%; mean tokens 972.112; calibration upper error 49.20%</title></circle>
+<path d="M 143.2 512.0 V 365.6708522874884 M 139.2 365.6708522874884 H 147.2" fill="none" stroke="#087e8b" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="143.200" cy="512.000" r="7.826" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v4-s1: accepted 17/125; errors 0; coverage 13.6%; conditional error 0.00%; mean tokens 562.440; calibration upper error 29.27%</title></circle>
+<path d="M 150.39999999999998 485.6842105263158 V 334.63464859042585 M 146.39999999999998 334.63464859042585 H 154.39999999999998" fill="none" stroke="#087e8b" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="150.400" cy="485.684" r="7.744" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v3-s1: accepted 19/125; errors 1; coverage 15.2%; conditional error 5.26%; mean tokens 550.664; calibration upper error 35.47%</title></circle>
+<path d="M 197.2 480.75 V 374.0399469699551 M 193.2 374.0399469699551 H 201.2" fill="none" stroke="#087e8b" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="197.200" cy="480.750" r="7.700" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v4-s2_3: accepted 32/125; errors 2; coverage 25.6%; conditional error 6.25%; mean tokens 544.480; calibration upper error 27.59%</title></circle>
+<path d="M 208.0 469.1428571428571 V 363.84800206031815 M 204.0 363.84800206031815 H 212.0" fill="none" stroke="#087e8b" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="208.000" cy="469.143" r="7.568" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v3-s2_3: accepted 35/125; errors 3; coverage 28.0%; conditional error 8.57%; mean tokens 525.992; calibration upper error 29.63%</title></circle>
+<path d="M 193.6 431.35483870967744 V 306.4266216558548 M 189.6 306.4266216558548 H 197.6" fill="none" stroke="#087e8b" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="193.600" cy="431.355" r="7.446" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v2-s1: accepted 31/125; errors 5; coverage 24.8%; conditional error 16.13%; mean tokens 509.120; calibration upper error 41.11%</title></circle>
+<path d="M 265.6 394.3529411764706 V 295.8785569798723 M 261.6 295.8785569798723 H 269.6" fill="none" stroke="#087e8b" stroke-opacity=".62" stroke-width="1.2"/>
+<circle cx="265.600" cy="394.353" r="7.111" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v2-s2_3: accepted 51/125; errors 12; coverage 40.8%; conditional error 23.53%; mean tokens 464.320; calibration upper error 43.22%</title></circle>
+<text x="674.00" y="135.00" font-size="18" fill="#182b3a" text-anchor="start" font-weight="700" >Evaluation · analysis only · n = 125</text>
+<line x1="674.0" y1="162" x2="674.0" y2="512" stroke="#dce3e8"/>
+<text x="674.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >0%</text>
+<line x1="764.0" y1="162" x2="764.0" y2="512" stroke="#dce3e8"/>
+<text x="764.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >20%</text>
+<line x1="854.0" y1="162" x2="854.0" y2="512" stroke="#dce3e8"/>
+<text x="854.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >40%</text>
+<line x1="944.0" y1="162" x2="944.0" y2="512" stroke="#dce3e8"/>
+<text x="944.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >60%</text>
+<line x1="1034.0" y1="162" x2="1034.0" y2="512" stroke="#dce3e8"/>
+<text x="1034.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >80%</text>
+<line x1="1124.0" y1="162" x2="1124.0" y2="512" stroke="#dce3e8"/>
+<text x="1124.00" y="536.00" font-size="12" fill="#536573" text-anchor="middle" font-weight="400" >100%</text>
+<line x1="674" y1="512.0" x2="1124" y2="512.0" stroke="#dce3e8"/>
+<text x="664.00" y="516.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >0%</text>
+<line x1="674" y1="462.0" x2="1124" y2="462.0" stroke="#dce3e8"/>
+<text x="664.00" y="466.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >10%</text>
+<line x1="674" y1="412.0" x2="1124" y2="412.0" stroke="#dce3e8"/>
+<text x="664.00" y="416.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >20%</text>
+<line x1="674" y1="362.0" x2="1124" y2="362.0" stroke="#dce3e8"/>
+<text x="664.00" y="366.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >30%</text>
+<line x1="674" y1="312.0" x2="1124" y2="312.0" stroke="#dce3e8"/>
+<text x="664.00" y="316.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >40%</text>
+<line x1="674" y1="262.0" x2="1124" y2="262.0" stroke="#dce3e8"/>
+<text x="664.00" y="266.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >50%</text>
+<line x1="674" y1="211.99999999999997" x2="1124" y2="211.99999999999997" stroke="#dce3e8"/>
+<text x="664.00" y="216.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >60%</text>
+<line x1="674" y1="162.0" x2="1124" y2="162.0" stroke="#dce3e8"/>
+<text x="664.00" y="166.00" font-size="12" fill="#536573" text-anchor="end" font-weight="400" >70%</text>
+<line x1="674" y1="462.0" x2="1124" y2="462.0" stroke="#ad502e" stroke-dasharray="6 5"/>
+<text x="1121.00" y="455.00" font-size="11" fill="#ad502e" text-anchor="end" font-weight="400" >Target reference only</text>
+<text x="899.00" y="563.00" font-size="14" fill="#536573" text-anchor="middle" font-weight="400" >Coverage · accepted / all problems</text>
+<text x="626.00" y="337.00" font-size="13" fill="#536573" text-anchor="middle" font-weight="400" transform="rotate(-90 626 337.0)">Conditional error · errors / accepted</text>
+<circle cx="728.000" cy="512.000" r="14.191" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v4-s1: accepted 15/125; errors 0; coverage 12.0%; conditional error 0.00%; mean tokens 1849.160</title></circle>
+<circle cx="742.400" cy="459.368" r="13.916" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v3-s1: accepted 19/125; errors 2; coverage 15.2%; conditional error 10.53%; mean tokens 1778.376</title></circle>
+<circle cx="818.000" cy="487.000" r="13.531" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v4-s2_3: accepted 40/125; errors 2; coverage 32.0%; conditional error 5.00%; mean tokens 1681.296</title></circle>
+<circle cx="843.200" cy="448.170" r="13.160" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v3-s2_3: accepted 47/125; errors 6; coverage 37.6%; conditional error 12.77%; mean tokens 1590.408</title></circle>
+<circle cx="807.200" cy="444.432" r="13.128" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v2-s1: accepted 37/125; errors 5; coverage 29.6%; conditional error 13.51%; mean tokens 1582.560</title></circle>
+<circle cx="908.000" cy="388.923" r="12.049" fill="#bd6825" fill-opacity=".16" stroke="#bd6825" stroke-width="1.7"><title>b4096-v2-s2_3: accepted 65/125; errors 16; coverage 52.0%; conditional error 24.62%; mean tokens 1333.216</title></circle>
+<circle cx="728.000" cy="512.000" r="11.979" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v4-s1: accepted 15/125; errors 0; coverage 12.0%; conditional error 0.00%; mean tokens 1317.584</title></circle>
+<circle cx="742.400" cy="459.368" r="11.823" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v3-s1: accepted 19/125; errors 2; coverage 15.2%; conditional error 10.53%; mean tokens 1283.584</title></circle>
+<circle cx="818.000" cy="487.000" r="11.421" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v4-s2_3: accepted 40/125; errors 2; coverage 32.0%; conditional error 5.00%; mean tokens 1197.840</title></circle>
+<circle cx="843.200" cy="448.170" r="11.054" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v3-s2_3: accepted 47/125; errors 6; coverage 37.6%; conditional error 12.77%; mean tokens 1121.992</title></circle>
+<circle cx="807.200" cy="444.432" r="11.029" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v2-s1: accepted 37/125; errors 5; coverage 29.6%; conditional error 13.51%; mean tokens 1117.040</title></circle>
+<circle cx="908.000" cy="388.923" r="10.013" fill="#7256a6" fill-opacity=".16" stroke="#7256a6" stroke-width="1.7"><title>b2048-v2-s2_3: accepted 65/125; errors 16; coverage 52.0%; conditional error 24.62%; mean tokens 920.640</title></circle>
+<circle cx="724.400" cy="512.000" r="7.901" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v4-s1: accepted 14/125; errors 0; coverage 11.2%; conditional error 0.00%; mean tokens 573.312</title></circle>
+<circle cx="731.600" cy="512.000" r="7.839" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v3-s1: accepted 16/125; errors 0; coverage 12.8%; conditional error 0.00%; mean tokens 564.232</title></circle>
+<circle cx="778.400" cy="512.000" r="7.751" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v4-s2_3: accepted 29/125; errors 0; coverage 23.2%; conditional error 0.00%; mean tokens 551.736</title></circle>
+<circle cx="810.800" cy="485.684" r="7.580" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v3-s2_3: accepted 38/125; errors 2; coverage 30.4%; conditional error 5.26%; mean tokens 527.560</title></circle>
+<circle cx="796.400" cy="467.882" r="7.394" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v2-s1: accepted 34/125; errors 3; coverage 27.2%; conditional error 8.82%; mean tokens 502.080</title></circle>
+<circle cx="875.600" cy="413.786" r="6.992" fill="#087e8b" fill-opacity=".16" stroke="#087e8b" stroke-width="1.7"><title>b1024-v2-s2_3: accepted 56/125; errors 11; coverage 44.8%; conditional error 19.64%; mean tokens 448.872</title></circle>
+<polygon points="1102.4,216.8305148439216 1107.6535187695238,222.08403361344534 1102.4,227.33755238296908 1097.1464812304764,222.08403361344534" fill="#687681" fill-opacity=".18" stroke="#536573" stroke-width="1.5"><title>cot-greedy: accepted 119/125; correct 50; coverage 95.2%; conditional error 57.98%; mean tokens 161.344; not risk-calibrated</title></polygon>
+<polygon points="987.2,243.81527229891284 991.0169116091331,247.63218390804593 987.2,251.44909551717902 983.383088390867,247.63218390804593" fill="#687681" fill-opacity=".18" stroke="#536573" stroke-width="1.5"><title>pal-greedy: accepted 87/125; correct 41; coverage 69.6%; conditional error 52.87%; mean tokens 85.168; not risk-calibrated</title></polygon>
+<polygon points="1124.0,265.15020181177925 1138.8497981882208,280.0 1124.0,294.84979818822075 1109.1502018117792,280.0" fill="#687681" fill-opacity=".18" stroke="#536573" stroke-width="1.5"><title>cot8-plurality: accepted 125/125; correct 67; coverage 100.0%; conditional error 46.40%; mean tokens 1289.120; not risk-calibrated</title></polygon>
+<polygon points="1124.0,289.52951628710076 1142.4704837128993,308.0 1124.0,326.47048371289924 1105.5295162871007,308.0" fill="#687681" fill-opacity=".18" stroke="#536573" stroke-width="1.5"><title>interleaved16-plurality: accepted 125/125; correct 74; coverage 100.0%; conditional error 40.80%; mean tokens 1994.384; not risk-calibrated</title></polygon>
+<text x="36.00" y="601.00" font-size="12" fill="#536573" text-anchor="start" font-weight="400" >Marker area: mean generated tokens / problem</text>
+<circle cx="355" cy="596" r="7.379024325749306" fill="#536573" fill-opacity=".10" stroke="#536573"/>
+<text x="370.38" y="601.00" font-size="12" fill="#536573" text-anchor="start" font-weight="400" >500</text>
+<circle cx="478" cy="596" r="10.435516278555651" fill="#536573" fill-opacity=".10" stroke="#536573"/>
+<text x="496.44" y="601.00" font-size="12" fill="#536573" text-anchor="start" font-weight="400" >1,000</text>
+<circle cx="601" cy="596" r="14.758048651498612" fill="#536573" fill-opacity=".10" stroke="#536573"/>
+<text x="623.76" y="601.00" font-size="12" fill="#536573" text-anchor="start" font-weight="400" >2,000</text>
+<text x="36.00" y="636.00" font-size="13" fill="#536573" text-anchor="start" font-weight="400" >Calibration lines show simultaneous upper bounds. Overlapping observations remain separate rows in the complete policy table.</text>
+<text x="36.00" y="660.00" font-size="13" fill="#536573" text-anchor="start" font-weight="400" >Evaluation does not change the frozen selection. Token costs replay already collected traces; they do not represent new billed savings.</text>
+</g></svg>

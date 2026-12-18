@@ -1,0 +1,134 @@
+{
+  "amendment_id": "dev-v2-transport-and-public-syntax-feedback",
+  "changes": {
+    "program_prompt": "Clarify that available diagnostics are public syntax/compiler failures and reiterate the required final plain JSON response. No authored solution, reference plan, semantic answer or EVAL output is added.",
+    "public_syntax_diagnostics": {
+      "excluded": "Private checker reasons, expected answers, semantic oracle values, and hidden inputs.",
+      "field": "feedback[].diagnostic",
+      "maximum_characters": 1024,
+      "permitted_kind": "invalid-program",
+      "source": "Only parsing or lowering/compiler exceptions from the public submitted program."
+    },
+    "relations_discriminator": "Only when the admitted task explicitly selects the relations backend and the parsed object has exactly nodes and metrics, infer the missing top-level kind as relations. An explicit conflicting kind, any other missing or extra field, and all expression/operator/value errors remain rejected.",
+    "shared_json_transport": "Both direct answers and program proposals use one bounded JSON-document parser. It accepts strict JSON or exactly one enclosing unlabeled fence or case-insensitive json-labeled Markdown fence, with no surrounding prose, document extraction, duplicate fields, nonfinite JSON constants, or additional documents."
+  },
+  "decision_scope": "Protocol amendment based only on DEV-v2 observed outputs, before any EVAL model execution or inspection.",
+  "development_evidence": {
+    "actual_provider_attempts": 12,
+    "all_observed_programs_omitted_top_level_kind": true,
+    "all_observed_programs_used_outer_json_fences": true,
+    "campaign": "dev-v2",
+    "cases": [
+      "orders-0",
+      "access-0",
+      "events-0",
+      "reconciliation-0",
+      "ranking-0",
+      "eligibility-0"
+    ],
+    "complete_native_inference_records": 12,
+    "counterfactual_diagnosis": "Removing the exact outer fence and inferring the admitted relations kind yielded syntactically valid current answers for two DEV families. Those altered local diagnostics are not counted as model successes and are not substituted into any original observation.",
+    "evidence_limit": "The worker reported completion, and all 24 inference start/completion JSONL records were recovered with fragment provenance. Final export INDEX was not captured, so this is partial retained campaign evidence, not a complete independently replayed experiment bundle.",
+    "original_complete_trajectories": 0,
+    "original_states_correct": 0,
+    "original_states_total": 6,
+    "raw_artifacts_sha256": {
+      "DEV_DIAGNOSIS.json": "5b56157ee34e120c17dc25acad09254f87be0e8af9060d8cae95e1567c35c055",
+      "observed-SUMMARY.json": "d943a0723921490f24e9e5087ec862bc5217716ab01aff87957d6b7252556634",
+      "observed-inference-provenance.json": "fbc5a3218a25b747a13556cda7eb14f8061bcb800c328717ee42bc5ed2460c7f",
+      "observed-inference.jsonl": "2064db4bea41dd253cfb127533af77af14969ccf10a5ed1e3a3472394a8037cc",
+      "observed-terminal-RUN.json": "cfcd5238dd7b6cf0ac1dd764f69eac3244db0c893b7ddc468448580cb1ee2e67"
+    },
+    "retained_generated_tokens": 4556,
+    "strict_json_parse_failures": 12,
+    "worker_phase": "dev"
+  },
+  "fairness": {
+    "direct_max_new_tokens": 768,
+    "fence_tolerance_applies_to": [
+      "direct_cache",
+      "synthesize_once",
+      "current_only_repair",
+      "retained_repair"
+    ],
+    "initial_attempts": 2,
+    "physical_calls_and_tokens": "Every original attempt, failed parse, syntax repair, and returned token remains charged. No generated text or token IDs are rewritten in evidence.",
+    "program_kind_inference_and_public_syntax_feedback_apply_to": [
+      "synthesize_once",
+      "current_only_repair",
+      "retained_repair"
+    ],
+    "program_max_new_tokens": 1536,
+    "repair_attempts": 3
+  },
+  "historical_results": {
+    "cross_protocol_pooling_permitted": false,
+    "new_run_requirement": "Any later result must bind a new producer source commit and an experiment declaration that includes this amendment. Original-protocol results cannot be relabeled as results under the amended protocol.",
+    "original_dev_v2_remains_rejected": "0 of 6 states accepted under its actual producer protocol; 12 calls and 4556 generated tokens remain in the historical record.",
+    "replacement_of_raw_observations_permitted": false,
+    "retroactive_credit_permitted": false
+  },
+  "previous_contract_sha256": "06c07ce5fe5212d875828c1d55c2fb07b0d3835bf143b70a1454d142c40603dc",
+  "previous_producer_commit": "6b37cd69f79c86ec653c734b4474f54cabf3fcd8",
+  "resource_amendment": {
+    "amended_conservative_combined_campaign_cap_usd": 28,
+    "amended_experiment_hardware_cost_ceiling_usd": 3.75,
+    "effective_ceiling": "The smallest of 3.75 USD for the experiment, remaining headroom under the conservative combined campaign cap of 28 USD, and remaining documented user authorization of 30 USD. Include active liabilities and every startup/export/failed-job charge.",
+    "previous_conservative_combined_campaign_cap_usd": 27,
+    "previous_experiment_hardware_cost_ceiling_usd": 3,
+    "reason": "Startup and export failures consumed prior allocation. This explicit amendment preserves capacity for the declared EVAL population; failed attempts remain in the cost ledger and are not erased.",
+    "standing_user_authorization_usd": 30,
+    "timing": "Declared before EVAL model execution; no change to model, per-cell attempt ceilings, token ceilings, population, or scoring."
+  },
+  "schema": "prlm.executable-relations-protocol-amendment.v1",
+  "unchanged": {
+    "attempt_and_generation_budgets": true,
+    "families_and_contract_semantics": true,
+    "independent_oracle": true,
+    "methods": [
+      "current_only_repair",
+      "direct_cache",
+      "handwritten",
+      "retained_repair",
+      "synthesize_once"
+    ],
+    "model": {
+      "attention": "sdpa",
+      "decoder": {
+        "batch": 1,
+        "method": "prlm_zero",
+        "repetition_window": 64,
+        "scale": 256,
+        "seed": null,
+        "stops": [],
+        "weights": [
+          0,
+          0
+        ]
+      },
+      "dtype": "bfloat16",
+      "max_new_direct": 768,
+      "max_new_program": 1536,
+      "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "weights_sha256": {
+        "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+        "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+        "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+        "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+      }
+    },
+    "native_decoder": true,
+    "population": {
+      "contracts": 24,
+      "dev_sha256": "67d7c9c393467f434720c8bb1560eed4bbd73e3b9258d936072b22a02efb48e7",
+      "eval_sha256": "5bae09ace95d90665d8296194ca9779e3bae793e27e243f9aae9f15c7bb8019c",
+      "population_sha256": "02b44ec6223df7762c438228b02f0d606a0b88d1664e63198d16e0cece933149",
+      "schema": "prlm.executable-relations-benchmark.v1",
+      "states": 192
+    },
+    "primary_endpoint_and_statistics": true,
+    "retained_case_admission_policy": true,
+    "states_and_semantic_revision_schedule": true
+  }
+}

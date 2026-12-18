@@ -107,7 +107,7 @@ if __name__ == "__main__":
         for i in range(30):
             g = float(i)
             ans = lambda: [g if rng.random() < 0.5 else g + 1 for _ in range(16)]
-            r = {"index": i, "repo": "Qwen/Qwen3-1.7B-Base", "bench": "gsm8k", "gold": g, "amendment": "VALUE_AMEND_19",
+            r = {"index": i, "repo": "Qwen/Qwen3-1.7B-Base", "bench": "gsm8k", "gold": g, "amendment": "VALUE_AMEND_19", "engine": "tree22",
                  "W16": {"paths": [[1]] * 16, "answers": ans(), "scores": list(rng.random(16)), "tokens": 160}, "methods": {}}
             for meth in ("B19", "D19", "R19"):
                 a = ans()

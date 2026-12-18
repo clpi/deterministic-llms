@@ -1,0 +1,37 @@
+{
+  "compressed": {
+    "bytes": 3605768,
+    "sha256": "52beaa7204d766dab120ff99515eb36c484ce5fd9ee1b24322264e2a0106a9b3"
+  },
+  "compression": "xz",
+  "filename": "decisions.jsonl.xz",
+  "part_bytes": 1048576,
+  "parts": [
+    {
+      "bytes": 1048576,
+      "name": "decisions.jsonl.xz.part-0000",
+      "sha256": "14ef7e918791da6ee581a37e05aa6cbb34df8b9c0f5459f4dffa16dcfc106e11"
+    },
+    {
+      "bytes": 1048576,
+      "name": "decisions.jsonl.xz.part-0001",
+      "sha256": "04f657375d2cce7191d27db838936fae9347110072c1e2d33150733bf246dfa5"
+    },
+    {
+      "bytes": 1048576,
+      "name": "decisions.jsonl.xz.part-0002",
+      "sha256": "259115e51053bb9e9f488933c2ff00b5b3a77742561870c9e8335448add697f7"
+    },
+    {
+      "bytes": 460040,
+      "name": "decisions.jsonl.xz.part-0003",
+      "sha256": "cdfc999a9ba4adaa52e7c8dcea5e58be05b651f342aeb3435a75f2c9f7c34533"
+    }
+  ],
+  "schema": "prlm.decision-archive.v1",
+  "uncompressed": {
+    "bytes": 89835607,
+    "records": 12000,
+    "sha256": "0abb1b7c03a4ed14e51a35220caebc66507aa7b301605116e114bfd578dfec2e"
+  }
+}

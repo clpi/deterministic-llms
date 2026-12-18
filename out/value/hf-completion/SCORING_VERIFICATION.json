@@ -1,0 +1,83 @@
+{
+  "commands": {
+    "--check-runtime": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Parent scorer and isolated generated-checker package versions match the recorded environments.\n"
+    },
+    "--verify-only": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Verified all 4 cohorts, 32 raw artifacts, 16 observation phases, immutable scorers and 4 complete scoring results.\nGeneration complete; scientific control failures remain recorded separately.\n"
+    }
+  },
+  "complete_campaign_reports_computed": [
+    "MATH_AMEND15",
+    "CHECKER_AMEND16",
+    "STACK_AMEND19",
+    "FROZEN_HOLDOUT"
+  ],
+  "control_passed": false,
+  "full_campaign_exact_replay_executed": false,
+  "full_campaign_gsm_rows_match_individually_reproduced_rows": {
+    "gsm8k:Qwen/Qwen3-0.6B-Base:FROZEN_HOLDOUT": true,
+    "gsm8k:Qwen/Qwen3-0.6B-Base:STACK_AMEND19": true,
+    "gsm8k:Qwen/Qwen3-1.7B-Base:FROZEN_HOLDOUT": true,
+    "gsm8k:Qwen/Qwen3-1.7B-Base:STACK_AMEND19": true
+  },
+  "generation_complete": true,
+  "grader_diagnostics": {
+    "CHECKER_AMEND16": {
+      "comparison_timeout_messages": 3,
+      "scope": "Count of retained math-verify log messages; not a count of distinct affected questions or model-judge exceptions."
+    },
+    "FROZEN_HOLDOUT": {
+      "comparison_timeout_messages": 4,
+      "scope": "Count of retained math-verify log messages; not a count of distinct affected questions or model-judge exceptions."
+    },
+    "MATH_AMEND15": {
+      "comparison_timeout_messages": 4,
+      "scope": "Count of retained math-verify log messages; not a count of distinct affected questions or model-judge exceptions."
+    },
+    "STACK_AMEND19": {
+      "comparison_timeout_messages": 4,
+      "scope": "Count of retained math-verify log messages; not a count of distinct affected questions or model-judge exceptions."
+    }
+  },
+  "model_inference_performed": false,
+  "negative_controls": {
+    "missing_cohort": true,
+    "missing_raw_file": true,
+    "missing_required_output:CHECKER_AMEND16.json": true,
+    "missing_required_output:FROZEN_HOLDOUT.json": true,
+    "missing_required_output:MATH_AMEND15.json": true,
+    "missing_required_output:STACK_AMEND19.json": true,
+    "missing_required_output:VALIDATION.json": true,
+    "path_escape:../outside": true,
+    "path_escape:/absolute": true,
+    "path_escape:nested/../../escape": true,
+    "path_escape:x\\outside": true,
+    "tampered_compressed_raw_digest": true,
+    "tampered_saved_result_digest": true,
+    "tampered_source_snapshot_digest": true
+  },
+  "observed_at": "2026-12-06T23:14:20.690558+00:00",
+  "original_run_exit_codes": {
+    "CHECKER_AMEND16": 0,
+    "FROZEN_HOLDOUT": 0,
+    "MATH_AMEND15": 0,
+    "STACK_AMEND19": 0
+  },
+  "replay_scope": "The four original campaign analyses were computed once. Both individual GSM bundles separately replayed all four analyses exactly. The full campaign was not redundantly rerun.",
+  "result_sha256": {
+    "CHECKER_AMEND16.json": "6e7fdd89988d1e2e0e2cddf05204c490f8636419b9bebf6c04ad89a6b71c46d9",
+    "FROZEN_HOLDOUT.json": "71d3d149d3738a79ce8c27f0276d2466ccaa5d14ac45d699598ac4f5e20455c1",
+    "MATH_AMEND15.json": "171633998f4b8446e0a6acb95db65a5d6e53b2a83107df0c12ca77ddd649659f",
+    "STACK_AMEND19.json": "eb606eca5a820a7d51ba828678d0ebce8ce8a80ec79b5d31326cd9404ca3c865"
+  },
+  "runtime_sha256": "e78a2c6be762cf361a2a9b28500a80226080a5b3a9e4f785f182d4816528bea9",
+  "schema": "prlm.hf-complete-scoring-verification.v1",
+  "scorer_sources_unchanged_during_original_runs": true,
+  "source_snapshot_sha256": "cca04dec8814e4c3f6323f5f95d9409253c2aff018db396170dd35f15fad4a6c",
+  "universal_numerical_reproducibility_claimed": false
+}

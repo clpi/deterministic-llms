@@ -1,0 +1,1 @@
+{"output": "/workspace/scratch/0d0bd6b4cf78/prlm/out/value/gsm-0p6b-gpu-v2/HOLDOUT.json", "rows": {"gsm8k:Qwen/Qwen3-0.6B-Base": {"frozen_decoder": 0.7806122448979592, "training_selected_floor": 0.7448979591836735, "observational_test_best_floor": 0.75}}}

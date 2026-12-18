@@ -1,0 +1,103 @@
+{
+  "protocol": "prlm.hybrid-cascade.v1",
+  "declared_at_utc": "2026-12-06T03:37:15.908203+00:00",
+  "status": "FROZEN_BEFORE_NEMOTRON_GENERATION",
+  "purpose": "Connect selective cheap reasoning, stronger-model escalation, and exact finite routing through one Action/Observation budget interface.",
+  "populations": {
+    "primary_small": "full500 GPU Qwen3-1.7B-Base cohort at source96f91c67d8d8ad0fb3221836a8e429a668f51b70; no CPU/GPU pooling",
+    "strong": "full500 greedy8192 Nemotron cohort under NEMOTRON_MATH_CONTRACT.json and runtime amendment",
+    "calibration": "even indices0..498",
+    "evaluation": "odd indices1..499; reused benchmark, no fresh benchmark claim",
+    "routing_feature": "public MATH subject only"
+  },
+  "family": {
+    "small_policies": "the unchanged18 policies from selective_policy.predeclared_family",
+    "modes": [
+      "small_only",
+      "cascade"
+    ],
+    "other_options": [
+      "strong_only",
+      "abstain"
+    ],
+    "options_per_subject": 38,
+    "subject_count": 7,
+    "configurations": 114415582592,
+    "no_result_tuning": true
+  },
+  "execution": {
+    "shared_primitive": "selective_policy.Action/Observation/decide for both stages",
+    "small_reservation_per_path": 512,
+    "strong_reservation": 8192,
+    "cascade_maximum_cost": "small policy budget +8192",
+    "stage_order": "small accepted answer returns immediately; otherwise call strong action if and only if reserved budget fits",
+    "reserve_fallback": true,
+    "exceptions": "shared primitive charges the entire failed action reservation",
+    "duplicate_evidence": "reject cross-stage duplication",
+    "live_custom_scope": "new input problems are distinct from retained benchmark replay; benchmark certificates do not transfer automatically"
+  },
+  "objectives": [
+    "generated_tokens",
+    "errors",
+    "abstentions"
+  ],
+  "cost_scope": {
+    "unit": "sum of generated solution tokens across both models, including thinking and unsuccessful attempts",
+    "separate_breakdown": [
+      "small_model_tokens",
+      "strong_model_tokens"
+    ],
+    "excluded": [
+      "prompt and prefill tokens",
+      "confidence computation",
+      "program execution",
+      "grading",
+      "load time",
+      "already-paid collection"
+    ],
+    "not_established": [
+      "GPU seconds saved",
+      "dollars saved",
+      "token equality implies equal hardware cost across different models"
+    ]
+  },
+  "queries": [
+    {
+      "id": "match-strong-calibration",
+      "constraints": "errors <= strong-only calibration errors AND abstentions <= strong-only calibration abstentions",
+      "lexicographic_minimize": [
+        "generated_tokens",
+        "errors",
+        "abstentions"
+      ]
+    },
+    {
+      "id": "eighty-percent-tokens",
+      "constraints": "generated_tokens <= floor(0.8 * strong-only calibration tokens) AND abstentions <= strong-only calibration abstentions",
+      "lexicographic_minimize": [
+        "errors",
+        "generated_tokens",
+        "abstentions"
+      ]
+    },
+    {
+      "id": "ninety-percent-tokens",
+      "constraints": "generated_tokens <= floor(0.9 * strong-only calibration tokens) AND abstentions <= strong-only calibration abstentions",
+      "lexicographic_minimize": [
+        "errors",
+        "generated_tokens",
+        "abstentions"
+      ]
+    }
+  ],
+  "integrity": {
+    "prediction_before_gold": true,
+    "freeze_selection_before_evaluation_gold": true,
+    "save_complete_family_and_frontier": true,
+    "missing_incomplete_sources": "fail closed, no complete comparison",
+    "paired_evaluation": "report repairs/regressions/ties against strong-only for each frozen query, no posthoc best policy claim",
+    "statistical_risk_guarantee": false,
+    "universal_optimality": false,
+    "SOTA_established": false
+  }
+}

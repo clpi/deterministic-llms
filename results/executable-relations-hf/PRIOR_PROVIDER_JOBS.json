@@ -1,0 +1,53 @@
+{
+  "observed_at_utc": "2026-12-08T03:43:43Z",
+  "source": "Authenticated HF Jobs ps response; provider field subset excludes commands and identities",
+  "jobs": [
+    {
+      "id": "6b1684a4dccc34da945cd4a6",
+      "created_at": "2026-12-07T10:04:20.927Z",
+      "finished_at": "2026-12-07T12:30:16.340Z",
+      "status": {
+        "stage": "COMPLETED",
+        "message": null
+      },
+      "flavor": "l40sx1",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "timeout_seconds": 10500
+    },
+    {
+      "id": "6b1681e35f905d98006442b2",
+      "created_at": "2026-12-07T09:52:35.204Z",
+      "finished_at": "2026-12-07T09:56:02.356Z",
+      "status": {
+        "stage": "COMPLETED",
+        "message": null
+      },
+      "flavor": "l40sx1",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "timeout_seconds": 900
+    },
+    {
+      "id": "6b168103dccc34da945cd0e9",
+      "created_at": "2026-12-07T09:48:51.580Z",
+      "finished_at": "2026-12-07T09:50:10.266Z",
+      "status": {
+        "stage": "ERROR",
+        "message": "Job failed with exit code: 1. Reason: Error"
+      },
+      "flavor": "l40sx1",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "timeout_seconds": 900
+    },
+    {
+      "id": "6b1680245f905d9800644123",
+      "created_at": "2026-12-07T09:45:08.644Z",
+      "status": {
+        "stage": "CANCELED",
+        "message": null
+      },
+      "flavor": "l40sx1",
+      "docker_image": "vllm/vllm-openai@sha256:8c9aaddfa6011b9651d06834d2fb90bdb9ab6ced4b420ec76925024eb12b22d0",
+      "timeout_seconds": 900
+    }
+  ]
+}

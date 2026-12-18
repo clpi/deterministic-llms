@@ -9,8 +9,9 @@ empty environment, 5 s CPU and wall limit, 1 GB address space); the answer is
 float(solution()). The decoders are value.py's, with the end-of-document stop of
 VALUE_AMEND_5 and 'Q:' as the stop.
 """
-import glob, json, os, resource, subprocess, sys, tempfile
+import glob, json, os, subprocess, sys, tempfile
 import value as V
+from program_limits import limited_source
 
 PAL_EXEMPLARS = [
     "    trees_initial = 15\n    trees_after = 21\n    trees_added = trees_after - trees_initial\n    return trees_added",
@@ -28,20 +29,15 @@ PAL_PATHS = 8
 REPLAY = 5
 
 
-def _limits():
-    resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
-    resource.setrlimit(resource.RLIMIT_CPU, (5, 5))
-
-
 def execute(body):
     """float(solution()) of HEAD + body, or None."""
     src = HEAD + body + "\n\n_r = solution()\nprint(repr(float(_r)))\n"
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "p.py")
-        open(f, "w").write(src)
+        with open(f, "w") as stream:
+            stream.write(limited_source(src, 5))
         try:
-            r = subprocess.run([sys.executable, "-I", f], cwd=d, env={}, capture_output=True, timeout=5,
-                               preexec_fn=_limits, text=True)
+            r = subprocess.run([sys.executable, "-I", f], cwd=d, env={}, capture_output=True, timeout=5, text=True)
         except subprocess.TimeoutExpired:
             return None
     if r.returncode != 0:

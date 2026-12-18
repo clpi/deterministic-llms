@@ -1,5 +1,65 @@
 # PRLM claims ledger
 
+## Persistent executable work — 2026-12-07
+
+| Claim | Verdict | Evidence and boundary |
+| --- | --- | --- |
+| New input values can execute one retained parametric program without another proposal | **IMPLEMENTED AND TESTED** | Runtime DAG over the existing residual grammar, tracked reads and lazy branches; no provider-authored Python. `harness/executable_program.py`, `harness/executable_work.py` |
+| Ready answers agree with the admitted independent task checker at their current source cut | **TESTED, CONDITIONAL ON CHECKER** | Overfit programs lose readiness on changed inputs; checker internals are excluded from provider requests. Trusted checker/source semantics remain application obligations. `harness/test_executable_work.py` |
+| Parameterized execution avoids repeated exact-request fixture calls | **OBSERVED FIXTURE RESULT** | 258 independently checked main snapshots: two program proposals versus 258 exact-cache calls (129x); full lifecycle three versus 261 (87x). Initial admission and re-admission included. `out/executable-work/RESULTS.json` |
+| A correct conventional program supplied upfront needs model calls | **FALSE** | The direct imperative control uses zero provider calls and is faster on this local arithmetic workload. The product addresses discovering/admitting/maintaining executable work, not replacing an available correct algorithm. |
+| Restart, concurrent dispatch and rejected proposals preserve execution accounting | **TESTED LOCAL PROTOCOL** | One winning claim, no automatic repeat of uncertain execution, settled-proposal recovery after admission failure, exact outcome recovery after settlement conflict, charged malformed/overrun outputs. No remote exactly-once theorem. `harness/test_executable_work.py` |
+| Existing LM adapters can propose through the same admission path | **IMPLEMENTED, PROTOCOL-TESTED** | Exact prompt/token/statistics sidecars, greedy generation binding, observed token counts and invalid output controls. Tests use an LM-shaped deterministic control. `harness/executable_work_provider.py` |
+| This landing establishes orders-of-magnitude neural speedup, superior model accuracy or priority over reasoning compilation | **NOT ESTABLISHED** | No fresh neural experiment in this qualification. Fixture call ratios are not model latency/token/billing results. Prior art and supported exact-expression scope are documented in `docs/live-incremental/EXECUTABLE-WORK.md`. |
+
+## Joined session integration — 2026-12-06
+
+The joint context-policy branch and retained-search branch now share current
+reachable compilation, original retained witnesses and observed resource
+settlement. Legacy inference observations and exact policy revisions have an
+explicit admission path into the existing Journal and Actuator.
+
+| Claim | Scope | Evidence |
+| --- | --- | --- |
+| Both session branches are validated together | Full current evaluator inventory and combined Lean gate on one source cut | `results/integration-land/validation.json` |
+| Original continuations remain executable after cap/dominance changes | Revalidated retained children are preserved; no child reoptimization | `harness/test_joint_runtime_convergence.py` |
+| Observed branch charges justify the next modeled resource state | Explicit resource bindings, vector reservations, exact branch-charge checks; mismatches settle but do not advance | `harness/test_joint_runtime_convergence.py` |
+| Joint pure/mixed selection agrees with an independent resource-tree oracle | 80 comparisons across 80 literal source models, exact expected-token constraint | `harness/test_joint_settlement_oracle.py` |
+| Legacy observations preserve identity and distinct logical/physical cost | Current interpretation/source/authority checks; one shared execution ledger | `harness/test_journal_inference.py`, `harness/test_journal_inference_adversarial.py` |
+| Legacy policy revisions continue through one Journal | Original encoding and independent certificate verification; current query/domain/authority; explicit rollback | `harness/test_journal_policy.py` |
+| Historical scientific evidence remains fixed across implementation changes | Current scientific closure and all pinned campaign contracts; isolated unchanged original verifier and scorer bundles | `harness/test_historical_cut.py`, `harness/test_verify_hf_reviewed_cut.py` |
+
+The [integration landing](docs/live-incremental/INTEGRATION-LANDING.md) records
+the conflict cause, executable corrections, schema migration and scope. These
+changes do not assert new model accuracy, authenticated external sources,
+provider-enforced fencing, or complete Python-to-Lean refinement.
+
+## Retained search qualification — 2026-12-06
+
+This extension uses the completed Hugging Face results as frozen evidence,
+not as a new measurement of the current implementation. The old cut remains at
+`578aab0bb86667ef5bab2351d87747887dd9befb`; current immutable evidence and its
+original 469-file verifier still pass under `harness/verify_historical_cut.py`.
+
+| Claim | Status and exact scope | Evidence |
+|---|---|---|
+| Search can represent and certify an implicit coupled domain without enumerating every assignment | VERIFIED synthetic case: 40 binary factors, 2^40 assignments, 40 splits, 1 evaluated assignment, remaining 2^40-1 strictly covered | `harness/test_residual_search.py` |
+| Additional search work resumes the retained partition | VERIFIED fixed-premise 3 + 2 versus 5 state equality; Journal restart and replay; nominated incumbents evaluated under current semantics | `harness/test_residual_search.py` |
+| A corrected source or revoked dominator can reopen a covered region | VERIFIED, including nonmonotone query bounds and unknown/absent sources | `harness/test_residual_search.py` |
+| Exact scalar value implies complete tied-candidate identity | NOT CLAIMED; zero-gap partial certificates explicitly distinguish the two | `harness/test_residual_search.py`, `lean/Prlm/Search.lean` |
+| The resource inventory no longer consumes the compilation cap before reachable successors | VERIFIED reproduced model: 2 compiled reachable nodes out of 4,000,004 theoretical tuples, exact solution with cap 16 | `harness/test_contingent_resumption.py` |
+| Increasing a contingent enumeration cap preserves a revalidated feasible incumbent | VERIFIED cap 2 → 3 regression retains cost 0 instead of returning cost 25; enumeration itself still restarts | `harness/test_contingent_resumption.py` |
+| Declared actual consumption is consistent across scalar and frontier planning | VERIFIED independent exhaustive oracle: 80 finite models and 160 comparisons, including chance/adversarial branches and two resource dimensions | `harness/test_contingent_settlement_oracle.py` |
+| Closed search cuts preserve the exact candidate Pareto frontier, including equal-metric identities | PROVED for the concrete signed-integer Lean expression/checker semantics; Python/rational refinement is not claimed | `Prlm.Search.checked_frontier_exact` |
+
+The general engine supports arbitrary pure complete evaluators over finite
+domains. Efficient pruning requires sound usable bounds. It makes no universal
+runtime, world-model accuracy, or new held-out language-model quality claim.
+The current implementation, architecture, and proof boundaries are detailed in
+[`RESIDUAL-SEARCH.md`](docs/live-incremental/RESIDUAL-SEARCH.md).
+
+## Original GPT-2 experiment baseline
+
 2026-11-20. One 4-vCPU container, GPT-2 small (124M) LM-head ONNX on
 onnxruntime 1.29.0 CPU, Lean 4.19.0. Every number below is rebuilt from
 `out/log.jsonl` by `harness/report.py` (output: `out/REPORT.md`). Verdicts:
@@ -529,3 +589,50 @@ Contracts: tasks/VALUE_CONTRACT.json and amendments 1-5 (records 4989-4994), eac
 | AI2 | per axis, the -256 dose is a win on both detectors | Only **conv** (a second model's post-training pull) on requests: Binoculars 40 vs 20 (p=0.013) and HC3 39 vs 21 (p=0.027). post at -256 (equal to the base model) is the strongest HC3 move (53 vs 7, p<1e-9) but loses on Binoculars (20 vs 40). persona and explain move both detectors toward AI. No axis is monotone in dose on HC3. Nothing holds on summaries. |
 | AI3 | theta_high moves both detectors toward AI (tunable both ways) | **NOT SUPPORTED**: on requests theta_high reads more human on both (Binoculars 0.746 vs 0.620, HC3 0.396 vs 0.745) while markdown and dashes rise. Neither detector tracks the assistant pull in the upward direction. |
 | AI4 | on-the-fly reweighting: switching theta mid-output picks exactly what a full recompute picks | **HOLDS**: 1,500 of 1,500 steps on 10 prompts match. theta_low also beats the base model alone (gamed control) on HC3, 50 vs 10. |
+
+
+## Recovered MATH evidence and bounded evidence policies (2026-12-05)
+
+The following results distinguish completed primary CPU evidence, exploratory
+policy analysis, formal resource bounds, and an interrupted GPU campaign.
+Historical source and data are preserved; the immutable scorer snapshot is
+the preferred reproduction path.
+
+| Claim | Status | Retained evidence |
+|---|---|---|
+| Original primary MATH-500 capture and scoring are reproducible | **VERIFIED for the primary cohort** | All 500 IDs, 50 original shard hashes, 1,000 confidence-alignment paths and 300 recorded identical greedy replays; exact corrected JSON reproduced from archived source even with the current harness poisoned. `out/value/math-primary-cpu/` |
+| Original certified override improves the strongest observed MATH comparison | **REFUTED on the original primary holdout** | 139/250 = 55.6% against 148/250 = 59.2%; 21 overrides repair 3 and regress 8. Full amendment 15 remains incomplete because the secondary CPU cohort is not fully retained. |
+| Historical self-verification improves both GSM8K rows | **NOT SUPPORTED by retrieved CI summary** | D16 59.0% versus 69.25% for 0.6B; 70.25% versus 79.25% for 1.7B. `out/value/verify-cpu-historical/` is verified downloaded summary evidence, not an independent rescore. |
+| Nested MATH selection can use a globally chosen even-index base while cross-fitting all 500 rows | **CORRECTED** | Base selection is now repeated within each outer and inner training partition. Held-out label perturbation and partition controls are tested. Pooled significance is not promoted to independent generalization evidence. `tasks/VALUE_AMEND_19.json` |
+| An 18-policy selective family establishes conditional error ≤ 10% | **NOT ESTABLISHED** | 125 calibration examples, 125 separate evaluation examples; no qualifying policy at family delta=.05. Minimum calibration upper bound 27.56%. Evaluation-family tables are exploratory and cannot choose deployment. `out/value/math-primary-cpu-selective/` |
+| Selective replay respects its declared evidence prefix and token caps | **VERIFIED for 4, 500 retained decisions** | Independent receipt audit recomputes actual source-token charges, reservation guards, acceptance thresholds and selection-event ordering. It does not independently recompute symbolic correctness. |
+| Reserving a worst-case action bound before execution bounds cumulative spend | **PROVED under local honest action bounds** | Ten Lean theorems in `Prlm/Budget.lean`, standard axioms only. Pure state/charge model; no formal Python refinement, accuracy guarantee or external-billing theorem. `lean/BUDGET-CORRESPONDENCE.md` |
+| The full HF MATH/GSM campaign completed | **COMPLETED IN CONTINUATION** | The initial four jobs were canceled. All four v2 cohorts are now retained with exact ordered populations, phases, source hashes and original terminal manifests. Scientific controls remain separate; Qwen 4B single-question replay fails 2/6. `out/value/hf-completion/VALIDATION.json` |
+| The new system universally dominates prior decoders, proves all answers, or establishes global Pareto optimality | **NOT CLAIMED** | Exact finite empirical frontiers and scoped resource invariants do not establish these stronger statements. |
+
+Readable report: `out/value/reports/prlm_math_report.html`. Reusable interface:
+`DECISION-POLICIES.md`. Source, population and configuration identities are part
+of every new report; absent measurements remain absent.
+
+
+## Completed HF continuation and executable frozen policy (2026-12-06)
+
+| Claim | Verdict | Evidence and boundary |
+|---|---|---|
+| Original GPU outputs are complete and recoverable | **VERIFIED** | All four Qwen cohorts (500, 400, 400, 100 questions), all four phases; Nemotron primary 500 and sampled 100. Original byte, checkpoint and source identities retained. No model responses regenerated during recovery. `out/value/hf-completion/` |
+| Nemotron greedy capability on the full MATH-500 population | **OBSERVED 454/500 = 90.8%** | 15 truncated outputs remain unsuccessful; no grading exceptions. Exact immutable scorer replay. Reused benchmark, not fresh external confirmation. `out/value/nemotron-primary-v1/` |
+| Sampling improves the fixed 100-question Nemotron subset | **NOT SUPPORTED** | Both regimes 90/100; five sampled-only successes and five greedy-only successes. `out/value/nemotron-secondary-v1/PAIRED.json` |
+| Small/strong cascades reduce tokens while preserving the declared DEV quality/coverage | **NO IMPROVEMENT IN THE FROZEN FAMILY** | Complete checked 38^7 subject-route domain. Strong-only is the cheapest feasible matching route; 80% and 90% token queries are infeasible at the coverage constraint. Odd TEST 237/250. `out/value/math-gpu-cascade/` |
+| The frozen paired rescue-minus-regression gate improves on strong-only | **NOT SUPPORTED** | TEST 236/250 versus 237/250, zero repairs and one regression, 388126 versus 258515 summed output tokens. Model tokens are not interchangeable hardware costs. `out/value/math-gpu-paired/` |
+| Frozen Qwen 1.7B MATH stacking improves its training-selected fixed comparison | **OBSERVED INTERNAL-HOLDOUT GAIN** | Odd TEST 164/250 versus F2@24 151/250; 20 rescues and 7 regressions; conditional exact paired p=0.01915729. Mean solution tokens 2307.416 versus 3182.532 (27.5% fewer). Even-only fitting and identical frozen configuration replay; reused benchmark, no fresh external confirmation. `out/value/hf-completion/FROZEN_HOLDOUT.json` |
+| The finite Pareto optimum is globally optimal for all inputs/backends | **NOT ESTABLISHED** | Lean and the independently checked empirical certificate cover the declared finite additive DEV table and exact action-bound assumptions. They do not prove Python refinement, semantic correctness, hardware determinism or future optimality. `lean/PARETO-CORRESPONDENCE.md` |
+| Frozen analysis results can execute without test-based reselection | **IMPLEMENTED AND TESTED** | `frozen_cascade.py` audits the complete artifact, retains an immutable route, uses the unchanged shared reservation engine and requires explicit audited reload. Unknown/infeasible inputs fail closed. |
+| An operational cache failure can erase observed consumption | **FIXED** | The observation and exact charge are retained before persistence; disk/SQLite failure is explicitly non-durable. Integrity failure aborts without hiding consumed work. Exact JSON declarations prevent tuple/list and key-type cache aliases. `test_live_context.py` |
+| Model generation is batch-invariant | **REFUTED FOR TESTED TOKEN SEQUENCES** | Qwen 4B: 2/6 single-question CoT replays differ; Nemotron: 0/4 smoke/primary token sequences identical, but 4/4 final answers equivalent. No global determinism claim. |
+| Original and extra CoT runs provide 16 independently seeded draws at every question | **FALSE AT INDEX 0** | The seed formulas coincide at index 0 in all four Qwen cohorts. Eight corresponding paths duplicate in each GSM cohort and MATH 1.7B; four in MATH 4B. Index 0 is training in the frozen even/odd protocol. Canonical replay controls do not test seed independence. `out/value/hf-completion/SEED_REUSE_DIAGNOSTIC.json` |
+| Campaign spending is a known final invoice amount | **NOT CLAIMED** | Prior observed usage 2.29 USD plus conservative continuation hardware bound 16.62 USD gives 18.91 USD, below 30 USD authorization. The 25 USD credit purchase is separate; final charges remain unknown. `out/value/hf-completion/BUDGET.json` |
+
+The separate public Qwen3.5 eight-draw replay is retained in
+`out/value/public-qwen35-draw-replay/`; it is externally generated evidence,
+not one of the owned HF job cohorts. Its perfect observed evaluation subset
+does not establish a universally correct model or an independent SOTA claim.
