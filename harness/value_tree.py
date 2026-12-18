@@ -188,7 +188,8 @@ def profile(bench, model, outfile, n=2, threads=4):
         _, _, timing = solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3))
         out["problems"].append(timing)
         print(json.dumps(timing), flush=True)
-    json.dump(out, open(outfile, "w"), indent=1)
+    with open(outfile, "w") as f:
+        json.dump(out, f, indent=1)
     print("=== PROFILE", json.dumps({m: [p[m]["seconds"] for p in out["problems"]] for m in out["problems"][0]}), "rss", rss_mb())
 
 
