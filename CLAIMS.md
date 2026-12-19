@@ -644,5 +644,5 @@ Rows of amendments 12 and 15 plus 8 more CoT samples and reward-model scores of 
 | id | Claim | Status | Evidence |
 |---|---|---|---|
 | S17 | S17 (out of fold) is a McNemar WIN over the best floor rule chosen after the fact, pooled over all four rows, and a LOSS on no row | **NOT SUPPORTED** | the historical criterion is met: pooled 93 vs 41 (+3.7 points, p<0.001), without 4B 93 vs 38 (+4.2), no row a LOSS (GSM8K 0.6B 77.8% vs 76.0% TIE; GSM8K 1.7B 85.8% vs 80.8% WIN, p<0.001; MATH 1.7B 64.8% vs 59.2% WIN, p=0.002; MATH 4B 70% vs 73% TIE on 100). The amendment-19 scorer does not admit it as a claim: the folds overlap and the same questions repeat across models, and no frozen policy has been run on disjoint questions |
-| S17-C | S17's tokens are at most the 24-generation floor's | **holds** for solution tokens on every row (1,547 vs 2,190; 1,410 vs 2,004; 2,629 vs 3,251; 1,999 vs 2,485). Total compute is not inferred |
-| S17-P | The published reward model helps (F8, F9 vs F0 pooled) | **WIN** both: F8 137 vs 73 (+4.6), F9 92 vs 24 (+4.9), p<0.001 |
+| S17-C | S17's tokens are at most the 24-generation floor's | **holds** (solution tokens) | every row: (1,547 vs 2,190; 1,410 vs 2,004; 2,629 vs 3,251; 1,999 vs 2,485). Total compute is not inferred |
+| S17-P | The published reward model helps (F8, F9 vs F0 pooled) | **WIN** | both: F8 137 vs 73 (+4.6), F9 92 vs 24 (+4.9), p<0.001 |
