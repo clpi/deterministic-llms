@@ -1,7 +1,8 @@
 """Value amendment 22 (tasks/VALUE_AMEND_22.json, record 5025): amendments 19 and 21 on the exact incremental
 tree engine (tree_engine.py), in one job per shard.
 
-  python value_tree.py run BENCH MODEL OUTDIR --shard K --nshards N     generation (resumable)
+  python value_tree.py run BENCH MODEL OUTDIR --shard K --nshards N [--limit P] [--max-methods M]
+                                                                        generation (resumable per method)
   python value_tree.py profile BENCH MODEL OUTFILE [N]                   timing on N problems outside the test rows
   python value_tree.py todo PRIORDIR                                    shards still missing rows (JSON)
   python value_tree.py prep PRIORDIR OUTDIR BENCH MODEL SHARD           resume one shard from earlier runs
@@ -109,8 +110,10 @@ def rss_mb():
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
 
 
-def solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21")):
-    """All methods on one problem. Returns (beam record part, back record part, timing)."""
+def solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21"), done=None):
+    """All methods on one problem. Returns (beam record part, back record part, timing). done(m, entry, timing)
+    is called after each method (record 5032: a method is a pure function of the problem, so methods computed in
+    different processes compose into the same row)."""
     i, problem = pr["index"], pr["problem"]
     ids = lm.encode(B.prompt(problem))
     beam, back, timing = {"methods": {}}, {"methods": {}}, {}
@@ -131,6 +134,8 @@ def solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21
                                   "scores": [s for _, s in pool], "tokens": spent, "log": log}
         timing[m] = {"seconds": round(time.time() - t0, 1), "engine": dict(eng.stats), "rss_mb": rss_mb()}
         del eng
+        if done is not None:
+            done(m, beam["W16"] if m == "W16" else (beam if m in VB.CODES else back)["methods"][m], timing[m])
     return beam, back, timing
 
 
@@ -142,30 +147,77 @@ def load(model, threads):
     return lm, prm
 
 
-def run(bench, model, outdir, shard, nshards, threads=4, limit=None):
+BEAM_M, BACK_M = ("W16", "B19", "D19", "R19"), ("B21", "F21", "R21")
+
+
+def parts(path):
+    """Methods already computed (record 5032): {(index, method): part line}, the last line of each winning."""
+    out = {}
+    if os.path.exists(path):
+        for r in VB.lines(path):
+            if r.get("engine") == ENGINE and r.get("fix") == FIX:
+                out[(r["index"], r["method"])] = r
+    return out
+
+
+def run(bench, model, outdir, shard, nshards, threads=4, limit=None, max_methods=None):
     """One shard. A problem whose beam row exists and whose back row predates record 5029 (file back-*.old.jsonl,
-    written by prep) reruns only B21 and R21; F21 is copied, since it has no threshold and never condemns."""
+    written by prep) reruns only B21 and R21; F21 is copied, since it has no threshold and never condemns.
+    Record 5032: each method's result is appended to part-*.jsonl as soon as it is computed, and a problem's
+    rows are written once all its methods exist, so a job stopped mid-problem keeps the methods it finished.
+    max_methods: stop after computing that many methods in this call, so the job can upload."""
     B = VB.Bench(bench)
     probs = [p for k, p in enumerate(rows(bench)) if k % nshards == shard]
     os.makedirs(outdir, exist_ok=True)
     tag = f"{bench}-{model.replace('/', '_')}-shard{shard}"
     bpath, kpath = os.path.join(outdir, f"beam-{tag}.jsonl"), os.path.join(outdir, f"back-{tag}.jsonl")
-    opath = os.path.join(outdir, f"back-{tag}.old.jsonl")
+    opath, ppath = os.path.join(outdir, f"back-{tag}.old.jsonl"), os.path.join(outdir, f"part-{tag}.jsonl")
     done = {r["index"] for r in VB.lines(kpath) if r.get("fix") == FIX} if os.path.exists(kpath) else set()
     beamed = {r["index"] for r in VB.lines(bpath)} if os.path.exists(bpath) else set()
     old = {r["index"]: r for r in VB.lines(opath)} if os.path.exists(opath) else {}
     todo_ = [p for p in probs if p["index"] not in done][:limit]   # limit: stop after that many, so the job can upload
     if not todo_:
         return
-    lm, prm = load(model, threads)
+    have = parts(ppath)
+    budget = [max_methods]
+    lm = prm = None
     for pr in todo_:
-        B.install()
         i = pr["index"]
         redo = i in beamed and i in old
-        which = ("B21", "R21") if redo else ("W16", "B19", "D19", "R19", "B21", "F21", "R21")
-        beam, back, timing = solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3), which)
+        need = ("B21", "R21") if redo else BEAM_M + BACK_M
+        which = tuple(m for m in need if (i, m) not in have)
+        if budget[0] is not None:
+            if budget[0] <= 0:
+                return
+            which = which[:budget[0]]
+        if which:
+            if lm is None:
+                lm, prm = load(model, threads)
+            B.install()
+
+            def keep(m, entry, t, i=i):
+                rec = {"index": i, "method": m, "repo": model, "bench": bench, "engine": ENGINE, "fix": FIX,
+                       "machine": V.machine(), "inputs": lm.inputs, "prm_inputs": prm.inputs, "entry": entry, "timing": t}
+                with open(ppath, "a") as f:
+                    f.write(json.dumps(rec) + "\n")
+                have[(i, m)] = rec
+                if budget[0] is not None:
+                    budget[0] -= 1
+
+            solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3), which, done=keep)
+        if any((i, m) not in have for m in need):
+            return                                   # out of method budget mid-problem; the next call resumes
+        got = {m: have[(i, m)] for m in need}
+        first = got[need[0]]
+        beam, back = {"methods": {}}, {"methods": {}}
+        for m, r in got.items():
+            if m == "W16":
+                beam["W16"] = r["entry"]
+            else:
+                (beam if m in BEAM_M else back)["methods"][m] = r["entry"]
+        timing = {m: r["timing"] for m, r in got.items()}
         head = {"index": i, "repo": model, "bench": bench, "gold": pr["gold"], "engine": ENGINE,
-                "machine": V.machine(), "inputs": lm.inputs, "prm_inputs": prm.inputs, "timing": timing}
+                "machine": first["machine"], "inputs": first["inputs"], "prm_inputs": first["prm_inputs"], "timing": timing}
         if redo:
             back["methods"]["F21"] = old[i]["methods"]["F21"]
             head["timing"] = dict(old[i]["timing"], **timing)
@@ -175,7 +227,8 @@ def run(bench, model, outdir, shard, nshards, threads=4, limit=None):
                 f.write(json.dumps(dict(head, amendment="VALUE_AMEND_19", **beam)) + "\n")
         with open(kpath, "a") as f:
             f.write(json.dumps(dict(head, amendment="VALUE_AMEND_21", fix=FIX, **back)) + "\n")
-        print(i, "rerun B21 R21" if redo else "", {m: timing[m]["seconds"] for m in timing}, "rss", rss_mb(), flush=True)
+        print(i, "rerun B21 R21" if redo else "", {m: timing[m]["seconds"] for m in timing},
+              "rss", rss_mb(), flush=True)
 
 
 def train_problems(n, bench="gsm8k"):
@@ -242,7 +295,14 @@ def prep(prior, outdir, bench, model, shard):
         if recs:
             with open(os.path.join(outdir, f"{name.replace('.old', '')}-{tag}{'.old' if name.endswith('old') else ''}.jsonl"), "w") as f:
                 f.write("".join(json.dumps(recs[i]) + "\n" for i in sorted(recs)))
-    print(tag, "beam", len(beam), "back", len(new), "to rerun B21 R21", len(old))
+    part = {}
+    for p in sorted(glob.glob(os.path.join(prior, "**", f"part-{tag}.jsonl"), recursive=True)):
+        part.update(parts(p))
+    part = {k: r for k, r in part.items() if k[0] not in new}
+    if part:
+        with open(os.path.join(outdir, f"part-{tag}.jsonl"), "w") as f:
+            f.write("".join(json.dumps(part[k]) + "\n" for k in sorted(part)))
+    print(tag, "beam", len(beam), "back", len(new), "to rerun B21 R21", len(old), "methods kept", len(part))
 
 
 def main():
@@ -252,8 +312,9 @@ def main():
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     if a[0] == "run":
         lim = opt("--limit")
+        mm = opt("--max-methods")
         return run(a[1], a[2], a[3], int(opt("--shard", 0)), int(opt("--nshards", 1)), int(opt("--threads", 4)),
-                   int(lim) if lim else None)
+                   int(lim) if lim else None, int(mm) if mm else None)
     if a[0] == "profile":
         return profile(a[1], a[2], a[3], int(a[4]) if len(a) > 4 else 2)
     if a[0] == "todo":

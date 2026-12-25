@@ -133,10 +133,15 @@ def regeneration():
     import json, os, tempfile
     calls = []
 
-    def fake_solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21")):
+    def fake_solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21"), done=None):
         calls.append((pr["index"], tuple(which)))
         beam = {"methods": {m: {"new": 1} for m in which if m in ("B19", "D19", "R19")}}
         back = {"methods": {m: {"new": 1} for m in which if m in ("B21", "F21", "R21")}}
+        if "W16" in which:
+            beam["W16"] = {"new": 1}
+        for m in which:
+            if done is not None:
+                done(m, beam["W16"] if m == "W16" else (beam if m in ("B19", "D19", "R19") else back)["methods"][m], {"seconds": 0})
         return beam, back, {m: {"seconds": 0} for m in which}
 
     saved = VT.solve, VT.load, VT.rows, VT.V.machine, VB.Bench
@@ -164,9 +169,35 @@ def regeneration():
             assert all(r["fix"] == 5029 for r in back.values()) and sorted(back) == [1, 2, 3]
             assert back[1]["methods"]["F21"] == {"old": 1} and back[1]["methods"]["B21"] == {"new": 1}
             assert back[2]["methods"]["B21"] == {"ok": 1} and beam == [1, 2, 3]
+            whole = {k: VB.lines(os.path.join(out, f"{k}-{tag}.jsonl")) for k in ("beam", "back")}
+        # record 5032: the same shard computed two methods per call, each call in a fresh directory resumed by
+        # prep from every earlier call's files, gives the same rows
+        with tempfile.TemporaryDirectory() as d:
+            calls.clear()
+            base = os.path.join(d, "prior", "r1")
+            os.makedirs(base)
+            with open(os.path.join(base, f"beam-{tag}.jsonl"), "w") as f:
+                f.write("".join(json.dumps(row(i, methods={})) + "\n" for i in (1, 2)))
+            with open(os.path.join(base, f"back-{tag}.jsonl"), "w") as f:
+                f.write(json.dumps(row(1, methods={"B21": {"old": 1}, "F21": {"old": 1}, "R21": {"old": 1}})) + "\n")
+                f.write(json.dumps(row(2, fix=5029, methods={"B21": {"ok": 1}, "F21": {"ok": 1}, "R21": {"ok": 1}})) + "\n")
+            for k in range(20):
+                out = os.path.join(d, "out%d" % k)
+                VT.prep(os.path.join(d, "prior"), out, "gsm8k", "m", 0)
+                VT.run("gsm8k", "m", out, 0, 1, max_methods=2)
+                os.rename(out, os.path.join(d, "prior", "r%d" % (k + 2)))
+                fin = os.path.join(d, "prior", "r%d" % (k + 2), f"back-{tag}.jsonl")
+                if os.path.exists(fin) and sorted(r["index"] for r in VB.lines(fin) if r.get("fix") == 5029) == [1, 2, 3]:
+                    break
+            assert [len(c[1]) for c in calls] == [2, 2, 2, 2, 1], calls
+            last = os.path.join(d, "prior", "r%d" % (k + 2))
+            got = {kk: VB.lines(os.path.join(last, f"{kk}-{tag}.jsonl")) for kk in ("beam", "back")}
+            srt = lambda x: {kk: sorted(v, key=lambda r: r["index"]) for kk, v in x.items()}
+            assert srt(got) == srt(whole), (got, whole)
     finally:
         VT.solve, VT.load, VT.rows, VT.V.machine, VB.Bench = saved
-    print("regeneration: B21/R21 rerun only where void, F21 copied, missing problem solved in full")
+    print("regeneration: B21/R21 rerun only where void, F21 copied, missing problem solved in full;"
+          " two methods per call across fresh directories gives the same rows")
 
 
 if __name__ == "__main__":
