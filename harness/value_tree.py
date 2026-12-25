@@ -19,7 +19,7 @@ import tree_engine as TE
 
 ENGINE = "tree22"
 FIX = 5029          # back rows carry fix 5029: B21/R21 rows without it (condemned regrowth) are void
-BUDGET = {"Qwen/Qwen3-0.6B-Base": 3 * 1024 ** 3, "Qwen/Qwen3-1.7B-Base": 512 * 1024 ** 2}
+BUDGET = {"Qwen/Qwen3-0.6B-Base": 512 * 1024 ** 2, "Qwen/Qwen3-1.7B-Base": 512 * 1024 ** 2}   # record 5031: 0.6B was 3 GiB; runners ran out of memory
 # amendment 22's scope rule (record 5027), set from the profile alone: the first rows of each contracted order
 SCOPE = {"gsm8k": 160, "math": 100}
 SHARDS = [("gsm8k", "Qwen/Qwen3-0.6B-Base", 40), ("gsm8k", "Qwen/Qwen3-1.7B-Base", 80), ("math", "Qwen/Qwen3-1.7B-Base", 50)]
