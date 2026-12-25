@@ -20,6 +20,7 @@ import tree_engine as TE
 
 ENGINE = "tree22"
 FIX = 5029          # back rows carry fix 5029: B21/R21 rows without it (condemned regrowth) are void
+HALF_STORED = ("Qwen/Qwen3-1.7B-Base",)   # record 5035: the two float32 models do not fit 16 GB otherwise
 BUDGET = {"Qwen/Qwen3-0.6B-Base": 512 * 1024 ** 2, "Qwen/Qwen3-1.7B-Base": 512 * 1024 ** 2}   # record 5031: 0.6B was 3 GiB; runners ran out of memory
 # amendment 22's scope rule (record 5027), set from the profile alone: the first rows of each contracted order
 SCOPE = {"gsm8k": 160, "math": 100}
@@ -144,6 +145,11 @@ def load(model, threads):
     import value_stack as ST
     lm = E.patch(V.HF(model, threads))
     prm = ST.PRM(threads)
+    if model in HALF_STORED:                     # record 5035: exact, output bit for bit unchanged
+        import bf16_exact as BX
+        for name, m in (("generator", lm.m), ("reward", prm.m)):
+            n, freed = BX.compress(m, lm.torch)
+            print(f"{name}: {n} Linear weights stored as exact bfloat16, {freed / 1024 ** 3:.2f} GiB freed", flush=True)
     return lm, prm
 
 
