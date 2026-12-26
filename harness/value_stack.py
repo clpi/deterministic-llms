@@ -43,11 +43,11 @@ class PRM:
 
     def __init__(self, threads=4):
         import torch
-        from huggingface_hub import HfApi, snapshot_download
+        from huggingface_hub import snapshot_download
         from transformers import AutoTokenizer, Qwen2Config, Qwen2Model
         torch.set_num_threads(threads)
         self.torch = torch
-        rev = HfApi().model_info(PRM_REPO).sha
+        rev = V.hub_rev(PRM_REPO)
         d = snapshot_download(PRM_REPO, revision=rev, allow_patterns=["config.json", "tokenizer*.json", "special_tokens_map.json",
                                                                        "added_tokens.json", "vocab.json", "merges.txt", "pytorch_model.bin"])
         cfg = json.load(open(os.path.join(d, "config.json")))

@@ -311,6 +311,30 @@ def prep(prior, outdir, bench, model, shard):
     print(tag, "beam", len(beam), "back", len(new), "to rerun B21 R21", len(old), "methods kept", len(part))
 
 
+def fetch(bench, model):
+    """Record 5036: resolve both models' commits once, download their files and the bench data into the cache,
+    and print the pinned commits as JSON (HUB_REVS), so the method steps can run with HF_HUB_OFFLINE=1."""
+    from huggingface_hub import snapshot_download
+    import value_stack as ST
+    files = {model: ["*.json", "*.safetensors", "*.txt", "*.model", "*.tiktoken"],
+             ST.PRM_REPO: ["config.json", "tokenizer*.json", "special_tokens_map.json", "added_tokens.json", "vocab.json",
+                           "merges.txt", "pytorch_model.bin"]}
+    revs = {}
+    for repo, pats in files.items():
+        revs[repo] = V.hub_rev(repo)
+        for t in range(6):
+            try:
+                snapshot_download(repo, revision=revs[repo], allow_patterns=pats)
+                break
+            except Exception:
+                if t == 5:
+                    raise
+                time.sleep(60 * (t + 1))
+    VB.Bench(bench)
+    rows(bench)
+    print(json.dumps(revs, sort_keys=True))
+
+
 def main():
     a = sys.argv[1:]
     if not a:
@@ -323,6 +347,8 @@ def main():
                    int(lim) if lim else None, int(mm) if mm else None)
     if a[0] == "profile":
         return profile(a[1], a[2], a[3], int(a[4]) if len(a) > 4 else 2)
+    if a[0] == "fetch":
+        return fetch(a[1], a[2])
     if a[0] == "todo":
         return print(json.dumps(todo(a[1])))
     if a[0] == "prep":

@@ -73,6 +73,15 @@ jobs:
         run: |
           nohup bash -c 'while sleep 120; do p=$(pgrep -f "^python value_tree.py run" | head -1); [ -n "$p" ] && echo "MEM $(date -u +%H:%M) $(grep -E "VmHWM|VmRSS|RssAnon|RssFile" /proc/$p/status 2>/dev/null | tr -s " \t\n" " ") $(free -m | awk "/Swap/{print \"swap \" \$3}")"; done' >> "$RUNNER_TEMP/mem.log" 2>&1 &
       - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
+      # Record 5036: twenty jobs loading both models in every two-method step hit the Hub's request limit (429).
+      # Resolve the commits and download everything once; the method steps then run offline on the pinned commits.
+      - name: Fetch models and bench data once (retried)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}"}
+        run: |
+          cd harness
+          for t in 1 2 3; do revs=$(python value_tree.py fetch "$BENCH" "$MODEL" | tail -n 1) && break; revs=; sleep $((120 * t)); done
+          case "$revs" in "{"*"}") ;; *) revs= ;; esac
+          if [ -n "$revs" ]; then echo "HUB_REVS=$revs" >> "$GITHUB_ENV"; echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"; echo "pinned $revs"; fi
       - name: Resume from earlier runs' files for this shard, if any
         env: {GH_TOKEN: "${{ github.token }}", BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}"}
         run: |
@@ -89,7 +98,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -106,7 +115,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -123,7 +132,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -140,7 +149,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -157,7 +166,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -174,7 +183,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -191,7 +200,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -208,7 +217,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -225,7 +234,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -242,7 +251,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -259,7 +268,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -276,7 +285,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -293,7 +302,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
@@ -310,7 +319,7 @@ jobs:
         run: |
           cd harness
           python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
