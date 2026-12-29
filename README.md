@@ -20,6 +20,14 @@ An exploratory wider atlas on another 30 runs improved that predicate from
 1/30 to 22/30. Both results are retained.
 No pretrained quality or wall-clock speed advantage is claimed.
 
+## Nonlinear reconfiguration on pretrained decoders
+
+[Run a live schedule or solve a guarded inverse query](docs/DEEP_RECONFIGURATION.md)
+on GPT-2, Pythia-70M and SmolLM2-135M. One register program describes
+activation functions, channel interactions, projection updates and residual
+edits. Branches reuse matching decoder prefixes. The [fresh benchmark](out/deep/RESULTS.md)
+compares 18 methods and checks 432 candidate logits tensors against cold execution.
+
 ## Pretrained adaptive execution
 
 The shared coordinate atlas now realizes actual GPT-2, Pythia and SmolLM2

@@ -117,6 +117,41 @@ def gradient_baseline(model,ids,fit_stop,prefix_stop,method):
             "admitted":selection is not None,"guard":choices,
             "work":{"candidate_forwards":3,"gradient_forwards":2,"backwards":2,"heldout_forwards":1}}
 
+def measure_method(model,ids,method,realizers,fit_stop,prefix_stop):
+    start=time.perf_counter()
+    if method=="unigram_cache":
+        base=realizers["frozen"]
+        with torch.no_grad(): logits=base.logits(ids,(0,))
+        metric=cache_eval(logits,ids,prefix_stop,fit_stop)
+        metric.update(work={"candidate_forwards":0,"gradient_forwards":0,"backwards":0,"heldout_forwards":1})
+    elif method in ("lora_last_projection","soft_prompt"):
+        metric=gradient_baseline(model,ids,fit_stop,prefix_stop,method)
+    else:
+        r=realizers[method]
+        state=State((0,)*len(r.atlas.axes))
+        if method=="frozen":
+            selected=state.realize()
+            work={"candidate_forwards":0,"gradient_forwards":0,"backwards":0,"candidate_layer_calls":0,"candidate_readouts":0}
+        else:
+            problem=PretrainedProblem(r,ids[:,:prefix_stop],fit_stop,robust=method=="robust_profiled_joint")
+            proposals=(GradientStep(32),GradientStep(16)) if method.endswith("gradient") else (GradientStep(32),) if method=="joint_hybrid" else ()
+            scales=(32,8) if method in ("temperature","joint_pattern","joint_hybrid") else ()
+            budget=CONTRACT["candidate_budget"]
+            if method in ("profiled_joint","robust_profiled_joint"):
+                budget=CONTRACT["profiled_candidate_budget"]
+                proposals=(ProfileMemory(len(r.atlas.axes)-1),GradientStep(32),ProfileMemory(len(r.atlas.axes)-1),GradientStep(16),ProfileMemory(len(r.atlas.axes)-1))
+                scales=()
+            state,selected,receipt=optimize(problem,state,budget=budget,proposals=proposals,scales=scales)
+            work=receipt["work"]
+        metric=evaluate_held_out(r,ids,selected,prefix_stop)
+        metric.update(state=list(selected),work={**work,"heldout_forwards":1})
+        if method!="frozen":
+            metric.update(admitted_before=receipt["baseline"],admitted_after=receipt["result"],
+                          attempts=[{"state":a["state"],"objective":a["objective"],"method":a["method"]} for a in receipt["attempts"]],
+                          receipt_sha256=hashlib.sha256(json.dumps(receipt,sort_keys=True,separators=(",",":")).encode()).hexdigest())
+    metric["seconds"]=time.perf_counter()-start
+    return metric
+
 def qualify(model_dir,dataset,out,models,windows,threads):
     torch.set_num_threads(threads);torch.use_deterministic_algorithms(True)
     torch.manual_seed(0)
@@ -150,38 +185,7 @@ def qualify(model_dir,dataset,out,models,windows,threads):
             if ids.shape[1]!=end:raise ValueError("short frozen row")
             item={"row":idx,"tokens":ids[0].tolist(),"methods":{}}
             for method in CONTRACT["comparators"]:
-                start=time.perf_counter()
-                if method=="unigram_cache":
-                    base=realizers["frozen"]
-                    with torch.no_grad(): logits=base.logits(ids,(0,))
-                    metric=cache_eval(logits,ids,prefix_stop,fit_stop)
-                    metric.update(work={"candidate_forwards":0,"gradient_forwards":0,"backwards":0,"heldout_forwards":1})
-                elif method in ("lora_last_projection","soft_prompt"):
-                    metric=gradient_baseline(model,ids,fit_stop,prefix_stop,method)
-                else:
-                    r=realizers[method]
-                    state=State((0,)*len(r.atlas.axes))
-                    if method=="frozen":
-                        selected=state.realize()
-                        work={"candidate_forwards":0,"gradient_forwards":0,"backwards":0,"candidate_layer_calls":0,"candidate_readouts":0}
-                    else:
-                        problem=PretrainedProblem(r,ids[:,:prefix_stop],fit_stop,robust=method=="robust_profiled_joint")
-                        proposals=(GradientStep(32),GradientStep(16)) if method.endswith("gradient") else (GradientStep(32),) if method=="joint_hybrid" else ()
-                        scales=(32,8) if method in ("temperature","joint_pattern","joint_hybrid") else ()
-                        budget=CONTRACT["candidate_budget"]
-                        if method in ("profiled_joint","robust_profiled_joint"):
-                            budget=CONTRACT["profiled_candidate_budget"]
-                            proposals=(ProfileMemory(len(r.atlas.axes)-1),GradientStep(32),ProfileMemory(len(r.atlas.axes)-1),GradientStep(16),ProfileMemory(len(r.atlas.axes)-1))
-                            scales=()
-                        state,selected,receipt=optimize(problem,state,budget=budget,proposals=proposals,scales=scales)
-                        work=receipt["work"]
-                    metric=evaluate_held_out(r,ids,selected,prefix_stop)
-                    metric.update(state=list(selected),work={**work,"heldout_forwards":1})
-                    if method!="frozen":
-                        metric.update(admitted_before=receipt["baseline"],admitted_after=receipt["result"],
-                                      attempts=[{"state":a["state"],"objective":a["objective"],"method":a["method"]} for a in receipt["attempts"]],
-                                      receipt_sha256=hashlib.sha256(json.dumps(receipt,sort_keys=True,separators=(",",":")).encode()).hexdigest())
-                metric["seconds"]=time.perf_counter()-start
+                metric=measure_method(model,ids,method,realizers,fit_stop,prefix_stop)
                 item["methods"][method]=metric
             rec["rows"].append(item)
             print(key,idx,{m:round(v["nll_sum"]/v["count"],4) for m,v in item["methods"].items()},flush=True)

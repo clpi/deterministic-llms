@@ -268,6 +268,18 @@ class PretrainedAtlas:
         return torch.log((row.softmax(-1)*(1-w)+probability*w).clamp_min(torch.finfo(row.dtype).tiny))
 
 
+def decoder_parts(model):
+    """The same decoder boundaries for fixed suffix and branched replay."""
+    if model.config.model_type=="gpt2":
+        return model.transformer.h,model.transformer.ln_f,model.lm_head,"transformer.h."
+    if model.config.model_type=="gpt_neox":
+        return (model.gpt_neox.layers,model.gpt_neox.final_layer_norm,
+                model.get_output_embeddings(),"gpt_neox.layers.")
+    if model.config.model_type=="llama":
+        return model.model.layers,model.model.norm,model.lm_head,"model.layers."
+    raise ValueError("unsupported decoder")
+
+
 class FrozenPrefix:
     """Exact suffix specialization over a fixed observed context.
 
@@ -279,15 +291,7 @@ class FrozenPrefix:
     def __init__(self,realizer,ids):
         self.realizer=realizer;self.ids=ids.detach().clone()
         model=realizer.model
-        if model.config.model_type=="gpt2":
-            self.layers,self.norm,self.head=model.transformer.h,model.transformer.ln_f,model.lm_head
-            self.prefix="transformer.h."
-        elif model.config.model_type=="gpt_neox":
-            self.layers,self.norm,self.head=model.gpt_neox.layers,model.gpt_neox.final_layer_norm,model.get_output_embeddings()
-            self.prefix="gpt_neox.layers."
-        else:
-            self.layers,self.norm,self.head=model.model.layers,model.model.norm,model.lm_head
-            self.prefix="model.layers."
+        self.layers,self.norm,self.head,self.prefix=decoder_parts(model)
         self.calls={}
         handles=[]
         try:
