@@ -5,7 +5,8 @@ Branch: `activation-parametric-levels` (new branch; main and SPEC.md untouched;
 no Lean files changed, so `lean/check.sh`, warning-as-error, and the 260
 `#print axioms` checks are unchanged).
 
-This is the **wider, per-level balanced schedule** rerun.  Copy and text each
+This is the **wider, per-level balanced schedule** rerun, with a 5-seed check
+of the three key text configs (section 5b).  Copy and text each
 run 3600 steps (400 on each of 9 training levels) on the level grid
 `[-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]`.  Held-out levels are the
 points between training levels and the outer extrapolation at `-2.5` and
@@ -197,17 +198,66 @@ grid and the outer extrapolation at ±2.5.
   identical; every activation at level 0 equals its baseline exactly (max
   abs diff 0.0).
 
-**Bottom line.**  With the wider, per-level balanced schedule, held-out level
-generalization is unchanged: all approaches stay within 0.0018 nats of the
-training-level mean even at ±2.5.  The baseline comparison changes for one
-approach: `level_coordinate` now slightly beats `baseline_relu` on text
-(1.9921 vs 1.9958).  No other parametric approach beats its baseline, and
-`baseline_swiglu` remains the best raw loss.
+**Bottom line (single seed 0).**  With the wider, per-level balanced schedule,
+held-out level generalization is unchanged: all approaches stay within 0.0018
+nats of the training-level mean even at ±2.5.  On seed 0 only,
+`level_coordinate` slightly beats `baseline_relu` on text (1.9921 vs 1.9958).
+The 5-seed check below shows that this gain does not hold.  No parametric
+approach beats its baseline on average, and `baseline_swiglu` remains the
+best raw loss.
+
+## 5b. Multi-seed check (5 seeds, text task)
+
+The three most important configs — `baseline_relu`, `baseline_swiglu`, and
+`level_coordinate` — were rerun on text with seeds 0, 1, 2, 3, 4 using the
+same wider balanced schedule (3600 steps, 9 training levels, 400 steps each).
+Each seed is one training run; determinism was already checked separately.
+
+Held-out mean loss per seed:
+
+| Approach | Seed 0 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Mean | SD | Min | Max | 95% CI of mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| baseline_relu | 1.9958 | 2.0148 | 2.0042 | 1.9989 | 2.0107 | 2.0049 | 0.0079 | 1.9958 | 2.0148 | [1.9951, 2.0147] |
+| baseline_swiglu | 1.9253 | 1.9136 | 1.9532 | 1.9403 | 2.0120 | 1.9489 | 0.0383 | 1.9136 | 2.0120 | [1.9013, 1.9965] |
+| level_coordinate | 1.9921 | 1.9723 | 2.0753 | 2.0399 | 2.0345 | 2.0228 | 0.0408 | 1.9723 | 2.0753 | [1.9721, 2.0735] |
+
+Paired differences (same seed, lower is better):
+
+| Comparison | Seed 0 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Mean | SD | 95% CI of mean | Wins |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| level_coordinate − baseline_relu | −0.0037 | −0.0425 | +0.0711 | +0.0410 | +0.0238 | +0.0179 | 0.0433 | [−0.0358, +0.0717] | 2/5 |
+| baseline_swiglu − baseline_relu | −0.0705 | −0.1012 | −0.0510 | −0.0586 | +0.0013 | −0.0560 | 0.0373 | [−0.1023, −0.0097] | 4/5 |
+| level_coordinate − baseline_swiglu | +0.0668 | +0.0587 | +0.1221 | +0.0996 | +0.0225 | +0.0740 | — | — | 0/5 |
+
+**Does `level_coordinate`'s text gain over `baseline_relu` hold?  No.**
+- On average `level_coordinate` is worse by 0.0179 nats (2.0228 vs 2.0049).
+  It wins only 2 of 5 seeds.  Seed 0 was one of its two favorable seeds; the
+  0.0037-nat gain was seed noise.
+- The spread is large: `level_coordinate` SD is 0.0408, about 5× the
+  `baseline_relu` SD (0.0079).  The paired-difference 95% interval
+  [−0.0358, +0.0717] includes zero, so the average loss difference is not
+  significant at 5 seeds, but the point estimate does not favor
+  `level_coordinate`.
+- `baseline_swiglu` is clearly best: mean 1.9489, beating `baseline_relu` on
+  4 of 5 seeds, with a 95% interval that excludes zero.  It beats
+  `level_coordinate` on all 5 seeds.
+- Held-out generalization holds across all seeds: for `level_coordinate` the
+  held-out gap (held-out mean minus train-level mean) is between −0.0001 and
+  +0.0009 nats (mean +0.0004).  The fixed baselines have a gap of exactly
+  zero because their loss does not depend on level.
+- `level_coordinate` keeps its cost advantage: 16 extra parameters (+0.08%)
+  and about 52k tokens/s vs 132k for `baseline_relu`; its slower forward pass
+  is the price of evaluating the level function.
+
+Per-seed data: `results/seeds/text__<approach>__seed<seed>.json`; summary:
+`results/seeds_summary.json`; script: `run_seeds.py`.
 
 ## 6. Reproduction and checks
 
 - All measurements are in `results/*.json`; regenerate the tables with
   `summarize.py`; full run instructions are in `README.md`.
+- Multi-seed runs: `python run_seeds.py --task text --approach
+  <approach> --seed <seed>` writes `results/seeds/<task>__<approach>__seed<seed>.json`.
 - `results/default_equivalence.json`: level-0 max abs difference is 0.0 for
   all five approaches.
 - Determinism fields in every result JSON: `determinism.identical = true`,

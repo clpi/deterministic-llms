@@ -61,6 +61,10 @@ seeds, and `torch.use_deterministic_algorithms(True)`.
   levels `[-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]`, 400 steps each.
   Held-out levels are `[-2.5, -1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25,
   1.75, 2.5]` (interpolation and outer extrapolation).
+- Multi-seed check: `run_seeds.py --task text --approach <approach> --seed <n>`
+  runs one seed and writes `results/seeds/<task>__<approach>__seed<n>.json`.
+  Seeds 0-4 were run for `baseline_relu`, `baseline_swiglu`, and
+  `level_coordinate`; see REPORT.md section 5b and `results/seeds_summary.json`.
 - Model: 2 layers, d=32, 2 heads, d_ff=64, tied embeddings.
 - Training levels: `[-1.0, -0.5, 0.0, 0.5, 1.0]`, cycled per step.
 - Held-out levels: `[-0.75, -0.25, 0.25, 0.75, 1.5]` (interpolation and
