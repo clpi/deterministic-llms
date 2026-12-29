@@ -1,0 +1,22 @@
+{
+  "schema": "prlm.pretrained-adaptation.contract.v1",
+  "dataset": "Salesforce/wikitext",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "file": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+  "models": {
+    "EleutherAI/pythia-70m": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+    "HuggingFaceTB/SmolLM2-135M": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "openai-community/gpt2": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  },
+  "sampling": "select eight equally spaced test rows with at least 1400 characters; first 96 tokenizer tokens, no special tokens",
+  "gradient_fit_stop": 40,
+  "observed_prefix_stop": 64,
+  "held_out_stop": 96,
+  "comparators": ["frozen", "temperature", "activation_gradient", "joint_gradient", "joint_pattern", "joint_hybrid", "unigram_cache"],
+  "candidate_budget": 7,
+  "gradient_radius": 32,
+  "pattern_scales": [32, 8],
+  "primary": "paired held-out token negative log likelihood; lower is better",
+  "secondary": "top-1 next-token accuracy and actual candidate forwards, backward passes and elapsed time",
+  "qualification": "report all results, no tuning on held-out targets, no claim of universal dominance or full reproduction of named research methods"
+}

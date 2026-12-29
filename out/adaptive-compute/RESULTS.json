@@ -1,0 +1,1436 @@
+{
+  "cold_and_receipt_verified": 30,
+  "exploratory_wide_atlas": {
+    "predicate_pass_after": 22,
+    "predicate_pass_before": 1,
+    "rows": [
+      {
+        "architecture": "A1",
+        "attempts": 25,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          128,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 25,
+          "layers": 100,
+          "readouts": 25
+        }
+      },
+      {
+        "architecture": "A1",
+        "attempts": 12,
+        "baseline": [
+          1
+        ],
+        "result": [
+          1
+        ],
+        "seed": 17,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "A1",
+        "attempts": 15,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 19,
+        "selected": [
+          0,
+          256,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 15,
+          "layers": 60,
+          "readouts": 15
+        }
+      },
+      {
+        "architecture": "A2",
+        "attempts": 15,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          256,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 15,
+          "layers": 60,
+          "readouts": 15
+        }
+      },
+      {
+        "architecture": "A2",
+        "attempts": 14,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 17,
+        "selected": [
+          0,
+          0,
+          -256
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 14,
+          "layers": 56,
+          "readouts": 14
+        }
+      },
+      {
+        "architecture": "A2",
+        "attempts": 12,
+        "baseline": [
+          1
+        ],
+        "result": [
+          1
+        ],
+        "seed": 19,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "A3",
+        "attempts": 19,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 13,
+        "selected": [
+          192,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 19,
+          "layers": 76,
+          "readouts": 19
+        }
+      },
+      {
+        "architecture": "A3",
+        "attempts": 19,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 17,
+        "selected": [
+          192,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 19,
+          "layers": 76,
+          "readouts": 19
+        }
+      },
+      {
+        "architecture": "A3",
+        "attempts": 15,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 19,
+        "selected": [
+          0,
+          256,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 15,
+          "layers": 60,
+          "readouts": 15
+        }
+      },
+      {
+        "architecture": "A4",
+        "attempts": 25,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          128,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 25,
+          "layers": 100,
+          "readouts": 25
+        }
+      },
+      {
+        "architecture": "A4",
+        "attempts": 12,
+        "baseline": [
+          1
+        ],
+        "result": [
+          1
+        ],
+        "seed": 17,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "A4",
+        "attempts": 12,
+        "baseline": [
+          0
+        ],
+        "result": [
+          0
+        ],
+        "seed": 19,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "A5",
+        "attempts": 12,
+        "baseline": [
+          1
+        ],
+        "result": [
+          1
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "A5",
+        "attempts": 25,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 17,
+        "selected": [
+          0,
+          0,
+          64
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 25,
+          "layers": 100,
+          "readouts": 25
+        }
+      },
+      {
+        "architecture": "A5",
+        "attempts": 14,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 19,
+        "selected": [
+          256,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 14,
+          "layers": 56,
+          "readouts": 14
+        }
+      },
+      {
+        "architecture": "S1",
+        "attempts": 12,
+        "baseline": [
+          1
+        ],
+        "result": [
+          1
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "S1",
+        "attempts": 25,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 17,
+        "selected": [
+          64,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 25,
+          "layers": 100,
+          "readouts": 25
+        }
+      },
+      {
+        "architecture": "S1",
+        "attempts": 20,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 19,
+        "selected": [
+          0,
+          192,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 20,
+          "layers": 80,
+          "readouts": 20
+        }
+      },
+      {
+        "architecture": "R1",
+        "attempts": 25,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          64,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 25,
+          "layers": 100,
+          "readouts": 25
+        }
+      },
+      {
+        "architecture": "R1",
+        "attempts": 20,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 17,
+        "selected": [
+          0,
+          192,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 20,
+          "layers": 80,
+          "readouts": 20
+        }
+      },
+      {
+        "architecture": "R1",
+        "attempts": 20,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 19,
+        "selected": [
+          0,
+          192,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 20,
+          "layers": 80,
+          "readouts": 20
+        }
+      },
+      {
+        "architecture": "R2",
+        "attempts": 12,
+        "baseline": [
+          1
+        ],
+        "result": [
+          1
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "R2",
+        "attempts": 25,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 17,
+        "selected": [
+          0,
+          128,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 25,
+          "layers": 100,
+          "readouts": 25
+        }
+      },
+      {
+        "architecture": "R2",
+        "attempts": 17,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 19,
+        "selected": [
+          64,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 17,
+          "layers": 68,
+          "readouts": 17
+        }
+      },
+      {
+        "architecture": "R3",
+        "attempts": 19,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          0,
+          192
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 19,
+          "layers": 76,
+          "readouts": 19
+        }
+      },
+      {
+        "architecture": "R3",
+        "attempts": 12,
+        "baseline": [
+          1
+        ],
+        "result": [
+          1
+        ],
+        "seed": 17,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "R3",
+        "attempts": 12,
+        "baseline": [
+          1
+        ],
+        "result": [
+          1
+        ],
+        "seed": 19,
+        "selected": [
+          0,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 12,
+          "layers": 48,
+          "readouts": 12
+        }
+      },
+      {
+        "architecture": "H1",
+        "attempts": 17,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 13,
+        "selected": [
+          0,
+          64,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 17,
+          "layers": 68,
+          "readouts": 17
+        }
+      },
+      {
+        "architecture": "H1",
+        "attempts": 15,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 17,
+        "selected": [
+          0,
+          256,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 15,
+          "layers": 60,
+          "readouts": 15
+        }
+      },
+      {
+        "architecture": "H1",
+        "attempts": 19,
+        "baseline": [
+          1
+        ],
+        "result": [
+          0
+        ],
+        "seed": 19,
+        "selected": [
+          192,
+          0,
+          0
+        ],
+        "work": {
+          "embeddings": 1,
+          "evaluated": 19,
+          "layers": 76,
+          "readouts": 19
+        }
+      }
+    ],
+    "runs": 30
+  },
+  "full_candidate_layers": 2160,
+  "numpy": "2.3.5",
+  "objective_improved": 30,
+  "predicate_pass_after": 2,
+  "predicate_pass_before": 2,
+  "rows": [
+    {
+      "architecture": "A1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        492
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        43
+      ],
+      "seed": 3,
+      "selected": [
+        -64,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        247
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        3
+      ],
+      "seed": 7,
+      "selected": [
+        0,
+        -64,
+        -128
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        849
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        268
+      ],
+      "seed": 11,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A2",
+      "attempts": 18,
+      "baseline": [
+        1,
+        545
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        78
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A2",
+      "attempts": 18,
+      "baseline": [
+        1,
+        514
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        59
+      ],
+      "seed": 7,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A2",
+      "attempts": 18,
+      "baseline": [
+        1,
+        617
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        123
+      ],
+      "seed": 11,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A3",
+      "attempts": 18,
+      "baseline": [
+        1,
+        929
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        318
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A3",
+      "attempts": 18,
+      "baseline": [
+        1,
+        321
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        12
+      ],
+      "seed": 7,
+      "selected": [
+        -64,
+        0,
+        -128
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A3",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1276
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        535
+      ],
+      "seed": 11,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A4",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1447
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        642
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A4",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1243
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        514
+      ],
+      "seed": 7,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A4",
+      "attempts": 18,
+      "baseline": [
+        0,
+        579
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        0,
+        88
+      ],
+      "seed": 11,
+      "selected": [
+        -64,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A5",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1418
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        624
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A5",
+      "attempts": 18,
+      "baseline": [
+        0,
+        572
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        0,
+        90
+      ],
+      "seed": 7,
+      "selected": [
+        -64,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "A5",
+      "attempts": 18,
+      "baseline": [
+        1,
+        971
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        344
+      ],
+      "seed": 11,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "S1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        2483
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        1289
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "S1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1294
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        546
+      ],
+      "seed": 7,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "S1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        2403
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        1240
+      ],
+      "seed": 11,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1313
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        558
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1256
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        523
+      ],
+      "seed": 7,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1711
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        807
+      ],
+      "seed": 11,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R2",
+      "attempts": 18,
+      "baseline": [
+        1,
+        618
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        124
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R2",
+      "attempts": 18,
+      "baseline": [
+        1,
+        440
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        13
+      ],
+      "seed": 7,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R2",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1043
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        374
+      ],
+      "seed": 11,
+      "selected": [
+        -64,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R3",
+      "attempts": 18,
+      "baseline": [
+        1,
+        571
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        94
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R3",
+      "attempts": 18,
+      "baseline": [
+        1,
+        519
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        62
+      ],
+      "seed": 7,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "R3",
+      "attempts": 18,
+      "baseline": [
+        1,
+        674
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        134
+      ],
+      "seed": 11,
+      "selected": [
+        -64,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "H1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        1014
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        371
+      ],
+      "seed": 3,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "H1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        899
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        300
+      ],
+      "seed": 7,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    },
+    {
+      "architecture": "H1",
+      "attempts": 18,
+      "baseline": [
+        1,
+        440
+      ],
+      "full_candidate_layers": 72,
+      "result": [
+        1,
+        12
+      ],
+      "seed": 11,
+      "selected": [
+        0,
+        0,
+        -192
+      ],
+      "work": {
+        "embeddings": 1,
+        "evaluated": 18,
+        "layers": 17,
+        "readouts": 18
+      }
+    }
+  ],
+  "runs": 30,
+  "schema": "prlm.adaptive-compute-measurement.v1",
+  "scope": "random-init deterministic arithmetic and discrete predicate; not pretrained capability",
+  "work": {
+    "embeddings": 30,
+    "evaluated": 540,
+    "layers": 510,
+    "readouts": 540
+  }
+}

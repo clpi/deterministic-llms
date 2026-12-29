@@ -4,6 +4,35 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Unified deterministic adaptive computation
+
+One constrained coordinate atlas composes activation, sparse/low-rank weights,
+normalization, attention, memory, residual, routing, precision and readout
+effects across global/task/context/token/iteration scopes. The existing
+reactive Runtime now tracks individual layer transitions. A shared bounded
+admission loop validates analytic, feedback, equilibrium, amortized, secant
+and direct verifier-driven proposals against actual inference observations.
+
+See [architecture, API, measurement and remaining obligations](docs/ADAPTIVE_COMPUTE.md).
+The 30-run random-initialization qualification reduced layer evaluations
+from 2,160 to 510; it did **not** improve the declared hard predicate.
+An exploratory wider atlas on another 30 runs improved that predicate from
+1/30 to 22/30. Both results are retained.
+No pretrained quality or wall-clock speed advantage is claimed.
+
+## Pretrained adaptive execution
+
+The shared coordinate atlas now realizes actual GPT-2, Pythia and SmolLM2
+checkpoints, with gradient proposals, conditional lexical-memory profiling,
+and exact fixed-context suffix repair. Two disjoint WikiText campaigns
+compare against frozen inference, cache, temperature, joint/activation
+gradient, pattern, rank-4 LoRA and soft prompts. The small follow-up's
+profiled joint method improves over frozen on all three checkpoints but
+does not beat every comparator; both the initial negative results and
+follow-up are retained. Actual checkpoint suffix repair is bitwise checked.
+
+See [architecture, actual checkpoint results and reproduction](docs/PRETRAINED_ADAPTATION.md).
+
 ## Exact control paths and inverse generation
 
 [Compile a neural control path](docs/CONTROL_PATH.md) to find every setting

@@ -5,7 +5,8 @@ state is a complete exact-byte snapshot per position, for auditable repair.
 Neural arithmetic remains backend-specific; the decision is exact on captured
 integer scores. Historical tokens are teacher-forced, not silently regenerated.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import copy
 import base64
 import hashlib
 import json
@@ -16,10 +17,14 @@ import numpy as np
 
 import arch
 from incremental_runtime import Definition, Registry, Runtime
-from parametric_activation import Plan, SCALE, canonical, configure
+from parametric_activation import Plan, SCALE, canonical, configure, sites
+from computation_controls import Control, bind as bind_controls, sites as control_sites
 
 OP = "prlm.arch.activation-step"
-VERSION = "1"
+VERSION = "2"
+PROJECT = "prlm.arch.frame-projection"
+EMBED = "prlm.arch.embedding"
+LAYER = "prlm.arch.layer"
 
 
 @dataclass(frozen=True)
@@ -35,31 +40,102 @@ class WeightEdit:
 
 
 @dataclass(frozen=True)
+class WeightFactor:
+    """A rank-one immutable direction with one adaptable amplitude in ticks.
+    Left/right coordinates are fixed-point basis vectors; they are not trained
+    or discovered by this runtime. Dense realization is reference-only.
+    """
+    name: str
+    left: tuple[int, ...]
+    right: tuple[int, ...]
+    ticks: int
+
+    def __post_init__(self):
+        if (type(self.name) is not str or not self.name or type(self.ticks) is not int
+                or abs(self.ticks)>1024 or any(type(v) is not tuple or not 1<=len(v)<=65536
+                or any(type(x) is not int or abs(x)>SCALE for x in v) for v in (self.left,self.right))):
+            raise ValueError("invalid rank-one weight direction")
+
+    def record(self):
+        return [self.name,list(self.left),list(self.right),self.ticks]
+
+
+@dataclass(frozen=True)
 class Frame:
     activation: Plan = Plan()
     weights: tuple[WeightEdit, ...] = ()
+    controls: tuple[Control, ...] = ()
+    factors: tuple[WeightFactor, ...] = ()
 
     def __post_init__(self):
         if (type(self.activation) is not Plan or type(self.weights) is not tuple
                 or any(type(w) is not WeightEdit for w in self.weights)
-                or len(self.weights) > 4096):
+                or len(self.weights) > 4096 or type(self.controls) is not tuple
+                or len(self.controls) > 4096 or any(type(c) is not Control for c in self.controls)
+                or type(self.factors) is not tuple or len(self.factors)>128
+                or any(type(f) is not WeightFactor for f in self.factors)):
             raise ValueError("invalid parameter frame")
         object.__setattr__(self, "weights", tuple(sorted(self.weights, key=lambda w: (w.name, w.index, w.ticks))))
+        object.__setattr__(self, "controls", tuple(sorted(self.controls, key=lambda c: canonical(c.record()))))
+        object.__setattr__(self, "factors", tuple(sorted(self.factors, key=lambda f: canonical(f.record()))))
 
     def record(self):
-        return {"schema": "prlm.activation-frame.v1", "activation": self.activation.record(),
-                "weights": [[w.name, w.index, w.ticks] for w in self.weights]}
+        result = {"schema": "prlm.activation-frame.v1", "activation": self.activation.record(),
+                  "weights": [[w.name, w.index, w.ticks] for w in self.weights]}
+        if self.controls:
+            result.update(schema="prlm.activation-frame.v2", controls=[c.record() for c in self.controls])
+        if self.factors:
+            result.update(schema="prlm.activation-frame.v3", controls=[c.record() for c in self.controls],
+                          factors=[f.record() for f in self.factors])
+        return result
 
     @classmethod
     def from_record(cls, value):
-        if (type(value) is not dict or set(value) != {"schema", "activation", "weights"}
-                or value["schema"] != "prlm.activation-frame.v1" or type(value["weights"]) is not list
-                or any(type(w) is not list or len(w) != 3 for w in value["weights"])):
+        if type(value) is not dict:
             raise ValueError("invalid parameter frame schema")
-        return cls(Plan.from_record(value["activation"]), tuple(WeightEdit(*w) for w in value["weights"]))
+        schema = value.get("schema")
+        keys = {"schema", "activation", "weights"}
+        if schema in ("prlm.activation-frame.v2", "prlm.activation-frame.v3"):
+            keys.add("controls")
+        if schema == "prlm.activation-frame.v3":
+            keys.add("factors")
+        if (schema not in ("prlm.activation-frame.v1", "prlm.activation-frame.v2", "prlm.activation-frame.v3")
+                or set(value) != keys or type(value["weights"]) is not list
+                or any(type(w) is not list or len(w) != 3 for w in value["weights"])
+                or type(value.get("controls", [])) is not list
+                or any(type(c) is not list or len(c) != 3 for c in value.get("controls", []))
+                or type(value.get("factors", [])) is not list
+                or any(type(f) is not list or len(f)!=4 or type(f[1]) is not list or type(f[2]) is not list
+                       for f in value.get("factors", []))):
+            raise ValueError("invalid parameter frame schema")
+        return cls(Plan.from_record(value["activation"]), tuple(WeightEdit(*w) for w in value["weights"]),
+                   tuple(Control(*c) for c in value.get("controls", [])),
+                   tuple(WeightFactor(f[0],tuple(f[1]),tuple(f[2]),f[3]) for f in value.get("factors", [])))
+
+    def project(self, cfg, group):
+        """Canonical exact dependency projection. Entire authored frame is
+        validated before any projection is demanded. Tied embeddings are read
+        by both embedding and readout; no layer reads them.
+        """
+        if group == "embed":
+            return Frame(weights=tuple(w for w in self.weights if w.name in ("emb", "wpe")),
+                         factors=tuple(f for f in self.factors if f.name in ("emb","wpe")))
+        if group == "output":
+            return Frame(weights=tuple(w for w in self.weights if w.name in ("emb", "nf_g", "nf_b")),
+                         controls=tuple(replace(c, layer=-1) for c in self.controls if c.operator == "output"),
+                         factors=tuple(f for f in self.factors if f.name in ("emb","nf_g","nf_b")))
+        ss = [s for s in sites(cfg) if s.layer == group]
+        rules = tuple(replace(r, layer=group) for r in self.activation.rules
+                      if (r.layer is None or r.layer == group) and any(
+                          (r.site is None or r.site == s.name) and (r.expert is None or s.experts) for s in ss))
+        active = {op for l, op in control_sites(cfg) if l == group}
+        return Frame(Plan(rules), tuple(w for w in self.weights if w.name.startswith(f"l{group}.")),
+                     tuple(replace(c, layer=group) for c in self.controls
+                           if c.operator in active and (c.layer is None or c.layer == group)),
+                     tuple(f for f in self.factors if f.name.startswith(f"l{group}.")))
 
     def bind(self, cfg, base):
-        configured = configure(cfg, self.activation)
+        configured = bind_controls(configure(cfg, self.activation), self.controls)
         edits = {}
         for w in self.weights:
             if w.name not in base or w.index >= base[w.name].size:
@@ -68,6 +144,32 @@ class Frame:
             edits[key] = edits.get(key, 0) + w.ticks
         p = dict(base)
         copied = set()
+        # All rank-one and sparse contributions to a factored tensor are
+        # accumulated in integer space before a single ties-to-even conversion.
+        dense = {}
+        for f in self.factors:
+            if f.name not in base or base[f.name].shape != (len(f.left),len(f.right)):
+                raise ValueError("weight direction shape mismatch")
+            if f.name not in dense:
+                dense[f.name] = np.zeros(base[f.name].shape,dtype=np.int64)
+            dense[f.name] += f.ticks * np.outer(np.asarray(f.left,dtype=np.int64),np.asarray(f.right,dtype=np.int64))
+        for (name,index),ticks in list(edits.items()):
+            if name in dense:
+                dense[name].flat[index] += ticks*SCALE*SCALE
+                del edits[name,index]
+        for name,total in dense.items():
+            # The number of factors and edits is bounded, so the integer
+            # numerator fits in int64 and is exactly representable in float64.
+            ticks=np.rint(total.astype(np.float64)/(SCALE*SCALE))
+            if np.any(np.abs(ticks)>1024):
+                raise ValueError("composed weight delta outside admitted range")
+            mask=ticks!=0
+            if np.any(mask):
+                p[name]=base[name].copy(order="C")
+                p[name][mask] += (ticks[mask]/SCALE).astype(np.float32)
+                if not np.isfinite(p[name]).all():
+                    raise ValueError("non-finite reweighted parameter")
+                copied.add(name)
         for (name, index), ticks in sorted(edits.items()):
             if abs(ticks) > 1024:
                 raise ValueError("composed weight delta outside admitted range")
@@ -166,14 +268,14 @@ def unchanged(old_scores, new_scores):
 class Session:
     """One model cut, versioned per-token frames, cold/repaired equality."""
     def __init__(self, cfg, params):
-        if "activation_plan" in cfg:
+        if "activation_plan" in cfg or "computation_controls" in cfg:
             raise ValueError("frames, not a mutable config, own activation parameters")
         self._cfg = json.loads(canonical(cfg))
         self._p = {}
         h = hashlib.sha256(canonical(self._cfg).encode())
         h.update(canonical([np.__version__, platform.machine(), platform.python_version(),
                             platform.platform(), VERSION]).encode())
-        for name in ("arch.py", "parametric_activation.py", "activation_runtime.py", "incremental_runtime.py"):
+        for name in ("arch.py", "parametric_activation.py", "activation_runtime.py", "incremental_runtime.py", "computation_controls.py"):
             h.update(Path(__file__).with_name(name).read_bytes())
         for name, a in sorted(params.items()):
             if not isinstance(a, np.ndarray) or a.dtype != np.float32 or not np.isfinite(a).all():
@@ -194,20 +296,56 @@ class Session:
 
         self._bind_frame = bind_frame
 
-        def evaluate(reader, args):
+        def project(reader, args):
+            return Frame.from_record(reader.get(f"frame/{args['position']}")).project(cfg0, args["group"]).record()
+
+        def bound(reader, t, group):
+            return bind_frame(canonical(reader.get(f"projection/{t}/{group}")))
+
+        def embedding(reader, args):
             t = args["position"]
             if reader.get("model") != model_id:
                 raise ValueError("model identity mismatch")
-            token = reader.get(f"token/{t}")
-            cc, pp = bind_frame(canonical(reader.get(f"frame/{t}")))
-            cache = arch.new_cache(cc) if t == 0 else _unpack(reader.get(f"step/{t-1}")["cache"])
-            logits = arch.step(pp, cc, cache, token, t)
-            return {"cache": _pack(cache), "logits": _pack(logits), "scores": integer_scores(logits)}
+            cc, pp = bound(reader, t, "embed")
+            return _pack(arch.embed(pp, cc, reader.get(f"token/{t}"), t))
 
-        self._registry = Registry().register(OP, VERSION, evaluate)
+        def layer(reader, args):
+            t, l = args["position"], args["layer"]
+            cc, pp = bound(reader, t, l)
+            x = _unpack(reader.get(f"embed/{t}") if l == 0 else reader.get(f"layer/{t}/{l-1}")["value"])
+            cache = arch.new_cache(cc)[l] if t == 0 else _unpack(reader.get(f"layer/{t-1}/{l}")["cache"])
+            y = arch.step_layer(pp, cc, cache, x, t, l)
+            return {"cache": _pack(cache), "value": _pack(y)}
+
+        def evaluate(reader, args):
+            t = args["position"]
+            cc, pp = bound(reader, t, "output")
+            x = _unpack(reader.get(f"layer/{t}/{len(cfg0['kinds'])-1}")["value"])
+            logits = arch.readout(pp, cc, x)
+            return {"logits": _pack(logits), "scores": integer_scores(logits)}
+
+        self._registry = (Registry().register(OP, VERSION, evaluate)
+                          .register(PROJECT, VERSION, project).register(EMBED, VERSION, embedding)
+                          .register(LAYER, VERSION, layer))
         self._runtime = Runtime({"model": model_id, "next": Frame().record()}, {}, self._registry,
                                 scope="prlm.activation:" + model_id)
         self._length = 0
+
+    def _definitions(self, t):
+        groups = ("embed", *range(len(self._cfg["kinds"])), "output")
+        result = {f"projection/{t}/{g}": Definition(PROJECT, VERSION, {"position": t, "group": g})
+                  for g in groups}
+        result[f"embed/{t}"] = Definition(EMBED, VERSION, {"position": t})
+        for l in range(len(self._cfg["kinds"])):
+            result[f"layer/{t}/{l}"] = Definition(LAYER, VERSION, {"position": t, "layer": l})
+        result[f"step/{t}"] = Definition(OP, VERSION, {"position": t})
+        return result
+
+    def fork(self):
+        """A transactional counterfactual with the same immutable model cut."""
+        child = copy.copy(self)
+        child._runtime = self._runtime.fork()
+        return child
 
     @property
     def length(self):
@@ -243,7 +381,7 @@ class Session:
         t = self._length
         trial = self._runtime.fork()
         trial.update({f"token/{t}": token, f"frame/{t}": frame.record()},
-                     definitions={f"step/{t}": Definition(OP, VERSION, {"position": t})})
+                     definitions=self._definitions(t))
         result = trial.demand(f"step/{t}").value
         self._runtime, self._length = trial, t+1
         return result["scores"]
@@ -277,6 +415,20 @@ class Session:
             raise ValueError("unknown position")
         return _unpack(self._runtime.demand(f"step/{t}").value["logits"])
 
+    def layer_metrics(self, position=None):
+        """Captured residual diagnostics, in integer SCALE ticks. RMS and peak
+        are measured state magnitudes, not Jacobian or stability certificates.
+        """
+        t=self._length-1 if position is None else position
+        if type(t) is not int or not 0<=t<self._length:
+            raise ValueError("unknown position")
+        result=[]
+        for l in range(len(self._cfg["kinds"])):
+            x=_unpack(self._runtime.demand(f"layer/{t}/{l}").value["value"]).astype(np.float64)
+            result.append((int(np.rint(np.sqrt(np.mean(x*x))*SCALE)),
+                           int(np.rint(np.max(np.abs(x))*SCALE))))
+        return tuple(result)
+
     def pick(self, axes=(), weights=()):
         return decision(self.scores(), axes, weights)
 
@@ -293,7 +445,7 @@ class Session:
             raise ValueError("snapshot/model mismatch")
         n, state = snapshot["length"], snapshot["runtime"]
         expected_facts = {"model", "next"} | {f"{kind}/{i}" for i in range(n) for kind in ("token", "frame")}
-        expected_defs = {f"step/{i}": Definition(OP, VERSION, {"position": i}).to_record() for i in range(n)}
+        expected_defs = {k: d.to_record() for i in range(n) for k, d in obj._definitions(i).items()}
         if (set(state["facts"]) != expected_facts or state["facts"]["model"] != obj.model_id
                 or state["definitions"] != expected_defs or state["scope"] != obj._runtime.scope):
             raise ValueError("invalid activation schedule snapshot")

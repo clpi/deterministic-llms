@@ -127,7 +127,11 @@ class Plan:
 
     def bind(self, cfg):
         """Resolve all selectors; refuse unknown, ill-scoped or unsafe controls."""
-        ss = sites(cfg)
+        return self.bind_sites(sites(cfg))
+
+    def bind_sites(self, ss):
+        """Bind against backend-owned semantic activation descriptors."""
+        ss = tuple(ss)
         if len(self.rules) > 4096:
             raise ValueError("too many activation rules")
         arrays = {s: np.zeros((len(KNOBS), s.experts, s.width) if s.experts
