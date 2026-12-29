@@ -1,0 +1,392 @@
+{
+  "models": {
+    "EleutherAI/pythia-410m": {
+      "files": {
+        "config.json": "d4c11e84a59c8af4d88446bba53b718f7aef740daa070ded08fd6a9a3aca4fc6",
+        "identity.json": "a3fad1f28e2670235626fd7175a25a3583ad92f6ac4a21e567bcb417c752a5c2",
+        "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+        "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+        "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      },
+      "parameters": 405334016,
+      "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+      "rows": [
+        {
+          "explicit_seconds": [
+            0.07147712999721989,
+            0.06657609000103548,
+            0.06902123399777338,
+            0.07724457999574952,
+            0.06901843099331018
+          ],
+          "factor_bytes": 7646208,
+          "factor_seconds": [
+            0.0019662510021589696,
+            0.0010629540047375485,
+            0.002075342010357417,
+            0.001515814001322724,
+            0.0019213149935239926
+          ],
+          "leaf_matrix_bytes": 102620160,
+          "leaves": 255,
+          "max_abs_error": 1.1102230246251565e-16,
+          "median_ratio": 35.92395532768816,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 32,
+          "vocabulary": 50304
+        },
+        {
+          "explicit_seconds": [
+            0.0674517610023031,
+            0.06865105099859647,
+            0.06676788900222164,
+            0.06367135400068946,
+            0.06536862699431367
+          ],
+          "factor_bytes": 7646208,
+          "factor_seconds": [
+            0.0016327469929819927,
+            0.0009620939963497221,
+            0.0017917829973157495,
+            0.0013839479943271726,
+            0.0017784929950721562
+          ],
+          "leaf_matrix_bytes": 102620160,
+          "leaves": 255,
+          "max_abs_error": 1.1102230246251565e-16,
+          "median_ratio": 40.89297930984339,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 64,
+          "vocabulary": 50304
+        },
+        {
+          "explicit_seconds": [
+            0.06520547599939164,
+            0.06258184100443032,
+            0.06810029700864106,
+            0.07272616898990236,
+            0.0699043569911737
+          ],
+          "factor_bytes": 7646208,
+          "factor_seconds": [
+            0.0020741600019391626,
+            0.001013720000628382,
+            0.0020631149964174256,
+            0.0012692789896391332,
+            0.002301626998814754
+          ],
+          "leaf_matrix_bytes": 102620160,
+          "leaves": 255,
+          "max_abs_error": 1.1102230246251565e-16,
+          "median_ratio": 33.00848335012659,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 128,
+          "vocabulary": 50304
+        }
+      ],
+      "weight_sha256": "3e09001631bb18ec8a6f4522f8e6ab26a53099e69228f9822adc91bfbe27511b",
+      "work": {
+        "layer_calls": 28,
+        "readouts": 5,
+        "states": 5,
+        "temperature_factors": 3
+      }
+    },
+    "EleutherAI/pythia-70m": {
+      "files": {
+        "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+        "identity.json": "eecf807952f2f58465d3d98c903728787f89f8bb50bb7f52616ddf167b5994c1",
+        "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+        "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+        "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      },
+      "parameters": 70426624,
+      "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+      "rows": [
+        {
+          "explicit_seconds": [
+            0.067037230997812,
+            0.06539427800453268,
+            0.07392058700497728,
+            0.06883001800451893,
+            0.0660030889994232
+          ],
+          "factor_bytes": 7646208,
+          "factor_seconds": [
+            0.0016603690019110218,
+            0.001030346000334248,
+            0.0020766360103152692,
+            0.0011870479938806966,
+            0.0018828490137821063
+          ],
+          "leaf_matrix_bytes": 102620160,
+          "leaves": 255,
+          "max_abs_error": 3.3306690738754696e-16,
+          "median_ratio": 40.37489914630705,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 32,
+          "vocabulary": 50304
+        },
+        {
+          "explicit_seconds": [
+            0.06394993899448309,
+            0.06391473600524478,
+            0.06848602800164372,
+            0.1705786620004801,
+            0.08074398599273991
+          ],
+          "factor_bytes": 7646208,
+          "factor_seconds": [
+            0.0016608500009169802,
+            0.0009675629989942536,
+            0.002243283001007512,
+            0.0011046970030292869,
+            0.011503960005939007
+          ],
+          "leaf_matrix_bytes": 102620160,
+          "leaves": 255,
+          "max_abs_error": 1.1102230246251565e-16,
+          "median_ratio": 41.23552877371921,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 64,
+          "vocabulary": 50304
+        },
+        {
+          "explicit_seconds": [
+            0.0661471729981713,
+            0.06557485500525218,
+            0.06822736399772111,
+            0.0693183449911885,
+            0.06296449899673462
+          ],
+          "factor_bytes": 7646208,
+          "factor_seconds": [
+            0.0017625309992581606,
+            0.0011014019983122125,
+            0.001987533993087709,
+            0.0010123200045200065,
+            0.0016211119946092367
+          ],
+          "leaf_matrix_bytes": 102620160,
+          "leaves": 255,
+          "max_abs_error": 4.440892098500626e-16,
+          "median_ratio": 40.803580022931015,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 128,
+          "vocabulary": 50304
+        }
+      ],
+      "weight_sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "work": {
+        "layer_calls": 10,
+        "readouts": 5,
+        "states": 5,
+        "temperature_factors": 3
+      }
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "files": {
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "identity.json": "d526795eab9a85e1fee9c4dd231f6c5f11579a1a535d3ce2b1f5259842b2886c",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+      },
+      "parameters": 134515008,
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "rows": [
+        {
+          "explicit_seconds": [
+            0.06514812799287029,
+            0.06422247800219338,
+            0.06350190100783948,
+            0.05952271899150219,
+            0.07860895599878859
+          ],
+          "factor_bytes": 7471104,
+          "factor_seconds": [
+            0.0028377310081850737,
+            0.0019508980039972812,
+            0.001839704011217691,
+            0.0013446700031636283,
+            0.0067404699948383495
+          ],
+          "leaf_matrix_bytes": 100270080,
+          "leaves": 255,
+          "max_abs_error": 1.1102230246251565e-16,
+          "median_ratio": 32.919444210104835,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 32,
+          "vocabulary": 49152
+        },
+        {
+          "explicit_seconds": [
+            0.05835976799426135,
+            0.06042360400897451,
+            0.06182666998938657,
+            0.0598988370038569,
+            0.06148450399632566
+          ],
+          "factor_bytes": 7471104,
+          "factor_seconds": [
+            0.0019153250032104552,
+            0.001728219009237364,
+            0.0018600730109028518,
+            0.0015779559907969087,
+            0.0018819959950633347
+          ],
+          "leaf_matrix_bytes": 100270080,
+          "leaves": 255,
+          "max_abs_error": 2.220446049250313e-16,
+          "median_ratio": 32.48453348594408,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 64,
+          "vocabulary": 49152
+        },
+        {
+          "explicit_seconds": [
+            0.05954035600007046,
+            0.05951593999634497,
+            0.0598937989998376,
+            0.0672491790028289,
+            0.0590904800046701
+          ],
+          "factor_bytes": 7471104,
+          "factor_seconds": [
+            0.0021454059897223487,
+            0.0013707589969271794,
+            0.001996524995774962,
+            0.0013407639926299453,
+            0.0018619460024638101
+          ],
+          "leaf_matrix_bytes": 100270080,
+          "leaves": 255,
+          "max_abs_error": 6.661338147750939e-16,
+          "median_ratio": 31.977488026658133,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 128,
+          "vocabulary": 49152
+        }
+      ],
+      "weight_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "work": {
+        "layer_calls": 34,
+        "readouts": 5,
+        "states": 5,
+        "temperature_factors": 3
+      }
+    },
+    "openai-community/gpt2": {
+      "files": {
+        "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+        "generation_config.json": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b",
+        "identity.json": "9aea3f05001c92d328948f927c7efd2d58ded15cbd92c94ba225de2b0b4b2f9e",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+        "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+        "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      "parameters": 124439808,
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "rows": [
+        {
+          "explicit_seconds": [
+            0.06716165199759416,
+            0.07047706498997286,
+            0.06642243301030248,
+            0.06557972499285825,
+            0.06305550700926688
+          ],
+          "factor_bytes": 7639064,
+          "factor_seconds": [
+            0.0019918290054192767,
+            0.0019089659908786416,
+            0.0022648040030617267,
+            0.0010625629947753623,
+            0.0019028580136364326
+          ],
+          "leaf_matrix_bytes": 102524280,
+          "leaves": 255,
+          "max_abs_error": 1.1102230246251565e-16,
+          "median_ratio": 34.794979757460304,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 32,
+          "vocabulary": 50257
+        },
+        {
+          "explicit_seconds": [
+            0.17473442399932537,
+            0.0739380899904063,
+            0.0704521330044372,
+            0.06978299700131174,
+            0.06970754101348575
+          ],
+          "factor_bytes": 7639064,
+          "factor_seconds": [
+            0.04342550398723688,
+            0.002086309003061615,
+            0.0018040709983324632,
+            0.001174278004327789,
+            0.0022267069871304557
+          ],
+          "leaf_matrix_bytes": 102524280,
+          "leaves": 255,
+          "max_abs_error": 6.661338147750939e-16,
+          "median_ratio": 33.768791152724816,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 64,
+          "vocabulary": 50257
+        },
+        {
+          "explicit_seconds": [
+            0.06895740600884892,
+            0.06635223900957499,
+            0.06579979100206401,
+            0.0674221969966311,
+            0.06701061299827415
+          ],
+          "factor_bytes": 7639064,
+          "factor_seconds": [
+            0.0024803520063869655,
+            0.0012877270055469126,
+            0.001823199010686949,
+            0.0016611500032013282,
+            0.0019323310116305947
+          ],
+          "leaf_matrix_bytes": 102524280,
+          "leaves": 255,
+          "max_abs_error": 3.469446951953614e-18,
+          "median_ratio": 36.75441496264621,
+          "memory_factors": 4,
+          "neural_factors": 15,
+          "tokens": 128,
+          "vocabulary": 50257
+        }
+      ],
+      "weight_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+      "work": {
+        "layer_calls": 16,
+        "readouts": 5,
+        "states": 5,
+        "temperature_factors": 3
+      }
+    }
+  },
+  "pairs": 5,
+  "schema": "prlm.portfolio.factorization.v1",
+  "threads": 2
+}

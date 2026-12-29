@@ -41,6 +41,18 @@ follow-up are retained. Actual checkpoint suffix repair is bitwise checked.
 
 See [architecture, actual checkpoint results and reproduction](docs/PRETRAINED_ADAPTATION.md).
 
+## Causal state-portfolio inference
+
+Realize multiple bounded atlas states, factor their readout and contextual
+memory predictions, and update a causal evidence posterior over the same
+state graph. Sum-product marginalization and max-product path accounting
+have linear leaf complexity; vocabulary work is shared across factors.
+The fixed-path log-loss bound has an explicit prior and transition cost,
+not a claim of universal prediction superiority. Qualification includes a
+separate WikiText validation split, untouched test rows, and Pythia-410M.
+
+See [state portfolio, mathematical contract, benchmark and limitations](docs/STATE_PORTFOLIO.md).
+
 ## Exact control paths and inverse generation
 
 [Compile a neural control path](docs/CONTROL_PATH.md) to find every setting
