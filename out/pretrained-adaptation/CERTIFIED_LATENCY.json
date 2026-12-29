@@ -1,0 +1,785 @@
+{
+  "models": {
+    "EleutherAI/pythia-70m": {
+      "identity": {
+        "files": {
+          "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+          "identity.json": "eecf807952f2f58465d3d98c903728787f89f8bb50bb7f52616ddf167b5994c1",
+          "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+          "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+          "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+        },
+        "parameters": 70426624,
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "weight_sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15"
+      },
+      "rows": [
+        {
+          "generated_prefix_token": 285,
+          "row": 334,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 253,
+                "seconds": 0.9859783279971452
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    3,
+                    1
+                  ],
+                  "margin": 0.13399625184957425,
+                  "probability_lower": 0.1744899423596634,
+                  "probability_upper": 0.28234410392930476,
+                  "remaining_mass": 0.10785416156964134,
+                  "token": 253
+                },
+                "seconds": 0.7765843140077777
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 253,
+                "seconds": 0.8488619909912813
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    3,
+                    1
+                  ],
+                  "margin": 0.13399625184957425,
+                  "probability_lower": 0.1744899423596634,
+                  "probability_upper": 0.28234410392930476,
+                  "remaining_mass": 0.10785416156964134,
+                  "token": 253
+                },
+                "seconds": 0.7397091119928518
+              }
+            }
+          ],
+          "world_mass": [
+            0.5045994944768595,
+            0.10923167624061157,
+            0.14887349397632382,
+            0.1294411737365636,
+            0.10785416156964132
+          ]
+        },
+        {
+          "generated_prefix_token": 2369,
+          "row": 1450,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 964,
+                "seconds": 0.7396903939952608
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    1,
+                    3,
+                    4
+                  ],
+                  "margin": 0.09962635478240624,
+                  "probability_lower": 0.19542010546432798,
+                  "probability_upper": 0.19542010546432798,
+                  "remaining_mass": 0.0,
+                  "token": 964
+                },
+                "seconds": 0.8044924330024514
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 964,
+                "seconds": 0.6438390779949259
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    1,
+                    3,
+                    4
+                  ],
+                  "margin": 0.09962635478240624,
+                  "probability_lower": 0.19542010546432798,
+                  "probability_upper": 0.19542010546432798,
+                  "remaining_mass": 0.0,
+                  "token": 964
+                },
+                "seconds": 0.7630554740026128
+              }
+            }
+          ],
+          "world_mass": [
+            0.5335432223952646,
+            0.11074417729272851,
+            0.15199016179841232,
+            0.10540162826462122,
+            0.09832081024897325
+          ]
+        },
+        {
+          "generated_prefix_token": 285,
+          "row": 2296,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 840,
+                "seconds": 1.0379871990007814
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    1,
+                    3,
+                    2,
+                    4
+                  ],
+                  "margin": 0.058198157078331036,
+                  "probability_lower": 0.1553247621415709,
+                  "probability_upper": 0.1553247621415709,
+                  "remaining_mass": 0.0,
+                  "token": 840
+                },
+                "seconds": 0.9390271199954441
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 840,
+                "seconds": 0.7593961050006328
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    1,
+                    3,
+                    2,
+                    4
+                  ],
+                  "margin": 0.058198157078331036,
+                  "probability_lower": 0.1553247621415709,
+                  "probability_upper": 0.1553247621415709,
+                  "remaining_mass": 0.0,
+                  "token": 840
+                },
+                "seconds": 0.9348359950090526
+              }
+            }
+          ],
+          "world_mass": [
+            0.5124962063306444,
+            0.13309038546864765,
+            0.12012209453208689,
+            0.12675579998258113,
+            0.10753551368604009
+          ]
+        },
+        {
+          "generated_prefix_token": 779,
+          "row": 3363,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 281,
+                "seconds": 0.7916871509951307
+              },
+              "lazy": {
+                "calls": 2,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2
+                  ],
+                  "margin": 0.39547347791409515,
+                  "probability_lower": 0.42092278381746495,
+                  "probability_upper": 0.7269056168891004,
+                  "remaining_mass": 0.30598283307163543,
+                  "token": 281
+                },
+                "seconds": 0.29748972300149035
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 281,
+                "seconds": 0.7541468150011497
+              },
+              "lazy": {
+                "calls": 2,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2
+                  ],
+                  "margin": 0.39547347791409515,
+                  "probability_lower": 0.42092278381746495,
+                  "probability_upper": 0.7269056168891004,
+                  "remaining_mass": 0.30598283307163543,
+                  "token": 281
+                },
+                "seconds": 0.26973234899924137
+              }
+            }
+          ],
+          "world_mass": [
+            0.5427008550065259,
+            0.11281324752925609,
+            0.15131631192183867,
+            0.11415442057684919,
+            0.07901516496553018
+          ]
+        }
+      ]
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "identity": {
+        "files": {
+          "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+          "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+          "identity.json": "d526795eab9a85e1fee9c4dd231f6c5f11579a1a535d3ce2b1f5259842b2886c",
+          "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+          "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+          "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+          "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+        },
+        "parameters": 134515008,
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "weight_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+      },
+      "rows": [
+        {
+          "generated_prefix_token": 282,
+          "row": 334,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 377,
+                "seconds": 1.680391593996319
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    1
+                  ],
+                  "margin": 0.1413900387664418,
+                  "probability_lower": 0.23959335679319105,
+                  "probability_upper": 0.34685992089838513,
+                  "remaining_mass": 0.10726656410519411,
+                  "token": 377
+                },
+                "seconds": 1.237248126999475
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 377,
+                "seconds": 1.4932638680038508
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    1
+                  ],
+                  "margin": 0.1413900387664418,
+                  "probability_lower": 0.23959335679319105,
+                  "probability_upper": 0.34685992089838513,
+                  "remaining_mass": 0.10726656410519411,
+                  "token": 377
+                },
+                "seconds": 1.0723209319985472
+              }
+            }
+          ],
+          "world_mass": [
+            0.5991910381456672,
+            0.101610178553576,
+            0.1919322191955625,
+            0.07006386462319804,
+            0.03720269948199605
+          ]
+        },
+        {
+          "generated_prefix_token": 260,
+          "row": 1450,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 1027,
+                "seconds": 1.448907705998863
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    2
+                  ],
+                  "margin": 0.03759403082882419,
+                  "probability_lower": 0.11817479562292865,
+                  "probability_upper": 0.11817479562292865,
+                  "remaining_mass": 0.0,
+                  "token": 1027
+                },
+                "seconds": 1.277571438011364
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 1027,
+                "seconds": 1.3156593390012858
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    2
+                  ],
+                  "margin": 0.03759403082882419,
+                  "probability_lower": 0.11817479562292865,
+                  "probability_upper": 0.11817479562292865,
+                  "remaining_mass": 0.0,
+                  "token": 1027
+                },
+                "seconds": 1.500880658000824
+              }
+            }
+          ],
+          "world_mass": [
+            0.49530090338289673,
+            0.14448785671271944,
+            0.10225769865354803,
+            0.13631613872663212,
+            0.12163740252420364
+          ]
+        },
+        {
+          "generated_prefix_token": 5828,
+          "row": 2296,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 260,
+                "seconds": 1.4325447320006788
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    1,
+                    3
+                  ],
+                  "margin": 0.057417149383697366,
+                  "probability_lower": 0.1436225683948443,
+                  "probability_upper": 0.1721387307943015,
+                  "remaining_mass": 0.028516162399457198,
+                  "token": 260
+                },
+                "seconds": 1.3508981119957753
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 260,
+                "seconds": 1.342204953005421
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    1,
+                    3
+                  ],
+                  "margin": 0.057417149383697366,
+                  "probability_lower": 0.1436225683948443,
+                  "probability_upper": 0.1721387307943015,
+                  "remaining_mass": 0.028516162399457198,
+                  "token": 260
+                },
+                "seconds": 1.5316569080023328
+              }
+            }
+          ],
+          "world_mass": [
+            0.6073821043121117,
+            0.1217913338513249,
+            0.17314346766961647,
+            0.06916693176748984,
+            0.028516162399457205
+          ]
+        },
+        {
+          "generated_prefix_token": 260,
+          "row": 3363,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 5975,
+                "seconds": 1.603636069005006
+              },
+              "lazy": {
+                "calls": 2,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2
+                  ],
+                  "margin": 0.49818527726409806,
+                  "probability_lower": 0.5215172474221772,
+                  "probability_upper": 0.780754398105165,
+                  "remaining_mass": 0.2592371506829878,
+                  "token": 5975
+                },
+                "seconds": 1.347733230999438
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 5975,
+                "seconds": 1.418537766992813
+              },
+              "lazy": {
+                "calls": 2,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2
+                  ],
+                  "margin": 0.49818527726409806,
+                  "probability_lower": 0.5215172474221772,
+                  "probability_upper": 0.780754398105165,
+                  "remaining_mass": 0.2592371506829878,
+                  "token": 5975
+                },
+                "seconds": 0.9478007430006983
+              }
+            }
+          ],
+          "world_mass": [
+            0.5760172872954165,
+            0.11826619334445095,
+            0.16474556202159554,
+            0.08884311951676947,
+            0.05212783782176733
+          ]
+        }
+      ]
+    },
+    "openai-community/gpt2": {
+      "identity": {
+        "files": {
+          "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+          "generation_config.json": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b",
+          "identity.json": "9aea3f05001c92d328948f927c7efd2d58ded15cbd92c94ba225de2b0b4b2f9e",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+          "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+          "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+        },
+        "parameters": 124439808,
+        "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "weight_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+      },
+      "rows": [
+        {
+          "generated_prefix_token": 287,
+          "row": 334,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 262,
+                "seconds": 1.2231987190025393
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    1,
+                    3
+                  ],
+                  "margin": 0.17737616313197466,
+                  "probability_lower": 0.34144730860450356,
+                  "probability_upper": 0.4097562034446783,
+                  "remaining_mass": 0.06830889484017472,
+                  "token": 262
+                },
+                "seconds": 2.0551977080031065
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 262,
+                "seconds": 1.3842873999965377
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    2,
+                    1,
+                    3
+                  ],
+                  "margin": 0.17737616313197466,
+                  "probability_lower": 0.34144730860450356,
+                  "probability_upper": 0.4097562034446783,
+                  "remaining_mass": 0.06830889484017472,
+                  "token": 262
+                },
+                "seconds": 1.5996786640025675
+              }
+            }
+          ],
+          "world_mass": [
+            0.5552286519422773,
+            0.13089799396263477,
+            0.13890753672908485,
+            0.10665692252582824,
+            0.06830889484017472
+          ]
+        },
+        {
+          "generated_prefix_token": 338,
+          "row": 1450,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 2854,
+                "seconds": 1.8357195789867546
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    4,
+                    3,
+                    2,
+                    1
+                  ],
+                  "margin": 0.029369611662251424,
+                  "probability_lower": 0.11169797794943805,
+                  "probability_upper": 0.11169797794943805,
+                  "remaining_mass": 0.0,
+                  "token": 2854
+                },
+                "seconds": 1.0319892919942504
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 2854,
+                "seconds": 1.0168488920025993
+              },
+              "lazy": {
+                "calls": 3,
+                "result": {
+                  "evaluated": [
+                    0,
+                    4,
+                    3,
+                    2,
+                    1
+                  ],
+                  "margin": 0.029369611662251424,
+                  "probability_lower": 0.11169797794943805,
+                  "probability_upper": 0.11169797794943805,
+                  "remaining_mass": 0.0,
+                  "token": 2854
+                },
+                "seconds": 1.5270339970011264
+              }
+            }
+          ],
+          "world_mass": [
+            0.46292904835657395,
+            0.10040810207464895,
+            0.12668334759955444,
+            0.15256729859123527,
+            0.1574122033779876
+          ]
+        },
+        {
+          "generated_prefix_token": 832,
+          "row": 2296,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 262,
+                "seconds": 1.5170915589987999
+              },
+              "lazy": {
+                "calls": 2,
+                "result": {
+                  "evaluated": [
+                    0,
+                    1
+                  ],
+                  "margin": 0.4395419668324989,
+                  "probability_lower": 0.4727719850023536,
+                  "probability_upper": 0.7495078942997689,
+                  "remaining_mass": 0.2767359092974153,
+                  "token": 262
+                },
+                "seconds": 0.5935901570046553
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 262,
+                "seconds": 1.780249311006628
+              },
+              "lazy": {
+                "calls": 2,
+                "result": {
+                  "evaluated": [
+                    0,
+                    1
+                  ],
+                  "margin": 0.4395419668324989,
+                  "probability_lower": 0.4727719850023536,
+                  "probability_upper": 0.7495078942997689,
+                  "remaining_mass": 0.2767359092974153,
+                  "token": 262
+                },
+                "seconds": 0.5673336670006393
+              }
+            }
+          ],
+          "world_mass": [
+            0.5696324939635837,
+            0.153631596739001,
+            0.13066491390826315,
+            0.09330203815372347,
+            0.05276895723542867
+          ]
+        },
+        {
+          "generated_prefix_token": 3066,
+          "row": 3363,
+          "trials": [
+            {
+              "full": {
+                "calls": 3,
+                "result": 284,
+                "seconds": 1.1979311169998255
+              },
+              "lazy": {
+                "calls": 1,
+                "result": {
+                  "evaluated": [
+                    0
+                  ],
+                  "margin": 0.5009396220591826,
+                  "probability_lower": 0.5137350186477092,
+                  "probability_upper": 0.9731382409204761,
+                  "remaining_mass": 0.4594032222727668,
+                  "token": 284
+                },
+                "seconds": 0.26910187999601476
+              }
+            },
+            {
+              "full": {
+                "calls": 3,
+                "result": 284,
+                "seconds": 0.9166070339997532
+              },
+              "lazy": {
+                "calls": 1,
+                "result": {
+                  "evaluated": [
+                    0
+                  ],
+                  "margin": 0.5009396220591826,
+                  "probability_lower": 0.5137350186477092,
+                  "probability_upper": 0.9731382409204761,
+                  "remaining_mass": 0.4594032222727668,
+                  "token": 284
+                },
+                "seconds": 0.25881133500661235
+              }
+            }
+          ],
+          "world_mass": [
+            0.5405967777272332,
+            0.11038944306158496,
+            0.16186925075854158,
+            0.11219237339405794,
+            0.07495215505858238
+          ]
+        }
+      ]
+    }
+  },
+  "schema": "prlm.certified-world-latency.v1",
+  "test_rows": [
+    334,
+    1450,
+    2296,
+    3363
+  ],
+  "threads": 2
+}

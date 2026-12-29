@@ -51,6 +51,16 @@ The fixed-path log-loss bound has an explicit prior and transition cost,
 not a claim of universal prediction superiority. Qualification includes a
 separate WikiText validation split, untouched test rows, and Pythia-410M.
 
+The same conditional computation semantics now extend to exact sparse
+corpus evidence, independently evolving correlated activation/program and
+evidence coordinates, a transactional live decoder, and a lazy argmax
+certificate over omitted worlds. The complete three-checkpoint corpus
+campaign ranks first among 23 measured methods/configurations on each
+checkpoint. The no-recalibration confirmation ranks first on all three
+across 18 held-out rows per model, with a document-clustered matched-corpus
+Holm-adjusted p of 0.00121. This is a training-corpus-enabled WikiText-2
+result, not a pretrained-only or universal superiority claim.
+
 See [state portfolio, mathematical contract, benchmark and limitations](docs/STATE_PORTFOLIO.md).
 
 ## Exact control paths and inverse generation

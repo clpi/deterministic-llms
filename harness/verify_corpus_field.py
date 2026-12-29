@@ -1,5 +1,6 @@
 """Audit archived corpus-field metrics; does not claim model replay."""
-import argparse,itertools,json,math
+import argparse,json,math
+import numpy as np
 from pathlib import Path
 from corpus_field import NAMES,BASE_GROUPS
 from statistics import mean
@@ -7,9 +8,10 @@ from pack_corpus_evidence import unpack
 
 def sign_flip(d):
     """Exact one-sided paired randomization probability under exchangeability."""
-    observed=sum(d)
-    return sum(sum(x*s for x,s in zip(d,signs))>=observed-1e-12
-               for signs in itertools.product((-1,1),repeat=len(d)))/(2**len(d))
+    if len(d)>22:raise ValueError("exact sign-flip enumeration limited to 22 paired units")
+    observed=sum(d);sums=np.zeros(1,dtype=float)
+    for x in d:sums=np.concatenate((sums-x,sums+x))
+    return float(np.count_nonzero(sums>=observed-1e-12)/len(sums))
 
 def audit(result,complete=True):
     if result["schema"]!="prlm.corpus-field.v1" or tuple(result["names"])!=NAMES:raise ValueError("schema")

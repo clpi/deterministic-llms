@@ -347,3 +347,166 @@ counts, or observed suffix transitions. A new external observation after
 generation starts a new contiguous observed segment; no fabricated
 transition can enter the local observed suffix store. This is a reference
 prefix-replay runtime, not an optimized KV cache server.
+
+## Correlated product-state computation
+
+A flattened portfolio can only stay in its current leaf or reset the whole
+leaf. Instead let the latent state be a Cartesian product of arbitrary
+axes, e.g. neural activation program, residual adaptation, and evidence
+coordinate. For axis a use the stochastic transition
+
+    T_a(i,j) = (1-r_a) 1[i=j] + r_a pi_a(j).
+
+The full transition is the Kronecker product of these operators. A
+correlated posterior over all leaves is retained; it is not approximated
+as independent marginals. The rank-one form allows an exact update along
+each axis by a log-domain marginalization and broadcast. Work is linear
+in the number of joint states times the number of axes, not quadratic
+in joint states. The product kernel tests against the explicit dense
+transition matrix on a three-axis system, including non-product priors.
+
+At prediction time each neural-world coordinate is an actual realized
+pretrained conditional: frozen, antithetic nonlinear modifications across
+every activation layer, or causal analytic residual solves at two gains.
+For each world, each sparse local/corpus field defines a normalized
+conditional. The joint posterior is fitted on calibration-only likelihoods
+with a strictly positive anchor distribution and Dirichlet-style
+pseudocount regularization, then the transition configuration is selected
+on separate validation rows. Both a factorized prior and a correlated
+prior are compared. Same-world flat-reset and Bayesian controls isolate
+the value of the axis transition. The frozen corpus field and matched
+corpus controls isolate the incremental value of actually reconfigured
+neural worlds.
+
+The static-path cumulative regret is bounded by the initial path prior
+penalty plus the no-reset penalty summed over all axes. An additional
+meta posterior admits complete predictive algorithms as emissions and
+has the same additive regret bound relative to each causal child.
+Neither theorem guarantees strict dominance on every task.
+
+Finally, normalized world factors admit a lazy exact-argmax certificate.
+After evaluating worlds of total mass 1-epsilon, every unevaluated
+world can add at most epsilon to any token. If the largest known token's
+partial score exceeds the runner-up by more than epsilon (plus numerical
+margin), its argmax is unchanged by *any* completion. The actual
+joint benchmark records the number of world evaluations this certificate
+would require and independently compares the decision with the full
+mixture. The archived measurement realizes all worlds in advance, so
+this is an operation-count potential, not a demonstrated end-to-end
+latency reduction. Observed labels still require exact likelihoods to
+update the full posterior; speculative generation can exploit omission.
+
+    python harness/measure_joint_computation.py --primary /tmp/CORPUS_FIELD.json --model-dir /tmp/models --train /tmp/train.parquet --validation /tmp/validation.parquet --test /tmp/test.parquet --output /tmp/JOINT_COMPUTATION.json --models pythia-70m SmolLM2-135M gpt2
+
+This campaign uses a different, shorter test-document length band than
+the primary and reserve corpus campaigns; the scored token window remains
+128 tokens, with the same 64-token scored suffix. Compute cost is shared
+and reported as such; the five-world system does not claim equal latency
+to the frozen single-world control.
+
+### Observed-prefix deep response solve
+
+A separate forward-only proposal mechanism computes actual antithetic
+logit responses for early, middle and late activation strata on the
+observed fit prefix. The resulting linear response surrogate has a convex
+regularized softmax objective. Its exact projected Hessian is a small
+K x K covariance-plus-ridge matrix; deterministic Newton proposals use
+box clipping and a decreasing-objective line search. Each quantized
+candidate is then executed through the **actual** deep decoder and must
+win the independent observed guard to be admitted. Surrogate error
+cannot masquerade as an actual improvement. A fitted state is not
+retroactively evaluated on its fitting prefix: all predictions before
+the evidence cut remain the original frozen predictions. In the
+fitted-field mixture, the same causal evidence system supplies the next
+prediction after the cut.
+
+    python harness/measure_response_fit.py --primary /tmp/CORPUS_FIELD.json --joint /tmp/JOINT_COMPUTATION.json --model-dir /tmp/models --train /tmp/train.parquet --test /tmp/test.parquet --output /tmp/RESPONSE_FIT.json --models pythia-70m SmolLM2-135M gpt2
+
+This is a deterministic surrogate-based proposal followed by actual
+guarded admission, not an exact solution of arbitrary nonlinear
+pretrained computation. It does not guarantee future held-out gain.
+
+### Measured outcome (actual immutable pretrained checkpoints)
+
+Primary corpus-enabled campaign: 24 distinct model/windows, 1536 scored
+tokens, 23 methods/configurations per checkpoint. Mean NLL:
+
+| Checkpoint | Frozen | Matched corpus mixture | Full evidence field |
+|---|---:|---:|---:|
+| Pythia-70M | 4.44780 | 4.04094 | 3.93955 |
+| SmolLM2-135M | 3.35347 | 3.04723 | 3.02310 |
+| GPT-2 | 3.66009 | 3.37229 | 3.30256 |
+
+All three aggregate ranks are first in this measured matrix. The
+corpus-matched advantage is not individually significant after Holm
+correction on eight windows per checkpoint (adjusted p = 0.082, 0.227,
+0.082). The result is not a proof of pretrained-only dominance.
+
+Independent joint campaign: 12 new model/windows, 768 scored tokens.
+Mean NLL for the strongest frozen field vs the nested posterior:
+
+| Checkpoint | Frozen field | Nested posterior |
+|---|---:|---:|
+| Pythia-70M | 4.12052 | 4.12075 |
+| SmolLM2-135M | 3.09949 | 3.09283 |
+| GPT-2 | 3.34199 | 3.33102 |
+
+The joint-only product state lags the frozen field on all three;
+the nested posterior ranks first in two and very narrowly loses one.
+The exact decision certificate reproduces all 768 full-mixture argmax
+decisions, with early omission in 645 cases. Across these decisions
+2,389 of 3,840 world evaluations are needed by the certificate,
+a potential 37.8% reduction in world evaluations, not an observed
+end-to-end speedup.
+
+The separate 12-window response-fit campaign gives a negligible
+admitted-field win on Pythia and slightly worse results on SmolLM2 and
+GPT-2 versus their calibrated frozen fields. The actual fitted program
+is admissible on observed guard but is not established as a generally
+better predictor. These negative results are deliberately archived.
+
+The no-recalibration confirmation then covers every one of the ten
+remaining eligible long test rows. In the combined 18-row per model
+campaign (54 model/windows; 3,456 scored tokens), the full field has
+the lowest aggregate NLL among all ten common methods/configurations
+on each checkpoint. Compared with the closest corpus-matched control:
+
+| Checkpoint | Matched corpus | Full field | Per-row wins | Holm-adjusted p |
+|---|---:|---:|---:|---:|
+| Pythia-70M | 4.06421 | 3.96986 | 15/18 | 0.000198 |
+| SmolLM2-135M | 3.12461 | 3.10292 | 11/18 | 0.086651 |
+| GPT-2 | 3.51386 | 3.44830 | 14/18 | 0.001076 |
+
+Averaging the three checkpoint differences within each document, rather
+than treating checkpoint copies as independent documents, gives mean
+NLL advantage 0.060538, Holm-adjusted exact sign-flip p = 0.001209.
+This is convincing evidence in the declared matched corpus regime,
+subject to the exchangeability and document-dependence caveats, not
+universal significance across architectures or domains. All 120
+original model-field windows replay against the shared log transition
+within 5.7e-14 summed NLL and matching rounded token scores. The
+confirmation worker was restarted following memory pressure; wall times
+are not isolated and are not used as a speed result.
+
+### Actual lazy generation timing
+
+The lazy world decision was also timed using real decoder invocations
+on the same generated-prefix boundary as full five-world execution.
+The two timing orders were alternated, with two paired trials on each
+of four prompts per actual checkpoint. All 24 physical executions
+produce the identical full-mixture argmax. Unlike the certificate-only
+count, the shared frozen forward for the two analytic worlds is
+counted as one physical model invocation.
+
+| Checkpoint | Full calls | Lazy calls | Aggregate timing speedup |
+|---|---:|---:|---:|
+| Pythia-70M | 24 | 22 | 1.188x |
+| SmolLM2-135M | 24 | 22 | 1.143x |
+| GPT-2 | 24 | 18 | 1.376x |
+
+Some individual timings lose. This is a CPU, short-context,
+same-mixture comparison, with prefill outside the timed region; it
+does not establish serving speedup versus the single-world model,
+KV-cached serving, or external systems.
+
+    python harness/measure_certified_latency.py --joint /tmp/JOINT_COMPUTATION.json --model-dir /tmp/models --train /tmp/train.parquet --test /tmp/test.parquet --output /tmp/CERTIFIED_LATENCY.json --models pythia-70m SmolLM2-135M gpt2

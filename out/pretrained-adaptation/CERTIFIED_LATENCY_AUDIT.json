@@ -1,0 +1,32 @@
+{
+  "EleutherAI/pythia-70m": {
+    "aggregate_speedup": 1.1876333625815056,
+    "full_calls": 24,
+    "full_seconds": 6.561587060976308,
+    "lazy_calls": 22,
+    "lazy_seconds": 5.524926520010922,
+    "median_paired_speedup": 1.1264738238644871,
+    "same_decisions": 8,
+    "trials": 8
+  },
+  "HuggingFaceTB/SmolLM2-135M": {
+    "aggregate_speedup": 1.1430956669735,
+    "full_calls": 24,
+    "full_seconds": 11.735146028004237,
+    "lazy_calls": 22,
+    "lazy_seconds": 10.266110149008455,
+    "median_paired_speedup": 1.1619936935018123,
+    "same_decisions": 8,
+    "trials": 8
+  },
+  "openai-community/gpt2": {
+    "aggregate_speedup": 1.3757175550314227,
+    "full_calls": 24,
+    "full_seconds": 10.871933610993437,
+    "lazy_calls": 18,
+    "lazy_seconds": 7.9027367000089725,
+    "median_paired_speedup": 2.16730305693913,
+    "same_decisions": 8,
+    "trials": 8
+  }
+}

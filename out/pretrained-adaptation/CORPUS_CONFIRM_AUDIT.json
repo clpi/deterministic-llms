@@ -1,0 +1,277 @@
+{
+  "EleutherAI/pythia-70m": {
+    "comparisons": {
+      "field_corpus_only": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 1.911029766447335,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      },
+      "field_document_only": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 0.29166087749283215,
+        "sign_flip_p": 1.1444091796875e-05,
+        "wins": 17
+      },
+      "field_matched_corpus_mixture": {
+        "holm_p": 0.0001983642578125,
+        "mean_nll_advantage": 0.09435314508231153,
+        "sign_flip_p": 0.0001983642578125,
+        "wins": 15
+      },
+      "field_neural_only": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 0.3511652858846881,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      },
+      "frozen": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 0.3483068688790101,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      },
+      "predictive_only": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 0.30766323707441756,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      },
+      "projection_portfolio": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 0.3152909887841235,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      },
+      "response_only": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 0.34818188765868296,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      },
+      "response_predictive": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 0.3075564803996268,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      }
+    },
+    "nll": {
+      "field_all": 3.9698589049984037,
+      "field_corpus_only": 5.880888671445739,
+      "field_document_only": 4.261519782491236,
+      "field_matched_corpus_mixture": 4.064212050080715,
+      "field_neural_only": 4.321024190883091,
+      "frozen": 4.318165773877414,
+      "predictive_only": 4.277522142072821,
+      "projection_portfolio": 4.285149893782528,
+      "response_only": 4.3180407926570865,
+      "response_predictive": 4.27741538539803
+    },
+    "replay_max_abs": 5.684341886080802e-14,
+    "replayed_fields": 40,
+    "rows": 18
+  },
+  "HuggingFaceTB/SmolLM2-135M": {
+    "comparisons": {
+      "field_corpus_only": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 2.6673018635589316,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      },
+      "field_document_only": {
+        "holm_p": 0.000823974609375,
+        "mean_nll_advantage": 0.18427860056659148,
+        "sign_flip_p": 0.000339508056640625,
+        "wins": 14
+      },
+      "field_matched_corpus_mixture": {
+        "holm_p": 0.08665084838867188,
+        "mean_nll_advantage": 0.021694771251068175,
+        "sign_flip_p": 0.08665084838867188,
+        "wins": 11
+      },
+      "field_neural_only": {
+        "holm_p": 0.000823974609375,
+        "mean_nll_advantage": 0.20477546174789,
+        "sign_flip_p": 0.0001373291015625,
+        "wins": 15
+      },
+      "frozen": {
+        "holm_p": 0.000823974609375,
+        "mean_nll_advantage": 0.2062838567374847,
+        "sign_flip_p": 0.00011444091796875,
+        "wins": 15
+      },
+      "predictive_only": {
+        "holm_p": 0.000823974609375,
+        "mean_nll_advantage": 0.20638659604024856,
+        "sign_flip_p": 0.0001068115234375,
+        "wins": 15
+      },
+      "projection_portfolio": {
+        "holm_p": 0.000823974609375,
+        "mean_nll_advantage": 0.20099966876086864,
+        "sign_flip_p": 0.000102996826171875,
+        "wins": 16
+      },
+      "response_only": {
+        "holm_p": 0.000823974609375,
+        "mean_nll_advantage": 0.20645529721170136,
+        "sign_flip_p": 0.00011444091796875,
+        "wins": 15
+      },
+      "response_predictive": {
+        "holm_p": 0.000823974609375,
+        "mean_nll_advantage": 0.2065838456755334,
+        "sign_flip_p": 0.000102996826171875,
+        "wins": 15
+      }
+    },
+    "nll": {
+      "field_all": 3.1029155862796642,
+      "field_corpus_only": 5.770217449838596,
+      "field_document_only": 3.2871941868462558,
+      "field_matched_corpus_mixture": 3.1246103575307327,
+      "field_neural_only": 3.307691048027554,
+      "frozen": 3.3091994430171487,
+      "predictive_only": 3.3093021823199127,
+      "projection_portfolio": 3.303915255040533,
+      "response_only": 3.3093708834913658,
+      "response_predictive": 3.3094994319551976
+    },
+    "replay_max_abs": 2.842170943040401e-14,
+    "replayed_fields": 40,
+    "rows": 18
+  },
+  "document_clustered": {
+    "field_corpus_only": {
+      "holm_p": 3.4332275390625e-05,
+      "mean_nll_advantage": 2.4040691161818275,
+      "sign_flip_p": 3.814697265625e-06,
+      "wins": 18
+    },
+    "field_document_only": {
+      "holm_p": 6.866455078125e-05,
+      "mean_nll_advantage": 0.22626979654457266,
+      "sign_flip_p": 3.4332275390625e-05,
+      "wins": 16
+    },
+    "field_matched_corpus_mixture": {
+      "holm_p": 0.001209259033203125,
+      "mean_nll_advantage": 0.06053838719426627,
+      "sign_flip_p": 0.001209259033203125,
+      "wins": 14
+    },
+    "field_neural_only": {
+      "holm_p": 6.103515625e-05,
+      "mean_nll_advantage": 0.2647945272010449,
+      "sign_flip_p": 7.62939453125e-06,
+      "wins": 17
+    },
+    "frozen": {
+      "holm_p": 6.103515625e-05,
+      "mean_nll_advantage": 0.2663930185086425,
+      "sign_flip_p": 7.62939453125e-06,
+      "wins": 17
+    },
+    "predictive_only": {
+      "holm_p": 6.103515625e-05,
+      "mean_nll_advantage": 0.2423527797405884,
+      "sign_flip_p": 1.52587890625e-05,
+      "wins": 16
+    },
+    "projection_portfolio": {
+      "holm_p": 6.103515625e-05,
+      "mean_nll_advantage": 0.24831736074539013,
+      "sign_flip_p": 1.1444091796875e-05,
+      "wins": 17
+    },
+    "response_only": {
+      "holm_p": 6.103515625e-05,
+      "mean_nll_advantage": 0.2661750354262749,
+      "sign_flip_p": 7.62939453125e-06,
+      "wins": 17
+    },
+    "response_predictive": {
+      "holm_p": 6.103515625e-05,
+      "mean_nll_advantage": 0.24231026053702967,
+      "sign_flip_p": 1.52587890625e-05,
+      "wins": 16
+    }
+  },
+  "openai-community/gpt2": {
+    "comparisons": {
+      "field_corpus_only": {
+        "holm_p": 3.4332275390625e-05,
+        "mean_nll_advantage": 2.6338757185392154,
+        "sign_flip_p": 3.814697265625e-06,
+        "wins": 18
+      },
+      "field_document_only": {
+        "holm_p": 0.00030517578125,
+        "mean_nll_advantage": 0.20286991157429435,
+        "sign_flip_p": 0.000118255615234375,
+        "wins": 16
+      },
+      "field_matched_corpus_mixture": {
+        "holm_p": 0.00107574462890625,
+        "mean_nll_advantage": 0.06556724524941909,
+        "sign_flip_p": 0.00107574462890625,
+        "wins": 14
+      },
+      "field_neural_only": {
+        "holm_p": 0.000171661376953125,
+        "mean_nll_advantage": 0.23844283397055652,
+        "sign_flip_p": 3.4332275390625e-05,
+        "wins": 17
+      },
+      "frozen": {
+        "holm_p": 0.0001220703125,
+        "mean_nll_advantage": 0.24458832990943266,
+        "sign_flip_p": 1.52587890625e-05,
+        "wins": 17
+      },
+      "predictive_only": {
+        "holm_p": 0.00030517578125,
+        "mean_nll_advantage": 0.2130085061070991,
+        "sign_flip_p": 7.62939453125e-05,
+        "wins": 15
+      },
+      "projection_portfolio": {
+        "holm_p": 0.0001220703125,
+        "mean_nll_advantage": 0.2286614246911783,
+        "sign_flip_p": 1.9073486328125e-05,
+        "wins": 17
+      },
+      "response_only": {
+        "holm_p": 0.0001220703125,
+        "mean_nll_advantage": 0.24388792140844048,
+        "sign_flip_p": 1.52587890625e-05,
+        "wins": 17
+      },
+      "response_predictive": {
+        "holm_p": 0.00030517578125,
+        "mean_nll_advantage": 0.2127904555359288,
+        "sign_flip_p": 7.62939453125e-05,
+        "wins": 15
+      }
+    },
+    "nll": {
+      "field_all": 3.4482971897270605,
+      "field_corpus_only": 6.082172908266276,
+      "field_document_only": 3.651167101301355,
+      "field_matched_corpus_mixture": 3.5138644349764796,
+      "field_neural_only": 3.6867400236976167,
+      "frozen": 3.692885519636493,
+      "predictive_only": 3.6613056958341597,
+      "projection_portfolio": 3.676958614418239,
+      "response_only": 3.692185111135501,
+      "response_predictive": 3.661087645262989
+    },
+    "replay_max_abs": 2.842170943040401e-14,
+    "replayed_fields": 40,
+    "rows": 18
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "EleutherAI/pythia-70m": {
+    "certified_worlds": {
+      "available": 1280,
+      "decisions": 256,
+      "early": 147,
+      "evaluated": 978
+    },
+    "nll": {
+      "all": 4.165533817891517,
+      "analytic": 4.166324622680095,
+      "axis_reset": 4.165533817891517,
+      "bayes": 4.226750473079122,
+      "deep": 4.166005430190233,
+      "flat_global": 4.165660571037025,
+      "frozen": 4.446509539788814,
+      "frozen_field": 4.120517073242858,
+      "matched_corpus": 4.268243705806832,
+      "meta": 4.120754053195415,
+      "no_corpus": 4.365685869376908,
+      "predictive": 4.334870147850239
+    },
+    "rows": 4
+  },
+  "HuggingFaceTB/SmolLM2-135M": {
+    "certified_worlds": {
+      "available": 1280,
+      "decisions": 256,
+      "early": 255,
+      "evaluated": 651
+    },
+    "nll": {
+      "all": 3.1926143882965032,
+      "analytic": 3.1943121209499625,
+      "axis_reset": 3.1674061928818826,
+      "bayes": 3.1926143882965032,
+      "deep": 3.1932755974678564,
+      "flat_global": 3.1381071339063493,
+      "frozen": 3.3526342072656448,
+      "frozen_field": 3.099493628782234,
+      "matched_corpus": 3.1859163201437535,
+      "meta": 3.0928306483254184,
+      "no_corpus": 3.3135455524518664,
+      "predictive": 3.3268113375863475
+    },
+    "rows": 4
+  },
+  "openai-community/gpt2": {
+    "certified_worlds": {
+      "available": 1280,
+      "decisions": 256,
+      "early": 243,
+      "evaluated": 760
+    },
+    "nll": {
+      "all": 3.4402172829656763,
+      "analytic": 3.4425332704772953,
+      "axis_reset": 3.4212493986767707,
+      "bayes": 3.4402172829656763,
+      "deep": 3.4406269667049676,
+      "flat_global": 3.3903974735323867,
+      "frozen": 3.6081035547112954,
+      "frozen_field": 3.341989571096189,
+      "matched_corpus": 3.459179274200459,
+      "meta": 3.331023631910272,
+      "no_corpus": 3.549261261026552,
+      "predictive": 3.543085102682445
+    },
+    "rows": 4
+  }
+}
