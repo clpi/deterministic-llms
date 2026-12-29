@@ -9,12 +9,13 @@ import numpy as np
 import pyarrow.parquet as pq
 import torch
 from transformers import __version__ as transformers_version
-from corpus_field import SuffixAtlas,Field,NAMES,BASE_GROUPS,fit_weights,likelihood_rows,online,merge
+from corpus_field import SuffixAtlas,Field,NAMES,BASE_GROUPS,fit_weights,likelihood_rows,online,merge,Evidence
 from measure_state_portfolio import ROOT,MODELS,CONTRACT,START,END,FIT,sample,load,token_ids,baseline,report
 from measure_pretrained_adaptation import atlas_for,sha
 from pretrained_adaptation import PretrainedAtlas
 from pretrained_portfolio import realize,augment_projection,rows
-from deep_experiment import predictive,control,metric
+from deep_experiment import predictive,control,metric,experiment
+from deep_response import response
 
 DEEP_TEST=(131,286,431,798,1123,1252,1504,1606,1784,2212,2388,2648,3241,3437,3831,4027)
 MODES=("static","bayes","share")
@@ -27,7 +28,8 @@ def data(path):
 def neural(model,ids):
     out=model(input_ids=ids,use_cache=False,output_hidden_states=True)
     logits=out.logits[0].float()
-    return logits,logits.double().softmax(-1).cpu().numpy(),out.hidden_states[-1][0]
+    p=logits.double().softmax(-1).clamp_min(1e-250);p=p/p.sum(-1,keepdim=True)
+    return logits,p.cpu().numpy(),out.hidden_states[-1][0]
 
 def make_atlas(model,tok,train,vocab):
     t=time.perf_counter();docs=[]
@@ -65,19 +67,18 @@ def calibrate(a,ratio,model,tok,validation,cal,sel):
 
 def score(a,ratio,p,ids,configs):
     state=Field(a,ratio);state.reveal_initial(int(ids[0]))
-    weights={k:np.asarray(v["choices"][v["selected"]]["prior"]) for k,v in configs.items()}
-    priors={k:w.copy() for k,w in weights.items()};loss={k:[] for k in weights};correct={k:0 for k in weights};seconds={k:0. for k in weights};shared=0.
+    evidence={k:Evidence(v["choices"][v["selected"]]["prior"],v["choices"][v["selected"]]["mode"]) for k,v in configs.items()}
+    loss={k:[] for k in evidence};correct={k:0 for k in evidence};seconds={k:0. for k in evidence};shared=0.
     for j in range(len(ids)-1):
         t=time.perf_counter();anc,f=state.factors(p[j]);y=int(ids[j+1]);L=np.array([z.probability(anc,y) for z in f]);shared+=time.perf_counter()-t
         for k,c in configs.items():
-            t=time.perf_counter();ix=c["indices"];w=weights[k];l=L[ix];prob=float(w@l)
+            t=time.perf_counter();ix=c["indices"];w=evidence[k].weights;l=L[ix];prob=float(w@l)
             if j+1>=START:
                 q=merge(anc,[f[i] for i in ix],w)
                 if abs(float(q[y])-prob)>1e-12 or abs(float(q.sum())-1)>1e-10:raise ArithmeticError("factorization")
                 loss[k].append(-math.log(prob));correct[k]+=int(q.argmax()==y)
-            mode=c["choices"][c["selected"]]["mode"]
-            if mode=="bayes":weights[k]=w*l/prob
-            elif mode=="share":weights[k]=.975*w*l/prob+.025*priors[k]
+            observed=evidence[k].reveal(l)
+            if abs(observed+math.log(prob))>1e-10:raise ArithmeticError("evidence transition mismatch")
             seconds[k]+=time.perf_counter()-t
         t=time.perf_counter();state.reveal(y);shared+=time.perf_counter()-t
     return {k:dict(nll_sum=sum(v),count=len(v),correct=correct[k],loss_micro=[round(x*1e6) for x in v],seconds=shared+seconds[k]) for k,v in loss.items()}
@@ -94,16 +95,33 @@ def main(args):
     cal=vi[::2];sel=vi[1::2]
     test,ti=sample(args.test,args.windows,old)
     result=dict(schema="prlm.corpus-field.v1",train_sha256=sha(args.train),validation_sha256=sha(args.validation),test_sha256=sha(args.test),calibration_rows=cal,selection_rows=sel,test_rows=ti,excluded_test_rows=sorted(old),start=START,end=END,fit=FIT,names=NAMES,groups=BASE_GROUPS,threads=args.threads,versions=dict(torch=torch.__version__,transformers=transformers_version,numpy=np.__version__),models={})
-    def save():args.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+    if args.resume:
+        previous=json.loads(args.output.read_text())
+        for k,v in result.items():
+            if k!="models" and previous[k]!=json.loads(json.dumps(v)):raise ValueError("resume contract mismatch: "+k)
+        result=previous
+    def save():
+        tmp=args.output.with_suffix(".tmp")
+        tmp.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n");tmp.replace(args.output)
     for key in MODELS:
         if key.split("/")[-1] not in args.models:continue
+        record=result["models"].get(key)
+        if record is not None:
+            done=[x["row"] for x in record["rows"]]
+            if done!=ti[:len(done)]:raise ValueError("resume row identity")
+            if len(done)==len(ti):continue
         model,tok,ident=load(args.model_dir,key,MODELS[key]);identity=key+"@"+MODELS[key]+":"+ident["weight_sha256"]
         rs={m:PretrainedAtlas(model,atlas_for(model,m),identity) for m in CONTRACT["comparators"] if m not in ("unigram_cache","lora_last_projection","soft_prompt")}
         a,ratio,tr,build=make_atlas(model,tok,train,model.config.vocab_size)
-        cfg=calibrate(a,ratio,model,tok,validation,cal,sel)
-        record={**ident,"corpus_tokens":a.token_count,"index_bytes":a.index.nbytes+a.tokens.nbytes+a.unigram.nbytes,"build_seconds":build,"domain_train_rows":tr,"configs":cfg,"rows":[]};result["models"][key]=record;save()
+        if record is None:
+            cfg=calibrate(a,ratio,model,tok,validation,cal,sel)
+            record={**ident,"corpus_tokens":a.token_count,"index_bytes":a.index.nbytes+a.tokens.nbytes+a.unigram.nbytes+a.first.nbytes,"build_seconds":build,"domain_train_rows":tr,"configs":cfg,"rows":[]}
+            result["models"][key]=record;save()
+        else:
+            if any(record[k]!=v for k,v in ident.items()) or record["corpus_tokens"]!=a.token_count or record["domain_train_rows"]!=tr:raise ValueError("resume model identity")
+            cfg=record["configs"]
         print("CALIBRATED",key,{k:round(v["choices"][v["selected"]]["selection_loss"]/(len(sel)*64),4) for k,v in cfg.items()},flush=True)
-        for idx in ti:
+        for idx in ti[len(record["rows"]):]:
             ids=token_ids(tok,test[idx]);item=dict(row=idx,tokens=ids[0].tolist(),methods={})
             t=time.perf_counter();logits,p,h=neural(model,ids);cold=time.perf_counter()-t
             m=score(a,ratio,p,ids[0].numpy(),cfg)
@@ -116,6 +134,7 @@ def main(args):
             for method in CONTRACT["comparators"]:
                 t=time.perf_counter();v=baseline(rs.get(method),model,ids,method,logits[None])
                 v["seconds"]=time.perf_counter()-t+(cold if method in ("frozen","unigram_cache") else 0.);item["methods"][method]=v
+            response(rs["frozen"],ids,item)
             record["rows"].append(item);save()
             print("TEST",key,idx,{k:round(v["nll_sum"]/v["count"],4) for k,v in item["methods"].items()},flush=True)
         del rs,model,a
@@ -123,5 +142,5 @@ def main(args):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for name in ("model-dir","train","validation","test","output"):p.add_argument("--"+name,type=Path,required=True)
-    p.add_argument("--windows",type=int,default=8);p.add_argument("--threads",type=int,default=2);p.add_argument("--models",nargs="+",default=["pythia-70m","SmolLM2-135M","gpt2"])
+    p.add_argument("--windows",type=int,default=8);p.add_argument("--threads",type=int,default=2);p.add_argument("--models",nargs="+",default=["pythia-70m","SmolLM2-135M","gpt2"]);p.add_argument("--resume",action="store_true")
     main(p.parse_args())

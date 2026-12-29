@@ -8,6 +8,8 @@ def main(a):
     manifest=json.loads((ROOT/"out/pretrained-adaptation/PORTFOLIO_MANIFEST.json").read_text())
     fetch(DATASET+"validation-00000-of-00001.parquet",a.validation,manifest["validation_sha256"])
     fetch(DATASET+"test-00000-of-00001.parquet",a.test,manifest["test_sha256"])
+    if a.train is not None:
+        fetch(DATASET+"train-00000-of-00001.parquet",a.train,"e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7")
     for key,record in manifest["development"].items():
         if a.models and key.split("/")[-1] not in a.models:continue
         ident=record["identity"];rev=ident["revision"]
@@ -23,4 +25,4 @@ def main(a):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for name in ("model-dir","validation","test"):a.add_argument("--"+name,type=Path,required=True)
-    a.add_argument("--models",nargs="*");main(a.parse_args())
+    a.add_argument("--train",type=Path);a.add_argument("--models",nargs="*");main(a.parse_args())

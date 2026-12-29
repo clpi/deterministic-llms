@@ -17,6 +17,21 @@ def logsumexp(a):
     return float(m+np.log(np.exp(a-m).sum()))
 
 
+def posterior_step(logweight,logprior,log_likelihood,share=0.,adaptive=True):
+    """One normalized sum-product kernel, independent of emission realization.
+
+    Both dense neural/memory leaves and sparse corpus fields use this same
+    transition. Static mixtures use adaptive=False; all other mixtures
+    use a rank-one fixed-share transition (share=0 is ordinary Bayes).
+    Inputs and output are log probabilities, preserving tiny likelihoods.
+    """
+    z=logsumexp(logweight+log_likelihood)
+    if not adaptive:return z,logweight.copy()
+    post=logweight+log_likelihood-z
+    if share:
+        post=np.logaddexp(post+math.log1p(-share),logprior+math.log(share))
+    return z,post-logsumexp(post)
+
 @dataclass(frozen=True)
 class Leaf:
     neural: int
@@ -86,10 +101,10 @@ class Portfolio:
         p,q,result=self._pending
         if type(token) is not int or not 0<=token<p.shape[1]:raise ValueError("invalid token")
         likelihood=(1-self.strength)*p[self.neural,token]+self.strength*q[self.memory,token]
-        z=logsumexp(self.logweight+np.log(likelihood))
+        log_likelihood=np.log(likelihood)
+        z,next_weight=posterior_step(self.logweight,self.logprior,log_likelihood,self.share)
         if not math.isclose(math.exp(z),result[token],rel_tol=1e-10,abs_tol=1e-300):
             raise ArithmeticError("factorization mismatch")
-        log_likelihood=np.log(likelihood)
         # Max-product twin of the sum-product posterior. The reset-to-prior
         # transition has a rank-one off-diagonal term, hence O(leaves).
         if self.steps and self.share:
@@ -97,10 +112,7 @@ class Portfolio:
             restart=self.viterbi.max()+math.log(self.share)+self.logprior
             self.viterbi=np.maximum(stay,restart)
         self.viterbi+=log_likelihood
-        post=self.logweight+log_likelihood-z
-        if self.share:
-            post=np.logaddexp(post+math.log1p(-self.share),self.logprior+math.log(self.share))
-        self.logweight=post-logsumexp(post)
+        self.logweight=next_weight
         self._pending=None
         self.steps+=1
         self.loss-=z

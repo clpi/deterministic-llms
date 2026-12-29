@@ -1,0 +1,41 @@
+{
+  "models": {
+    "EleutherAI/pythia-70m": {
+      "file": "CORPUS_CONFIRM_pythia-70m.json",
+      "sha256": "f73f3176cf281c6ff0f27add119250a2ed6926ad76a5f087882bb7edc24f3c90"
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "file": "CORPUS_CONFIRM_SmolLM2-135M.json",
+      "sha256": "a70b18c2dd63ac2d7f0e8aaf8826cc03d058034b437696cf101b7948161f3bd8"
+    },
+    "openai-community/gpt2": {
+      "file": "CORPUS_CONFIRM_gpt2.json",
+      "sha256": "badc7e8a22d0c2aae35868cfc54579b99a60b83d85604da566050c617097caf1"
+    }
+  },
+  "primary_rows": [
+    245,
+    1628,
+    1861,
+    2295,
+    2311,
+    2675,
+    2705,
+    3381
+  ],
+  "reserve_rows": [
+    191,
+    1276,
+    1797,
+    1894,
+    2300,
+    2301,
+    2614,
+    2681,
+    3306,
+    4132
+  ],
+  "schema": "prlm.corpus-field.confirm.v1",
+  "test_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "train_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+}
