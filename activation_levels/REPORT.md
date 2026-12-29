@@ -5,11 +5,14 @@ Branch: `activation-parametric-levels` (new branch; main and SPEC.md untouched;
 no Lean files changed, so `lean/check.sh`, warning-as-error, and the 260
 `#print axioms` checks are unchanged).
 
-This is the long-budget rerun.  Copy runs 3000 steps (was 1000) and text runs
-3000 steps (was 700).  The copy loss is now measured on the SEP and copy
-targets only (positions 5..11): the first five targets are random source
-tokens, so the old metric had a 0.96 floor that hid convergence.  With this
-metric the copy task converges to 0.0001 nats for every approach.
+This is the **wider, per-level balanced schedule** rerun.  Copy and text each
+run 3600 steps (400 on each of 9 training levels) on the level grid
+`[-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]`.  Held-out levels are the
+points between training levels and the outer extrapolation at `-2.5` and
+`+2.5`: `[-2.5, -1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75, 2.5]`.
+The previous run used 3000 steps on 5 training levels `[-1.0 .. 1.0]` and
+held-out levels up to `+1.5`.  Copy loss counts only SEP and copy targets
+(positions 5..11); the first five targets are random source tokens.
 
 ## 1. What the repo already fixes (aligned with SPEC.md)
 
@@ -80,12 +83,12 @@ table reports total parameter overhead over the ReLU baseline.
   and copy targets) and small text **tiny Shakespeare** (local copy in
   `data/`, char level, 90/10 split, 16 fixed validation windows).
 - Model: 2 transformer layers, d=32, 2 heads, d_ff=64, tied embeddings.
-- Budgets: copy 3000 steps, batch 32, length 12; text 3000 steps, batch 16,
+- Budgets: copy 3600 steps, batch 32, length 12; text 3600 steps, batch 16,
   window 32; AdamW lr 3e-3, weight decay 0.01; identical for all approaches.
-- Levels: training `{-1.0, -0.5, 0.0, 0.5, 1.0}` cycled per step; held-out
-  evaluation `{-0.75, -0.25, 0.25, 0.75, 1.5}` (interpolation plus
-  extrapolation).  All test/held-out losses are measured with the same
-  weights; only the level changes on the fly.
+- Levels: 9 training levels, cycled per step, 400 steps per level.  Held-out
+  evaluation on 10 unseen levels (interpolation plus extrapolation at ±2.5).
+  All test/held-out losses use the same weights; only the level changes on
+  the fly.
 - Gradient norm is the pre-clip global L2 norm at every step; throughput is
   a separate sequential single-process measurement on the copy task.
 - Determinism: each (task, approach) is trained twice with the same seed;
@@ -96,92 +99,110 @@ Result tables follow (`results/summary.md`); "Held-out gap" is held-out mean
 minus train-level mean.  Lower loss is better.  `Default eq.` is the max
 absolute difference between the activation at level 0 and its baseline.
 
-## 4. Results (long budget)
+## 4. Results (wider, per-level balanced schedule)
 
-### Task: copy (3000 steps, converged)
-
-| Approach | Params | Overhead vs ReLU base | Param hash (run1) | Default eq. | Loss first | Loss 25% | Loss 50% | Loss last20 | Test L=0 | Train-level mean | Held-out mean | Held-out gap | Grad norm mean | Grad norm max | Grad norm CV | Tokens/s | Determinism |
-| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| baseline_relu | 19552 | +0 (+0.00%) | `f341a9885a6c` | 0.0000 | 2.4099 | 0.0008 | 0.0002 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.024 | 2.134 | 6.231 | 120162 | True |
-| baseline_swiglu | 23776 | +4224 (+21.60%) | `af0ba542f921` | 0.0000 | 2.3997 | 0.0008 | 0.0004 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.045 | 6.523 | 6.541 | 88128 | True |
-| shared_spline_controller | 20912 | +1360 (+6.96%) | `353f47aae3b4` | 0.0000 | 2.4061 | 0.0009 | 0.0003 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.025 | 2.397 | 6.204 | 46105 | True |
-| basis_mixture | 20810 | +1258 (+6.43%) | `ae2acdf73413` | 0.0000 | 2.4109 | 0.0008 | 0.0003 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.028 | 2.426 | 6.424 | 52554 | True |
-| swiglu_tau_gain | 26624 | +7072 (+36.17%) | `94ca4c04f964` | 0.0000 | 2.3984 | 0.0008 | 0.0003 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.052 | 5.963 | 6.608 | 58164 | True |
-| per_neuron_lowrank_spline | 20402 | +850 (+4.35%) | `ea5be4804b0e` | 0.0000 | 2.4099 | 0.0008 | 0.0002 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.024 | 2.083 | 6.220 | 37792 | True |
-| level_coordinate | 19568 | +16 (+0.08%) | `4e5bc6bcc105` | 0.0000 | 2.4100 | 0.0008 | 0.0002 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.024 | 2.080 | 6.274 | 50629 | True |
-
-Per-level test loss on copy: every approach is 0.0001 at every level,
-including held-out levels (to 4 decimals).  Copy is fully converged; all
-approaches tie at final loss.  At the halfway point the ordering is
-`baseline_relu`, `per_neuron_lowrank_spline`, `level_coordinate` (0.0002),
-then `shared_spline_controller`, `basis_mixture`, `swiglu_tau_gain` (0.0003),
-then `baseline_swiglu` (0.0004).
-
-### Task: text (3000 steps, tiny Shakespeare)
+### Task: copy (3600 steps, 400 per level, converged)
 
 | Approach | Params | Overhead vs ReLU base | Param hash (run1) | Default eq. | Loss first | Loss 25% | Loss 50% | Loss last20 | Test L=0 | Train-level mean | Held-out mean | Held-out gap | Grad norm mean | Grad norm max | Grad norm CV | Tokens/s | Determinism |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| baseline_relu | 21280 | +0 (+0.00%) | `cc068e9c3652` | 0.0000 | 4.1937 | 2.2716 | 2.0726 | 1.9596 | 2.0245 | 2.0245 | 2.0245 | 0.0000 | 1.137 | 2.275 | 0.220 | 120162 | True |
-| baseline_swiglu | 25504 | +4224 (+19.85%) | `39e01b1df7f5` | 0.0000 | 4.1650 | 2.2000 | 2.0001 | 1.8817 | 1.9692 | 1.9692 | 1.9692 | 0.0000 | 1.004 | 2.062 | 0.170 | 88128 | True |
-| shared_spline_controller | 22640 | +1360 (+6.39%) | `4da32ba61153` | 0.0000 | 4.1952 | 2.2757 | 2.0863 | 1.9643 | 2.0602 | 2.0609 | 2.0626 | 0.0017 | 1.094 | 2.902 | 0.243 | 46105 | True |
-| basis_mixture | 22538 | +1258 (+5.91%) | `c782c95d70b0` | 0.0000 | 4.1955 | 2.3192 | 2.1411 | 1.9851 | 2.0803 | 2.0797 | 2.0798 | 0.0001 | 1.043 | 2.307 | 0.242 | 52554 | True |
-| swiglu_tau_gain | 28352 | +7072 (+33.23%) | `6638b157c1c2` | 0.0000 | 4.1677 | 2.2757 | 2.0497 | 1.9111 | 1.9940 | 1.9954 | 1.9967 | 0.0013 | 0.979 | 2.203 | 0.199 | 58164 | True |
-| per_neuron_lowrank_spline | 22130 | +850 (+3.99%) | `c792f4167431` | 0.0000 | 4.1937 | 2.2730 | 2.0672 | 1.9496 | 2.0562 | 2.0578 | 2.0587 | 0.0009 | 1.123 | 2.105 | 0.220 | 37792 | True |
-| level_coordinate | 21296 | +16 (+0.08%) | `c42ae55c8bba` | 0.0000 | 4.1938 | 2.2645 | 2.0637 | 1.9567 | 2.0480 | 2.0486 | 2.0490 | 0.0005 | 1.115 | 2.287 | 0.226 | 50629 | True |
+| baseline_relu | 19552 | +0 (+0.00%) | `7e901e28772e` | 0.0000 | 2.4099 | 0.0006 | 0.0002 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.020 | 2.134 | 6.829 | 132177 | True |
+| baseline_swiglu | 23776 | +4224 (+21.60%) | `3a5c7d2688b8` | 0.0000 | 2.3997 | 0.0006 | 0.0003 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.037 | 6.523 | 7.171 | 116878 | True |
+| shared_spline_controller | 20912 | +1360 (+6.96%) | `57e5af74037e` | 0.0000 | 2.3997 | 0.0006 | 0.0002 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.040 | 4.947 | 6.343 | 54274 | True |
+| basis_mixture | 20810 | +1258 (+6.43%) | `4b564f57635c` | 0.0000 | 2.4113 | 0.0007 | 0.0002 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.022 | 2.073 | 6.777 | 61149 | True |
+| swiglu_tau_gain | 26624 | +7072 (+36.17%) | `25efb336fa33` | 0.0000 | 2.4013 | 0.0006 | 0.0002 | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.050 | 11.452 | 7.598 | 79340 | True |
+| per_neuron_lowrank_spline | 20402 | +850 (+4.35%) | `cc51b28a734d` | 0.0000 | 2.4099 | 0.0006 | 0.0002 | 0.0002 | 0.0001 | 0.0001 | 0.0001 | 0.0000 | 0.038 | 10.214 | 7.525 | 37992 | True |
+| level_coordinate | 19568 | +16 (+0.08%) | `39fb5d810dde` | 0.0000 | 2.4101 | 0.0006 | 0.0002 | 0.0000 | 0.0001 | 0.0000 | 0.0000 | 0.0000 | 0.022 | 3.811 | 7.240 | 52122 | True |
+
+Copy is still converged: every approach is 0.0000–0.0002 nats at every
+level.  `baseline_relu` has 0.0000 at all levels; `level_coordinate` is
+0.0000 at most levels and 0.0001 at a few; the others are 0.0001–0.0002.
+No approach beats its baseline in a meaningful way.
+
+### Task: text (3600 steps, 400 per level, tiny Shakespeare)
+
+| Approach | Params | Overhead vs ReLU base | Param hash (run1) | Default eq. | Loss first | Loss 25% | Loss 50% | Loss last20 | Test L=0 | Train-level mean | Held-out mean | Held-out gap | Grad norm mean | Grad norm max | Grad norm CV | Tokens/s | Determinism |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| baseline_relu | 21280 | +0 (+0.00%) | `3eae01ec45ae` | 0.0000 | 4.1937 | 2.1788 | 2.0322 | 1.9308 | 1.9958 | 1.9958 | 1.9958 | 0.0000 | 1.159 | 2.275 | 0.207 | 132177 | True |
+| baseline_swiglu | 25504 | +4224 (+19.85%) | `9e94a88be060` | 0.0000 | 4.1650 | 2.1206 | 1.9401 | 1.8537 | 1.9253 | 1.9253 | 1.9253 | 0.0000 | 1.006 | 2.062 | 0.158 | 116878 | True |
+| shared_spline_controller | 22640 | +1360 (+6.39%) | `84e7ae359b1a` | 0.0000 | 4.1913 | 2.3241 | 2.1476 | 1.9879 | 2.0577 | 2.0569 | 2.0587 | 0.0018 | 1.001 | 2.445 | 0.269 | 54274 | True |
+| basis_mixture | 22538 | +1258 (+5.91%) | `a1cf3f5279a1` | 0.0000 | 4.1974 | 2.2732 | 2.1218 | 1.9916 | 2.0349 | 2.0303 | 2.0301 | -0.0002 | 1.067 | 2.505 | 0.238 | 61149 | True |
+| swiglu_tau_gain | 28352 | +7072 (+33.23%) | `9fb60998dae3` | 0.0000 | 4.1698 | 2.2692 | 2.0704 | 1.9350 | 2.0137 | 2.0165 | 2.0175 | 0.0010 | 0.981 | 3.450 | 0.232 | 79340 | True |
+| per_neuron_lowrank_spline | 22130 | +850 (+3.99%) | `7e2a976ddd31` | 0.0000 | 4.1938 | 2.1902 | 2.0348 | 1.9243 | 2.0047 | 2.0072 | 2.0088 | 0.0016 | 1.134 | 2.192 | 0.205 | 37992 | True |
+| level_coordinate | 21296 | +16 (+0.08%) | `bc6621af9773` | 0.0000 | 4.1934 | 2.2083 | 2.0307 | 1.9265 | 1.9909 | 1.9916 | 1.9921 | 0.0005 | 1.093 | 2.220 | 0.211 | 52122 | True |
 
 Per-level test loss on text (held-out levels marked *):
 
-| Approach | -1.00 | *-0.75* | -0.50 | *-0.25* | +0.00 | *+0.25* | +0.50 | *+0.75* | +1.00 | *+1.50* |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| baseline_relu | 2.0245 | 2.0245 | 2.0245 | 2.0245 | 2.0245 | 2.0245 | 2.0245 | 2.0245 | 2.0245 | 2.0245 |
-| baseline_swiglu | 1.9692 | 1.9692 | 1.9692 | 1.9692 | 1.9692 | 1.9692 | 1.9692 | 1.9692 | 1.9692 | 1.9692 |
-| shared_spline_controller | 2.0622 | 2.0604 | 2.0599 | 2.0600 | 2.0602 | 2.0600 | 2.0599 | 2.0604 | 2.0622 | 2.0723 |
-| basis_mixture | 2.0799 | 2.0794 | 2.0795 | 2.0800 | 2.0803 | 2.0800 | 2.0794 | 2.0792 | 2.0794 | 2.0805 |
-| swiglu_tau_gain | 1.9945 | 1.9939 | 1.9935 | 1.9936 | 1.9940 | 1.9948 | 1.9959 | 1.9974 | 1.9992 | 2.0037 |
-| per_neuron_lowrank_spline | 2.0595 | 2.0578 | 2.0568 | 2.0563 | 2.0562 | 2.0563 | 2.0568 | 2.0578 | 2.0595 | 2.0653 |
-| level_coordinate | 2.0492 | 2.0486 | 2.0482 | 2.0481 | 2.0480 | 2.0481 | 2.0482 | 2.0486 | 2.0492 | 2.0517 |
+| Approach | *-2.50* | -2.00 | *-1.75* | -1.50 | *-1.25* | -1.00 | *-0.75* | -0.50 | *-0.25* | +0.00 | *+0.25* | +0.50 | *+0.75* | +1.00 | *+1.25* | +1.50 | *+1.75* | +2.00 | *+2.50* |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline_relu | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 | 1.9958 |
+| baseline_swiglu | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 | 1.9253 |
+| shared_spline_controller | 2.0655 | 2.0593 | 2.0568 | 2.0549 | 2.0540 | 2.0541 | 2.0549 | 2.0561 | 2.0572 | 2.0577 | 2.0573 | 2.0561 | 2.0551 | 2.0546 | 2.0551 | 2.0566 | 2.0594 | 2.0629 | 2.0717 |
+| basis_mixture | 2.0286 | 2.0286 | 2.0285 | 2.0285 | 2.0286 | 2.0292 | 2.0304 | 2.0323 | 2.0341 | 2.0349 | 2.0341 | 2.0323 | 2.0305 | 2.0293 | 2.0287 | 2.0286 | 2.0286 | 2.0286 | 2.0287 |
+| swiglu_tau_gain | 2.0239 | 2.0209 | 2.0196 | 2.0183 | 2.0172 | 2.0162 | 2.0153 | 2.0146 | 2.0141 | 2.0137 | 2.0136 | 2.0137 | 2.0140 | 2.0146 | 2.0155 | 2.0166 | 2.0180 | 2.0198 | 2.0241 |
+| per_neuron_lowrank_spline | 2.0166 | 2.0110 | 2.0091 | 2.0076 | 2.0065 | 2.0057 | 2.0052 | 2.0050 | 2.0048 | 2.0047 | 2.0048 | 2.0050 | 2.0053 | 2.0058 | 2.0067 | 2.0080 | 2.0099 | 2.0123 | 2.0193 |
+| level_coordinate | 1.9950 | 1.9929 | 1.9923 | 1.9918 | 1.9914 | 1.9912 | 1.9911 | 1.9910 | 1.9909 | 1.9909 | 1.9909 | 1.9910 | 1.9911 | 1.9912 | 1.9914 | 1.9918 | 1.9923 | 1.9929 | 1.9950 |
 
-## 5. Does any parametric approach beat its baseline?
+## 5. Does the wider balanced schedule change anything?
 
-**No.**  With the longer budget:
+### Held-out level generalization
 
-- **Copy (converged to 0.0001):** all five parametric approaches tie
-  `baseline_relu` / `baseline_swiglu` at final loss.  No approach beats its
-  baseline; all are indistinguishable at 4 decimals.  At 25% and 50% of
-  training the ReLU-family approaches are at or slightly ahead of baseline
-  in a noisy, sub-0.0001 way, and by the end the task is solved.
-- **Text (3000 steps):** the gaps are larger and stable.  `level_coordinate`
-  (2.0490) and `per_neuron_lowrank_spline` (2.0587) are the closest to
-  `baseline_relu` (2.0245) but each is worse by 0.0245 and 0.0342 nats.
-  `shared_spline_controller` (2.0626) and `basis_mixture` (2.0798) are worse
-  still.  `swiglu_tau_gain` (1.9967) beats `baseline_relu` because SwiGLU is
-  its base architecture, but it loses to its own baseline `baseline_swiglu`
-  (1.9692) by 0.0275 nats.
-- **Held-out levels still generalize.**  For every approach the held-out
-  mean is within 0.0017 nats of the train-level mean on both tasks.  The
-  small degradation appears at the extrapolated level +1.5 (for example
-  `swiglu_tau_gain` goes from 1.9940 at level 0 to 2.0037 at +1.5; `level_coordinate`
-  from 2.0480 to 2.0517).  No approach overfits the training levels.
-- **Parameter cost vs benefit.**  `level_coordinate` remains the best
-  parametric point: +16 params (+0.08%), converged copy, closest ReLU-family
-  text loss, deterministic, stable gradients.  Per-neuron freedom costs
-  +850 params (+4.35%) and does not help.  Context controllers cost about
-  +6% params and 46-53k tokens/s and are the worst on text.  `swiglu_tau_gain`
-  adds +2,848 params over `baseline_swiglu` (+11.98%) and does not recover
-  the SwiGLU baseline loss.
-- **Gradient stability.**  On text, gradient norms are stable for all
-  approaches (CV 0.17-0.24, max 2.06-2.90, no non-finite values).  On
-  converged copy, CV rises to about 6 because the mean norm collapses toward
-  zero as the loss reaches 0; maximum norms stay finite (2.08-6.52).
+Held-out generalization stays strong; it does not get worse with the wider
+grid and the outer extrapolation at ±2.5.
+
+- **Text:** every approach has a held-out gap within 0.0018 nats of its
+  train-level mean.  `level_coordinate` is almost flat: 1.9909 at level 0,
+  1.9921 mean over held-out levels, 1.9950 at −2.5 and +2.5.  The worst
+  relative hit is still at the outer point: `shared_spline_controller` rises
+  from 2.0577 at level 0 to 2.0717 at +2.5, `swiglu_tau_gain` from 2.0137 to
+  2.0241, `per_neuron_lowrank_spline` from 2.0047 to 2.0193.  On the
+  interpolation levels the curves are essentially symmetric around 0.
+- **Copy:** all levels are 0.0000–0.0002; held-out gaps round to 0.0000.
+- Compared with the old 5-level grid (`±1.0` train, `+1.5` held-out), the
+  extrapolation stress is now twice as far (`±2.5`), and the held-out gap is
+  still at most 0.0018 nats.  So widening the schedule did not weaken
+  held-out level generalization.
+
+### Baseline comparison
+
+- **Text, ReLU family: one change.**  `level_coordinate` now beats its
+  baseline: held-out mean 1.9921 vs `baseline_relu` 1.9958, a gain of 0.0037
+  nats.  In the previous 5-level run it was worse by 0.0245 nats (2.0490 vs
+  2.0245).  This is a small single-seed difference, but it is the first
+  parametric approach to beat its baseline.  The other ReLU-family
+  approaches remain worse than `baseline_relu`: `per_neuron_lowrank_spline`
+  2.0088 (+0.0130), `basis_mixture` 2.0301 (+0.0343),
+  `shared_spline_controller` 2.0587 (+0.0629).
+- **Text, SwiGLU family: still behind.**  `swiglu_tau_gain` gets 2.0175 and
+  is worse than its baseline `baseline_swiglu` (1.9253) by 0.0922 nats.  It
+  is also worse than `baseline_relu` (1.9958) on this schedule.
+- **Raw best:** `baseline_swiglu` stays best at 1.9253.
+- **Copy:** still a tie at convergence.  No approach beats its baseline in a
+  meaningful way.
+- **Training length matters.**  Both baselines improved with the longer
+  schedule (`baseline_relu` on text 2.0245 → 1.9958, `baseline_swiglu`
+  1.9692 → 1.9253), and most parametric approaches improved too.
+  `level_coordinate` improved the most relative to its baseline.  A possible
+  reason is that its fixed level function gets a wider range of levels to
+  fit, while the context controllers have more parameters and about 6% more
+  cost for no gain.
+- **Overhead and stability are unchanged.**  `level_coordinate` adds 16
+  parameters (+0.08%) and stays the cheapest parametric option.
+  Per-neuron spline adds 850 (+4.35%), the context controllers about +6%,
+  and `swiglu_tau_gain` +2,848 over `baseline_swiglu` (+11.98%) and
+  7,072 over the ReLU baseline (+36.17%).  Text gradient norms stay finite
+  and stable (CV 0.16–0.27); on converged copy CV is inflated (about 6–8)
+  because the mean norm falls toward zero, while max norms stay finite
+  (up to 11.45 at the wider levels, mostly `swiglu_tau_gain`).
 - **Determinism and defaults.**  All 14 same-seed re-runs are bitwise
   identical; every activation at level 0 equals its baseline exactly (max
   abs diff 0.0).
 
-**Bottom line.**  Longer training and a converged copy task do not make any
-parametric activation beat its baseline.  The explicit level coordinate is
-the cheapest way to get run-time level control, and its held-out behavior
-generalizes, but on these tasks it is still slightly worse than the fixed
-baseline.  Plain `baseline_swiglu` remains the best raw loss.
+**Bottom line.**  With the wider, per-level balanced schedule, held-out level
+generalization is unchanged: all approaches stay within 0.0018 nats of the
+training-level mean even at ±2.5.  The baseline comparison changes for one
+approach: `level_coordinate` now slightly beats `baseline_relu` on text
+(1.9921 vs 1.9958).  No other parametric approach beats its baseline, and
+`baseline_swiglu` remains the best raw loss.
 
 ## 6. Reproduction and checks
 

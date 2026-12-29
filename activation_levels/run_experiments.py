@@ -24,8 +24,9 @@ APPROACHES = [
 ]
 
 TASKS = {
-    "copy": dict(steps=3000, batch=32, win=12, lr=3e-3),
-    "text": dict(steps=3000, batch=16, win=32, lr=3e-3),
+    # 3600 steps = 400 steps on each of the 9 balanced training levels.
+    "copy": dict(steps=3600, batch=32, win=12, lr=3e-3),
+    "text": dict(steps=3600, batch=16, win=32, lr=3e-3),
 }
 
 

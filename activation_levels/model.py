@@ -346,8 +346,12 @@ def sample_batch(task, kind, batch, win, gen):
 
 
 # ------------------------------------------------------------------ train / eval
-TRAIN_LEVELS = [-1.0, -0.5, 0.0, 0.5, 1.0]
-HELDOUT_LEVELS = [-0.75, -0.25, 0.25, 0.75, 1.5]
+# Wider, per-level balanced level schedule: 9 training levels, cycled so
+# every level gets the same number of steps (steps must be a multiple of 9).
+# Held-out levels are the points between training levels plus outer
+# extrapolation at +-2.5.
+TRAIN_LEVELS = [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]
+HELDOUT_LEVELS = [-2.5, -1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75, 2.5]
 
 
 def set_determinism(seed):

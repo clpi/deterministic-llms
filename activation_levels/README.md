@@ -51,12 +51,16 @@ seeds, and `torch.use_deterministic_algorithms(True)`.
 
 ## Settings
 
-- Copy task: 10 source tokens, 6-token source, separator, copy.  3000 steps,
+- Copy task: 10 source tokens, 6-token source, separator, copy.  3600 steps,
   batch 32, sequence length 12, AdamW lr 3e-3, weight decay 0.01.  Loss is
   measured on target positions 5..11 (SEP and copied tokens); the first five
   targets are random source tokens and have an irreducible floor.
-- Text task: tiny Shakespeare char level.  3000 steps, batch 16, window 32,
+- Text task: tiny Shakespeare char level.  3600 steps, batch 16, window 32,
   AdamW lr 3e-3, weight decay 0.01.
+- Level schedule: wider and per-level balanced.  Training cycles through 9
+  levels `[-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]`, 400 steps each.
+  Held-out levels are `[-2.5, -1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25,
+  1.75, 2.5]` (interpolation and outer extrapolation).
 - Model: 2 layers, d=32, 2 heads, d_ff=64, tied embeddings.
 - Training levels: `[-1.0, -0.5, 0.0, 0.5, 1.0]`, cycled per step.
 - Held-out levels: `[-0.75, -0.25, 0.25, 0.75, 1.5]` (interpolation and

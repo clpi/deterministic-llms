@@ -14,8 +14,8 @@ APPROACHES = [
     "per_neuron_lowrank_spline",
     "level_coordinate",
 ]
-TRAIN_LEVELS = [-1.0, -0.5, 0.0, 0.5, 1.0]
-HELDOUT_LEVELS = [-0.75, -0.25, 0.25, 0.75, 1.5]
+TRAIN_LEVELS = [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]
+HELDOUT_LEVELS = [-2.5, -1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75, 2.5]
 
 
 def load(task):
@@ -70,8 +70,7 @@ def main():
             )
         lines.append("")
         lines.append("### Per-level test loss (levels held out are marked *)\n")
-        lvls = [-1.5, -1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5]
-        lvls = [l for l in lvls if str(float(l)) in data["baseline_relu"]["measurement"]["losses_by_level"]]
+        lvls = sorted(float(k) for k in data["baseline_relu"]["measurement"]["losses_by_level"])
         lines.append("| Approach | " + " | ".join(
             (f"*{l:+.2f}*" if l in HELDOUT_LEVELS else f"{l:+.2f}") for l in lvls) + " |")
         lines.append("| --- | " + " | ".join("---:" for _ in lvls) + " |")
