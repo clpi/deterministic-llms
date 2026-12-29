@@ -1,0 +1,427 @@
+[
+  {
+    "combined": {
+      "bias": -3346216151080060078142465,
+      "guard": 12,
+      "tick": -346935984,
+      "token": 2449
+    },
+    "focus_bias": false,
+    "id": "t1/ast",
+    "joint": -418481969,
+    "readout_only": -395361394,
+    "threshold_only": null
+  },
+  {
+    "combined": null,
+    "focus_bias": false,
+    "id": "t1/cmd",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -7977511223918561683570689,
+      "guard": 178,
+      "tick": 0,
+      "token": 85
+    },
+    "focus_bias": true,
+    "id": "t1/collections",
+    "joint": -370188673,
+    "readout_only": -368720614,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 7136770886800129090650112,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/compileall",
+    "joint": 301753864,
+    "readout_only": 286765018,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -7943504651218678125166593,
+      "guard": 1448,
+      "tick": 0,
+      "token": 598
+    },
+    "focus_bias": true,
+    "id": "t1/copy",
+    "joint": -454531176,
+    "readout_only": -443068179,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 19013318524110971391180800,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/dbm",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -14784795591446127618031617,
+      "guard": 1820,
+      "tick": 0,
+      "token": 90
+    },
+    "focus_bias": true,
+    "id": "t1/difflib",
+    "joint": -433675123,
+    "readout_only": -428460348,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 38783098823353614861336576,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/encodings",
+    "joint": -680374703,
+    "readout_only": -742160042,
+    "threshold_only": null
+  },
+  {
+    "combined": null,
+    "focus_bias": false,
+    "id": "t1/fnmatch",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -10418026994085381430837249,
+      "guard": 12,
+      "tick": 0,
+      "token": 138
+    },
+    "focus_bias": true,
+    "id": "t1/getopt",
+    "joint": -321624790,
+    "readout_only": -318254592,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -14209307904892592308879361,
+      "guard": 43,
+      "tick": 0,
+      "token": 90
+    },
+    "focus_bias": true,
+    "id": "t1/gettext",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 2464857401893584107470848,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/heapq",
+    "joint": 104753196,
+    "readout_only": 96849960,
+    "threshold_only": -743609897
+  },
+  {
+    "combined": {
+      "bias": -6711763667949384055652352,
+      "guard": 1868,
+      "tick": 0,
+      "token": 10
+    },
+    "focus_bias": true,
+    "id": "t1/io",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 5632828595057672270643200,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/keyword",
+    "joint": -144630746,
+    "readout_only": -138071344,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -11599798053502005538717696,
+      "guard": 12,
+      "tick": 0,
+      "token": 10
+    },
+    "focus_bias": true,
+    "id": "t1/lzma",
+    "joint": -430469254,
+    "readout_only": -431900113,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 7303029958376219572787436,
+      "guard": 12,
+      "tick": -803967558,
+      "token": 24
+    },
+    "focus_bias": false,
+    "id": "t1/operator",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": null,
+    "focus_bias": false,
+    "id": "t1/os",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -4515090796006912443809793,
+      "guard": 138,
+      "tick": 0,
+      "token": 448
+    },
+    "focus_bias": true,
+    "id": "t1/pickle",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 41741324771792102388400128,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/platform",
+    "joint": -250822736,
+    "readout_only": -261034992,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -8238984597791357722951681,
+      "guard": 90,
+      "tick": 0,
+      "token": 90
+    },
+    "focus_bias": true,
+    "id": "t1/posixpath",
+    "joint": -296499563,
+    "readout_only": -291804782,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 3708316679335702169649152,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/pyclbr",
+    "joint": 120481907,
+    "readout_only": 115215271,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -19168471782671933216129025,
+      "guard": 12,
+      "tick": 0,
+      "token": 1459
+    },
+    "focus_bias": true,
+    "id": "t1/random",
+    "joint": -653481235,
+    "readout_only": -658943005,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -29126835890399592398716929,
+      "guard": 598,
+      "tick": 0,
+      "token": 411
+    },
+    "focus_bias": true,
+    "id": "t1/rlcompleter",
+    "joint": -865134419,
+    "readout_only": -884970360,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 8012679941495088943726592,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/sched",
+    "joint": 313722983,
+    "readout_only": 315799654,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -11995262811718704726802433,
+      "guard": 12,
+      "tick": 0,
+      "token": 90
+    },
+    "focus_bias": true,
+    "id": "t1/smtplib",
+    "joint": -333091965,
+    "readout_only": -315127370,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -38571550620006390050058014,
+      "guard": 12,
+      "tick": 876458303,
+      "token": 528
+    },
+    "focus_bias": false,
+    "id": "t1/socketserver",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -2854676303502223565914113,
+      "guard": 12,
+      "tick": 0,
+      "token": 1773
+    },
+    "focus_bias": true,
+    "id": "t1/ssl",
+    "joint": -70730864,
+    "readout_only": -70820564,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -36021032092630440885616640,
+      "guard": 1530,
+      "tick": 0,
+      "token": 10
+    },
+    "focus_bias": true,
+    "id": "t1/struct",
+    "joint": -907020785,
+    "readout_only": -875493409,
+    "threshold_only": null
+  },
+  {
+    "combined": null,
+    "focus_bias": false,
+    "id": "t1/tabnanny",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": 2797001405234266045939712,
+      "guard": 12,
+      "tick": 0,
+      "token": 12
+    },
+    "focus_bias": true,
+    "id": "t1/termios",
+    "joint": 119910023,
+    "readout_only": 115334634,
+    "threshold_only": null
+  },
+  {
+    "combined": null,
+    "focus_bias": false,
+    "id": "t1/tokenize",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -12210866050609212752396289,
+      "guard": 12,
+      "tick": 0,
+      "token": 79
+    },
+    "focus_bias": true,
+    "id": "t1/typing",
+    "joint": -308348881,
+    "readout_only": -316626691,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -32038321248119813742526464,
+      "guard": 12,
+      "tick": 0,
+      "token": 10
+    },
+    "focus_bias": true,
+    "id": "t1/uuid",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": null,
+    "focus_bias": false,
+    "id": "t1/wsgiref",
+    "joint": null,
+    "readout_only": null,
+    "threshold_only": null
+  },
+  {
+    "combined": {
+      "bias": -1356683086723538076303361,
+      "guard": 12,
+      "tick": 0,
+      "token": 90
+    },
+    "focus_bias": true,
+    "id": "t1/xxsubtype",
+    "joint": -39101237,
+    "readout_only": -37321586,
+    "threshold_only": 826382823
+  }
+]

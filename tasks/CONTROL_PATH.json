@@ -1,0 +1,10 @@
+{
+  "schema": "prlm.control-path.v1",
+  "base": "9225db1739060a80ada2ca47be89b4ecdd83181a",
+  "tasks_sha256": "0a09b2733bb33fe64ab9327dd3204c84ef70eae955eea7742937fd4db8f27418",
+  "training": "A2 frozen random seed 37, normalized hidden state. Only corpus documents, 63-token chunks. 24 trainable ReLU units, threshold and readout deltas, cross-entropy Adam, 5 epochs, batch 128, seed 51. Controls -1,0,1. Weight target token 13 by 8 at +1 and 1/8 at -1, other targets by 1. No held-out tuning.",
+  "validation": "All 35 T1 prompts. Full training vocabulary plus unknown. Score reference tokens in original ID space, unknown predictions never count as correct. Report top-1 hits and token 13 emissions, no superiority threshold.",
+  "exact": "For each prompt, compile 3 autoregressive steps over every integer from -2^30 through 2^30. Independently check every interval including tie ownership. Compare direct neural outputs on a smaller exhaustive grid, test boundary neighbors and inverse edits. Unfinished coverage is an error.",
+  "timing": "First T1 prompt, 2049 evenly spaced exact ticks. Compare same cold neural model using a shared prefix cache against checked table queries. Report compilation and validation costs separately, include amortization. One CPU thread.",
+  "scope": "Trained parametric head on a small frozen backbone. Determinism conditional on hidden observations. Synthetic unit tests separate from language results."
+}

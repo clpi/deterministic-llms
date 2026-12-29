@@ -4,6 +4,15 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Exact control paths and inverse generation
+
+[Compile a neural control path](docs/CONTROL_PATH.md) to find every setting
+that changes a continuation, count admissible per-token schedules and solve
+minimum edits while preserving other prompts. The CPU example trains a small
+conditional head on the existing A2 architecture. Its executable checker
+covers all integer ticks on each observed path. The results include the
+output-bias baseline and the limits of the observed language quality.
+
 ## Parametric neural operators
 
 The existing architecture harness now admits scoped activation programs and

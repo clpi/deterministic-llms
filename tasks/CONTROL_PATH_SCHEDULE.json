@@ -1,0 +1,7 @@
+{
+  "schema": "prlm.control-schedule.v1",
+  "status": "Follow-up declared after examining constant-control results, on the same T1 prompts.",
+  "domain": "A different signed tick in [-2^30,2^30] per step, held-out horizon 3. Same schedule applied to focal and protected prompt.",
+  "objective": "Change focal first token while preserving the full neutral trace of the next prompt in corpus T1 order, wrapping around. Minimize sum of absolute tick changes from zero, break ties by lexicographic signed schedule. Count all feasible schedules exactly. Compare to constant-control feasibility and cold replay every returned witness.",
+  "controls": "Independent checker for each prefix, negative and exhaustive small-domain cases. This measures controllability, not quality."
+}
