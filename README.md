@@ -4,6 +4,18 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Parametric neural operators
+
+The existing architecture harness now admits scoped activation programs and
+joint weight deltas at token boundaries. Its reactive reference session uses
+the same dependency Runtime for prospective parameter updates, retroactive
+repair, cold replay and integer decision receipts. A finite token-conditioned
+policy provides a reproducible fitting and generation path.
+
+See [parametric activation operators and qualification](docs/PARAMETRIC_ACTIVATIONS.md).
+The bounded experimental evidence covers ten small architecture configurations;
+it does not establish pretrained-scale quality improvement or inference speedup.
+
 ## Persistent executable answers
 
 PRLM now turns a proposed procedure into a durable executable answer. New input

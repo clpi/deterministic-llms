@@ -1,0 +1,32 @@
+{
+  "schema": "prlm.activation-qualification.v1",
+  "scope": "small architecture harness only; random-initialized models, synthetic positive control; no general language quality claim",
+  "base_commit": "acfb30768d51440be660a9d26df3434ed3024759",
+  "architectures": ["A1", "A2", "A3", "A4", "A5", "S1", "R1", "R2", "R3", "H1"],
+  "seeds": [0, 1, 13],
+  "vocabulary": 37,
+  "prompt": [1, 9, 4, 7, 2],
+  "frame_rules": [
+    {"knob": "shift", "ticks": 71, "layer": null, "site": null, "expert": null, "channels": null},
+    {"knob": "slope", "ticks": -43, "layer": 1, "site": null, "expert": null, "channels": null}
+  ],
+  "repair": {"start": 3, "stop": 5, "replacement": "neutral", "require_prefix_reuse": true},
+  "checks": {
+    "zero_plan": "exact baseline full and step",
+    "full_step": "max absolute logit error reported; less than 0.0001 on this bounded fixture only",
+    "repair": "bitwise logits and scores equal independent cold step replay",
+    "repeat": "same backend and parameters produce identical score and token results",
+    "certificate": "strict integer margin > 2*maximum actual integer score displacement implies unchanged token; exhaustive 3-token scores in [-1,1] in unit test"
+  },
+  "synthetic_fit": {
+    "architecture": "A2",
+    "seed": 7,
+    "calibration_input_seed": 101,
+    "holdout_input_seed": 202,
+    "examples_per_split": 24,
+    "prefix_length": 5,
+    "teacher": "known token-conditioned frame: token 1 => shift -192; otherwise layer-1 shift 192 plus global slope -64",
+    "candidate_families": ["fixed", "static_global", "static_hierarchical", "token_conditioned", "joint_weight_activation"],
+    "selection": "minimize calibration mistakes, then exact integer hinge, then canonical policy bytes; report untouched holdout metrics for selected candidates; no quality superiority threshold"
+  }
+}
