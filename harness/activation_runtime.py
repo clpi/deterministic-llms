@@ -415,6 +415,20 @@ class Session:
             raise ValueError("unknown position")
         return _unpack(self._runtime.demand(f"step/{t}").value["logits"])
 
+    def layer_metrics(self, position=None):
+        """Captured residual diagnostics, in integer SCALE ticks. RMS and peak
+        are measured state magnitudes, not Jacobian or stability certificates.
+        """
+        t=self._length-1 if position is None else position
+        if type(t) is not int or not 0<=t<self._length:
+            raise ValueError("unknown position")
+        result=[]
+        for l in range(len(self._cfg["kinds"])):
+            x=_unpack(self._runtime.demand(f"layer/{t}/{l}").value["value"]).astype(np.float64)
+            result.append((int(np.rint(np.sqrt(np.mean(x*x))*SCALE)),
+                           int(np.rint(np.max(np.abs(x))*SCALE))))
+        return tuple(result)
+
     def pick(self, axes=(), weights=()):
         return decision(self.scores(), axes, weights)
 

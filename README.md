@@ -16,6 +16,8 @@ and direct verifier-driven proposals against actual inference observations.
 See [architecture, API, measurement and remaining obligations](docs/ADAPTIVE_COMPUTE.md).
 The 30-run random-initialization qualification reduced layer evaluations
 from 2,160 to 510; it did **not** improve the declared hard predicate.
+An exploratory wider atlas on another 30 runs improved that predicate from
+1/30 to 22/30. Both results are retained.
 No pretrained quality or wall-clock speed advantage is claimed.
 
 ## Parametric neural operators

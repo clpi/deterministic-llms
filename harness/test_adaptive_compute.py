@@ -7,8 +7,8 @@ from activation_runtime import Frame, Session, WeightEdit, WeightFactor, decisio
 from parametric_activation import Plan, Rule
 from computation_controls import Control, sites
 from adaptive_compute import (Axis, Atlas, Constraint, State, Observation, Counterfactual,
-    LeastSquares, Feedback, Equilibrium, Amortized, Secant, optimize, generate,
-    pure_observer, target_observer, verify_receipt)
+    LeastSquares, SimplexLeastSquares, Feedback, Equilibrium, Amortized, Secant, optimize, generate,
+    pure_observer, target_observer, verify_receipt, fit_amortized)
 
 
 class UnifiedComputeTests(unittest.TestCase):
@@ -129,6 +129,39 @@ class UnifiedComputeTests(unittest.TestCase):
         self.assertEqual(len(tokens),4); self.assertEqual(gen.length,5)
         self.assertEqual(len(receipts),4)
         self.assertTrue(all(tuple(r["result"])<=tuple(r["baseline"]) for r in receipts))
+
+    def test_fitted_controller_and_layer_feedback(self):
+        controller=fit_amortized((((0,),(0,)),((256,),(128,)),((-256,),(-128,))))
+        atlas=Atlas((Axis("late-mixer",-256,256,Frame(controls=(Control("mixer",256,3),))),))
+        o=Observation((0,),(0,1),(64,))
+        self.assertEqual(next(controller.propose(atlas,(0,),o)),(32,))
+        cfg=arch.CONFIGS["A2"]; p=arch.init(cfg,17,4); sess=Session(cfg,p); sess.append(1)
+        def observer(scores, metrics):
+            last_rms=metrics[-1][0]
+            return Observation((abs(last_rms-128),),scores,(last_rms,))
+        _,selected,r=optimize(Counterfactual(sess,2,atlas,observer,"rms128",layer_observer=True),
+                              State((0,)),budget=8,proposals=(Feedback(((-64,),),(128,)),))
+        self.assertEqual(len(selected.layer_metrics()),4)
+        self.assertTrue(verify_receipt(sess,atlas,State((0,)),observer,r,
+                                       proposals=(Feedback(((-64,),),(128,)),)))
+        self.assertLessEqual(r["result"],r["baseline"])
+
+    def test_exact_simplex_solve_against_finite_grid(self):
+        # Integer grid optimum need not equal rounded continuous optimum in
+        # general. Here the continuous solution has integer coordinates;
+        # compare independently to enumeration of the entire declared grid.
+        mass=12
+        atlas=Atlas(tuple(Axis(str(i),0,mass,Frame()) for i in range(3)),
+                    (Constraint((1,1,1),mass,mass),))
+        center=(4,4,4); observer=Observation((0,),(0,1))
+        rows=((1,0,0),(0,1,0),(0,0,1)); target=(8,0,4)
+        candidate=next(SimplexLeastSquares(rows,target,1,mass).propose(atlas,center,observer))
+        def objective(z): return sum((x-t)**2+(x-c)**2 for x,t,c in zip(z,target,center))
+        points=[z for z in itertools.product(range(mass+1),repeat=3) if atlas.admitted(z)]
+        self.assertEqual(candidate,(6,2,4))
+        self.assertEqual(objective(candidate),min(map(objective,points)))
+        boundary=next(SimplexLeastSquares(rows,(100,-100,0),1,mass).propose(atlas,center,observer))
+        self.assertEqual(boundary,(12,0,0))
 
     def test_multitoken_hard_verifier_and_replay(self):
         cfg=arch.CONFIGS["R2"]; p=arch.init(cfg,17,4)

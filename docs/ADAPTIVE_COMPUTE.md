@@ -71,9 +71,12 @@ use one candidate admission/comparison law:
    from the initial state, then canonical coordinate order.
 4. Keep an immutable receipt and return the selected transactional branch.
 
-Supported proposals are exact-rational local ridge solves, deterministic
+Supported proposals are exact-rational local ridge solves, exhaustive active-face
+continuous simplex solves (up to eight anchors, rounded to an admissible lattice
+proposal), deterministic
 pattern search including mass-preserving simplex moves, observed secant
-response fitting, explicit feedback, amortized affine control, and exact
+response fitting, explicit feedback over measured layer residual RMS/peak,
+amortized affine control (including exact-rational offline fitting), and exact
 fixed-point solves of supplied strictly contractive affine maps. The
 contraction guarantee is of the supplied real affine map only; rounding or
 coupling it to neural dynamics is not a neural stability proof. Proposals
@@ -119,7 +122,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python harness/measure_adaptive_compute
 Source-cut comparison against 9225db1739060a80ada2ca47be89b4ecdd83181a:
 30 full forward calls and 150 sequential step rows were bit-identical
 for zero controls (10 configurations, three seeds; NumPy 2.3.5).
-The existing five test methods and eight new test methods passed locally.
+The existing five test methods and ten new test methods passed locally.
 The new suite exercises all operator domains, exact cold replay, scoped
 projection, rank-one deltas, bounded multi-token verifier search,
 constraint refusal, deterministic optimization, replay and tamper refusal.
@@ -135,9 +138,18 @@ vs 2,160 if every candidate executed all four layers (76.4% fewer layer
 evaluations), plus 540 readouts and 30 embeddings. This is an operation-count
 comparison with a shared prefix, not an end-to-end latency comparison.
 
+An explicitly exploratory follow-up uses wider global activation slope/shift
+and residual-mixer directions on three different seeds per configuration.
+For the same hard modulo-three predicate, 1/30 baselines and 22/30 selected
+states pass, with cold snapshot and full receipt verification for all 30.
+This is evidence that state-space design materially affects reachability
+under a finite oracle budget; the predicate is artificial, and the wider
+atlas was chosen after the narrow-atlas failure. It is not independently
+held-out task-quality or pretrained-model evidence.
+
 ## Next closure gates
 
-- Train a compact controller and low-rank direction atlas across tasks and
+- Train learned direction atlases and compact controllers across real tasks and
   compare against independently held-out pretrained-model baselines.
 - Add genuine differentiable test-time updates and implicit differentiation,
   retaining the common hard admission boundary. Current secants are observed

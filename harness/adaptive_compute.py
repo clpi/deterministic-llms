@@ -191,14 +191,16 @@ class Counterfactual:
     Failed candidates cannot mutate the source Session. Work is counted per
     actual evaluator execution, not per inferred FLOP or wall-clock speed.
     """
-    def __init__(self, session, token, atlas, observer, objective_id, *, horizon=0):
+    def __init__(self, session, token, atlas, observer, objective_id, *, horizon=0, layer_observer=False):
         if (type(session) is not Session or type(atlas) is not Atlas or not callable(observer)
                 or type(objective_id) is not str or not objective_id or type(horizon) is not int
-                or not 0<=horizon<=64 or session.length+1+horizon>512):
+                or not 0<=horizon<=64 or session.length+1+horizon>512
+                or type(layer_observer) is not bool):
             raise ValueError("invalid adaptation problem")
         self.source, self.token, self.atlas = session.fork(), token, atlas
         self.observer, self.objective_id = observer, objective_id
         self.horizon=horizon
+        self.layer_observer=layer_observer
         self.root = None
         self.trials = {}
         self.frame_trials = {}
@@ -239,6 +241,7 @@ class Counterfactual:
         account()
         scores = tuple(trial.scores())
         tokens, rows = [], [scores]
+        metrics=[trial.layer_metrics()] if self.layer_observer else []
         for _ in range(self.horizon):
             token = decision(list(scores))["token"]
             tokens.append(token)
@@ -246,7 +249,12 @@ class Counterfactual:
             account()
             scores=tuple(trial.scores())
             rows.append(scores)
-        obs = self.observer(tuple(tokens),tuple(rows)) if self.horizon else self.observer(scores)
+            if self.layer_observer:
+                metrics.append(trial.layer_metrics())
+        args=(tuple(tokens),tuple(rows)) if self.horizon else (scores,)
+        if self.layer_observer:
+            args+=(tuple(metrics) if self.horizon else metrics[0],)
+        obs=self.observer(*args)
         if type(obs) is not Observation or obs.scores != scores:
             raise ValueError("observer did not bind actual scores")
         obs=replace(obs,trajectory=tuple(tokens))
@@ -299,6 +307,55 @@ class LeastSquares:
 
 
 @dataclass(frozen=True)
+class SimplexLeastSquares:
+    """Exact continuous active-face solve for a small anchor simplex.
+
+    The ridge objective is strictly convex; enumeration of every nonempty
+    face (at most 255) and rational KKT solves finds its continuous optimum.
+    Lattice rounding preserves total mass but is only a candidate for the
+    discrete problem, and admission still requires the actual observer.
+    """
+    rows: tuple
+    targets: tuple
+    ridge: int = 1
+    mass: int = SCALE
+
+    def propose(self, atlas, center, observation):
+        n=len(center)
+        if (not 1<=n<=8 or type(self.ridge) is not int or self.ridge<=0
+                or type(self.mass) is not int or self.mass<=0
+                or not _ints(self.targets) or len(self.rows)!=len(self.targets) or not self.rows
+                or any(not _ints(r) or len(r)!=n for r in self.rows)
+                or any(a.lower!=0 or a.upper!=self.mass for a in atlas.axes)
+                or atlas.constraints!=(Constraint((1,)*n,self.mass,self.mass),)):
+            raise ValueError("exact simplex solver requires a declared small simplex")
+        gram=[[sum(r[i]*r[j] for r in self.rows)+(self.ridge if i==j else 0)
+               for j in range(n)] for i in range(n)]
+        rhs=[sum(r[i]*t for r,t in zip(self.rows,self.targets))+self.ridge*center[i] for i in range(n)]
+        best=None
+        for k in range(1,n+1):
+            for face in combinations(range(n),k):
+                system=[[gram[i][j] for j in face]+[1] for i in face]+[[1]*k+[0]]
+                solution=_solve(system,[rhs[i] for i in face]+[self.mass])
+                if any(x<0 for x in solution[:-1]):
+                    continue
+                point=[Fraction(0)]*n
+                for i,x in zip(face,solution[:-1]):
+                    point[i]=x
+                value=sum((sum(a*b for a,b in zip(row,point))-t)**2 for row,t in zip(self.rows,self.targets))
+                value+=self.ridge*sum((a-b)**2 for a,b in zip(point,center))
+                key=(value,tuple(point))
+                if best is None or key<best:
+                    best=key
+        exact=best[1]
+        integer=[x.numerator//x.denominator for x in exact]
+        order=sorted(range(n), key=lambda i:(-(exact[i]-integer[i]),i))
+        for i in order[:self.mass-sum(integer)]:
+            integer[i]+=1
+        yield tuple(integer)
+
+
+@dataclass(frozen=True)
 class Feedback:
     """Integer feedback proposal on observer diagnostics, with bounded actuators."""
     gains: tuple
@@ -344,6 +401,29 @@ class Amortized:
             raise ValueError("invalid amortized controller")
         yield tuple(min(a.upper,max(a.lower,b+round(Fraction(sum(w*x for w,x in zip(row, observation.diagnostics)),SCALE))))
                     for a,row,b in zip(atlas.axes,self.matrix,self.bias))
+
+
+def fit_amortized(samples, ridge=1):
+    """Fit a compact integer controller offline with exact rational ridge.
+    Samples are (diagnostics, realized coordinate) pairs; caller separates
+    training and held-out evidence. Prediction still passes live admission.
+    """
+    if (not samples or type(ridge) is not int or ridge<=0
+            or any(type(s) is not tuple or len(s)!=2 or not all(_ints(x) for x in s) for s in samples)):
+        raise ValueError("invalid controller fitting samples")
+    d,n=len(samples[0][0]),len(samples[0][1])
+    if not d or not n or d>128 or n>128 or any(len(x)!=d or len(y)!=n for x,y in samples):
+        raise ValueError("inconsistent controller dimensions")
+    rows=[(*x,SCALE) for x,y in samples]
+    gram=[[sum(r[i]*r[j] for r in rows)+(ridge if i==j else 0)
+           for j in range(d+1)] for i in range(d+1)]
+    matrix=[]; bias=[]
+    for k in range(n):
+        rhs=[sum(r[i]*y[k]*SCALE for r,(_,y) in zip(rows,samples)) for i in range(d+1)]
+        solution=_solve(gram,rhs)
+        matrix.append(tuple(round(v) for v in solution[:-1]))
+        bias.append(round(solution[-1]))
+    return Amortized(tuple(matrix),tuple(bias))
 
 
 @dataclass(frozen=True)
@@ -455,7 +535,7 @@ def optimize(problem, state, *, budget, scales=(64,16,4,1), proposals=(), level=
     receipt = {"schema":"prlm.adaptive-compute.v1", "model":problem.source.model_id,
                "prefix": hashlib.sha256(canonical(problem.source.snapshot()).encode()).hexdigest(),
                "atlas":problem.atlas.record(), "objective":problem.objective_id,
-               "token":problem.token, "horizon":problem.horizon, "budget":budget, "attempts":attempts,
+               "token":problem.token, "horizon":problem.horizon, "layer_observer":problem.layer_observer, "budget":budget, "attempts":attempts,
                "state":asdict(state), "level":level, "scales":list(scales),
                "proposals":[{"method":type(p).__name__,"parameters":asdict(p)} for p in proposals],
                "selected":list(z), "baseline":list(start.objective), "result":list(best.objective),
@@ -487,7 +567,7 @@ def verify_receipt(session, atlas, state, observer, receipt, *, proposals=(), sc
     """
     if type(receipt) is not dict or receipt.get("schema")!="prlm.adaptive-compute.v1":
         raise ValueError("invalid adaptation receipt")
-    p = Counterfactual(session,receipt["token"],atlas,observer,receipt["objective"],horizon=receipt["horizon"])
+    p = Counterfactual(session,receipt["token"],atlas,observer,receipt["objective"],horizon=receipt["horizon"],layer_observer=receipt["layer_observer"])
     _,_,actual = optimize(p,state,budget=receipt["budget"],proposals=proposals,scales=scales,level=level)
     if canonical(actual)!=canonical(receipt):
         raise ValueError("adaptation replay mismatch")
