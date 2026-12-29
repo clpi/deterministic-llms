@@ -285,7 +285,7 @@ def ffn_apply(xp, p, P, cfg, x, xx=None):
 
 
 # ---------------------------------------------------------------- full path
-def full(xp, p, cfg, ids):
+def full(xp, p, cfg, ids, *, return_hidden=False):
     x = p["emb"][ids]
     if cfg["pos"] == "learned":
         x = x + p["wpe"][:x.shape[0]]
@@ -304,7 +304,7 @@ def full(xp, p, cfg, ids):
             h = norm(xp, x, p[P + "n2_g"], p[P + "n2_b"], cfg["norm"])
             x = x + ffn_apply(xp, p, P, cfg, h, shift(xp, h) if cfg["ffn"] == "cmix" else None)
     x = norm(xp, x, p["nf_g"], p["nf_b"], cfg["norm"])
-    return x @ p["emb"].T
+    return x if return_hidden else x @ p["emb"].T
 
 
 # ---------------------------------------------------------------- incremental path (numpy)
@@ -329,7 +329,7 @@ def new_cache(cfg):
     return c
 
 
-def step(p, cfg, cache, tok, t):
+def step(p, cfg, cache, tok, t, *, return_hidden=False):
     xp = np
     x = p["emb"][tok]
     if cfg["pos"] == "learned":
@@ -380,7 +380,7 @@ def step(p, cfg, cache, tok, t):
                 y = ffn_apply(xp, p, P, cfg, h[None])[0]
             x = x + y
     x = norm(xp, x, p["nf_g"], p["nf_b"], cfg["norm"])
-    return x @ p["emb"].T
+    return x if return_hidden else x @ p["emb"].T
 
 
 # ---------------------------------------------------------------- training (JAX)
