@@ -41,6 +41,10 @@ semantic directions: those must be learned and independently validated.
 
 ## Existing dependency authority
 
+The current runtime extends this design with layer-level dependency nodes and
+additional operators; see [unified deterministic adaptation](ADAPTIVE_COMPUTE.md).
+The qualification below describes the original token-level implementation.
+
 `Session` binds model/config/source/backend identity, tokens and realized
 frames in the existing `Runtime` as versioned facts. Each step depends on
 its token, its exact frame, immutable model cut, and the preceding state.

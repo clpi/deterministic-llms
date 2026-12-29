@@ -13,6 +13,7 @@ measurements use:
 """
 import numpy as np
 from parametric_activation import apply as activation
+import computation_controls as controls
 
 D, H, HD, K, N, MAXLEN = 128, 4, 32, 4, 16, 512
 E = 2 * D            # SSM inner width
@@ -155,17 +156,19 @@ def attn_full(xp, p, P, cfg, x):
     att = (q @ k.transpose(0, 2, 1)) * (HD ** -0.5)
     if cfg["pos"] == "alibi":
         att = att - slopes(xp)[:, None, None] * (pos[:, None] - pos[None, :]).astype(xp.float32)[None]
+    att = controls.attention(xp, cfg, P, att, pos[:, None] - pos[None, :])
     att = xp.where(pos[None, :] > pos[:, None], -1e9, att)
     y = (softmax(xp, att) @ v).transpose(1, 0, 2).reshape(T, D)
     return y @ p[P + "wo"]
 
 
-def ssm_cell(xp, p, P):
+def ssm_cell(xp, p, P, cfg=None):
+    cfg = {} if cfg is None else cfg
     A = -xp.exp(p[P + "Alog"])
 
     def fn(h, inp):
         u, dt, B, C = inp
-        h = xp.exp(dt[:, None] * A) * h + (dt * u)[:, None] * B[None, :]
+        h = xp.exp(controls.scale(cfg, P, "memory", dt[:, None] * A)) * h + (dt * u)[:, None] * B[None, :]
         return h, h @ C + p[P + "Dp"] * u
     return fn
 
@@ -178,7 +181,7 @@ def ssm_full(xp, p, P, cfg, x):
     u = activation(xp, cfg, P, "ssm.conv", sum(buf[k:k + T] * p[P + "conv"][k] for k in range(K)), lambda z: silu(xp, z))
     dt = activation(xp, cfg, P, "ssm.dt", u @ p[P + "wdt"] + p[P + "bdt"], lambda z: softplus(xp, z))
     B, C = u @ p[P + "wB"], u @ p[P + "wC"]
-    _, y = recur(xp, ssm_cell(xp, p, P), xp.zeros((E, N), dtype=xp.float32), (u, dt, B, C))
+    _, y = recur(xp, ssm_cell(xp, p, P, cfg), xp.zeros((E, N), dtype=xp.float32), (u, dt, B, C))
     return (y * activation(xp, cfg, P, "ssm.out", z, lambda v: silu(xp, v))) @ p[P + "wout"]
 
 
@@ -186,8 +189,9 @@ def shift(xp, x):
     return xp.concatenate([xp.zeros((1, x.shape[1]), dtype=xp.float32), x[:-1]], axis=0)
 
 
-def wkv_cell(xp, p, P):
-    w, u = -xp.exp(p[P + "decay"]), p[P + "bonus"]
+def wkv_cell(xp, p, P, cfg=None):
+    cfg = {} if cfg is None else cfg
+    w, u = controls.scale(cfg, P, "memory", -xp.exp(p[P + "decay"])), p[P + "bonus"]
 
     def fn(st, inp):
         a, b, pp = st
@@ -218,7 +222,7 @@ def rwkv_proj(xp, p, P, x, xx, cfg=None):
 
 def rwkv_full(xp, p, P, cfg, x):
     k, v, r = rwkv_proj(xp, p, P, x, shift(xp, x), cfg)
-    _, o = recur(xp, wkv_cell(xp, p, P), wkv_init(xp), (k, v))
+    _, o = recur(xp, wkv_cell(xp, p, P, cfg), wkv_init(xp), (k, v))
     return (r * o) @ p[P + "wo"]
 
 
@@ -230,6 +234,7 @@ def gru_cell(xp, p, P, cfg=None):
         z = activation(xp, cfg, P, "gru.update", gx[:D] + gh[:D], lambda v: sigmoid(xp, v))
         r = activation(xp, cfg, P, "gru.reset", gx[D:2 * D] + gh[D:2 * D], lambda v: sigmoid(xp, v))
         n = activation(xp, cfg, P, "gru.candidate", gx[2 * D:] + r * (gh[2 * D:] + p[P + "bu"]), xp.tanh)
+        z = controls.retention(cfg, P, z)
         h = (1 - z) * n + z * h
         return h, h
     return fn
@@ -245,6 +250,7 @@ def lstm_cell(xp, p, P, cfg=None):
         f = activation(xp, cfg, P, "lstm.forget", g[D:2 * D], lambda v: sigmoid(xp, v))
         gg = activation(xp, cfg, P, "lstm.candidate", g[2 * D:3 * D], xp.tanh)
         o = activation(xp, cfg, P, "lstm.output", g[3 * D:], lambda v: sigmoid(xp, v))
+        f = controls.retention(cfg, P, f)
         c = f * c + i * gg
         h = o * activation(xp, cfg, P, "lstm.state", c, xp.tanh)
         return (h, c), h
@@ -270,9 +276,14 @@ def ffn_apply(xp, p, P, cfg, x, xx=None):
         return (activation(xp, cfg, P, "ffn.swiglu", x @ p[P + "w1"], lambda v: silu(xp, v)) * (x @ p[P + "w3"])) @ p[P + "w2"]
     if f == "moe":
         lg = x @ p[P + "wr"]                                  # (T, NE)
-        kk = cfg.get("topk", 2)
-        thr = xp.sort(lg, axis=-1)[..., NE - kk:NE - kk + 1]
-        lg = xp.where(lg >= thr, lg, -1e9)
+        kk = cfg.get("topk", 2) + controls.tick(cfg, P, "routing")
+        if controls.tick(cfg, P, "routing"):
+            order = xp.argsort(-lg, axis=-1, stable=True)
+            rank = xp.argsort(order, axis=-1)
+            lg = xp.where(rank < kk, lg, -1e9)
+        else:
+            thr = xp.sort(lg, axis=-1)[..., NE - kk:NE - kk + 1]
+            lg = xp.where(lg >= thr, lg, -1e9)
         wt = softmax(xp, lg)                                  # zero outside top-2
         h = activation(xp, cfg, P, "ffn.expert", xp.einsum("td,edf->tef", x, p[P + "e1"]), lambda v: silu(xp, v)) * xp.einsum("td,edf->tef", x, p[P + "e3"])
         y = xp.einsum("tef,efd->ted", h, p[P + "e2"])
@@ -291,19 +302,20 @@ def full(xp, p, cfg, ids):
         x = x + p["wpe"][:x.shape[0]]
     for l, kind in enumerate(cfg["kinds"]):
         P = f"l{l}."
-        h = norm(xp, x, p[P + "n1_g"], p[P + "n1_b"], cfg["norm"])
+        h = controls.scale(cfg, P, "norm", norm(xp, x, p[P + "n1_g"], p[P + "n1_b"], cfg["norm"]))
         if kind == "attn":
-            x = x + attn_full(xp, p, P, cfg, h)
+            x = x + controls.scale(cfg, P, "mixer", attn_full(xp, p, P, cfg, h))
         elif kind == "ssm":
-            x = x + ssm_full(xp, p, P, cfg, h)
+            x = x + controls.scale(cfg, P, "mixer", ssm_full(xp, p, P, cfg, h))
         elif kind == "rwkv":
-            x = x + rwkv_full(xp, p, P, cfg, h)
+            x = x + controls.scale(cfg, P, "mixer", rwkv_full(xp, p, P, cfg, h))
         else:
-            x = x + rnn_full(xp, p, P, cfg, h, kind)
+            x = x + controls.scale(cfg, P, "mixer", rnn_full(xp, p, P, cfg, h, kind))
         if cfg["ffn"] != "none":
-            h = norm(xp, x, p[P + "n2_g"], p[P + "n2_b"], cfg["norm"])
-            x = x + ffn_apply(xp, p, P, cfg, h, shift(xp, h) if cfg["ffn"] == "cmix" else None)
-    x = norm(xp, x, p["nf_g"], p["nf_b"], cfg["norm"])
+            h = controls.scale(cfg, P, "norm", norm(xp, x, p[P + "n2_g"], p[P + "n2_b"], cfg["norm"]))
+            x = x + controls.scale(cfg, P, "ffn", ffn_apply(xp, p, P, cfg, h, shift(xp, h) if cfg["ffn"] == "cmix" else None))
+        x = controls.precision(xp, cfg, P, x)
+    x = controls.scale(cfg, "", "output", norm(xp, x, p["nf_g"], p["nf_b"], cfg["norm"]))
     return x @ p["emb"].T
 
 
@@ -329,58 +341,75 @@ def new_cache(cfg):
     return c
 
 
-def step(p, cfg, cache, tok, t):
-    xp = np
+def embed(p, cfg, tok, t):
     x = p["emb"][tok]
     if cfg["pos"] == "learned":
         x = x + p["wpe"][t]
-    for l, s in enumerate(cache):
-        P, kind = f"l{l}.", s["kind"]
-        h = norm(xp, x, p[P + "n1_g"], p[P + "n1_b"], cfg["norm"])
-        if kind == "attn":
-            kv = cfg["kv"]
-            q = (h @ p[P + "wq"]).reshape(H, 1, HD)
-            k = (h @ p[P + "wk"]).reshape(kv, 1, HD)
-            v = (h @ p[P + "wv"]).reshape(kv, 1, HD)
-            if cfg["pos"] == "rope":
-                q, k = rope(xp, q, np.array([t])), rope(xp, k, np.array([t]))
-            s["k"] = np.concatenate([s["k"], k], axis=1)
-            s["v"] = np.concatenate([s["v"], v], axis=1)
-            kk, vv = np.repeat(s["k"], H // kv, axis=0), np.repeat(s["v"], H // kv, axis=0)
-            att = (q @ kk.transpose(0, 2, 1)) * (HD ** -0.5)
-            if cfg["pos"] == "alibi":
-                att = att - slopes(xp)[:, None, None] * (t - np.arange(t + 1)).astype(np.float32)[None, None, :]
-            y = (softmax(xp, att) @ vv).transpose(1, 0, 2).reshape(D)
-            x = x + y @ p[P + "wo"]
-        elif kind == "ssm":
-            xz = h @ p[P + "win"]
-            xi, z = xz[:E], xz[E:]
-            buf = np.concatenate([s["win"], xi[None]], axis=0)
-            u = activation(xp, cfg, P, "ssm.conv", sum(buf[k:k + 1] * p[P + "conv"][k] for k in range(K))[0], lambda v: silu(xp, v))
-            dt = activation(xp, cfg, P, "ssm.dt", u @ p[P + "wdt"] + p[P + "bdt"], lambda z: softplus(xp, z))
-            s["h"], y = ssm_cell(xp, p, P)(s["h"], (u, dt, u @ p[P + "wB"], u @ p[P + "wC"]))
-            s["win"] = buf[1:]
-            x = x + (y * activation(xp, cfg, P, "ssm.out", z, lambda v: silu(xp, v))) @ p[P + "wout"]
-        elif kind == "rwkv":
-            k, v, r = rwkv_proj(xp, p, P, h, s["xx"], cfg)
-            s["wkv"], o = wkv_cell(xp, p, P)(s["wkv"], (k, v))
-            s["xx"] = h
-            x = x + (r * o) @ p[P + "wo"]
+    return x
+
+
+def step_layer(p, cfg, s, x, t, l):
+    """One state transition; s is the private mutable cache for just this layer."""
+    xp = np
+    P, kind = f"l{l}.", s["kind"]
+    h = controls.scale(cfg, P, "norm", norm(xp, x, p[P + "n1_g"], p[P + "n1_b"], cfg["norm"]))
+    if kind == "attn":
+        kv = cfg["kv"]
+        q = (h @ p[P + "wq"]).reshape(H, 1, HD)
+        k = (h @ p[P + "wk"]).reshape(kv, 1, HD)
+        v = (h @ p[P + "wv"]).reshape(kv, 1, HD)
+        if cfg["pos"] == "rope":
+            q, k = rope(xp, q, np.array([t])), rope(xp, k, np.array([t]))
+        s["k"] = np.concatenate([s["k"], k], axis=1)
+        s["v"] = np.concatenate([s["v"], v], axis=1)
+        kk, vv = np.repeat(s["k"], H // kv, axis=0), np.repeat(s["v"], H // kv, axis=0)
+        att = (q @ kk.transpose(0, 2, 1)) * (HD ** -0.5)
+        if cfg["pos"] == "alibi":
+            att = att - slopes(xp)[:, None, None] * (t - np.arange(t + 1)).astype(np.float32)[None, None, :]
+        att = controls.attention(xp, cfg, P, att, t - np.arange(t + 1))
+        y = (softmax(xp, att) @ vv).transpose(1, 0, 2).reshape(D)
+        x = x + controls.scale(cfg, P, "mixer", y @ p[P + "wo"])
+    elif kind == "ssm":
+        xz = h @ p[P + "win"]
+        xi, z = xz[:E], xz[E:]
+        buf = np.concatenate([s["win"], xi[None]], axis=0)
+        u = activation(xp, cfg, P, "ssm.conv", sum(buf[k:k + 1] * p[P + "conv"][k] for k in range(K))[0], lambda v: silu(xp, v))
+        dt = activation(xp, cfg, P, "ssm.dt", u @ p[P + "wdt"] + p[P + "bdt"], lambda z: softplus(xp, z))
+        s["h"], y = ssm_cell(xp, p, P, cfg)(s["h"], (u, dt, u @ p[P + "wB"], u @ p[P + "wC"]))
+        s["win"] = buf[1:]
+        x = x + controls.scale(cfg, P, "mixer", (y * activation(xp, cfg, P, "ssm.out", z, lambda v: silu(xp, v))) @ p[P + "wout"])
+    elif kind == "rwkv":
+        k, v, r = rwkv_proj(xp, p, P, h, s["xx"], cfg)
+        s["wkv"], o = wkv_cell(xp, p, P, cfg)(s["wkv"], (k, v))
+        s["xx"] = h
+        x = x + controls.scale(cfg, P, "mixer", (r * o) @ p[P + "wo"])
+    else:
+        gx = h @ p[P + "W"] + p[P + "b"]
+        cell = gru_cell(xp, p, P, cfg) if kind == "gru" else lstm_cell(xp, p, P, cfg)
+        s["h"], y = cell(s["h"], (gx,))
+        x = x + controls.scale(cfg, P, "mixer", y)
+    if cfg["ffn"] != "none":
+        h = controls.scale(cfg, P, "norm", norm(xp, x, p[P + "n2_g"], p[P + "n2_b"], cfg["norm"]))
+        if cfg["ffn"] == "cmix":
+            y = ffn_apply(xp, p, P, cfg, h[None], s["cxx"][None])[0]
+            s["cxx"] = h
         else:
-            gx = h @ p[P + "W"] + p[P + "b"]
-            cell = gru_cell(xp, p, P, cfg) if kind == "gru" else lstm_cell(xp, p, P, cfg)
-            s["h"], y = cell(s["h"], (gx,))
-            x = x + y
-        if cfg["ffn"] != "none":
-            h = norm(xp, x, p[P + "n2_g"], p[P + "n2_b"], cfg["norm"])
-            if cfg["ffn"] == "cmix":
-                y = ffn_apply(xp, p, P, cfg, h[None], s["cxx"][None])[0]
-                s["cxx"] = h
-            else:
-                y = ffn_apply(xp, p, P, cfg, h[None])[0]
-            x = x + y
-    x = norm(xp, x, p["nf_g"], p["nf_b"], cfg["norm"])
+            y = ffn_apply(xp, p, P, cfg, h[None])[0]
+        x = x + controls.scale(cfg, P, "ffn", y)
+    x = controls.precision(xp, cfg, P, x)
+    return x
+
+
+def readout(p, cfg, x):
+    x = controls.scale(cfg, "", "output", norm(np, x, p["nf_g"], p["nf_b"], cfg["norm"]))
     return x @ p["emb"].T
+
+
+def step(p, cfg, cache, tok, t):
+    x = embed(p, cfg, tok, t)
+    for l, s in enumerate(cache):
+        x = step_layer(p, cfg, s, x, t, l)
+    return readout(p, cfg, x)
 
 
 # ---------------------------------------------------------------- training (JAX)

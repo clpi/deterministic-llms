@@ -4,6 +4,20 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Unified deterministic adaptive computation
+
+One constrained coordinate atlas composes activation, sparse/low-rank weights,
+normalization, attention, memory, residual, routing, precision and readout
+effects across global/task/context/token/iteration scopes. The existing
+reactive Runtime now tracks individual layer transitions. A shared bounded
+admission loop validates analytic, feedback, equilibrium, amortized, secant
+and direct verifier-driven proposals against actual inference observations.
+
+See [architecture, API, measurement and remaining obligations](docs/ADAPTIVE_COMPUTE.md).
+The 30-run random-initialization qualification reduced layer evaluations
+from 2,160 to 510; it did **not** improve the declared hard predicate.
+No pretrained quality or wall-clock speed advantage is claimed.
+
 ## Parametric neural operators
 
 The existing architecture harness now admits scoped activation programs and
