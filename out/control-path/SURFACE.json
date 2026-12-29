@@ -1,0 +1,1185 @@
+{
+  "answers": [
+    {
+      "constant": null,
+      "guard": "t1/cmd",
+      "id": "t1/ast",
+      "original": [
+        12,
+        257,
+        12
+      ],
+      "protected": [
+        12,
+        178,
+        12
+      ],
+      "schedule": {
+        "count": 29410748477584332834713872,
+        "distance": 904280085,
+        "ticks": [
+          -418481969,
+          -485798116,
+          0
+        ],
+        "tokens": [
+          2449,
+          2449,
+          12
+        ]
+      },
+      "surface": {
+        "bias": -2035712417185883571745153,
+        "count": 4024808471006473384218048549538,
+        "tick": -403044184,
+        "traces": [
+          [
+            12,
+            178,
+            12
+          ],
+          [
+            2449,
+            2449,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/collections",
+      "id": "t1/cmd",
+      "original": [
+        12,
+        178,
+        12
+      ],
+      "protected": [
+        12,
+        448,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": -370188673,
+      "guard": "t1/compileall",
+      "id": "t1/collections",
+      "original": [
+        12,
+        448,
+        12
+      ],
+      "protected": [
+        178,
+        12,
+        364
+      ],
+      "schedule": {
+        "count": 315407013469078006097720320,
+        "distance": 457128915,
+        "ticks": [
+          -370188673,
+          -86940242,
+          0
+        ],
+        "tokens": [
+          85,
+          313,
+          12
+        ]
+      },
+      "surface": {
+        "bias": -6129724101666092763081613,
+        "count": 1196580782550050499132252079734107,
+        "tick": -86940242,
+        "traces": [
+          [
+            178,
+            12,
+            364
+          ],
+          [
+            85,
+            313,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/copy",
+      "id": "t1/compileall",
+      "original": [
+        178,
+        12,
+        364
+      ],
+      "protected": [
+        12,
+        12,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": 30956922381972757125529600,
+        "count": 6027983491261476101125362636077495,
+        "tick": 0,
+        "traces": [
+          [
+            12,
+            12,
+            12
+          ],
+          [
+            12,
+            12,
+            364
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/dbm",
+      "id": "t1/copy",
+      "original": [
+        12,
+        12,
+        12
+      ],
+      "protected": [
+        1448,
+        12,
+        14
+      ],
+      "schedule": {
+        "count": 395066566600168816943906316,
+        "distance": 454531176,
+        "ticks": [
+          -454531176,
+          0,
+          0
+        ],
+        "tokens": [
+          598,
+          1163,
+          12
+        ]
+      },
+      "surface": {
+        "bias": -15306946956041446113417537,
+        "count": 2248919665092006666145283328458207,
+        "tick": 423852408,
+        "traces": [
+          [
+            1448,
+            12,
+            14
+          ],
+          [
+            598,
+            1163,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/difflib",
+      "id": "t1/dbm",
+      "original": [
+        1448,
+        12,
+        14
+      ],
+      "protected": [
+        12,
+        448,
+        90
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/encodings",
+      "id": "t1/difflib",
+      "original": [
+        12,
+        448,
+        90
+      ],
+      "protected": [
+        1820,
+        12,
+        448
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": -680374703,
+      "guard": "t1/fnmatch",
+      "id": "t1/encodings",
+      "original": [
+        1820,
+        12,
+        448
+      ],
+      "protected": [
+        12,
+        178,
+        90
+      ],
+      "schedule": {
+        "count": 208644443570434690686893760,
+        "distance": 680374703,
+        "ticks": [
+          -680374703,
+          0,
+          0
+        ],
+        "tokens": [
+          598,
+          12,
+          448
+        ]
+      },
+      "surface": {
+        "bias": 0,
+        "count": 7234071733544326662424606016457284,
+        "tick": -680374703,
+        "traces": [
+          [
+            12,
+            178,
+            90
+          ],
+          [
+            598,
+            12,
+            448
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/getopt",
+      "id": "t1/fnmatch",
+      "original": [
+        12,
+        178,
+        90
+      ],
+      "protected": [
+        12,
+        178,
+        890
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/gettext",
+      "id": "t1/getopt",
+      "original": [
+        12,
+        178,
+        890
+      ],
+      "protected": [
+        12,
+        178,
+        90
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/heapq",
+      "id": "t1/gettext",
+      "original": [
+        12,
+        178,
+        90
+      ],
+      "protected": [
+        43,
+        12,
+        14
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": 104753196,
+      "guard": "t1/io",
+      "id": "t1/heapq",
+      "original": [
+        43,
+        12,
+        14
+      ],
+      "protected": [
+        12,
+        364,
+        12
+      ],
+      "schedule": {
+        "count": 208839543515863960896468057,
+        "distance": 122552330,
+        "ticks": [
+          104753196,
+          17799134,
+          0
+        ],
+        "tokens": [
+          12,
+          12,
+          14
+        ]
+      },
+      "surface": {
+        "bias": 2464857401893584107470848,
+        "count": 1188630773818826882453539257752951,
+        "tick": 0,
+        "traces": [
+          [
+            12,
+            364,
+            12
+          ],
+          [
+            12,
+            12,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/keyword",
+      "id": "t1/io",
+      "original": [
+        12,
+        364,
+        12
+      ],
+      "protected": [
+        1868,
+        12,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": -144630746,
+      "guard": "t1/lzma",
+      "id": "t1/keyword",
+      "original": [
+        1868,
+        12,
+        12
+      ],
+      "protected": [
+        12,
+        14,
+        1560
+      ],
+      "schedule": {
+        "count": 1032984664080499481693681056,
+        "distance": 144630746,
+        "ticks": [
+          -144630746,
+          0,
+          0
+        ],
+        "tokens": [
+          90,
+          598,
+          12
+        ]
+      },
+      "surface": {
+        "bias": 7014433549883638825914500,
+        "count": 2338291204697752905239223283773042,
+        "tick": -48290430,
+        "traces": [
+          [
+            12,
+            14,
+            1560
+          ],
+          [
+            12,
+            12,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/operator",
+      "id": "t1/lzma",
+      "original": [
+        12,
+        14,
+        1560
+      ],
+      "protected": [
+        12,
+        178,
+        576
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/os",
+      "id": "t1/operator",
+      "original": [
+        12,
+        178,
+        576
+      ],
+      "protected": [
+        12,
+        12,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/pickle",
+      "id": "t1/os",
+      "original": [
+        12,
+        12,
+        12
+      ],
+      "protected": [
+        12,
+        12,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/platform",
+      "id": "t1/pickle",
+      "original": [
+        12,
+        12,
+        12
+      ],
+      "protected": [
+        138,
+        12,
+        448
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": -7469787156249780078436480,
+        "count": 1777521462706381554492829344422019,
+        "tick": 306495007,
+        "traces": [
+          [
+            138,
+            12,
+            448
+          ],
+          [
+            448,
+            90,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/posixpath",
+      "id": "t1/platform",
+      "original": [
+        138,
+        12,
+        448
+      ],
+      "protected": [
+        12,
+        14,
+        12
+      ],
+      "schedule": {
+        "count": 68031814699682935317506304,
+        "distance": 250822736,
+        "ticks": [
+          -250822736,
+          0,
+          0
+        ],
+        "tokens": [
+          230,
+          12,
+          448
+        ]
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/pyclbr",
+      "id": "t1/posixpath",
+      "original": [
+        12,
+        14,
+        12
+      ],
+      "protected": [
+        90,
+        2731,
+        12
+      ],
+      "schedule": {
+        "count": 177274466894041153149819888,
+        "distance": 937251211,
+        "ticks": [
+          -296499563,
+          -640751648,
+          0
+        ],
+        "tokens": [
+          90,
+          1977,
+          12
+        ]
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": 120481907,
+      "guard": "t1/random",
+      "id": "t1/pyclbr",
+      "original": [
+        90,
+        2731,
+        12
+      ],
+      "protected": [
+        12,
+        178,
+        12
+      ],
+      "schedule": {
+        "count": 1523727030426449665711279398,
+        "distance": 212470145,
+        "ticks": [
+          120481907,
+          0,
+          91988238
+        ],
+        "tokens": [
+          12,
+          448,
+          12
+        ]
+      },
+      "surface": {
+        "bias": 3708316679335702169649152,
+        "count": 20520439721198874940419781071976608,
+        "tick": 0,
+        "traces": [
+          [
+            12,
+            178,
+            12
+          ],
+          [
+            12,
+            448,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/rlcompleter",
+      "id": "t1/random",
+      "original": [
+        12,
+        178,
+        12
+      ],
+      "protected": [
+        12,
+        12,
+        12
+      ],
+      "schedule": {
+        "count": 265277828564643421539316992,
+        "distance": 898107455,
+        "ticks": [
+          -653481235,
+          0,
+          244626220
+        ],
+        "tokens": [
+          1459,
+          12,
+          12
+        ]
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/sched",
+      "id": "t1/rlcompleter",
+      "original": [
+        12,
+        12,
+        12
+      ],
+      "protected": [
+        598,
+        1203,
+        12
+      ],
+      "schedule": {
+        "count": 444535296835795936820516040,
+        "distance": 865134419,
+        "ticks": [
+          -865134419,
+          0,
+          0
+        ],
+        "tokens": [
+          2731,
+          12,
+          12
+        ]
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/smtplib",
+      "id": "t1/sched",
+      "original": [
+        598,
+        1203,
+        12
+      ],
+      "protected": [
+        12,
+        178,
+        12
+      ],
+      "schedule": {
+        "count": 1425792528809575129526061420,
+        "distance": 313722983,
+        "ticks": [
+          313722983,
+          0,
+          0
+        ],
+        "tokens": [
+          12,
+          12,
+          12
+        ]
+      },
+      "surface": {
+        "bias": 17613862841009613842161232,
+        "count": 1949160381409958542569528117257210,
+        "tick": -376845220,
+        "traces": [
+          [
+            12,
+            178,
+            12
+          ],
+          [
+            12,
+            12,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/socketserver",
+      "id": "t1/smtplib",
+      "original": [
+        12,
+        178,
+        12
+      ],
+      "protected": [
+        12,
+        448,
+        595
+      ],
+      "schedule": {
+        "count": 677664952373478534364397115,
+        "distance": 333091965,
+        "ticks": [
+          -333091965,
+          0,
+          0
+        ],
+        "tokens": [
+          90,
+          598,
+          12
+        ]
+      },
+      "surface": {
+        "bias": 8703396276055172077385764,
+        "count": 3153086417345046696595880837742,
+        "tick": -577796497,
+        "traces": [
+          [
+            12,
+            448,
+            595
+          ],
+          [
+            90,
+            598,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/ssl",
+      "id": "t1/socketserver",
+      "original": [
+        12,
+        448,
+        595
+      ],
+      "protected": [
+        12,
+        448,
+        1249
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/struct",
+      "id": "t1/ssl",
+      "original": [
+        12,
+        448,
+        1249
+      ],
+      "protected": [
+        12,
+        448,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/tabnanny",
+      "id": "t1/struct",
+      "original": [
+        12,
+        448,
+        12
+      ],
+      "protected": [
+        1530,
+        12,
+        178
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/termios",
+      "id": "t1/tabnanny",
+      "original": [
+        1530,
+        12,
+        178
+      ],
+      "protected": [
+        90,
+        12,
+        364
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/tokenize",
+      "id": "t1/termios",
+      "original": [
+        90,
+        12,
+        364
+      ],
+      "protected": [
+        12,
+        448,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/typing",
+      "id": "t1/tokenize",
+      "original": [
+        12,
+        448,
+        12
+      ],
+      "protected": [
+        12,
+        648,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/uuid",
+      "id": "t1/typing",
+      "original": [
+        12,
+        648,
+        12
+      ],
+      "protected": [
+        12,
+        14,
+        12
+      ],
+      "schedule": {
+        "count": 391496468226498179388675344,
+        "distance": 722024962,
+        "ticks": [
+          -308348881,
+          0,
+          413676081
+        ],
+        "tokens": [
+          79,
+          90,
+          12
+        ]
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/wsgiref",
+      "id": "t1/uuid",
+      "original": [
+        12,
+        14,
+        12
+      ],
+      "protected": [
+        12,
+        12,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/xxsubtype",
+      "id": "t1/wsgiref",
+      "original": [
+        12,
+        12,
+        12
+      ],
+      "protected": [
+        12,
+        14,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    },
+    {
+      "constant": null,
+      "guard": "t1/ast",
+      "id": "t1/xxsubtype",
+      "original": [
+        12,
+        14,
+        12
+      ],
+      "protected": [
+        12,
+        257,
+        12
+      ],
+      "schedule": {
+        "count": 0,
+        "distance": null,
+        "ticks": null,
+        "tokens": null
+      },
+      "surface": {
+        "bias": null,
+        "count": 0,
+        "tick": null,
+        "traces": null
+      }
+    }
+  ],
+  "bias_limit": 77371252455336267181195264,
+  "points_per_pair": 332306999100971473136624301579960321,
+  "schema": "prlm.control-surface.results.v1"
+}

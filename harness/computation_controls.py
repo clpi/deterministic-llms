@@ -12,7 +12,7 @@ DOMAINS = {
     "norm": (-128, 256), "attention": (-192, 768),
     "memory": (-128, 256), "mixer": (-256, 256),
     "ffn": (-256, 256), "routing": (-1, 2), "precision": (0, 20),
-    "output": (-128, 256),
+    "output": (-128, 256), "lexical_memory": (0, 160),
 }
 
 

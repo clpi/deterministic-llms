@@ -147,6 +147,14 @@ under a finite oracle budget; the predicate is artificial, and the wider
 atlas was chosen after the narrow-atlas failure. It is not independently
 held-out task-quality or pretrained-model evidence.
 
+## Pretrained continuation
+
+The subsequent [pretrained execution implementation](PRETRAINED_ADAPTATION.md)
+uses the same coordinate, descriptor and candidate admission laws for actual
+frozen Torch model weights. It adds exact suffix reuse, genuine coordinate
+gradient proposals, lexical distribution memory profiling and comparative
+held-out measurements. The underlying synthetic results are retained here.
+
 ## Next closure gates
 
 - Train learned direction atlases and compact controllers across real tasks and

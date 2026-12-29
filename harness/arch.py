@@ -296,7 +296,7 @@ def ffn_apply(xp, p, P, cfg, x, xx=None):
 
 
 # ---------------------------------------------------------------- full path
-def full(xp, p, cfg, ids):
+def full(xp, p, cfg, ids, *, return_hidden=False):
     x = p["emb"][ids]
     if cfg["pos"] == "learned":
         x = x + p["wpe"][:x.shape[0]]
@@ -316,7 +316,7 @@ def full(xp, p, cfg, ids):
             x = x + controls.scale(cfg, P, "ffn", ffn_apply(xp, p, P, cfg, h, shift(xp, h) if cfg["ffn"] == "cmix" else None))
         x = controls.precision(xp, cfg, P, x)
     x = controls.scale(cfg, "", "output", norm(xp, x, p["nf_g"], p["nf_b"], cfg["norm"]))
-    return x @ p["emb"].T
+    return x if return_hidden else x @ p["emb"].T
 
 
 # ---------------------------------------------------------------- incremental path (numpy)
@@ -400,16 +400,16 @@ def step_layer(p, cfg, s, x, t, l):
     return x
 
 
-def readout(p, cfg, x):
+def readout(p, cfg, x, *, return_hidden=False):
     x = controls.scale(cfg, "", "output", norm(np, x, p["nf_g"], p["nf_b"], cfg["norm"]))
-    return x @ p["emb"].T
+    return x if return_hidden else x @ p["emb"].T
 
 
-def step(p, cfg, cache, tok, t):
+def step(p, cfg, cache, tok, t, *, return_hidden=False):
     x = embed(p, cfg, tok, t)
     for l, s in enumerate(cache):
         x = step_layer(p, cfg, s, x, t, l)
-    return readout(p, cfg, x)
+    return readout(p, cfg, x, return_hidden=return_hidden)
 
 
 # ---------------------------------------------------------------- training (JAX)

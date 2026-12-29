@@ -20,6 +20,28 @@ An exploratory wider atlas on another 30 runs improved that predicate from
 1/30 to 22/30. Both results are retained.
 No pretrained quality or wall-clock speed advantage is claimed.
 
+## Pretrained adaptive execution
+
+The shared coordinate atlas now realizes actual GPT-2, Pythia and SmolLM2
+checkpoints, with gradient proposals, conditional lexical-memory profiling,
+and exact fixed-context suffix repair. Two disjoint WikiText campaigns
+compare against frozen inference, cache, temperature, joint/activation
+gradient, pattern, rank-4 LoRA and soft prompts. The small follow-up's
+profiled joint method improves over frozen on all three checkpoints but
+does not beat every comparator; both the initial negative results and
+follow-up are retained. Actual checkpoint suffix repair is bitwise checked.
+
+See [architecture, actual checkpoint results and reproduction](docs/PRETRAINED_ADAPTATION.md).
+
+## Exact control paths and inverse generation
+
+[Compile a neural control path](docs/CONTROL_PATH.md) to find every setting
+that changes a continuation, count admissible per-token schedules and solve
+minimum edits while preserving other prompts. The CPU example trains a small
+conditional head on the existing A2 architecture. Its executable checker
+covers all integer ticks on each observed path. The results include the
+output-bias baseline and the limits of the observed language quality.
+
 ## Parametric neural operators
 
 The existing architecture harness now admits scoped activation programs and

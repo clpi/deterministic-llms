@@ -261,6 +261,12 @@ class Counterfactual:
         self.trials[z] = self.frame_trials[key] = (obs, trial)
         return obs
 
+    def receipt_context(self):
+        return {"model":self.source.model_id,
+                "prefix":hashlib.sha256(canonical(self.source.snapshot()).encode()).hexdigest(),
+                "objective":self.objective_id,"token":self.token,"horizon":self.horizon,
+                "layer_observer":self.layer_observer}
+
     def accept(self, z):
         # Return a fork so the evaluator retains immutable counterfactuals.
         return self.trials[z][1].fork()
@@ -514,7 +520,8 @@ def optimize(problem, state, *, budget, scales=(64,16,4,1), proposals=(), level=
                 return problem.trials[q][0] if q in problem.trials else None
             consider(q,method)
             return problem.trials[q][0] if q in problem.trials else None
-        candidates = (proposer.propose_observed(problem.atlas,z,best,probe)
+        candidates = (proposer.propose_problem(problem,z,best,probe) if hasattr(proposer,"propose_problem")
+                      else proposer.propose_observed(problem.atlas,z,best,probe)
                       if isinstance(proposer,Secant) else proposer.propose(problem.atlas,z,best))
         for q in candidates:
             consider(q,type(proposer).__name__)
@@ -532,10 +539,8 @@ def optimize(problem, state, *, budget, scales=(64,16,4,1), proposals=(), level=
         if len(attempts)>=budget:
             break
     result_state = state.with_realized(z,level)
-    receipt = {"schema":"prlm.adaptive-compute.v1", "model":problem.source.model_id,
-               "prefix": hashlib.sha256(canonical(problem.source.snapshot()).encode()).hexdigest(),
-               "atlas":problem.atlas.record(), "objective":problem.objective_id,
-               "token":problem.token, "horizon":problem.horizon, "layer_observer":problem.layer_observer, "budget":budget, "attempts":attempts,
+    receipt = {"schema":"prlm.adaptive-compute.v1", **problem.receipt_context(),
+               "atlas":problem.atlas.record(), "budget":budget, "attempts":attempts,
                "state":asdict(state), "level":level, "scales":list(scales),
                "proposals":[{"method":type(p).__name__,"parameters":asdict(p)} for p in proposals],
                "selected":list(z), "baseline":list(start.objective), "result":list(best.objective),
