@@ -1,0 +1,7 @@
+{
+  "shared_spline_controller": 0.0,
+  "basis_mixture": 0.0,
+  "per_neuron_lowrank_spline": 0.0,
+  "level_coordinate": 0.0,
+  "swiglu_tau_gain": 0.0
+}
