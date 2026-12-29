@@ -1,0 +1,216 @@
+{
+  "manifest_sha256": "dafdba78feb812b6aafcd9d811f3e7f9cb500226f90b8bb427a4dd1255202275",
+  "models": {
+    "EleutherAI/pythia-70m": [
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 255.2193449526094,
+            "float64_factor_nll": 255.21974440884503,
+            "float64_replayed_nll": 255.21974440884492,
+            "old_float32_nll": 255.2193449526094
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 256.9891950553283,
+            "float64_factor_nll": 256.9895783482787,
+            "float64_replayed_nll": 256.98957834827854,
+            "old_float32_nll": 256.9891950553283
+          }
+        },
+        "row": 671
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 217.8681835127063,
+            "float64_factor_nll": 217.86864829152427,
+            "float64_replayed_nll": 217.86864829152424,
+            "old_float32_nll": 217.8681835127063
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 212.95154425129294,
+            "float64_factor_nll": 212.95194332885478,
+            "float64_replayed_nll": 212.95194332885472,
+            "old_float32_nll": 212.95154425129294
+          }
+        },
+        "row": 2289
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 234.1999009330757,
+            "float64_factor_nll": 234.2003182540927,
+            "float64_replayed_nll": 234.20031825409268,
+            "old_float32_nll": 234.1999009330757
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 237.04836396989413,
+            "float64_factor_nll": 237.04875074050665,
+            "float64_replayed_nll": 237.04875074050665,
+            "old_float32_nll": 237.04836396989413
+          }
+        },
+        "row": 2381
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 276.4748823326081,
+            "float64_factor_nll": 276.47530959933005,
+            "float64_replayed_nll": 276.47530959933,
+            "old_float32_nll": 276.4748823326081
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 274.17303758487105,
+            "float64_factor_nll": 274.1734582825673,
+            "float64_replayed_nll": 274.1734582825672,
+            "old_float32_nll": 274.17303758487105
+          }
+        },
+        "row": 3321
+      }
+    ],
+    "HuggingFaceTB/SmolLM2-135M": [
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 227.79818930011243,
+            "float64_factor_nll": 227.79870122412012,
+            "float64_replayed_nll": 227.7987012241201,
+            "old_float32_nll": 227.79818930011243
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 227.33241353556514,
+            "float64_factor_nll": 227.33293290261108,
+            "float64_replayed_nll": 227.3329329026111,
+            "old_float32_nll": 227.33241353556514
+          }
+        },
+        "row": 671
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 136.66486712239566,
+            "float64_factor_nll": 136.66539163864456,
+            "float64_replayed_nll": 136.66539163864462,
+            "old_float32_nll": 136.66486712239566
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 137.20452944426506,
+            "float64_factor_nll": 137.20507037396717,
+            "float64_replayed_nll": 137.20507037396717,
+            "old_float32_nll": 137.20452944426506
+          }
+        },
+        "row": 2289
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 142.39556887184153,
+            "float64_factor_nll": 142.39612570520626,
+            "float64_replayed_nll": 142.39612570520626,
+            "old_float32_nll": 142.39556887184153
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 143.0679064244032,
+            "float64_factor_nll": 143.0684827552679,
+            "float64_replayed_nll": 143.06848275526787,
+            "old_float32_nll": 143.0679064244032
+          }
+        },
+        "row": 2381
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 191.77010535728186,
+            "float64_factor_nll": 191.7706330866158,
+            "float64_replayed_nll": 191.77063308661582,
+            "old_float32_nll": 191.77010535728186
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 196.30669524846599,
+            "float64_factor_nll": 196.3072260596207,
+            "float64_replayed_nll": 196.30722605962066,
+            "old_float32_nll": 196.30669524846599
+          }
+        },
+        "row": 3321
+      }
+    ],
+    "openai-community/gpt2": [
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 236.91633303905837,
+            "float64_factor_nll": 236.9167545498424,
+            "float64_replayed_nll": 236.91675454984247,
+            "old_float32_nll": 236.91633303905837
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 236.98917902749963,
+            "float64_factor_nll": 236.98960246200753,
+            "float64_replayed_nll": 236.9896024620076,
+            "old_float32_nll": 236.98917902749963
+          }
+        },
+        "row": 671
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 191.10075610107742,
+            "float64_factor_nll": 191.10122356553282,
+            "float64_replayed_nll": 191.10122356553273,
+            "old_float32_nll": 191.10075610107742
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 191.71527274139225,
+            "float64_factor_nll": 191.71572508967307,
+            "float64_replayed_nll": 191.71572508967307,
+            "old_float32_nll": 191.71527274139225
+          }
+        },
+        "row": 2289
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 205.1230211253278,
+            "float64_factor_nll": 205.12345868125195,
+            "float64_replayed_nll": 205.12345868125198,
+            "old_float32_nll": 205.1230211253278
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 204.9429198736325,
+            "float64_factor_nll": 204.9433713603923,
+            "float64_replayed_nll": 204.9433713603923,
+            "old_float32_nll": 204.9429198736325
+          }
+        },
+        "row": 2381
+      },
+      {
+        "methods": {
+          "lora_last_projection": {
+            "float32_replayed_nll": 221.5408755838871,
+            "float64_factor_nll": 221.54137933630423,
+            "float64_replayed_nll": 221.5413793363043,
+            "old_float32_nll": 221.5408755838871
+          },
+          "soft_prompt": {
+            "float32_replayed_nll": 220.05761650204659,
+            "float64_factor_nll": 220.05812494983908,
+            "float64_replayed_nll": 220.05812494983905,
+            "old_float32_nll": 220.05761650204659
+          }
+        },
+        "row": 3321
+      }
+    ]
+  },
+  "schema": "prlm.admitted-factor-replay.v1"
+}

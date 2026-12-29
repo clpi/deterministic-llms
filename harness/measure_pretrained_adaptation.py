@@ -60,7 +60,7 @@ def cache_eval(logits,ids,prefix_stop,fit_stop):
     return {"nll_sum":sum(losses),"count":len(losses),"correct":correct,
             "loss_micro":[round(v*1_000_000) for v in losses],"mixture":w}
 
-def gradient_baseline(model,ids,fit_stop,prefix_stop,method):
+def gradient_baseline(model,ids,fit_stop,prefix_stop,method,*,return_logits=False):
     """Two-step Adam on rank-4 last-projection LoRA or four virtual embeddings.
     Compare each state on observed guard; keep original model as an anchor.
     No original parameters receive gradients or updates.
@@ -112,10 +112,11 @@ def gradient_baseline(model,ids,fit_stop,prefix_stop,method):
         logits=row[:,prefix_stop-1:-1]
         targets=ids[:,prefix_stop:]
         loss=F.cross_entropy(logits.reshape(-1,logits.shape[-1]),targets.flatten(),reduction="none")
-    return {"nll_sum":float(loss.double().sum()),"count":targets.numel(),
+    metric={"nll_sum":float(loss.double().sum()),"count":targets.numel(),
             "correct":int((logits.argmax(-1)==targets).sum()),"loss_micro":[round(float(v)*1e6) for v in loss],
             "admitted":selection is not None,"guard":choices,
             "work":{"candidate_forwards":3,"gradient_forwards":2,"backwards":2,"heldout_forwards":1}}
+    return (metric,row) if return_logits else metric
 
 def measure_method(model,ids,method,realizers,fit_stop,prefix_stop):
     start=time.perf_counter()

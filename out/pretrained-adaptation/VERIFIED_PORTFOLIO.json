@@ -1,0 +1,3315 @@
+{
+  "domain": [
+    [
+      -3,
+      3
+    ],
+    [
+      -3,
+      3
+    ]
+  ],
+  "models": {
+    "EleutherAI/pythia-70m": {
+      "files": {
+        "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+        "identity.json": "eecf807952f2f58465d3d98c903728787f89f8bb50bb7f52616ddf167b5994c1",
+        "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+        "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+        "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      },
+      "parameters": 70426624,
+      "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+      "summary": {
+        "frozen": {
+          "1": 1,
+          "2": 1,
+          "4": 3,
+          "6": 6
+        },
+        "portfolio_readout": {
+          "1": 1,
+          "2": 1,
+          "4": 3,
+          "6": 6
+        },
+        "projection_portfolio": {
+          "1": 1,
+          "2": 1,
+          "4": 3,
+          "6": 6
+        }
+      },
+      "tasks": [
+        {
+          "labels": [
+            [
+              329
+            ],
+            [
+              378
+            ],
+            [
+              330
+            ],
+            [
+              399
+            ],
+            [
+              444
+            ],
+            [
+              401
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.007620788113036469,
+                0.001016487873211347,
+                0.0015966241755465392,
+                0.0006362571742764301,
+                0.0014438390492325986,
+                0.001667131359548209
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 4.876875487724103,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.396650878349103,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.439863768974103,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.540449706474103,
+                    "passed": false,
+                    "tokens": [
+                      444
+                    ]
+                  },
+                  {
+                    "nll": 6.891401854911603,
+                    "passed": true,
+                    "tokens": [
+                      378
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.891401854911603,
+                "status": "accepted",
+                "tokens": [
+                  378
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.006939213244870549,
+                0.0008779368501477526,
+                0.0013935330965091594,
+                0.0005439928801416359,
+                0.0012571627938483612,
+                0.0014565887213814752
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 4.970566876182183,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.531658069323526,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.575912960689825,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.678897847936024,
+                    "passed": false,
+                    "tokens": [
+                      444
+                    ]
+                  },
+                  {
+                    "nll": 7.037935891576734,
+                    "passed": true,
+                    "tokens": [
+                      378
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 7.037935891576734,
+                "status": "accepted",
+                "tokens": [
+                  378
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.0071863821642569135,
+                0.0009394175004908597,
+                0.0014815430536033406,
+                0.0005857863892024633,
+                0.0013385587517523582,
+                0.001547535261170792
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 4.9355674099268825,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.471091767771229,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.514671130553917,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.616161802241089,
+                    "passed": false,
+                    "tokens": [
+                      444
+                    ]
+                  },
+                  {
+                    "nll": 6.970250555110309,
+                    "passed": true,
+                    "tokens": [
+                      378
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.970250555110309,
+                "status": "accepted",
+                "tokens": [
+                  378
+                ]
+              }
+            }
+          },
+          "order": [
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the sum of x and y.\nA. x - y\nB. x + y\nC. min(x,y)\nD. max(x,y)\nE. x * y\nF. y - x\nAnswer:",
+          "task": 0,
+          "work": {
+            "layer_calls": 6,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              329
+            ],
+            [
+              378
+            ],
+            [
+              330
+            ],
+            [
+              399
+            ],
+            [
+              444
+            ],
+            [
+              401
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.004545765516561151,
+                0.0017150885271594411,
+                0.0022431863119231764,
+                0.0008181008378028185,
+                0.0009344145401632359,
+                0.0024104096923262706
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.393559135049015,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.027958549111514,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.099857963174015,
+                    "passed": true,
+                    "tokens": [
+                      330
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.099857963174015,
+                "status": "accepted",
+                "tokens": [
+                  330
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.004167525188750798,
+                0.0015237541940742669,
+                0.0020093729900489115,
+                0.0007117065963437046,
+                0.0008158321404686206,
+                0.0021640407241600105
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.4804328992662175,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.13577809924706,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.20993255082549,
+                    "passed": true,
+                    "tokens": [
+                      330
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.20993255082549,
+                "status": "accepted",
+                "tokens": [
+                  330
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.004387630308706348,
+                0.0016358575985429753,
+                0.002146304015084971,
+                0.0007741205357031667,
+                0.0008854104988238694,
+                0.002308306223210752
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.428965990641138,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.071241260103247,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.144007978877678,
+                    "passed": true,
+                    "tokens": [
+                      330
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.144007978877678,
+                "status": "accepted",
+                "tokens": [
+                  330
+                ]
+              }
+            }
+          },
+          "order": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4
+          ],
+          "prompt": "Choose the correct function expression.\nSubtract y from x.\nA. x * y\nB. y - x\nC. x - y\nD. x + y\nE. min(x,y)\nF. max(x,y)\nAnswer:",
+          "task": 1,
+          "work": {
+            "layer_calls": 6,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              329
+            ],
+            [
+              378
+            ],
+            [
+              330
+            ],
+            [
+              399
+            ],
+            [
+              444
+            ],
+            [
+              401
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.006825458606543939,
+                0.0022681736849497866,
+                0.0024003524688679654,
+                0.0009786304269585589,
+                0.0009363268531285728,
+                0.001828768761236725
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 4.98709574507059,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.03213969038309,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.08878031538309,
+                    "passed": false,
+                    "tokens": [
+                      378
+                    ]
+                  },
+                  {
+                    "nll": 6.30411234663309,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.92935648725809,
+                    "passed": true,
+                    "tokens": [
+                      399
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.92935648725809,
+                "status": "accepted",
+                "tokens": [
+                  399
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.0054651680195983215,
+                0.0016027399028927776,
+                0.0017067114189402287,
+                0.0006323746442942818,
+                0.0006022897721995466,
+                0.0012623526564118546
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.209360413160493,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.373186906907332,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.436040674980874,
+                    "passed": false,
+                    "tokens": [
+                      378
+                    ]
+                  },
+                  {
+                    "nll": 6.674778111418234,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 7.366028547844079,
+                    "passed": true,
+                    "tokens": [
+                      399
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 7.366028547844079,
+                "status": "accepted",
+                "tokens": [
+                  399
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.005979083036685757,
+                0.0018511338446426063,
+                0.0019657274764423183,
+                0.0007610108626094732,
+                0.0007263875482548167,
+                0.00147339942893499
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.119488061123986,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.231892885155332,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.291956938635655,
+                    "passed": false,
+                    "tokens": [
+                      378
+                    ]
+                  },
+                  {
+                    "nll": 6.5201830112987835,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 7.180862926079005,
+                    "passed": true,
+                    "tokens": [
+                      399
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 7.180862926079005,
+                "status": "accepted",
+                "tokens": [
+                  399
+                ]
+              }
+            }
+          },
+          "order": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "prompt": "Choose the correct function expression.\nSubtract x from y.\nA. min(x,y)\nB. max(x,y)\nC. x * y\nD. y - x\nE. x - y\nF. x + y\nAnswer:",
+          "task": 2,
+          "work": {
+            "layer_calls": 6,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              329
+            ],
+            [
+              378
+            ],
+            [
+              330
+            ],
+            [
+              399
+            ],
+            [
+              444
+            ],
+            [
+              401
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.00675085492177302,
+                0.0011564869578645125,
+                0.0019034688669206466,
+                0.0005119991006136412,
+                0.001130386689113834,
+                0.0021629770965921184
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 4.998086127040291,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.136269720790291,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.264077337977791,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.762368353602791,
+                    "passed": false,
+                    "tokens": [
+                      378
+                    ]
+                  },
+                  {
+                    "nll": 6.785195502040291,
+                    "passed": true,
+                    "tokens": [
+                      444
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.785195502040291,
+                "status": "accepted",
+                "tokens": [
+                  444
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.006292760982796809,
+                0.0010412152942416843,
+                0.0017289774225716053,
+                0.00045499761025293023,
+                0.0010173208957108776,
+                0.0019693884803242885
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.068355356598856,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.230032200500325,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.360225130450911,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.867366695899034,
+                    "passed": false,
+                    "tokens": [
+                      378
+                    ]
+                  },
+                  {
+                    "nll": 6.890582680012917,
+                    "passed": true,
+                    "tokens": [
+                      444
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.890582680012917,
+                "status": "accepted",
+                "tokens": [
+                  444
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.006464224270751465,
+                0.0010934340452089003,
+                0.0018056371054466392,
+                0.00048177504368072596,
+                0.0010686313236339218,
+                0.0020536335233106596
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.0414722630138105,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.188144604372944,
+                    "passed": false,
+                    "tokens": [
+                      401
+                    ]
+                  },
+                  {
+                    "nll": 6.316841782469044,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.818432034976141,
+                    "passed": false,
+                    "tokens": [
+                      378
+                    ]
+                  },
+                  {
+                    "nll": 6.841376586092822,
+                    "passed": true,
+                    "tokens": [
+                      444
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.841376586092822,
+                "status": "accepted",
+                "tokens": [
+                  444
+                ]
+              }
+            }
+          },
+          "order": [
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the product of x and y.\nA. x - y\nB. x + y\nC. min(x,y)\nD. max(x,y)\nE. x * y\nF. y - x\nAnswer:",
+          "task": 3,
+          "work": {
+            "layer_calls": 6,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              329
+            ],
+            [
+              378
+            ],
+            [
+              330
+            ],
+            [
+              399
+            ],
+            [
+              444
+            ],
+            [
+              401
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.00609399089803211,
+                0.0010755219908972424,
+                0.0021073127098155276,
+                0.0006450519956045282,
+                0.0011167288843051493,
+                0.0021029441587242606
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.100452092014729,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.162341740452229,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.164416935764729,
+                    "passed": true,
+                    "tokens": [
+                      401
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.164416935764729,
+                "status": "accepted",
+                "tokens": [
+                  401
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.005762337224023444,
+                0.0009988674956451413,
+                0.001969600060688453,
+                0.0005964674831493331,
+                0.0010374865155726026,
+                0.0019654762189993
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.156412118516307,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.229924771721508,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.232020712387308,
+                    "passed": true,
+                    "tokens": [
+                      401
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.232020712387308,
+                "status": "accepted",
+                "tokens": [
+                  401
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.005883407538194122,
+                0.0010327469041813801,
+                0.0020278684561713754,
+                0.0006185310375901501,
+                0.0010724711736058775,
+                0.002023511217791691
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 5.135619171626267,
+                    "passed": false,
+                    "tokens": [
+                      329
+                    ]
+                  },
+                  {
+                    "nll": 6.20077005917777,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 6.202921049907016,
+                    "passed": true,
+                    "tokens": [
+                      401
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.202921049907016,
+                "status": "accepted",
+                "tokens": [
+                  401
+                ]
+              }
+            }
+          },
+          "order": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the larger of x and y.\nA. x * y\nB. y - x\nC. x - y\nD. x + y\nE. min(x,y)\nF. max(x,y)\nAnswer:",
+          "task": 4,
+          "work": {
+            "layer_calls": 6,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              329
+            ],
+            [
+              378
+            ],
+            [
+              330
+            ],
+            [
+              399
+            ],
+            [
+              444
+            ],
+            [
+              401
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.0073472528647788434,
+                0.0013602669614284622,
+                0.0022967261286706434,
+                0.0008528975029765516,
+                0.0012005779261267616,
+                0.0020766929047812783
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 4.913428795517065,
+                    "passed": true,
+                    "tokens": [
+                      329
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 4.913428795517065,
+                "status": "accepted",
+                "tokens": [
+                  329
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.006853931288030203,
+                0.0012114341537365104,
+                0.002072547050442729,
+                0.000751357390779149,
+                0.0010660274916603463,
+                0.0018690990376311557
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 4.9829328806704,
+                    "passed": true,
+                    "tokens": [
+                      329
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 4.9829328806704,
+                "status": "accepted",
+                "tokens": [
+                  329
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.007135793215851281,
+                0.0012991099376101225,
+                0.002203969738691615,
+                0.0008113185382185243,
+                0.0011452988601925221,
+                0.001990769095857899
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 4.942631861723603,
+                    "passed": true,
+                    "tokens": [
+                      329
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 4.942631861723603,
+                "status": "accepted",
+                "tokens": [
+                  329
+                ]
+              }
+            }
+          },
+          "order": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the smaller of x and y.\nA. min(x,y)\nB. max(x,y)\nC. x * y\nD. y - x\nE. x - y\nF. x + y\nAnswer:",
+          "task": 5,
+          "work": {
+            "layer_calls": 6,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        }
+      ],
+      "weight_sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15"
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "files": {
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "identity.json": "d526795eab9a85e1fee9c4dd231f6c5f11579a1a535d3ce2b1f5259842b2886c",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+      },
+      "parameters": 134515008,
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "summary": {
+        "frozen": {
+          "1": 1,
+          "2": 2,
+          "4": 4,
+          "6": 6
+        },
+        "portfolio_readout": {
+          "1": 1,
+          "2": 2,
+          "4": 4,
+          "6": 6
+        },
+        "projection_portfolio": {
+          "1": 1,
+          "2": 2,
+          "4": 4,
+          "6": 6
+        }
+      },
+      "tasks": [
+        {
+          "labels": [
+            [
+              330
+            ],
+            [
+              389
+            ],
+            [
+              340
+            ],
+            [
+              422
+            ],
+            [
+              414
+            ],
+            [
+              426
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.16041379814622123,
+                0.13550464933257939,
+                0.19471215802560257,
+                0.21217273434030237,
+                0.05972667473092626,
+                0.03800468535680481
+              ],
+              "rank": 4,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.550354551442854,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6362329236352366,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.8299985638940257,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 1.998749326833479,
+                    "passed": true,
+                    "tokens": [
+                      389
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.998749326833479,
+                "status": "accepted",
+                "tokens": [
+                  389
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.16428430486841497,
+                0.13756503821092922,
+                0.20147030731493457,
+                0.22055674110920176,
+                0.05826251181415831,
+                0.0363293008143161
+              ],
+              "rank": 4,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.511600287905308,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6021132666922295,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.8061567857787768,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 1.983658468536799,
+                    "passed": true,
+                    "tokens": [
+                      389
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.983658468536799,
+                "status": "accepted",
+                "tokens": [
+                  389
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.16166785416172427,
+                0.1360293077131523,
+                0.1971746402862552,
+                0.21531693923807058,
+                0.05889191203221675,
+                0.037138780653310985
+              ],
+              "rank": 4,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.535644200335284,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6236654440372376,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.8222113314094872,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 1.9948849185715944,
+                    "passed": true,
+                    "tokens": [
+                      389
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.9948849185715944,
+                "status": "accepted",
+                "tokens": [
+                  389
+                ]
+              }
+            }
+          },
+          "order": [
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the sum of x and y.\nA. x - y\nB. x + y\nC. min(x,y)\nD. max(x,y)\nE. x * y\nF. y - x\nAnswer:",
+          "task": 0,
+          "work": {
+            "layer_calls": 30,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              330
+            ],
+            [
+              389
+            ],
+            [
+              340
+            ],
+            [
+              422
+            ],
+            [
+              414
+            ],
+            [
+              426
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.1619938582099635,
+                0.1520567066146834,
+                0.1732581926184564,
+                0.19565026760292614,
+                0.05199118973799361,
+                0.04703117503916324
+              ],
+              "rank": 2,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.6314265625631643,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.7529723541891409,
+                    "passed": true,
+                    "tokens": [
+                      340
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.7529723541891409,
+                "status": "accepted",
+                "tokens": [
+                  340
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.16354005989261375,
+                0.15326801771915483,
+                0.17520581438800792,
+                0.198460034644755,
+                0.05114867022823461,
+                0.04617377359171988
+              ],
+              "rank": 2,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.6171675359281086,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.7417939138843632,
+                    "passed": true,
+                    "tokens": [
+                      340
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.7417939138843632,
+                "status": "accepted",
+                "tokens": [
+                  340
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.16213995636200498,
+                0.1521024770585992,
+                0.17354250292419326,
+                0.19622086754770146,
+                0.05149864748140834,
+                0.04654662180799249
+              ],
+              "rank": 2,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.6285143789555683,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.7513327359698883,
+                    "passed": true,
+                    "tokens": [
+                      340
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.7513327359698883,
+                "status": "accepted",
+                "tokens": [
+                  340
+                ]
+              }
+            }
+          },
+          "order": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4
+          ],
+          "prompt": "Choose the correct function expression.\nSubtract y from x.\nA. x * y\nB. y - x\nC. x - y\nD. x + y\nE. min(x,y)\nF. max(x,y)\nAnswer:",
+          "task": 1,
+          "work": {
+            "layer_calls": 30,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              330
+            ],
+            [
+              389
+            ],
+            [
+              340
+            ],
+            [
+              422
+            ],
+            [
+              414
+            ],
+            [
+              426
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.17017992491244144,
+                0.15739700589248012,
+                0.18874315885321982,
+                0.1957657108362783,
+                0.05989781956406183,
+                0.040196622974702584
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.630836687631845,
+                    "passed": true,
+                    "tokens": [
+                      422
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.630836687631845,
+                "status": "accepted",
+                "tokens": [
+                  422
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.17618210161090844,
+                0.16207031696572402,
+                0.19681863198214178,
+                0.20466728444785967,
+                0.05790205154953128,
+                0.03793145307670067
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.5863696210327756,
+                    "passed": true,
+                    "tokens": [
+                      422
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.5863696210327756,
+                "status": "accepted",
+                "tokens": [
+                  422
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.17264026541996919,
+                0.15925799002689603,
+                0.19217583767313864,
+                0.1995839900575945,
+                0.05877744926451866,
+                0.038995103079424526
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.61152012845407,
+                    "passed": true,
+                    "tokens": [
+                      422
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.61152012845407,
+                "status": "accepted",
+                "tokens": [
+                  422
+                ]
+              }
+            }
+          },
+          "order": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "prompt": "Choose the correct function expression.\nSubtract x from y.\nA. min(x,y)\nB. max(x,y)\nC. x * y\nD. y - x\nE. x - y\nF. x + y\nAnswer:",
+          "task": 2,
+          "work": {
+            "layer_calls": 30,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              330
+            ],
+            [
+              389
+            ],
+            [
+              340
+            ],
+            [
+              422
+            ],
+            [
+              414
+            ],
+            [
+              426
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.16186324385165227,
+                0.13470272548115503,
+                0.19223679019766207,
+                0.2113056542785528,
+                0.058514510688652585,
+                0.03847915967405858
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.5544495952361252,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6490273845427657,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.8210034740203052,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 2.0046849620574143,
+                    "passed": false,
+                    "tokens": [
+                      389
+                    ]
+                  },
+                  {
+                    "nll": 2.838480509542766,
+                    "passed": true,
+                    "tokens": [
+                      414
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 2.838480509542766,
+                "status": "accepted",
+                "tokens": [
+                  414
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.16656316764949988,
+                0.13716452698015882,
+                0.19981732536426794,
+                0.22087513685125978,
+                0.05696965967833528,
+                0.03669035034384207
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.5101577287555539,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6103517029922105,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.7923806562277562,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 1.9865741468273872,
+                    "passed": false,
+                    "tokens": [
+                      389
+                    ]
+                  },
+                  {
+                    "nll": 2.865236439207249,
+                    "passed": true,
+                    "tokens": [
+                      414
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 2.865236439207249,
+                "status": "accepted",
+                "tokens": [
+                  414
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.16355930451257397,
+                0.13545845545068283,
+                0.19518470854935824,
+                0.21511687788973283,
+                0.057642343259745696,
+                0.03755005121585101
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.5365737804694801,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6338089454212745,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.8105796356800261,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 1.9990902875143142,
+                    "passed": false,
+                    "tokens": [
+                      389
+                    ]
+                  },
+                  {
+                    "nll": 2.853497855315835,
+                    "passed": true,
+                    "tokens": [
+                      414
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 2.853497855315835,
+                "status": "accepted",
+                "tokens": [
+                  414
+                ]
+              }
+            }
+          },
+          "order": [
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the product of x and y.\nA. x - y\nB. x + y\nC. min(x,y)\nD. max(x,y)\nE. x * y\nF. y - x\nAnswer:",
+          "task": 3,
+          "work": {
+            "layer_calls": 30,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              330
+            ],
+            [
+              389
+            ],
+            [
+              340
+            ],
+            [
+              422
+            ],
+            [
+              414
+            ],
+            [
+              426
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.1781065025844955,
+                0.14001754877028463,
+                0.19090334045922275,
+                0.19978432715333488,
+                0.044200050141824244,
+                0.052828943136272795
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.610516858520473,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6559880499267232,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.7253735784911763,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 1.965987515869106,
+                    "passed": false,
+                    "tokens": [
+                      389
+                    ]
+                  },
+                  {
+                    "nll": 2.940696072998012,
+                    "passed": true,
+                    "tokens": [
+                      426
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 2.940696072998012,
+                "status": "accepted",
+                "tokens": [
+                  426
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.1789626844512621,
+                0.14014959879816846,
+                0.1920399731892068,
+                0.20112560046142355,
+                0.043522459725683985,
+                0.05214006154845245
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.6038256881604427,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6500517349298696,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.7205779616263217,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 1.9650448640356692,
+                    "passed": false,
+                    "tokens": [
+                      389
+                    ]
+                  },
+                  {
+                    "nll": 2.9538216900315164,
+                    "passed": true,
+                    "tokens": [
+                      426
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 2.9538216900315164,
+                "status": "accepted",
+                "tokens": [
+                  426
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.17786829465152254,
+                0.13964146071376968,
+                0.1907599252232823,
+                0.19969621868190798,
+                0.043805921833498684,
+                0.05240375171194184
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.6109579737325863,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6567395775458875,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.7267119202523247,
+                    "passed": false,
+                    "tokens": [
+                      330
+                    ]
+                  },
+                  {
+                    "nll": 1.9686771362316253,
+                    "passed": false,
+                    "tokens": [
+                      389
+                    ]
+                  },
+                  {
+                    "nll": 2.9487770926619814,
+                    "passed": true,
+                    "tokens": [
+                      426
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 2.9487770926619814,
+                "status": "accepted",
+                "tokens": [
+                  426
+                ]
+              }
+            }
+          },
+          "order": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the larger of x and y.\nA. x * y\nB. y - x\nC. x - y\nD. x + y\nE. min(x,y)\nF. max(x,y)\nAnswer:",
+          "task": 4,
+          "work": {
+            "layer_calls": 30,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              330
+            ],
+            [
+              389
+            ],
+            [
+              340
+            ],
+            [
+              422
+            ],
+            [
+              414
+            ],
+            [
+              426
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.18471265015337407,
+                0.14977957104251702,
+                0.2009194347859052,
+                0.1944156566554792,
+                0.04920006186872843,
+                0.04020972330882497
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.6048512732343256,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.6377568518476069,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6889539038495598,
+                    "passed": true,
+                    "tokens": [
+                      330
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.6889539038495598,
+                "status": "accepted",
+                "tokens": [
+                  330
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.18824082486519805,
+                0.15141405339757258,
+                0.2054346001211351,
+                0.19852703254464404,
+                0.04783185237830783,
+                0.03884087232600366
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.5826275432830748,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.616830004023105,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.6700331525858159,
+                    "passed": true,
+                    "tokens": [
+                      330
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.6700331525858159,
+                "status": "accepted",
+                "tokens": [
+                  330
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.1856347413621859,
+                0.1500343651733265,
+                0.202240414192581,
+                0.19558954156101957,
+                0.04848566102596157,
+                0.03951975645242947
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 1.598298120000717,
+                    "passed": false,
+                    "tokens": [
+                      340
+                    ]
+                  },
+                  {
+                    "nll": 1.6317369913128563,
+                    "passed": false,
+                    "tokens": [
+                      422
+                    ]
+                  },
+                  {
+                    "nll": 1.683974292083286,
+                    "passed": true,
+                    "tokens": [
+                      330
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 1.683974292083286,
+                "status": "accepted",
+                "tokens": [
+                  330
+                ]
+              }
+            }
+          },
+          "order": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the smaller of x and y.\nA. min(x,y)\nB. max(x,y)\nC. x * y\nD. y - x\nE. x - y\nF. x + y\nAnswer:",
+          "task": 5,
+          "work": {
+            "layer_calls": 30,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        }
+      ],
+      "weight_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+    },
+    "openai-community/gpt2": {
+      "files": {
+        "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+        "generation_config.json": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b",
+        "identity.json": "9aea3f05001c92d328948f927c7efd2d58ded15cbd92c94ba225de2b0b4b2f9e",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+        "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+        "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      "parameters": 124439808,
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "summary": {
+        "frozen": {
+          "1": 1,
+          "2": 2,
+          "4": 4,
+          "6": 6
+        },
+        "portfolio_readout": {
+          "1": 1,
+          "2": 2,
+          "4": 4,
+          "6": 6
+        },
+        "projection_portfolio": {
+          "1": 1,
+          "2": 2,
+          "4": 4,
+          "6": 6
+        }
+      },
+      "tasks": [
+        {
+          "labels": [
+            [
+              317
+            ],
+            [
+              347
+            ],
+            [
+              327
+            ],
+            [
+              360
+            ],
+            [
+              412
+            ],
+            [
+              376
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.03980529692733161,
+                0.0014860023543310458,
+                0.0015463419074716789,
+                0.0009080216396187674,
+                0.001412522262796781,
+                0.001367299432813489
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.223755286920828,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.471863197077078,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.511665748346609,
+                    "passed": true,
+                    "tokens": [
+                      347
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.511665748346609,
+                "status": "accepted",
+                "tokens": [
+                  347
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.04935133673859468,
+                0.0011333377208234494,
+                0.0011859702845199958,
+                0.0006466599377611104,
+                0.0010696608971952392,
+                0.0010307073986256044
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.0087904265678755,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.737194033931287,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.782588264720816,
+                    "passed": true,
+                    "tokens": [
+                      347
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.782588264720816,
+                "status": "accepted",
+                "tokens": [
+                  347
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.047243117410000736,
+                0.0012024207380645767,
+                0.0012564749587658723,
+                0.0006984332484177436,
+                0.0011369263781619706,
+                0.0010968011450884732
+              ],
+              "rank": 3,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.052448298932719,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.679445130533877,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.723418472448213,
+                    "passed": true,
+                    "tokens": [
+                      347
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.723418472448213,
+                "status": "accepted",
+                "tokens": [
+                  347
+                ]
+              }
+            }
+          },
+          "order": [
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the sum of x and y.\nA. x - y\nB. x + y\nC. min(x,y)\nD. max(x,y)\nE. x * y\nF. y - x\nAnswer:",
+          "task": 0,
+          "work": {
+            "layer_calls": 12,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              317
+            ],
+            [
+              347
+            ],
+            [
+              327
+            ],
+            [
+              360
+            ],
+            [
+              412
+            ],
+            [
+              376
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.024911641862293717,
+                0.0010191820562992723,
+                0.0010430090324456784,
+                0.0006702035583371172,
+                0.0008657806578202938,
+                0.001038657410630523
+              ],
+              "rank": 2,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.692420040105998,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.865645442938029,
+                    "passed": true,
+                    "tokens": [
+                      327
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.865645442938029,
+                "status": "accepted",
+                "tokens": [
+                  327
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.02757168985252746,
+                0.0007832324089073174,
+                0.0008034459222156756,
+                0.0004937129900838573,
+                0.0006543776045473839,
+                0.0007997504333656169
+              ],
+              "rank": 2,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.5909657626609266,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 7.12660067783238,
+                    "passed": true,
+                    "tokens": [
+                      327
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 7.12660067783238,
+                "status": "accepted",
+                "tokens": [
+                  327
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.026187018822106077,
+                0.000878963893638953,
+                0.0009005829771726311,
+                0.0005661151014059852,
+                0.0007406042218221212,
+                0.0008967370416986369
+              ],
+              "rank": 2,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.6424914558034422,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 7.012468251926973,
+                    "passed": true,
+                    "tokens": [
+                      327
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 7.012468251926973,
+                "status": "accepted",
+                "tokens": [
+                  327
+                ]
+              }
+            }
+          },
+          "order": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4
+          ],
+          "prompt": "Choose the correct function expression.\nSubtract y from x.\nA. x * y\nB. y - x\nC. x - y\nD. x + y\nE. min(x,y)\nF. max(x,y)\nAnswer:",
+          "task": 1,
+          "work": {
+            "layer_calls": 12,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              317
+            ],
+            [
+              347
+            ],
+            [
+              327
+            ],
+            [
+              360
+            ],
+            [
+              412
+            ],
+            [
+              376
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.030541773706792008,
+                0.0013349884588582017,
+                0.001331641745309372,
+                0.0008805308565265422,
+                0.001124224453354139,
+                0.0012378788008275358
+              ],
+              "rank": 6,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.4886599027251415,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.618832632217329,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.62134270301811,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.694356008682172,
+                    "passed": false,
+                    "tokens": [
+                      376
+                    ]
+                  },
+                  {
+                    "nll": 6.790661855850142,
+                    "passed": false,
+                    "tokens": [
+                      412
+                    ]
+                  },
+                  {
+                    "nll": 7.034985586318891,
+                    "passed": true,
+                    "tokens": [
+                      360
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 7.034985586318891,
+                "status": "accepted",
+                "tokens": [
+                  360
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.03687126371448894,
+                0.0010210409359433263,
+                0.0010181274496472025,
+                0.0006360510365025769,
+                0.0008396963811257984,
+                0.0009369358444648379
+              ],
+              "rank": 6,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.300322792452585,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.886932646633393,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.8897901725730915,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.972895747157653,
+                    "passed": false,
+                    "tokens": [
+                      376
+                    ]
+                  },
+                  {
+                    "nll": 7.082470182506803,
+                    "passed": false,
+                    "tokens": [
+                      412
+                    ]
+                  },
+                  {
+                    "nll": 7.360231751770462,
+                    "passed": true,
+                    "tokens": [
+                      360
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 7.360231751770462,
+                "status": "accepted",
+                "tokens": [
+                  360
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.035010056961665384,
+                0.0011006872634958427,
+                0.0010976766029345073,
+                0.0006987922701767908,
+                0.0009123212072970737,
+                0.0010135506338290504
+              ],
+              "rank": 6,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.352119917005593,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.811820509278479,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.8145595121246485,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.894295633942693,
+                    "passed": false,
+                    "tokens": [
+                      376
+                    ]
+                  },
+                  {
+                    "nll": 6.9995184289145165,
+                    "passed": false,
+                    "tokens": [
+                      412
+                    ]
+                  },
+                  {
+                    "nll": 7.266157041332823,
+                    "passed": true,
+                    "tokens": [
+                      360
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 7.266157041332823,
+                "status": "accepted",
+                "tokens": [
+                  360
+                ]
+              }
+            }
+          },
+          "order": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "prompt": "Choose the correct function expression.\nSubtract x from y.\nA. min(x,y)\nB. max(x,y)\nC. x * y\nD. y - x\nE. x - y\nF. x + y\nAnswer:",
+          "task": 2,
+          "work": {
+            "layer_calls": 12,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              317
+            ],
+            [
+              347
+            ],
+            [
+              327
+            ],
+            [
+              360
+            ],
+            [
+              412
+            ],
+            [
+              376
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.04043313695700044,
+                0.0014565294702616216,
+                0.0016975630758738667,
+                0.0008999951599660313,
+                0.0013841265448783055,
+                0.0013744348312628558
+              ],
+              "rank": 4,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.2081056085051007,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.378561541122289,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.531698748153539,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.5826859918058815,
+                    "passed": true,
+                    "tokens": [
+                      412
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.5826859918058815,
+                "status": "accepted",
+                "tokens": [
+                  412
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.05054735315387983,
+                0.0010709373629641367,
+                0.0012781749457551447,
+                0.0006144234227325654,
+                0.001009699602409504,
+                0.0010015401416182792
+              ],
+              "rank": 4,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 2.984844695838471,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.6623220421331695,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.839220973854141,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.898102415724995,
+                    "passed": true,
+                    "tokens": [
+                      412
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.898102415724995,
+                "status": "accepted",
+                "tokens": [
+                  412
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.049149952341163226,
+                0.0011193880467482767,
+                0.0013306864619791288,
+                0.000650593824249239,
+                0.0010568013538460276,
+                0.0010484555383406177
+              ],
+              "rank": 4,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.0128794020504035,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.6220603330748595,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.7949731298307094,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.852508523676332,
+                    "passed": true,
+                    "tokens": [
+                      412
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.852508523676332,
+                "status": "accepted",
+                "tokens": [
+                  412
+                ]
+              }
+            }
+          },
+          "order": [
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the product of x and y.\nA. x - y\nB. x + y\nC. min(x,y)\nD. max(x,y)\nE. x * y\nF. y - x\nAnswer:",
+          "task": 3,
+          "work": {
+            "layer_calls": 12,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              317
+            ],
+            [
+              347
+            ],
+            [
+              327
+            ],
+            [
+              360
+            ],
+            [
+              412
+            ],
+            [
+              376
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.032682101981696056,
+                0.0010630130471774414,
+                0.0012561049674507442,
+                0.000657205775175855,
+                0.0010675644448084518,
+                0.001048722573980568
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.420927690933447,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.679739641617041,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.842375444839697,
+                    "passed": false,
+                    "tokens": [
+                      412
+                    ]
+                  },
+                  {
+                    "nll": 6.846647905777197,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.860182451675635,
+                    "passed": true,
+                    "tokens": [
+                      376
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.860182451675635,
+                "status": "accepted",
+                "tokens": [
+                  376
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.03497198553246284,
+                0.000928291061402812,
+                0.0011058093606656073,
+                0.0005612434433494944,
+                0.0009324564491442047,
+                0.0009152188287393769
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.3532079513527338,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.807177759034227,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.9776881108675495,
+                    "passed": false,
+                    "tokens": [
+                      412
+                    ]
+                  },
+                  {
+                    "nll": 6.982165230600963,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.9963473641900364,
+                    "passed": true,
+                    "tokens": [
+                      376
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.9963473641900364,
+                "status": "accepted",
+                "tokens": [
+                  376
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.0334437604650513,
+                0.0009927894598588923,
+                0.0011771696082085276,
+                0.0006080527308189146,
+                0.0009971796429922885,
+                0.0009792413331144365
+              ],
+              "rank": 5,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.3978900429897,
+                    "passed": false,
+                    "tokens": [
+                      317
+                    ]
+                  },
+                  {
+                    "nll": 6.744642358954422,
+                    "passed": false,
+                    "tokens": [
+                      327
+                    ]
+                  },
+                  {
+                    "nll": 6.910579620690624,
+                    "passed": false,
+                    "tokens": [
+                      412
+                    ]
+                  },
+                  {
+                    "nll": 6.9149919407107205,
+                    "passed": false,
+                    "tokens": [
+                      347
+                    ]
+                  },
+                  {
+                    "nll": 6.9287324359916465,
+                    "passed": true,
+                    "tokens": [
+                      376
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 6.9287324359916465,
+                "status": "accepted",
+                "tokens": [
+                  376
+                ]
+              }
+            }
+          },
+          "order": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the larger of x and y.\nA. x * y\nB. y - x\nC. x - y\nD. x + y\nE. min(x,y)\nF. max(x,y)\nAnswer:",
+          "task": 4,
+          "work": {
+            "layer_calls": 12,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        },
+        {
+          "labels": [
+            [
+              317
+            ],
+            [
+              347
+            ],
+            [
+              327
+            ],
+            [
+              360
+            ],
+            [
+              412
+            ],
+            [
+              376
+            ]
+          ],
+          "methods": {
+            "frozen": {
+              "labels": [
+                0.039556866114972625,
+                0.001510525506512861,
+                0.0014207406369628037,
+                0.0008226067049173474,
+                0.0013071411634384261,
+                0.001280773665751888
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.2300159938950883,
+                    "passed": true,
+                    "tokens": [
+                      317
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 3.2300159938950883,
+                "status": "accepted",
+                "tokens": [
+                  317
+                ]
+              }
+            },
+            "portfolio_readout": {
+              "labels": [
+                0.04317881665405942,
+                0.00136767655225116,
+                0.0012827330758507613,
+                0.0007248349105816946,
+                0.001175660081504467,
+                0.0011508744762844369
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.1424052592256206,
+                    "passed": true,
+                    "tokens": [
+                      317
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 3.1424052592256206,
+                "status": "accepted",
+                "tokens": [
+                  317
+                ]
+              }
+            },
+            "projection_portfolio": {
+              "labels": [
+                0.04061975779819458,
+                0.001438267657082751,
+                0.0013512569146885743,
+                0.0007752507185209481,
+                0.0012415984519381779,
+                0.0012161587374932305
+              ],
+              "rank": 1,
+              "search": {
+                "checks": [
+                  {
+                    "nll": 3.2035006854721315,
+                    "passed": true,
+                    "tokens": [
+                      317
+                    ]
+                  }
+                ],
+                "expanded": 1,
+                "nll": 3.2035006854721315,
+                "status": "accepted",
+                "tokens": [
+                  317
+                ]
+              }
+            }
+          },
+          "order": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "prompt": "Choose the correct function expression.\nReturn the smaller of x and y.\nA. min(x,y)\nB. max(x,y)\nC. x * y\nD. y - x\nE. x - y\nF. x + y\nAnswer:",
+          "task": 5,
+          "work": {
+            "layer_calls": 12,
+            "readouts": 1,
+            "states": 1,
+            "temperature_factors": 3
+          }
+        }
+      ],
+      "weight_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+    }
+  },
+  "programs": [
+    "x + y",
+    "x - y",
+    "y - x",
+    "x * y",
+    "max(x,y)",
+    "min(x,y)"
+  ],
+  "schema": "prlm.verified-portfolio.v1",
+  "tasks": [
+    "Return the sum of x and y.",
+    "Subtract y from x.",
+    "Subtract x from y.",
+    "Return the product of x and y.",
+    "Return the larger of x and y.",
+    "Return the smaller of x and y."
+  ]
+}

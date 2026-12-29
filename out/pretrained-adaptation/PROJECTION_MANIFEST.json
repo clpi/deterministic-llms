@@ -1,0 +1,284 @@
+{
+  "configs": [
+    [
+      0.0,
+      0.2,
+      0.4
+    ],
+    [
+      0.0,
+      0.2,
+      0.75
+    ],
+    [
+      0.0,
+      0.5,
+      0.4
+    ],
+    [
+      0.0,
+      0.5,
+      0.75
+    ]
+  ],
+  "development": {
+    "EleutherAI/pythia-70m": {
+      "identity": {
+        "files": {
+          "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+          "identity.json": "eecf807952f2f58465d3d98c903728787f89f8bb50bb7f52616ddf167b5994c1",
+          "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+          "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+          "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+        },
+        "parameters": 70426624,
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "weight_sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15"
+      },
+      "rows": [
+        {
+          "loss": [
+            306.05969892866545,
+            306.01596267153207,
+            306.25701341225437,
+            306.21601767186326
+          ],
+          "row": 1682
+        },
+        {
+          "loss": [
+            304.1129290986145,
+            304.9686059542865,
+            305.1137576667997,
+            305.95220351865413
+          ],
+          "row": 2215
+        },
+        {
+          "loss": [
+            232.54579924290016,
+            232.42367475454733,
+            232.51220966586467,
+            232.4023243763965
+          ],
+          "row": 3211
+        },
+        {
+          "loss": [
+            241.06831275563414,
+            241.13079561918605,
+            241.0784368642529,
+            241.13368888777578
+          ],
+          "row": 3579
+        }
+      ]
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "identity": {
+        "files": {
+          "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+          "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+          "identity.json": "d526795eab9a85e1fee9c4dd231f6c5f11579a1a535d3ce2b1f5259842b2886c",
+          "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+          "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+          "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+          "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+        },
+        "parameters": 134515008,
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "weight_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+      },
+      "rows": [
+        {
+          "loss": [
+            212.20763596736862,
+            212.0493868161984,
+            212.15680586958842,
+            211.99864830129718
+          ],
+          "row": 1682
+        },
+        {
+          "loss": [
+            194.05161750410971,
+            193.93156851812205,
+            195.05955970093694,
+            194.94144223344728
+          ],
+          "row": 2215
+        },
+        {
+          "loss": [
+            152.72027492663634,
+            152.2514496778231,
+            152.65997952822963,
+            152.18909456285908
+          ],
+          "row": 3211
+        },
+        {
+          "loss": [
+            169.39936455054237,
+            169.26258965264694,
+            168.9822286685802,
+            168.836513748025
+          ],
+          "row": 3579
+        }
+      ]
+    },
+    "openai-community/gpt2": {
+      "identity": {
+        "files": {
+          "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+          "generation_config.json": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b",
+          "identity.json": "9aea3f05001c92d328948f927c7efd2d58ded15cbd92c94ba225de2b0b4b2f9e",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+          "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+          "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+        },
+        "parameters": 124439808,
+        "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "weight_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+      },
+      "rows": [
+        {
+          "loss": [
+            257.1915516433855,
+            257.058916462669,
+            257.133773270303,
+            257.00092600518843
+          ],
+          "row": 1682
+        },
+        {
+          "loss": [
+            251.50037614889905,
+            252.02519618416258,
+            251.46581210596696,
+            252.03956155840555
+          ],
+          "row": 2215
+        },
+        {
+          "loss": [
+            194.35808929176645,
+            194.23807933645352,
+            194.2810404132234,
+            194.16777533089885
+          ],
+          "row": 3211
+        },
+        {
+          "loss": [
+            196.89459383184231,
+            196.90101560300516,
+            196.2846720312345,
+            196.29025982841796
+          ],
+          "row": 3579
+        }
+      ]
+    }
+  },
+  "end": 128,
+  "excluded_test_rows": [
+    106,
+    425,
+    622,
+    778,
+    988,
+    1343,
+    1351,
+    1782,
+    1866,
+    2179,
+    2198,
+    2294,
+    2302,
+    2303,
+    2380,
+    2624,
+    2654,
+    2662,
+    2712,
+    2714,
+    2721,
+    3330,
+    3377,
+    4339
+  ],
+  "fit": 40,
+  "models": {
+    "EleutherAI/pythia-70m": {
+      "file": "PROJECTION_pythia-70m.json",
+      "sha256": "1abbe94337ea5a36b0e862e2ce52c5e351d9da6021a254a90f2c65b03f3554ea"
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "file": "PROJECTION_SmolLM2-135M.json",
+      "sha256": "7e6e6df974808b140d34026cb1f41960c5eb9f6ffed5be203fc1635fdd4deaeb"
+    },
+    "openai-community/gpt2": {
+      "file": "PROJECTION_gpt2.json",
+      "sha256": "c0cd14f9b7934444d5d678e5965eae0e012e6304fc18fac59917a34b727ba1f1"
+    }
+  },
+  "primary_test_rows": [
+    622,
+    1351,
+    1866,
+    2294,
+    2380,
+    2662,
+    2714,
+    3330
+  ],
+  "projection": {
+    "bandwidth": 4.0,
+    "capacity": 64,
+    "gains": [
+      0.25,
+      1.0,
+      2.0
+    ],
+    "ridge": 0.5
+  },
+  "readout_config": [
+    0.0,
+    0.2,
+    0.65
+  ],
+  "schema": "prlm.causal-projection.results.v1",
+  "selected_config_index": 0,
+  "start": 64,
+  "test_rows": [
+    1151,
+    2261,
+    2384,
+    3310
+  ],
+  "test_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "threads": 2,
+  "timing_context": "concurrent with the preceding portfolio job; work and quality primary, wall times not isolated",
+  "validation_rows": [
+    1682,
+    2215,
+    3211,
+    3579
+  ],
+  "validation_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+  "validation_totals": [
+    2712.1102438903654,
+    2712.2572412506333,
+    2712.9852891972346,
+    2713.1684560232297
+  ],
+  "versions": {
+    "numpy": "2.6.0",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.52.4"
+  }
+}
