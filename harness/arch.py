@@ -12,6 +12,7 @@ measurements use:
                                    (KV for attention, state for SSM/RNN)
 """
 import numpy as np
+from parametric_activation import apply as activation
 
 D, H, HD, K, N, MAXLEN = 128, 4, 32, 4, 16, 512
 E = 2 * D            # SSM inner width
@@ -174,11 +175,11 @@ def ssm_full(xp, p, P, cfg, x):
     xz = x @ p[P + "win"]
     xi, z = xz[:, :E], xz[:, E:]
     buf = xp.concatenate([xp.zeros((K - 1, E), dtype=xp.float32), xi], axis=0)
-    u = silu(xp, sum(buf[k:k + T] * p[P + "conv"][k] for k in range(K)))
-    dt = softplus(xp, u @ p[P + "wdt"] + p[P + "bdt"])
+    u = activation(xp, cfg, P, "ssm.conv", sum(buf[k:k + T] * p[P + "conv"][k] for k in range(K)), lambda z: silu(xp, z))
+    dt = activation(xp, cfg, P, "ssm.dt", u @ p[P + "wdt"] + p[P + "bdt"], lambda z: softplus(xp, z))
     B, C = u @ p[P + "wB"], u @ p[P + "wC"]
     _, y = recur(xp, ssm_cell(xp, p, P), xp.zeros((E, N), dtype=xp.float32), (u, dt, B, C))
-    return (y * silu(xp, z)) @ p[P + "wout"]
+    return (y * activation(xp, cfg, P, "ssm.out", z, lambda v: silu(xp, v))) @ p[P + "wout"]
 
 
 def shift(xp, x):
@@ -207,39 +208,45 @@ def wkv_init(xp):
     return (z, z, z - 1e30)
 
 
-def rwkv_proj(xp, p, P, x, xx):
+def rwkv_proj(xp, p, P, x, xx, cfg=None):
+    cfg = {} if cfg is None else cfg
     k = (x * p[P + "mk"] + xx * (1 - p[P + "mk"])) @ p[P + "wk"]
     v = (x * p[P + "mv"] + xx * (1 - p[P + "mv"])) @ p[P + "wv"]
-    r = sigmoid(xp, (x * p[P + "mr"] + xx * (1 - p[P + "mr"])) @ p[P + "wr"])
+    r = activation(xp, cfg, P, "rwkv.read", (x * p[P + "mr"] + xx * (1 - p[P + "mr"])) @ p[P + "wr"], lambda z: sigmoid(xp, z))
     return k, v, r
 
 
 def rwkv_full(xp, p, P, cfg, x):
-    k, v, r = rwkv_proj(xp, p, P, x, shift(xp, x))
+    k, v, r = rwkv_proj(xp, p, P, x, shift(xp, x), cfg)
     _, o = recur(xp, wkv_cell(xp, p, P), wkv_init(xp), (k, v))
     return (r * o) @ p[P + "wo"]
 
 
-def gru_cell(xp, p, P):
+def gru_cell(xp, p, P, cfg=None):
+    cfg = {} if cfg is None else cfg
     def fn(h, inp):
         (gx,) = inp
         gh = h @ p[P + "U"]
-        z = sigmoid(xp, gx[:D] + gh[:D])
-        r = sigmoid(xp, gx[D:2 * D] + gh[D:2 * D])
-        n = xp.tanh(gx[2 * D:] + r * (gh[2 * D:] + p[P + "bu"]))
+        z = activation(xp, cfg, P, "gru.update", gx[:D] + gh[:D], lambda v: sigmoid(xp, v))
+        r = activation(xp, cfg, P, "gru.reset", gx[D:2 * D] + gh[D:2 * D], lambda v: sigmoid(xp, v))
+        n = activation(xp, cfg, P, "gru.candidate", gx[2 * D:] + r * (gh[2 * D:] + p[P + "bu"]), xp.tanh)
         h = (1 - z) * n + z * h
         return h, h
     return fn
 
 
-def lstm_cell(xp, p, P):
+def lstm_cell(xp, p, P, cfg=None):
+    cfg = {} if cfg is None else cfg
     def fn(st, inp):
         h, c = st
         (gx,) = inp
         g = gx + h @ p[P + "U"]
-        i, f, gg, o = sigmoid(xp, g[:D]), sigmoid(xp, g[D:2 * D]), xp.tanh(g[2 * D:3 * D]), sigmoid(xp, g[3 * D:])
+        i = activation(xp, cfg, P, "lstm.input", g[:D], lambda v: sigmoid(xp, v))
+        f = activation(xp, cfg, P, "lstm.forget", g[D:2 * D], lambda v: sigmoid(xp, v))
+        gg = activation(xp, cfg, P, "lstm.candidate", g[2 * D:3 * D], xp.tanh)
+        o = activation(xp, cfg, P, "lstm.output", g[3 * D:], lambda v: sigmoid(xp, v))
         c = f * c + i * gg
-        h = o * xp.tanh(c)
+        h = o * activation(xp, cfg, P, "lstm.state", c, xp.tanh)
         return (h, c), h
     return fn
 
@@ -248,9 +255,9 @@ def rnn_full(xp, p, P, cfg, x, kind):
     gx = x @ p[P + "W"] + p[P + "b"]
     z = xp.zeros(D, dtype=xp.float32)
     if kind == "gru":
-        _, y = recur(xp, gru_cell(xp, p, P), z, (gx,))
+        _, y = recur(xp, gru_cell(xp, p, P, cfg), z, (gx,))
     else:
-        _, y = recur(xp, lstm_cell(xp, p, P), (z, z), (gx,))
+        _, y = recur(xp, lstm_cell(xp, p, P, cfg), (z, z), (gx,))
     return y
 
 
@@ -258,22 +265,22 @@ def rnn_full(xp, p, P, cfg, x, kind):
 def ffn_apply(xp, p, P, cfg, x, xx=None):
     f = cfg["ffn"]
     if f == "gelu":
-        return gelu(xp, x @ p[P + "w1"] + p[P + "b1"]) @ p[P + "w2"] + p[P + "b2"]
+        return activation(xp, cfg, P, "ffn.gelu", x @ p[P + "w1"] + p[P + "b1"], lambda v: gelu(xp, v)) @ p[P + "w2"] + p[P + "b2"]
     if f == "swiglu":
-        return (silu(xp, x @ p[P + "w1"]) * (x @ p[P + "w3"])) @ p[P + "w2"]
+        return (activation(xp, cfg, P, "ffn.swiglu", x @ p[P + "w1"], lambda v: silu(xp, v)) * (x @ p[P + "w3"])) @ p[P + "w2"]
     if f == "moe":
         lg = x @ p[P + "wr"]                                  # (T, NE)
         kk = cfg.get("topk", 2)
         thr = xp.sort(lg, axis=-1)[..., NE - kk:NE - kk + 1]
         lg = xp.where(lg >= thr, lg, -1e9)
         wt = softmax(xp, lg)                                  # zero outside top-2
-        h = silu(xp, xp.einsum("td,edf->tef", x, p[P + "e1"])) * xp.einsum("td,edf->tef", x, p[P + "e3"])
+        h = activation(xp, cfg, P, "ffn.expert", xp.einsum("td,edf->tef", x, p[P + "e1"]), lambda v: silu(xp, v)) * xp.einsum("td,edf->tef", x, p[P + "e3"])
         y = xp.einsum("tef,efd->ted", h, p[P + "e2"])
         return (wt[..., None] * y).sum(1)
     if f == "cmix":
         k = (x * p[P + "cmk"] + xx * (1 - p[P + "cmk"])) @ p[P + "ck"]
-        r = sigmoid(xp, (x * p[P + "cmr"] + xx * (1 - p[P + "cmr"])) @ p[P + "cr"])
-        return r * ((xp.maximum(k, 0) ** 2) @ p[P + "cv"])
+        r = activation(xp, cfg, P, "ffn.cmix.read", (x * p[P + "cmr"] + xx * (1 - p[P + "cmr"])) @ p[P + "cr"], lambda v: sigmoid(xp, v))
+        return r * (activation(xp, cfg, P, "ffn.cmix.key", k, lambda v: xp.maximum(v, 0) ** 2) @ p[P + "cv"])
     raise KeyError(f)
 
 
@@ -349,19 +356,19 @@ def step(p, cfg, cache, tok, t):
             xz = h @ p[P + "win"]
             xi, z = xz[:E], xz[E:]
             buf = np.concatenate([s["win"], xi[None]], axis=0)
-            u = silu(xp, sum(buf[k:k + 1] * p[P + "conv"][k] for k in range(K))[0])
-            dt = softplus(xp, u @ p[P + "wdt"] + p[P + "bdt"])
+            u = activation(xp, cfg, P, "ssm.conv", sum(buf[k:k + 1] * p[P + "conv"][k] for k in range(K))[0], lambda v: silu(xp, v))
+            dt = activation(xp, cfg, P, "ssm.dt", u @ p[P + "wdt"] + p[P + "bdt"], lambda z: softplus(xp, z))
             s["h"], y = ssm_cell(xp, p, P)(s["h"], (u, dt, u @ p[P + "wB"], u @ p[P + "wC"]))
             s["win"] = buf[1:]
-            x = x + (y * silu(xp, z)) @ p[P + "wout"]
+            x = x + (y * activation(xp, cfg, P, "ssm.out", z, lambda v: silu(xp, v))) @ p[P + "wout"]
         elif kind == "rwkv":
-            k, v, r = rwkv_proj(xp, p, P, h, s["xx"])
+            k, v, r = rwkv_proj(xp, p, P, h, s["xx"], cfg)
             s["wkv"], o = wkv_cell(xp, p, P)(s["wkv"], (k, v))
             s["xx"] = h
             x = x + (r * o) @ p[P + "wo"]
         else:
             gx = h @ p[P + "W"] + p[P + "b"]
-            cell = gru_cell(xp, p, P) if kind == "gru" else lstm_cell(xp, p, P)
+            cell = gru_cell(xp, p, P, cfg) if kind == "gru" else lstm_cell(xp, p, P, cfg)
             s["h"], y = cell(s["h"], (gx,))
             x = x + y
         if cfg["ffn"] != "none":
