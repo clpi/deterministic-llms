@@ -53,10 +53,12 @@ def main(a):
     eligible=[i for i,x in enumerate(test) if 1100<=len(x)<1600 and i not in excluded]
     ti=[eligible[(2*j+1)*len(eligible)//(2*a.windows)] for j in range(a.windows)]
     if len(set(ti))!=a.windows:raise ValueError("insufficient disjoint rows")
+    training_texts=set(train)
+    if any(test[i] in training_texts for i in ti):raise ValueError("exact train overlap")
     # Four existing validation fit rows, four independently chosen selection rows.
     def mids(x,n=4):return [x[(2*j+1)*len(x)//(2*n)] for j in range(n)]
     cal=mids(primary["calibration_rows"]);sel=mids(primary["selection_rows"])
-    result=dict(schema="prlm.joint-computation.v1",world_names=WORLD_NAMES,factor_names=NAMES,test_rows=ti,calibration_rows=cal,selection_rows=sel,excluded_test_rows=sorted(excluded),models={})
+    result=dict(schema="prlm.joint-computation.v1",train_sha256=primary["train_sha256"],validation_sha256=primary["validation_sha256"],test_sha256=primary["test_sha256"],world_names=WORLD_NAMES,factor_names=NAMES,test_rows=ti,calibration_rows=cal,selection_rows=sel,excluded_test_rows=sorted(excluded),models={})
     if a.output.exists():
         old=json.loads(a.output.read_text())
         if any(old[k]!=json.loads(json.dumps(v)) for k,v in result.items() if k!="models"):raise ValueError("resume contract")

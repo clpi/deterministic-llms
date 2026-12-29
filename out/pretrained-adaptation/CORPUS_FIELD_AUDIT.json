@@ -1,0 +1,467 @@
+{
+  "EleutherAI/pythia-70m": {
+    "field_all_comparisons": {
+      "activation_gradient": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5086689248587719,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_corpus_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 1.7999755732054696,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_document_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.4317933729893757,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_matched_corpus_mixture": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.10139544774364906,
+        "sign_flip_p": 0.0390625,
+        "wins": 5
+      },
+      "field_neural_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5100079812424851,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "frozen": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5082456483656062,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_gradient": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5140892141915048,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_hybrid": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.516541163469161,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_pattern": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5111676264071194,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "lora_last_projection": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5090755925496966,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "neural_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.4924709048657498,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "predictive_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.45317894760157645,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "profiled_joint": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.4847397460264676,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "projection_portfolio": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.4638984656635967,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "response_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.508164146974168,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "response_predictive": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.45314659651762623,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "robust_profiled_joint": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5209659878123931,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "soft_prompt": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5264111052406735,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "suffix_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.48726406501561187,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "temperature": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.5324144813442091,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "unigram_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.4921273093416732,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      }
+    },
+    "nll": {
+      "activation_gradient": 4.448218279718503,
+      "field_all": 3.9395493548597313,
+      "field_corpus_only": 5.739524928065201,
+      "field_document_only": 4.371342727849107,
+      "field_matched_corpus_mixture": 4.040944802603381,
+      "field_neural_only": 4.449557336102217,
+      "frozen": 4.4477950032253375,
+      "joint_gradient": 4.453638569051236,
+      "joint_hybrid": 4.456090518328892,
+      "joint_pattern": 4.450716981266851,
+      "lora_last_projection": 4.448624947409428,
+      "neural_cache": 4.432020259725481,
+      "predictive_only": 4.3927283024613075,
+      "profiled_joint": 4.424289100886199,
+      "projection_portfolio": 4.403447820523328,
+      "response_only": 4.447713501833899,
+      "response_predictive": 4.392695951377357,
+      "robust_profiled_joint": 4.4605153426721245,
+      "soft_prompt": 4.465960460100405,
+      "suffix_cache": 4.4268134198753435,
+      "temperature": 4.4719638362039404,
+      "unigram_cache": 4.4316766642014045
+    },
+    "rows": 8
+  },
+  "HuggingFaceTB/SmolLM2-135M": {
+    "field_all_comparisons": {
+      "activation_gradient": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3401256681358229,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_corpus_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 2.6475318898003883,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_document_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3021199905673535,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_matched_corpus_mixture": {
+        "holm_p": 0.2265625,
+        "mean_nll_advantage": 0.024130130356863455,
+        "sign_flip_p": 0.2265625,
+        "wins": 5
+      },
+      "field_neural_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.329217287499374,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "frozen": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.33036898494030376,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_gradient": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3392573069866496,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_hybrid": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.35901315216373697,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_pattern": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3489198978757424,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "lora_last_projection": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.33216121330694315,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "neural_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.33647829267708373,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "predictive_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.32542604948118853,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "profiled_joint": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.33684250044022357,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "projection_portfolio": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3191708994593956,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "response_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3307522957454758,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "response_predictive": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.32583135185722994,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "robust_profiled_joint": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.330982457111457,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "soft_prompt": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3208258987813617,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "suffix_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.33592606431434874,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "temperature": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.4007832625313308,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "unigram_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3401761160368262,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      }
+    },
+    "nll": {
+      "activation_gradient": 3.3632292982970284,
+      "field_all": 3.0231036301612058,
+      "field_corpus_only": 5.670635519961594,
+      "field_document_only": 3.325223620728559,
+      "field_matched_corpus_mixture": 3.047233760518069,
+      "field_neural_only": 3.3523209176605797,
+      "frozen": 3.3534726151015093,
+      "joint_gradient": 3.362360937147855,
+      "joint_hybrid": 3.3821167823249425,
+      "joint_pattern": 3.372023528036948,
+      "lora_last_projection": 3.3552648434681487,
+      "neural_cache": 3.3595819228382893,
+      "predictive_only": 3.348529679642394,
+      "profiled_joint": 3.359946130601429,
+      "projection_portfolio": 3.3422745296206013,
+      "response_only": 3.3538559259066814,
+      "response_predictive": 3.3489349820184353,
+      "robust_profiled_joint": 3.3540860872726626,
+      "soft_prompt": 3.3439295289425672,
+      "suffix_cache": 3.3590296944755544,
+      "temperature": 3.4238868926925363,
+      "unigram_cache": 3.3632797461980317
+    },
+    "rows": 8
+  },
+  "openai-community/gpt2": {
+    "field_all_comparisons": {
+      "activation_gradient": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.36080105830776993,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_corpus_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 2.5249950394494367,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_document_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3132961975395086,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "field_matched_corpus_mixture": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.06973233269144685,
+        "sign_flip_p": 0.04296875,
+        "wins": 5
+      },
+      "field_neural_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3522532340623606,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "frozen": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.35753294202302605,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_gradient": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3615165518126829,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_hybrid": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.365807497190444,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "joint_pattern": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.36970891808894485,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "lora_last_projection": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.351925234700927,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "neural_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3697945277143153,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "predictive_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3262615001019582,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "profiled_joint": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3675877523185405,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "projection_portfolio": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3455886635621334,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "response_only": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.35687430814784366,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "response_predictive": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3261126562762185,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "robust_profiled_joint": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.35753294202302605,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "soft_prompt": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.3556063567339705,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "suffix_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.36886275269898144,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "temperature": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.40385836045658,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      },
+      "unigram_cache": {
+        "holm_p": 0.08203125,
+        "mean_nll_advantage": 0.36979969621691416,
+        "sign_flip_p": 0.00390625,
+        "wins": 8
+      }
+    },
+    "nll": {
+      "activation_gradient": 3.6633595426033594,
+      "field_all": 3.3025584842955893,
+      "field_corpus_only": 5.827553523745026,
+      "field_document_only": 3.6158546818350983,
+      "field_matched_corpus_mixture": 3.3722908169870363,
+      "field_neural_only": 3.65481171835795,
+      "frozen": 3.6600914263186155,
+      "joint_gradient": 3.6640750361082723,
+      "joint_hybrid": 3.6683659814860334,
+      "joint_pattern": 3.6722674023845343,
+      "lora_last_projection": 3.6544837189965165,
+      "neural_cache": 3.672353012009905,
+      "predictive_only": 3.6288199843975475,
+      "profiled_joint": 3.67014623661413,
+      "projection_portfolio": 3.6481471478577228,
+      "response_only": 3.6594327924434333,
+      "response_predictive": 3.628671140571808,
+      "robust_profiled_joint": 3.6600914263186155,
+      "soft_prompt": 3.65816484102956,
+      "suffix_cache": 3.671421236994571,
+      "temperature": 3.7064168447521695,
+      "unigram_cache": 3.6723581805125036
+    },
+    "rows": 8
+  }
+}
