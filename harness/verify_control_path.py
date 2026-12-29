@@ -36,7 +36,9 @@ def run():
             raise ValueError("schedule mismatch")
         if json.loads(invoke("compare_control_path.py",str(path)))!=json.loads((evidence/"COMPARISON.json").read_text()):
             raise ValueError("ablation mismatch")
-        print("Verified trained weights, intervals, schedules, optima and ablations.")
+        if json.loads(invoke("measure_surface.py"))!=json.loads((evidence/"SURFACE.json").read_text()):
+            raise ValueError("coupled continuation mismatch")
+        print("Verified trained weights, intervals, schedules, surfaces, optima and ablations.")
 
 
 if __name__=="__main__":

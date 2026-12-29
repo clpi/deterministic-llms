@@ -2,7 +2,8 @@
 import argparse
 import json
 import numpy as np
-from train_control_path import corpus, setup
+from train_control_path import Q, corpus, setup
+from control_surface import solve
 from measure_control_path import Model, R
 from control_path import Index, compile_path
 from control_schedule import Schedule
@@ -18,6 +19,7 @@ def main():
     parser.add_argument("--steps",type=int,default=3,choices=range(1,17))
     parser.add_argument("--target",help="comma-separated token IDs with * wildcards. Default changes first token")
     parser.add_argument("--bias",type=int,help="also solve a free first-step bias on this vocabulary token (one guard, default goal)")
+    parser.add_argument("--shared-bias",type=int,help="original token ID for joint control held across all steps, within +/-4 logits")
     args = parser.parse_args()
     cfg,p,idx = setup(corpus())
     vocab = list(idx)+[None]
@@ -58,6 +60,16 @@ def main():
         w = synthesize(sources[0](()),sources[1](()),R,idx[args.bias])
         result["combined_first_step"] = None if w is None else dict(
             tick=w.tick,bias_numerator=str(w.bias),first=vocab[w.token],guard_first=vocab[w.guard])
+    if args.shared_bias is not None:
+        if args.shared_bias not in idx:
+            parser.error("shared bias requires a known token")
+        references = [r.trace(neutral) for r in runs]
+        def permitted(i,seq):
+            return allow(seq) if i==0 else references[i][:len(seq)]==seq
+        solution = solve(sources,R,idx[args.shared_bias],4*Q*Q*R*R,args.steps,permitted)
+        result["shared"] = dict(count=str(solution.count),tick=solution.tick,
+                                bias_numerator=None if not solution.count else str(solution.bias),
+                                traces=None if not solution.count else [decode(t) for t in solution.traces])
     print(json.dumps(result,indent=2))
 
 

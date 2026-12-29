@@ -84,7 +84,8 @@ class ControlTests(unittest.TestCase):
                 Schedule(left.__getitem__,q,max_rows=1).solve(origin,lambda _:True)
 
     def test_two_controls_against_exhaustive_arrangements(self):
-        from control_bias import synthesize, scores
+        from control_bias import synthesize
+        from control_surface import scores
         rng = np.random.default_rng(288)
         for _ in range(250):
             q = int(rng.integers(1,9))

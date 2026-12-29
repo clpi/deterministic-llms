@@ -152,3 +152,34 @@ The verifier retrains and checks every nontiming field, including the checkpoint
 digest on Python 3.12.16, NumPy 2.3.5, x86-64. Reproduce with the same numerical
 environment. Cross-backend retraining, pretrained models, arbitrary deep
 nonlinear edits and a claim of research priority remain outside this evidence.
+
+## Two controls held across entire continuations
+
+For example, run
+
+```sh
+python harness/steer.py /tmp/head.npz 464,4600,459 --target '*,13,*' --shared-bias 13
+```
+
+The shared query uses one internal tick and one bias held over every generated
+step on every prompt. The bias spans ±4 logits in units of 1/(Q² R²).
+The solver propagates a disjoint set of strips with quadratic lower and upper
+bounds on the bias as a function of the tick. Every split assigns the exact
+tie to its rightful candidate. The number of lattice points follows from sums
+of squares, first powers and constants over each integer interval. No floating
+root search is needed. A failed search budget raises an error. Each returned
+witness is replayed by direct neural evaluation. Tests independently enumerate
+100 small two-prompt problems, comparing both the count and optimal witness.
+There is no independent formal proof of the full strip solver.
+
+The [stricter follow-up](../out/control-path/SURFACE.json) requires a different
+first token and the same third token on the focal prompt, while preserving
+all three tokens on the adjacent guard prompt. Of 35 pairs, a single internal
+tick succeeds on 5, separate internal ticks on 14 and a shared internal tick
+plus shared period bias on 11. Seven optimal independent schedules require a
+nonzero edit after step one. The shared pair solves two cases (compileall and
+pickle) missed by independent internal ticks. The shared surface contains
+332306999100971473136624301579960321 possible tick/bias pairs per query.
+This describes the search domain. Actual work depends on the number of
+reachable prefixes, sign changes and boundary intersections. These additional
+comparisons are exploratory and use the same model and prompts.
