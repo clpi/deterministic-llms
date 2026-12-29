@@ -293,3 +293,57 @@ completed validation and validates the immutable run contract and saved
 row ordering before recomputing only the missing rows. Concurrent
 measurements in the three quality campaigns are not used for isolated
 latency claims. The factorization diagnostic ran after the quality jobs.
+
+## Corpus-conditioned sparse evidence fields
+
+Each local or corpus expert is a dense anchor and a nonnegative sparse
+correction. Hierarchical Witten–Bell continuation distributions recursively
+back off through all supported suffixes. Their likelihood ratios against
+the training unigram can multiply frozen neural predictions exactly in
+the same sparse representation: outside the finite support the ratio is
+constant, so no full expert-by-vocabulary matrix is necessary. The exact
+reverse suffix index excludes cross-row continuations, and caches shared
+suffix ranges instead of replicating full-context count tables. The same
+predict/reveal boundary updates document recurrence, surprise, expected
+counts and the mixture posterior. Float64 neural probabilities are floored
+at 1e-250 and renormalized to accommodate actual extreme checkpoint logits.
+
+This is a separate data regime: it uses the full official WikiText-2
+training split and 24 training rows to estimate model/domain probability
+ratios; no test rows are indexed. The benchmark includes corpus-only
+hierarchical backoff, neural-only, document-only, and matched-corpus
+mixture controls. Each group selects its mixture prior and update mode
+using disjoint validation fitting and selection subsets. All test rows
+exclude prior reported portfolio and deep-reconfiguration campaign rows.
+The training index is additional persistent memory, its construction is
+an offline cost, and the experiment is not a general pretrained-only
+comparison or a cross-domain result. Shared computation time is charged
+to every field ablation; it is not a minimal independent timing per group.
+
+    python harness/fetch_state_portfolio.py --model-dir /tmp/models --train /tmp/train.parquet --validation /tmp/validation.parquet --test /tmp/test.parquet
+    python harness/measure_corpus_field.py --model-dir /tmp/models --train /tmp/train.parquet --validation /tmp/validation.parquet --test /tmp/test.parquet --output /tmp/CORPUS_FIELD.json
+    python harness/verify_corpus_field.py /tmp/CORPUS_FIELD.json
+
+The audit checks the archived selection, split and rounded token losses.
+Model outputs require independent replay. Paired row-level sign-flip and
+Holm-adjusted probabilities are descriptive diagnostics, relying on
+exchangeability of row differences; nearby rows may not be independent.
+
+Dense activation paths and sparse factors now call one log-domain
+sum-product transition. A static mixture is its non-adaptive case,
+ordinary Bayes has zero reset share, and fixed share is the same rank-one
+transition already used for computed state paths. The confirmation command
+replays archived field scores against the common transition at 1e-8
+summed-NLL tolerance and checks rounded token NLLs and top-1 counts:
+
+    python harness/confirm_corpus_field.py --primary /tmp/CORPUS_FIELD.json --model-dir /tmp/models --train /tmp/train.parquet --test /tmp/test.parquet --output /tmp/CORPUS_CONFIRM.json --models pythia-70m SmolLM2-135M gpt2
+
+The live `corpus_runtime.Runtime` adapter uses the actual decoder's
+conditional logits with immutable weights, transactional predict/cancel/
+external reveal and deterministic generation. Generated tokens extend the
+visible context for the neural and training-corpus conditional queries,
+but do not update the evidence posterior, external-token counts, expected
+counts, or observed suffix transitions. A new external observation after
+generation starts a new contiguous observed segment; no fabricated
+transition can enter the local observed suffix store. This is a reference
+prefix-replay runtime, not an optimized KV cache server.
