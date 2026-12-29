@@ -24,8 +24,8 @@ APPROACHES = [
 ]
 
 TASKS = {
-    "copy": dict(steps=1000, batch=32, win=12, lr=3e-3),
-    "text": dict(steps=700, batch=16, win=32, lr=3e-3),
+    "copy": dict(steps=3000, batch=32, win=12, lr=3e-3),
+    "text": dict(steps=3000, batch=16, win=32, lr=3e-3),
 }
 
 

@@ -357,12 +357,25 @@ def set_determinism(seed):
     torch.set_num_threads(1)
 
 
+def token_loss(logits, yb, kind):
+    """Mean next-token loss.  On copy, the first five targets are random
+    source tokens (unpredictable), so loss is measured on SEP and the copied
+    tokens only (target positions 5..11)."""
+    ce = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), yb.reshape(-1),
+                         reduction="none").reshape(yb.shape)
+    if kind == "copy":
+        mask = torch.zeros_like(yb, dtype=logits.dtype)
+        mask[:, 5:] = 1.0
+        return (ce * mask).sum() / mask.sum()
+    return ce.mean()
+
+
 def eval_loss(model, task, kind, level, win=32):
     model.set_level(level)
     with torch.no_grad():
         xb, yb = sample_batch(task, kind, 0, win, None)
         logits = model(xb)
-        return float(F.cross_entropy(logits.reshape(-1, logits.shape[-1]), yb.reshape(-1)))
+        return float(token_loss(logits, yb, kind))
 
 
 def output_hash(model, task, kind, levels, win=32):
@@ -393,7 +406,7 @@ def run_training(approach, task_kind, task, steps, batch, win, lr, seed,
         model.set_level(lv)
         xb, yb = sample_batch(task, task_kind, batch, win, gen)
         logits = model(xb)
-        loss = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), yb.reshape(-1))
+        loss = token_loss(logits, yb, task_kind)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         sq = 0.0
