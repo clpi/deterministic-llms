@@ -20,6 +20,19 @@ An exploratory wider atlas on another 30 runs improved that predicate from
 1/30 to 22/30. Both results are retained.
 No pretrained quality or wall-clock speed advantage is claimed.
 
+## Learned activation controls on pretrained models
+
+[Run the saved recipes](docs/FOLDED_ACTIVATIONS.md) on GPT-2, Pythia-70M
+and SmolLM2-135M. Each decoder MLP has per-channel input scales, offsets
+and output gains. Compile them into adjacent projections, switch levels
+during generation or run nonlinear programs and inverse queries on top.
+An optional corpus readout adjusts token probabilities from prefix counts.
+
+[Measurements and limitations](out/folded/RESULTS.md) include 36 methods
+on shared inputs, a longer 12-variant comparison, a separate corpus
+follow-up and exact checks of 27 program branches. Lower prediction loss
+sometimes came with fewer correct tokens or more CPU work.
+
 ## Nonlinear reconfiguration on pretrained decoders
 
 [Run a live schedule or solve a guarded inverse query](docs/DEEP_RECONFIGURATION.md)
