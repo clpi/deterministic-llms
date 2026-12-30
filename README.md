@@ -20,6 +20,24 @@ An exploratory wider atlas on another 30 runs improved that predicate from
 1/30 to 22/30. Both results are retained.
 No pretrained quality or wall-clock speed advantage is claimed.
 
+## Calibrated activation history on pretrained decoders
+
+[Run the saved adapters](docs/PREFIX_FIELD.md) for Pythia-70M,
+SmolLM2-135M and GPT-2. One decoder pass supports token history,
+residual similarity and feedback from completed predictions. An
+optional mode preserves the rank-four adapter's greedy decisions.
+Compare [CPython package transfer](out/transport/PACKAGES.md) and
+[Transformers source completion](out/transport/CONTEXT.md), including
+the simpler token-only correction and tuned caches.
+
+## Causal activation transport
+
+[Run a cached stream](docs/TRANSPORT.md) with four extra values per
+layer. The same bounded update combines local MLP activity with the
+previous token and the preceding layer. [Held-out code results](out/transport/RESULTS.md)
+compare it with frozen inference, channel modulation, rank-four LoRA
+and a separately trained controller without either connection.
+
 ## Learned activation controls on pretrained models
 
 [Run the saved recipes](docs/FOLDED_ACTIVATIONS.md) on GPT-2, Pythia-70M

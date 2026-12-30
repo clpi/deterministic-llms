@@ -1,0 +1,12 @@
+{
+  "mixture": {
+    "disagreements": 0,
+    "max_target_error": 5.928385201126041e-05,
+    "max_log_partition": 1.2961853812498703e-14
+  },
+  "protected": {
+    "disagreements": 0,
+    "max_target_error": 5.928393977605584e-05,
+    "max_log_partition": 1.2732870313669764e-14
+  }
+}
