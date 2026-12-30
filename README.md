@@ -4,6 +4,18 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Switching predictors and identifying program behavior
+
+[Run the decoder or query a black box](docs/BEHAVIOR.md). A single model
+pass supplies eight predictors. The switch controller tracks all paths
+through them, with a cumulative log-loss bound for each path. A separate
+finite-program solver uses model probabilities to choose questions and
+checks the minimum feasible query cost for each budget.
+
+* [Original and disjoint source completion](out/switch/RESULTS.md)
+* [Real method-name holes without reference answers](out/behavior/METHODS.md)
+* [Exact query costs, alternatives and decision trees](out/behavior/POLICIES.md)
+
 ## Unified deterministic adaptive computation
 
 One constrained coordinate atlas composes activation, sparse/low-rank weights,
