@@ -4,6 +4,19 @@ Parametric deterministic language models: generation as a deterministic
 function of the content and a few named, meaningful weights, decided by a
 certified best-first rule and rewritable incrementally.
 
+## Single-pass prediction with reference memory
+
+[Run the continuation decoder](docs/CONTINUATIONS.md) with your own text
+or a pinned reference corpus. One frozen model and one KV cache supply
+token probabilities and three layers of residual evidence. A 59-coefficient
+readout combines them with candidate continuations from the prompt and
+the reference corpus. No adapter weights are loaded for generation.
+
+[Measurements](out/continuation/RESULTS.md) cover Pythia-70M, SmolLM2-135M
+and GPT-2 on disjoint Transformers and SymPy files and WikiText-2 article
+windows. They include matched retrieval controls, results by context
+overlap and CPU replay against the two-pass portfolio.
+
 ## Switching predictors and identifying program behavior
 
 [Run the decoder or query a black box](docs/BEHAVIOR.md). A single model
