@@ -24,11 +24,12 @@ def keys(hidden):
 
 
 @torch.no_grad()
-def extract(model, rows):
+def extract(model, rows, *, options=None):
     ids, target = rows[:, :-1], rows[:, 1:]
     result = model(input_ids=ids, use_cache=False, output_hidden_states=True)
     h = keys(result.hidden_states)
     logp = result.logits.float().log_softmax(-1)
+    selected = {} if options is None else {"options": result.logits.float().index_select(2, options)}
     old = logp.gather(2, ids.unsqueeze(1).expand(-1, ids.size(1), -1))
     truth = logp.gather(2, target.unsqueeze(-1)).squeeze(-1)
     # Preserve the best token outside the prefix for exact top-1 recomputation.
@@ -39,7 +40,7 @@ def extract(model, rows):
     logp.masked_fill_(mask, -torch.inf)
     other, index = logp.max(-1)
     return dict(ids=ids.clone(), target=target.clone(), truth=truth,
-                old=old, other=other, index=index, gram=h @ h.transpose(-1, -2))
+                old=old, other=other, index=index, gram=h @ h.transpose(-1, -2), **selected)
 
 
 def collect(args):

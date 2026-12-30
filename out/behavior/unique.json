@@ -1,0 +1,137 @@
+{
+  "pythia-70m/frozen": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "pythia-70m/lora": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "pythia-70m/deep": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "pythia-70m/feedback": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "pythia-70m/mixture": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "SmolLM2-135M/frozen": {
+    "raw": "add(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "SmolLM2-135M/lora": {
+    "raw": "add(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "SmolLM2-135M/deep": {
+    "raw": "add(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "SmolLM2-135M/feedback": {
+    "raw": "add(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "SmolLM2-135M/mixture": {
+    "raw": "add(item)",
+    "selected": "add(item)",
+    "probes": [
+      0,
+      3
+    ],
+    "sequences": 364
+  },
+  "gpt2/frozen": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      12,
+      0
+    ],
+    "sequences": 364
+  },
+  "gpt2/lora": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      12,
+      0
+    ],
+    "sequences": 364
+  },
+  "gpt2/deep": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      12,
+      0
+    ],
+    "sequences": 364
+  },
+  "gpt2/feedback": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      12,
+      0
+    ],
+    "sequences": 364
+  },
+  "gpt2/mixture": {
+    "raw": "append(item)",
+    "selected": "add(item)",
+    "probes": [
+      12,
+      0
+    ],
+    "sequences": 364
+  }
+}

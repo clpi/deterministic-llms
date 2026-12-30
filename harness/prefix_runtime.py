@@ -28,7 +28,13 @@ class Decoder:
         self.component = "surface" if surface else component
         self.surface = self.component == "surface"
         self.feedback = "feedback" in params
-        if self.component not in ("surface", "mixture", "deep", "feedback") or (
+        self.switching = self.component == "switch"
+        if self.component in ("switch","interaction"):
+            coeff = torch.tensor(params.get("interaction",[]),dtype=torch.double)
+            if (not self.feedback or coeff.shape!=(18,) or not torch.isfinite(coeff).all()
+                    or (self.switching and protected)):
+                raise ValueError("missing interaction profile or unsupported protection")
+        if self.component not in ("surface", "mixture", "deep", "feedback", "switch", "interaction") or (
                 self.component == "feedback" and not self.feedback):
             raise ValueError("component unavailable for this profile")
         self.window = 352 if self.feedback else 96
@@ -81,7 +87,7 @@ class Decoder:
             self.logw = torch.tensor(self.prior, dtype=torch.double).log()
             self.archive = logp.new_zeros(1, self.window, self.window)
         else:
-            if self.component == "mixture":
+            if self.component == "mixture" or self.switching:
                 self.logw += self.previous[:, token]
             if not self.surface:
                 self.memory = torch.cat((self.memory, current), dim=2)
@@ -98,7 +104,7 @@ class Decoder:
         if not self.surface:
             gram[:,:, -1:] = current @ self.memory.transpose(-1, -2)
         p = Prefix(ids, old, gram)
-        need_feedback = self.feedback and self.component in ("mixture", "feedback")
+        need_feedback = self.feedback and self.component in ("mixture", "feedback", "switch", "interaction")
         design = p.design(deep=not self.surface, feedback=need_feedback,
                           last=True)[0,-1].double()
         valid = p.valid[0,-1]
@@ -106,7 +112,11 @@ class Decoder:
         weights = {"surface": self.lexical, "deep": self.theta}
         if self.feedback:
             weights["feedback"] = self.controller
-        mixture = self.component == "mixture"
+        if self.component=="interaction":
+            from switch_field import features
+            design = features(p,design[None,None],self.params,last=True)[0,0]
+            weights["interaction"] = design.new_tensor(self.params["interaction"])
+        mixture = self.component == "mixture" or self.switching
         active = list(weights.values()) if mixture else [weights[self.component]]
         shift = logp.new_zeros(len(active)+int(mixture), len(logp))
         for i, coeff in enumerate(active, int(mixture)):
@@ -121,6 +131,16 @@ class Decoder:
         else:
             self.previous = shift - norm.log()[:,None]
             ratios = (self.logw.log_softmax(0)[:,None] + self.previous).logsumexp(0)
+            if self.switching:
+                from switch_field import EXPERTS, Switch, live_experts
+                # Windows are independent for switching. Keep the inner mixture's
+                # history intact through the 256-token warmup.
+                if n in (1, 257):
+                    self.router = Switch(1, len(EXPERTS))
+                else:
+                    self.router.observe(self.experts[:,token][None])
+                self.experts = live_experts(p,logp,design,self.previous,ratios,self.params)
+                ratios = (self.router.weights()[0,:,None].log()+self.experts).logsumexp(0)
         result = logp + ratios
         if self.protected and result.argmax() != logp.argmax():
             raise ArithmeticError("greedy invariant violated")
@@ -131,11 +151,18 @@ class Decoder:
 
 def run(args):
     suffix, prior = "-prefix.json", PRIOR
-    if args.feedback:
+    if args.feedback or args.component in ("switch","interaction","portfolio"):
         from measure_context import PRIOR as prior
         suffix = "-context.json"
     path = OUT / (args.model.split("/")[-1] + suffix)
     report = json.loads(path.read_text())
+    if args.component in ("switch","interaction","portfolio"):
+        name = args.model.split("/")[-1]
+        extra = json.loads((OUT.parent/"switch"/f"{name}.json").read_text())
+        if (extra["binding"] != report["binding"] or extra["model"] != args.model
+                or extra["params"] != dict(report["params"], interaction=extra["params"]["interaction"])):
+            raise ValueError("wrong switch profile")
+        report["params"] = extra["params"]
     identity, model, tokenizer = load_checkpoint(args.model_dir, args.model)
     binding = report["binding"]
     if (binding["checkpoint"] != identity["weight_sha256"] or
@@ -153,7 +180,13 @@ def run(args):
         rate, steps = binding["recipe"].split("/")
         save(prepare(model, rows, (float(rate), int(steps)), "lora"), args.adapter, binding)
     adapter = load(model, args.adapter, binding)
-    decoder = Decoder(model, adapter, report["params"], args.protected, component=args.component)
+    if args.component=="portfolio":
+        from path_portfolio import Portfolio
+        if args.protected:
+            raise ValueError("portfolio does not preserve greedy choices")
+        decoder = Portfolio(model,adapter,report["params"])
+    else:
+        decoder = Decoder(model, adapter, report["params"], args.protected, component=args.component)
     tokens = tokenizer.encode(args.prompt, add_special_tokens=False)
     if not tokens or args.count < 1:
         raise ValueError("expected a nonempty prompt and positive generation length")
@@ -177,6 +210,6 @@ if __name__ == "__main__":
     p.add_argument("--protected", action="store_true")
     p.add_argument("--feedback", action="store_true", help="use 352-position source-code feedback")
     mode = p.add_mutually_exclusive_group()
-    mode.add_argument("--component", choices=["mixture","surface","deep","feedback"], default="mixture")
+    mode.add_argument("--component", choices=["mixture","surface","deep","feedback","switch","interaction","portfolio"], default="mixture")
     mode.add_argument("--surface", action="store_const", const="surface", dest="component")
     run(p.parse_args())

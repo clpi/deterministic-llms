@@ -1,0 +1,906 @@
+{
+  "sources": {
+    "_compression.py": "3ad5d60627477a60939ee44fc1bb3a05dbe8fb52f0f75039b8f5d8f1a278b981",
+    "_py_abc.py": "f9c6fe3dd9b51bd7d93f867356e9d362600c924febfd903ee1c6e298860dca92",
+    "_pydatetime.py": "a03268abe53ccab406fa29cdfcf75b89f7f485d9e6523e00c448ff7a9961dd26",
+    "_pydecimal.py": "87a3372df4c4269adcdac5725e04675d306abcfa8d65e8dda59c1846e3d202ac",
+    "_pyio.py": "22a2730be3230802593c75c930387e635809c6d82420e5234ef8d9cd1166ac8d",
+    "_pylong.py": "05da132ba902633430bf12b5007fa1983630de423e29402998e9edc349bdf591",
+    "_strptime.py": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+    "abc.py": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287",
+    "argparse.py": "7cc582dcb3b76e2c957f78a3f74e9809d6c311d6aab7bcaa2c9954d0cbff5f30",
+    "ast.py": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d",
+    "base64.py": "8d1f608dbf030d11d6ec4df9e4c55b73fb68cdfbd9f53a7c91684a93b55564b5",
+    "bdb.py": "171ba6b07dc5d3b9f718f3890fedc97e1fe750e39855f4342d71514169ccc29a",
+    "bz2.py": "76ab3252924e71e859d7d90e8d3db13b6554975cfcac0fdadced4de7f8779330",
+    "cgi.py": "a3fed254b9eb19e736b5c70da8056cadf6b276e57d0e95a0bae3793df38f3ee0",
+    "cgitb.py": "08bbcca13a431551da73a2144c13f21e68cb79ac82223fbe5e60fcf89ce10f9c",
+    "compileall.py": "588f003bb5088ce380f3c335febaec1318811d275e5554b106655c4ceebabcfb",
+    "configparser.py": "030e13cb6d44866812227640cd9746cf9a335254f715674112deae95e88f2645",
+    "csv.py": "2fd2a39ec59a5cbcd71596a93205001e593c65dc2ca3bef6028f148372028a88",
+    "dataclasses.py": "d242aea5fcf6408b1c1f622442f88f68b9526ce1f8bd2890d74a144677c427d9",
+    "difflib.py": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7",
+    "dis.py": "44c0b389c96124d8fb5cb0bc41c7a2aa7a6848ef4001b4000dcbd858efa4a1a2",
+    "doctest.py": "8fb954ef7e775270461f1baf1331749cab6765a4006d0183cb8a0dfede1bbdc8",
+    "enum.py": "f35e542d8c4c1d2b5e910138d726fa48774925f3c4dc5462793ebcb66aa55501",
+    "fnmatch.py": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+    "functools.py": "de4a1d37c795e2a065124b5c49357893433bc6bb111b41277ccc9930ef08d4c9",
+    "gettext.py": "a5c249a522b6b8e3aa6f1b12a8bcc09508b99ad612b58d2fc973db27ea3b7cc3",
+    "graphlib.py": "2a29e0adee584dc76251afef1236d7bedf250aca27911f91a4d442133ce81117",
+    "gzip.py": "ea6e194b9df26398bf0d5215e63320c7b9d801b2d8b723fb9c80619df48076e9",
+    "inspect.py": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75",
+    "ipaddress.py": "ba8d3389ff084fcb232b48204ec04f2b3ea4bd0eadf7b18c814947d185de2c64",
+    "locale.py": "3988c5419552d5b9f0bef3695102376f79357f0f440e9cd1f32c501f966e6ef3",
+    "lzma.py": "58fb9d2fdc8a8af7b25e218f17ea3b51bdfa53bdf40f440ab33c605974ca5c2e",
+    "mailbox.py": "1c356f03e8df0b99d9d40a08ac7f3f5f71e9626c3ee1149cbed7307968ba0a4f",
+    "mimetypes.py": "c4ee39cf2b17ad75ce70f1b6c813554e8c2cb1e892f23a32cabc66fe40433cfe",
+    "modulefinder.py": "e07ab000c3698a7530af2c52955ac8bb7647140d22dca1c30f83443faa191e0f",
+    "nntplib.py": "6a76a94b951b273aa87335d7c9c4d7273e4c59485c784b057f681443b32d9004",
+    "ntpath.py": "6c0d55ee892f98ef87b1ed3c50c9dfc7e267a98d2db47e08d3dc67529af56725",
+    "optparse.py": "07d224301cba312fa0697bff9cd5a4bb4f778a90629632091b3f4ae874d89af5",
+    "os.py": "6f3888d1a5bd4f1333116dd75ca8f1d2d951e38c8c8426179417aea097a1eef0",
+    "pathlib.py": "10ba48ae8063cfe7589436041d0d4628c05f427c7709cf8e75e486f8930cc32c",
+    "pdb.py": "c87944ee79327e534816bf8fb72b79b89ad9ef9d3664d2a7b90f8fb961450f25",
+    "pickletools.py": "a4242b8728b0c29d15d9534fac4f7303d9c562a8edb65c87f6bc09f764953412",
+    "pipes.py": "153f2d249d954b5536c6a049202617ff43ba2f9b109c426e06676c577ddedc61",
+    "plistlib.py": "7f427a3b717507598c73bae26ff09d3fb7664540d9b7209ca97be80c76648069",
+    "poplib.py": "e1596878e408b1702dea74ca55f13b367f93b12fd9950fc62f70d8e7b47fce83",
+    "posixpath.py": "03825681086638649a43480954f7f6a16b4da3bd41ece956864ae96e4f795cd9",
+    "pprint.py": "1585c8d74d7f485590db2af46680ae0a73737ca9fb66022b2bcbbc4c4925e203",
+    "pstats.py": "476a7f4298d02d7445f65f464b1eeca3b1de7a74ce104e91f75c10a7eb1f9aee",
+    "pyclbr.py": "e8ca09333701ba41244e20b8c2c37b7ed0499b88c4b2ca82cac51ef89ca9e647",
+    "pydoc.py": "d181676eadd154121c64ffdc908b0fe520da2be4095fd13f8b4c6d1bb1897797",
+    "reprlib.py": "e177bc70da83a7fbcde6fd261dc15da34e8a20873b1cccd4f9a1f8f27cca3779",
+    "rlcompleter.py": "fee9ad9c55529be48329b78e982fbba0201bd218326eaf80a87996c9f8c805bb",
+    "selectors.py": "1eeb102373e18c96311203f30c516e785bd8642275aa0bd66e43a284c9692385",
+    "shutil.py": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef",
+    "site.py": "b39ab288cc7a6d0cb3bb2655179221411340b22418e4efdee4c20175537a5fa2",
+    "smtplib.py": "f19369e751e199f5dfc05882e2f77b6a692719cebd8a18c84552544a0b93e963",
+    "socket.py": "7d4d4c66e6f4bcc961ab462c4f08002ca97def8713a4be1c7373bdbd970a5274",
+    "stat.py": "052af0327eae6941b69b05c088b3e748f79995635f80ac4cc7125eb333eb4c77",
+    "statistics.py": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6",
+    "string.py": "24aeae1f0526250f442022022bf98df9a823b1cb330543ee79e70e44907462e9",
+    "subprocess.py": "85d29b2bf0249f5436838298c9a60ee93508b1102e9ac43b001f8a7e7ae8f375",
+    "sunau.py": "7e4f850f6460bcd302439d6d2a9fc1bfc31f88f87ad86c508489f5612b346b7a",
+    "sysconfig.py": "d5218e92a649ebe8dfcabb8684c1b2275a169d896d651ff4e41e1a27dbdde6a1",
+    "tabnanny.py": "5dae83b384db40d6ebadc7af0cbb8396343e8ab289ce30de784a4cb41d5fbdab",
+    "tarfile.py": "46f35ef6fc129a6968dd113c2c3c06208a9b559897eb8a28c992112dd79a67a7",
+    "tempfile.py": "3ec83814c27f9f99f97a3c016baa398616111d50d0627d99612c8376c69447f1",
+    "textwrap.py": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+    "timeit.py": "d47d9deb6be0136d817e04d0e4824aa66c66efa01fe61cf62860fff08ecfe83a",
+    "tokenize.py": "026f566ac63e60d69c8185a3880831b657accc5eac984fadf271fc99a5e5825d",
+    "trace.py": "cbed87376cb326ad5c02e6152597d16f4229e96ddb2d8299bfb403ba4d804ba5",
+    "traceback.py": "2c44af2848836d9af0c7b3547469695cd22586c64274d362eafcf466af284bd6",
+    "tracemalloc.py": "c2cc84a05b824df79840c98729a0e94ef8909b11c528a1b2c5a00aa436b97b25",
+    "turtle.py": "5e0e21a736c0d20fc49df5f08a69f544e54efa5d9516e1b73d3bfb50da1c6323",
+    "typing.py": "be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c",
+    "uu.py": "dd1f5be33fb25a1b0832891ea07db4a4a2ae41b466e37e24e204604fdc6d18cf",
+    "uuid.py": "fe357bff7241e9fd6f86ee81567fd20aeec2e17460428ea9b7924bebf57301fc",
+    "warnings.py": "6405e281882932205eae641b2d31fba7776f94517a206d289465a1caffbf310e",
+    "xdrlib.py": "983c5e8e3090bdbeb94bf4faf841c1f8c916bcbca423863f6870a142d16a4fb8",
+    "zipimport.py": "a96f1d7a7b6aaf421a3cf382b94b1422f4f0ad452fdd0bb61d635b560d7a4e91"
+  },
+  "counts": [
+    [
+      "dict/0/1",
+      "items",
+      13
+    ],
+    [
+      "dict/0/1",
+      "keys",
+      11
+    ],
+    [
+      "dict/0/1",
+      "values",
+      4
+    ],
+    [
+      "dict/1/0",
+      "pop",
+      2
+    ],
+    [
+      "dict/1/0",
+      "update",
+      8
+    ],
+    [
+      "dict/1/1",
+      "get",
+      4
+    ],
+    [
+      "dict/2/0",
+      "pop",
+      3
+    ],
+    [
+      "dict/2/1",
+      "get",
+      6
+    ],
+    [
+      "list/0/0",
+      "clear",
+      4
+    ],
+    [
+      "list/0/0",
+      "pop",
+      6
+    ],
+    [
+      "list/0/0",
+      "reverse",
+      6
+    ],
+    [
+      "list/0/0",
+      "sort",
+      15
+    ],
+    [
+      "list/0/1",
+      "pop",
+      6
+    ],
+    [
+      "list/1/0",
+      "append",
+      372
+    ],
+    [
+      "list/1/0",
+      "pop",
+      1
+    ],
+    [
+      "list/1/0",
+      "remove",
+      3
+    ],
+    [
+      "list/1/1",
+      "index",
+      1
+    ],
+    [
+      "list/2/0",
+      "insert",
+      2
+    ],
+    [
+      "set/0/0",
+      "clear",
+      1
+    ],
+    [
+      "set/0/1",
+      "pop",
+      1
+    ],
+    [
+      "set/1/0",
+      "add",
+      35
+    ],
+    [
+      "set/1/0",
+      "remove",
+      2
+    ],
+    [
+      "set/1/0",
+      "update",
+      2
+    ]
+  ],
+  "examples": [
+    {
+      "package": "sympy",
+      "path": "solvers/simplex.py",
+      "sha": "a5e46fe38683337d14ff4c24f3166fdede8cfdca66fdaf610402e2cabef39dd6",
+      "line": 927,
+      "col": 16,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "simplify/gammasimp.py",
+      "sha": "cb37e40ffab5671bb578c099ba9ae603757365785e717dcad3175995475895c6",
+      "line": 200,
+      "col": 27,
+      "kind": "list",
+      "arity": 0,
+      "used": true,
+      "label": "pop"
+    },
+    {
+      "package": "sympy",
+      "path": "simplify/simplify.py",
+      "sha": "deb2bb7027e4875b2f962315b02b93bfdfda403cf79e666f03f1d102f98d912a",
+      "line": 2039,
+      "col": 25,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "tensor/toperators.py",
+      "sha": "7e7893529758cf43afb4d9c582b1c835e757f3a17155cc5f2a3f65fe5d69f51c",
+      "line": 128,
+      "col": 43,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "simplify/hyperexpand.py",
+      "sha": "b1359dd7e55e2ebd0d4ebf9c9ba9dfb6398efe054fa9ad4ff6e77faef4994b9e",
+      "line": 995,
+      "col": 18,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "physics/mechanics/joint.py",
+      "sha": "a3d49627da570cefac561d2027a5532342e0634d7d805079c3914fd4f37ef942",
+      "line": 547,
+      "col": 38,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "vector/basisdependent.py",
+      "sha": "3fb2e8814724e8d5a313300e1f7758af803c33940238f6825bbe659a242906a5",
+      "line": 209,
+      "col": 31,
+      "kind": "dict",
+      "arity": 0,
+      "used": true,
+      "label": "keys"
+    },
+    {
+      "package": "sympy",
+      "path": "physics/quantum/hilbert.py",
+      "sha": "aab8daf76bc5ec151e4b21ce2ca557f3e5ca70f193ed0690316aea5978d136eb",
+      "line": 368,
+      "col": 30,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "diffgeom/diffgeom.py",
+      "sha": "0e0c60c4ff41ecd4fe3351dbd7ed40c0760706f5d993f63afcca997063ec98e8",
+      "line": 466,
+      "col": 27,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "vector/operators.py",
+      "sha": "74d0bb98d5d96f72b15f91b28c53434cb4e4cd29d88cea2166d057b90d647991",
+      "line": 16,
+      "col": 16,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "sympy",
+      "path": "matrices/subspaces.py",
+      "sha": "b8ba38aa73f4c6f15c168e6185fea0ee91d21e245b710d404c32b0181c56ec21",
+      "line": 173,
+      "col": 12,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "concrete/guess.py",
+      "sha": "e847a3761360aa330aee55535e6b3cfbfc469a6a48defb6588b5bbf8bd9e6833",
+      "line": 458,
+      "col": 10,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "physics/mechanics/loads.py",
+      "sha": "8e76a364e83adf502ab5dd3e06995e8688542fdf750b70a38b63996773151dd9",
+      "line": 158,
+      "col": 22,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "polys/subresultants_qq_zz.py",
+      "sha": "54529301ede218c0a298b91cf467aec06e68e12074c764f9911c317b8039043a",
+      "line": 2213,
+      "col": 11,
+      "kind": "list",
+      "arity": 2,
+      "used": false,
+      "label": "insert"
+    },
+    {
+      "package": "sympy",
+      "path": "multipledispatch/utils.py",
+      "sha": "dfdc01f62f2336194b159c824c59e2a0bc7937f08d5afe2be556702abc6cc081",
+      "line": 77,
+      "col": 33,
+      "kind": "dict",
+      "arity": 2,
+      "used": true,
+      "label": "get"
+    },
+    {
+      "package": "sympy",
+      "path": "printing/c.py",
+      "sha": "a97f04931553e59d879dccfc0c987c89aaff8c1b957110c4888b7577a8dc7ab1",
+      "line": 721,
+      "col": 23,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "core/symbol.py",
+      "sha": "d31c20c53ed97e13e3abcee0970d8242ae4cb4810ef833ab0285eeedb1f0585a",
+      "line": 813,
+      "col": 23,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "combinatorics/util.py",
+      "sha": "96439a2130489aa07dcb22ef37c0d4d06fafadac36edc4b1d9768f7403d50618",
+      "line": 111,
+      "col": 21,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "sympy",
+      "path": "sets/sets.py",
+      "sha": "fa2b8b9cf58bba709ad28384ac710b3bd1242d95ece8bd8015642090215b25c0",
+      "line": 2003,
+      "col": 30,
+      "kind": "dict",
+      "arity": 0,
+      "used": true,
+      "label": "values"
+    },
+    {
+      "package": "sympy",
+      "path": "tensor/array/expressions/from_array_to_matrix.py",
+      "sha": "e0751b09f476047779e088f0b3d0c2712b3a68027e93c4704f5f793534089a2b",
+      "line": 905,
+      "col": 66,
+      "kind": "dict",
+      "arity": 0,
+      "used": true,
+      "label": "items"
+    },
+    {
+      "package": "sympy",
+      "path": "physics/quantum/state.py",
+      "sha": "eb5f18683180b6951eb9609562cea50ee3b7983f3bfdff0a2141945da37d2f8b",
+      "line": 179,
+      "col": 21,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "vector/functions.py",
+      "sha": "ae6101695d17a592e408f7091688c74bd08d1e2ad5e79bf9b03c0da933f0a863",
+      "line": 447,
+      "col": 19,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "combinatorics/schur_number.py",
+      "sha": "61db3203b9ffcfdb727d14d245f223123b671a8e44b831813144b4f404363315",
+      "line": 157,
+      "col": 13,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "polys/groebnertools.py",
+      "sha": "3612be5dc151f5ee1c8430c927e7625dbed762ec3dcdc8b1140feb8a899384f3",
+      "line": 182,
+      "col": 22,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "sympy",
+      "path": "strategies/branch/core.py",
+      "sha": "4225d26bbba1be65014cbc94c01407ad891694e71e2a1e69e24543f7456708a3",
+      "line": 14,
+      "col": 21,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "sympy",
+      "path": "physics/quantum/spin.py",
+      "sha": "97ad7af1f4c46440b815e68c4bc88baa8ddbe1832f5253d366fabd37c892574f",
+      "line": 1349,
+      "col": 18,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "matrices/expressions/matexpr.py",
+      "sha": "9df57d3210cd051f4790e3fbce85ceb6ff70591e0e17135cce9ae29384b7521f",
+      "line": 494,
+      "col": 25,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "core/containers.py",
+      "sha": "200f0f59078297bf0f9ffd56733a185333a10684fd5f684cdff849db7da0c8a7",
+      "line": 212,
+      "col": 24,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "integrals/manualintegrate.py",
+      "sha": "b0eff9fbda5b7912a1652b84c179baa24c69bd1b1ba5065eadb2c1751743b69e",
+      "line": 199,
+      "col": 19,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "integrals/laplace.py",
+      "sha": "cb9371677fe736d73e3444d85b0e2285aecb4d533d3a4f4d58fb663145ed6708",
+      "line": 1254,
+      "col": 16,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "core/function.py",
+      "sha": "cb4bc47576940fcb613f75dab1956492882a5ce181d1cb362677c711ae033634",
+      "line": 1354,
+      "col": 23,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "sympy",
+      "path": "geometry/entity.py",
+      "sha": "7ef1e1b526fa46f13abfef3233208dbe6d1e90b3e83bb10ef49f1312c1b24065",
+      "line": 509,
+      "col": 24,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/centrality/load.py",
+      "sha": "33611d3d7e202446068cc04824c14a456188f6e6076c5396631b082de689b8e1",
+      "line": 189,
+      "col": 19,
+      "kind": "list",
+      "arity": 0,
+      "used": true,
+      "label": "pop"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/similarity.py",
+      "sha": "13c3fcbd6a8247eaf6485552a96f58f816f823847b07351cfe3ce1882631eed5",
+      "line": 1326,
+      "col": 30,
+      "kind": "list",
+      "arity": 1,
+      "used": true,
+      "label": "index"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/triads.py",
+      "sha": "f5894f9c84ac8170a27e3e0cf6fafdfd2717bb67eb6eac36da122c1e58c27fa2",
+      "line": 213,
+      "col": 10,
+      "kind": "dict",
+      "arity": 1,
+      "used": false,
+      "label": "update"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/summarization.py",
+      "sha": "044d6e7e71576c591fbb150416ad63779b4a525878263a1d96fed9c0132df2fc",
+      "line": 533,
+      "col": 19,
+      "kind": "dict",
+      "arity": 1,
+      "used": false,
+      "label": "update"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/clique.py",
+      "sha": "6ce5ca8f397e69bbe6e46bc4220f88263eab0e26fb846a8dc01064309e5b44a0",
+      "line": 722,
+      "col": 28,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/broadcasting.py",
+      "sha": "026c35a11a6bf29752ebb682ffdc2324e42898fd48a8fbeab44edcd0c7fd2fbd",
+      "line": 85,
+      "col": 11,
+      "kind": "dict",
+      "arity": 1,
+      "used": false,
+      "label": "update"
+    },
+    {
+      "package": "networkx",
+      "path": "utils/random_sequence.py",
+      "sha": "924dc5f3fe5c6b3a2521e48bfde0dd673435e5a0776f99476b379ff6433534dc",
+      "line": 137,
+      "col": 12,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/approximation/clique.py",
+      "sha": "6f872758c2579a6802ca3308f00fdda0765e292fd141b1aa9b62f4d4ea53fc98",
+      "line": 176,
+      "col": 20,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "readwrite/gml.py",
+      "sha": "b8db1f76649c6e70f86ac56e8bf876c0dffdbbc0148e22bad7ce69021fcf65b8",
+      "line": 500,
+      "col": 24,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "networkx",
+      "path": "readwrite/sparse6.py",
+      "sha": "fffab3d55528b8ea6838f900cf040caa2464205899390cf8c244b93a2da7e1a5",
+      "line": 312,
+      "col": 14,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/components/connected.py",
+      "sha": "746aad8200f5abc45535c7f96bfac1a6d943ed67a8d9db656ea2bac54aebc383",
+      "line": 276,
+      "col": 25,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/flow/gomory_hu.py",
+      "sha": "76ba2e260d56b19e6dec3a6894801282a307d035f85a9424419e48edf83dafb2",
+      "line": 175,
+      "col": 46,
+      "kind": "dict",
+      "arity": 2,
+      "used": true,
+      "label": "get"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/shortest_paths/dense.py",
+      "sha": "5fd4cebc39d66765addf67081599b3bac3f98f64b32e8fa5154b4615607ef588",
+      "line": 396,
+      "col": 13,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/tree/distance_measures.py",
+      "sha": "b217630cd870c247f1c9625f48ebd2ef1eddcbdf781eab3a590d19383e5929af",
+      "line": 128,
+      "col": 14,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/traversal/depth_first_search.py",
+      "sha": "d95e13ded1ae8dc02d5775ba59c4d052318001eddbd6baa29ce368c1484bb1af",
+      "line": 97,
+      "col": 16,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "networkx",
+      "path": "classes/function.py",
+      "sha": "e836dd94f419dbb9beb8a44e2db14f7e8f632d44972da9c366ab9620e554e852",
+      "line": 506,
+      "col": 14,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "update"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/planarity.py",
+      "sha": "4f9b3cacda8005954c444eb8439227e153f9a58d4234949a36b9b8bd9d19733f",
+      "line": 752,
+      "col": 26,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "generators/directed.py",
+      "sha": "aed81fd8899fdf84a882b580d013600e5b65039914bff976364c4a3dc2601ad4",
+      "line": 91,
+      "col": 11,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/traversal/breadth_first_search.py",
+      "sha": "fe45bf02a09e0317a3253649656820a6f53b6871df9aa552562d30d604c02342",
+      "line": 541,
+      "col": 24,
+      "kind": "dict",
+      "arity": 0,
+      "used": true,
+      "label": "items"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/coloring/greedy_coloring.py",
+      "sha": "64538c31e051a54521a4fc7c093e849269345e48ae2edc1f428f98a8f3721e95",
+      "line": 244,
+      "col": 60,
+      "kind": "dict",
+      "arity": 0,
+      "used": true,
+      "label": "items"
+    },
+    {
+      "package": "networkx",
+      "path": "readwrite/adjlist.py",
+      "sha": "a4db0565fbadeb12a481a19ce8ebb5a152900b3a3488903d892f34562f45c7bc",
+      "line": 105,
+      "col": 17,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "networkx",
+      "path": "readwrite/pajek.py",
+      "sha": "b7479c79708cfab72410c065f21ed2e334cce0792c07a3545cdc60ba0d8bdc75",
+      "line": 243,
+      "col": 23,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/flow/maxflow.py",
+      "sha": "9baeba095f4a596ad1385ccd2e582151552c97a5631ea11355e43a37f6ef2716",
+      "line": 540,
+      "col": 34,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/components/biconnected.py",
+      "sha": "fffbc0ebd4501f08992f8922581b7b70f4d54c65659bec3d95beb9d61d64a988",
+      "line": 366,
+      "col": 28,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "networkx",
+      "path": "utils/union_find.py",
+      "sha": "3712a5065c92ef50355a59eddbc2fec3266823d13166f26d87fd1ed97495ae2b",
+      "line": 59,
+      "col": 17,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/shortest_paths/unweighted.py",
+      "sha": "8ae2403b75b3075a7e7f0a43c86338b27b85079939eca22c546700254842a62d",
+      "line": 282,
+      "col": 9,
+      "kind": "list",
+      "arity": 0,
+      "used": false,
+      "label": "reverse"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/community/bipartitions.py",
+      "sha": "b094c758e8e6213ddd5d773f1c1a5532b4f6423afd0a02c4fc6a6c81cb5b7c80",
+      "line": 168,
+      "col": 32,
+      "kind": "dict",
+      "arity": 0,
+      "used": true,
+      "label": "items"
+    },
+    {
+      "package": "networkx",
+      "path": "readwrite/graph6.py",
+      "sha": "f8fc01cc3618fe5a8571d02745c77c034f99ce39bed9948983b5f8c358912758",
+      "line": 252,
+      "col": 14,
+      "kind": "list",
+      "arity": 1,
+      "used": false,
+      "label": "append"
+    },
+    {
+      "package": "networkx",
+      "path": "generators/trees.py",
+      "sha": "2af298859c304a5d4a28cc8a05effa1bf513a4bc0b2dea9d5b0464589d97c73e",
+      "line": 169,
+      "col": 18,
+      "kind": "list",
+      "arity": 0,
+      "used": false,
+      "label": "pop"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/chordal.py",
+      "sha": "73120b29ded128fb8bb31cf67895d5f31683f69bb3c7020fbd3cff057d3edef6",
+      "line": 167,
+      "col": 30,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "networkx",
+      "path": "algorithms/traversal/edgebfs.py",
+      "sha": "249d664029aff16c9da90b485500b51ea92a1050cc78a57327f85ec7053cb170",
+      "line": 180,
+      "col": 30,
+      "kind": "set",
+      "arity": 1,
+      "used": false,
+      "label": "add"
+    },
+    {
+      "package": "networkx",
+      "path": "drawing/layout.py",
+      "sha": "d7242fceb57fd56752c069d9c751fb01b90f89687542fecbeb9d02a4750cff19",
+      "line": 2027,
+      "col": 52,
+      "kind": "dict",
+      "arity": 0,
+      "used": true,
+      "label": "values"
+    }
+  ]
+}

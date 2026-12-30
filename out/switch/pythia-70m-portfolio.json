@@ -1,0 +1,22 @@
+{
+  "model": "EleutherAI/pythia-70m",
+  "source": "b2e65b3d663e0abe6baaee40dc541c3466f1c0159def56977e9d38a5e1779ef6",
+  "tokens": 96,
+  "correct": 72,
+  "nll": 1.1689901986898883,
+  "reconstructed": 1.168950059410036,
+  "components": {
+    "lora": 1.2265747310718813,
+    "surface": 1.1568803913523473,
+    "deep": 1.1657289415470518,
+    "feedback": 1.1674524444337113,
+    "mixture": 1.1650426612487215,
+    "recency": 1.2319735048118388,
+    "neural": 1.2301272254055629,
+    "interaction": 1.1591285878333022,
+    "switch": 1.1705773566838238,
+    "protected": 1.1794239568667404,
+    "frozen": 1.2330844614916066
+  },
+  "max_component_error": 5.9609813664485145e-05
+}
