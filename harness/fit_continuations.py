@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from typing import NamedTuple
 
 import torch
 from collect_continuations import START, TOP, binding
@@ -58,8 +59,29 @@ def tune_cache(samples):
     return [-a, -b]
 
 
-def fit(x, group, base, tail, truth, ridge=RIDGE):
+def validate(bundle):
+    a, b = bundle["cache"]
+    if not (a >= 0 and b >= 0 and a + b < 1):
+        raise ValueError("invalid retrieval weights")
+    for mode, dim in zip(MODES, (38, 44, 59)):
+        coeff = torch.tensor(bundle["params"][mode], dtype=torch.double)
+        if coeff.shape != (dim,) or not torch.isfinite(coeff).all():
+            raise ValueError("bad calibration coefficients")
+    return bundle
+
+
+class Partition(NamedTuple):
+    """Per-candidate group, base log probability, per-row tail mass and target mask."""
+
+    group: torch.Tensor
+    base: torch.Tensor
+    tail: torch.Tensor
+    truth: torch.Tensor
+
+
+def fit(x, partition, ridge=RIDGE):
     """Regularized conditional log likelihood, with an exact outside partition."""
+    group, base, tail, truth = partition
     if ridge <= 0 or not torch.isfinite(x).all():
         raise ValueError("invalid fit")
     mass = base.double().exp()
@@ -71,7 +93,7 @@ def fit(x, group, base, tail, truth, ridge=RIDGE):
         torch.linalg.cholesky((fisher + fisher.T) * 0.5 + ridge * eye).T, eye, upper=True
     )
     u = torch.zeros(x.size(1), dtype=torch.double, requires_grad=True)
-    opt = torch.optim.LBFGS([u], max_iter=45, line_search_fn="strong_wolfe")
+    opt = torch.optim.LBFGS([u], lr=1.0, max_iter=45, line_search_fn="strong_wolfe")
 
     def objective():
         opt.zero_grad(set_to_none=True)
@@ -121,11 +143,11 @@ def estimate(samples, model):
         base.append(d["base"][i, j])
         tail.append(d["tail"].double().exp())
         truth.append(d["columns"][i, j] == d["target"][i])
-    args = [torch.cat(v) for v in (groups, base, tail, truth)]
+    partition = Partition(*(torch.cat(v) for v in (groups, base, tail, truth)))
     params = {}
     for mode in MODES:
         x = torch.cat([design(f, mode)[d["valid"]] for d, f in samples])
-        params[mode] = fit(x, *args)
+        params[mode] = fit(x, partition)
         print(model, mode, x.shape, flush=True)
         del x
     return {"params": params, "cache": mixture}

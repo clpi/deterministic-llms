@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "out"
 DEST = ROOT / "continuation"
+MODEL_MANIFEST = ROOT / "transport/models.json"
+TRANSFORMERS_PREFIX = "transformers/"
 ROSTER = DEST / "sources.json"
 MODELS = ("EleutherAI/pythia-70m", "HuggingFaceTB/SmolLM2-135M", "openai-community/gpt2")
 
@@ -25,24 +27,40 @@ def roots():
 
 
 def pinned():
-    tr = json.loads((ROOT / "transport/models.json").read_text())
+    tr = json.loads((MODEL_MANIFEST).read_text())
     sy = json.loads((ROOT / "behavior/sites.json").read_text())["examples"]
     std = json.loads((ROOT / "transport/cpython.json").read_text())
     return {
         "memory": {
-            **{"transformers/" + k: v for k, v in tr["calibration"].items()},
+            **{TRANSFORMERS_PREFIX + k: v for k, v in tr["calibration"].items()},
             **{"sympy/" + r["path"]: r["sha"] for r in sy if r["package"] == "sympy"},
             **{"stdlib/" + k: v for k, v in std["train"].items()},
         },
         "legacy": {
-            "transformers/" + k: v
+            TRANSFORMERS_PREFIX + k: v
             for k, v in json.loads((ROOT / "switch/transfer.json").read_text()).items()
         },
     }
 
 
+def verify_source(key, name, sha, seen, families):
+    library, file = name.split("/", 1)
+    if sha in seen or len(sha) != 64:
+        raise ValueError("source overlap or invalid digest")
+    if Path(file).is_absolute() or ".." in Path(file).parts:
+        raise ValueError("bad source path")
+    seen.add(sha)
+    if key in ("transformers", "sympy") and library != key:
+        raise ValueError("wrong library")
+    if library == "transformers":
+        family = file.split("/")[0]
+        if family in families:
+            raise ValueError("reused architecture")
+        families.add(family)
+
+
 def verify(roster):
-    old = json.loads((ROOT / "transport/models.json").read_text())["holdout"]
+    old = json.loads((MODEL_MANIFEST).read_text())["holdout"]
     seen = set(old.values())
     families = {name.split("/")[0] for name in old}
     if set(roster) != {"memory", "legacy", "fit", "transformers", "sympy"}:
@@ -60,22 +78,7 @@ def verify(roster):
         if len(roster[key]) != count:
             raise ValueError("invalid panel size")
         for name, sha in roster[key].items():
-            library, file = name.split("/", 1)
-            if (
-                sha in seen
-                or len(sha) != 64
-                or Path(file).is_absolute()
-                or ".." in Path(file).parts
-            ):
-                raise ValueError("source overlap or bad path")
-            seen.add(sha)
-            if key in ("transformers", "sympy") and library != key:
-                raise ValueError("wrong library")
-            if library == "transformers":
-                family = file.split("/")[0]
-                if family in families:
-                    raise ValueError("reused architecture")
-                families.add(family)
+            verify_source(key, name, sha, seen, families)
     if sum(k.startswith("sympy/") for k in roster["fit"]) != 16:
         raise ValueError("unbalanced fit")
     return roster
@@ -90,11 +93,9 @@ def select():
     roster = pinned()
     roster["fit"] = {}
     excluded = {
-        k.split("/")[1] for r in roster.values() for k in r if k.startswith("transformers/")
+        k.split("/")[1] for r in roster.values() for k in r if k.startswith(TRANSFORMERS_PREFIX)
     }
-    excluded.update(
-        k.split("/")[0] for k in json.loads((ROOT / "transport/models.json").read_text())["holdout"]
-    )
+    excluded.update(k.split("/")[0] for k in json.loads((MODEL_MANIFEST).read_text())["holdout"])
     for lib in ("transformers", "sympy"):
         root = paths[lib]
         ranked = []

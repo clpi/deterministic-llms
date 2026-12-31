@@ -9,7 +9,7 @@ from collect_continuations import sparse
 from collect_prefix import keys
 from continuation_field import cache_shift, design, field
 from continuation_index import Index
-from fit_continuations import MIX, MODES, metadata
+from fit_continuations import MIX, MODES, metadata, validate
 from measure_transport import load_checkpoint
 from prefix_field import protect
 from source_panels import DEST, MODELS, documents, manifest
@@ -23,17 +23,6 @@ def profile(name, root=DEST):
     if any(bundle[k] != v for k, v in expected.items()) or set(bundle["params"]) != set(MODES):
         raise ValueError("inconsistent fit or checkpoint")
     return validate(bundle)
-
-
-def validate(bundle):
-    a, b = bundle["cache"]
-    if not (a >= 0 and b >= 0 and a + b < 1):
-        raise ValueError("invalid retrieval weights")
-    for mode, dim in zip(MODES, (38, 44, 59)):
-        coeff = torch.tensor(bundle["params"][mode], dtype=torch.double)
-        if coeff.shape != (dim,) or not torch.isfinite(coeff).all():
-            raise ValueError("bad calibration coefficients")
-    return bundle
 
 
 def corrections(data, params):

@@ -33,14 +33,12 @@ def articles(path, split):
     lines = pq.read_table(io.BytesIO(raw), columns=["text"])["text"].to_pylist()
     docs = []
     for i, line in enumerate(lines):
-        if (
-            line.startswith(" = ")
-            and not line.startswith(" = =")
-            and line.strip().endswith(" =")
-            and 0 < i < len(lines) - 1
-            and not lines[i - 1].strip()
-            and not lines[i + 1].strip()
-        ):
+        title = (
+            line.startswith(" = ") and not line.startswith(" = =") and line.strip().endswith(" =")
+        )
+        if not 0 < i < len(lines) - 1:
+            title = False
+        if title and not lines[i - 1].strip() and not lines[i + 1].strip():
             docs.append([])
         if docs:
             docs[-1].append(line)

@@ -1,7 +1,6 @@
 """CPU-only dense controls for retrieval, normalization, causality and live inference."""
 
 import copy
-import random
 import tempfile
 import unittest
 from collections import Counter
@@ -17,9 +16,8 @@ from continuation_runtime import (
     aggregate,
     corrections,
     guard,
-    validate,
 )
-from fit_continuations import fit
+from fit_continuations import Partition, fit, validate
 from score_continuations import evaluate
 from source_panels import manifest, verify
 from test_transport_activation import models
@@ -59,8 +57,11 @@ class Continuations(unittest.TestCase):
             verify(bad)
 
     def test_compiled_index(self):
-        rng = random.Random(37)
-        rows = [rng.choices([0, 1, 255, 256, 511, 40001], k=300) for _ in range(6)]
+        # Include both sides of the byte boundary, plus a frequent context
+        # with more distinct successors than the index width.
+        alphabet = [0, 1, 255, 256, 511, 40001]
+        rows = [[t for j in range(150) for t in (k, j % 31)] for k in alphabet]
+        rows.extend([alphabet * 50, [0] * 300, list(reversed(alphabet)) * 50])
         index = Index(rows)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "memory.npz"
@@ -195,13 +196,14 @@ class Continuations(unittest.TestCase):
         base = torch.full((20,), 0.25).log()
         tail = torch.full((10,), 0.5, dtype=torch.double)
         correct = torch.tensor([True, False] * 10)
-        theta = fit(x, group, base, tail, correct, ridge=0.5)
+        theta = fit(x, Partition(group, base, tail, correct), ridge=0.5)
         self.assertGreater(theta[0], 0)
         with self.assertRaises(ValueError):
-            fit(x, group, base, tail, correct, ridge=0)
+            fit(x, Partition(group, base, tail, correct), ridge=0)
 
     def test_report(self):
-        from report_continuations import DEST, read, render, validate
+        from continuation_evidence import read, validate
+        from report_continuations import DEST, render
 
         self.assertEqual(render(), (DEST / "RESULTS.md").read_text())
         rows = read(DEST / "gpt2-sympy.json")["rows"]

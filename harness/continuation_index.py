@@ -61,15 +61,14 @@ class Index:
         with np.load(path, allow_pickle=False) as data:
             tape, offsets = data["tape"], data["offsets"]
             raw = tape.tobytes()
-            if (
-                tape.dtype != np.dtype(">u4")
-                or offsets.dtype != np.uint32
-                or offsets.ndim != 1
-                or not len(offsets)
-                or int(offsets.max()) + DEPTHS[-1] >= len(tape)
-                or data["digest"].item()
-                != sha256(raw + offsets.tobytes() + binding.encode()).hexdigest()
-            ):
+            if tape.dtype != np.dtype(">u4") or tape.ndim != 1:
+                raise ValueError("invalid token tape")
+            if offsets.dtype != np.uint32 or offsets.ndim != 1 or not len(offsets):
+                raise ValueError("invalid offset table")
+            if int(offsets.max()) + DEPTHS[-1] >= len(tape):
+                raise ValueError("invalid context offset")
+            expected = sha256(raw + offsets.tobytes() + binding.encode()).hexdigest()
+            if data["digest"].item() != expected:
                 raise ValueError("inconsistent reference index")
             obj = cls.__new__(cls)
             obj._install(raw, offsets)

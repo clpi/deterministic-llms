@@ -101,6 +101,12 @@ def extract(model, seq, start, index):
     return {k: v.contiguous() for k, v in stats.items()}
 
 
+def verify_cached(dest, expected):
+    with safe_open(dest, framework="pt") as f:
+        if f.metadata() != expected:
+            raise ValueError("stale local evidence")
+
+
 def collect(args):
     identity, model, tokenizer = load_checkpoint(args.model_dir, args.model, threads=args.threads)
     paths = manifest()
@@ -116,14 +122,13 @@ def collect(args):
             zip(panel.values(), documents(panel, tokenizer), strict=True)
         ):
             dest = directory / f"{split}-{i}.safetensors"
+            expected = binding(identity, split, sha)
             if args.resume and dest.exists():
-                with safe_open(dest, framework="pt") as f:
-                    if f.metadata() != binding(identity, split, sha):
-                        raise ValueError("stale local evidence")
+                verify_cached(dest, expected)
                 continue
             stats = extract(model, window(ids), start, index)
             tmp = dest.with_suffix(".tmp")
-            save_file(stats, tmp, metadata=binding(identity, split, sha))
+            save_file(stats, tmp, metadata=expected)
             tmp.replace(dest)
             if i % 8 == 7:
                 print(key, split, i + 1, flush=True)
