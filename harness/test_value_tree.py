@@ -133,7 +133,7 @@ def regeneration():
     import json, os, tempfile
     calls = []
 
-    def fake_solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21"), done=None):
+    def fake_solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21"), done=None, **kw):
         calls.append((pr["index"], tuple(which)))
         beam = {"methods": {m: {"new": 1} for m in which if m in ("B19", "D19", "R19")}}
         back = {"methods": {m: {"new": 1} for m in which if m in ("B21", "F21", "R21")}}

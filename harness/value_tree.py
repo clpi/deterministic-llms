@@ -111,10 +111,11 @@ def rss_mb():
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
 
 
-def solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21"), done=None):
+def solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21", "R21"), done=None, resume=None, save=None):
     """All methods on one problem. Returns (beam record part, back record part, timing). done(m, entry, timing)
     is called after each method (record 5032: a method is a pure function of the problem, so methods computed in
-    different processes compose into the same row)."""
+    different processes compose into the same row). Record 5037: resume {method: checkpoint} continues an
+    amendment 21 search from its last iteration; save(method, state, seconds, jobs) is called after each one."""
     i, problem = pr["index"], pr["problem"]
     ids = lm.encode(B.prompt(problem))
     beam, back, timing = {"methods": {}}, {"methods": {}}, {}
@@ -130,10 +131,19 @@ def solve(lm, prm, B, pr, budget, which=("W16", "B19", "D19", "R19", "B21", "F21
                                   "scores": [s for _, s in pool], "tokens": spent}
         else:
             code, cfg, rb = VK.METHODS[m]
-            pool, spent, log = VK.search(Shim(lm), prm, B, problem, None, i, code, cfg, rb, eng=eng)
+            ck = (resume or {}).get(m)
+            prev, jobs = (ck["seconds"], ck["jobs"]) if ck else (0.0, 0)
+            sv = None if save is None else (lambda st, m=m, t0=t0, prev=prev, jobs=jobs: save(m, st, prev + time.time() - t0, jobs + 1))
+            pool, spent, log = VK.search(Shim(lm), prm, B, problem, None, i, code, cfg, rb, eng=eng,
+                                         resume=ck["state"] if ck else None, ckpt=sv)
             back["methods"][m] = {"paths": [t for t, _ in pool], "answers": [B.answer(lm, t) for t, _ in pool],
                                   "scores": [s for _, s in pool], "tokens": spent, "log": log}
+            if ck:
+                t0 -= prev
         timing[m] = {"seconds": round(time.time() - t0, 1), "engine": dict(eng.stats), "rss_mb": rss_mb()}
+        if m in VK.METHODS and (resume or {}).get(m):
+            timing[m]["resumed"] = {"jobs": (resume or {})[m]["jobs"] + 1, "from_iteration": resume[m]["state"]["it"],
+                                    "engine_counts": "last job only"}
         del eng
         if done is not None:
             done(m, beam["W16"] if m == "W16" else (beam if m in VB.CODES else back)["methods"][m], timing[m])
@@ -154,6 +164,29 @@ def load(model, threads):
 
 
 BEAM_M, BACK_M = ("W16", "B19", "D19", "R19"), ("B21", "F21", "R21")
+
+
+def ckpt_path(outdir, tag, index, method):
+    return os.path.join(outdir, f"ckpt-{tag}-{index}-{method}.json")
+
+
+def write_ckpt(path, rec):
+    """Atomic: a job stopped mid-write leaves the previous checkpoint (record 5037)."""
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(rec, f, separators=(",", ":"))
+    os.replace(tmp, path)
+
+
+def read_ckpt(path):
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path) as f:
+            c = json.load(f)
+    except ValueError:
+        return None
+    return c if c.get("engine") == ENGINE and c.get("fix") == FIX and c.get("state", {}).get("format") == VK.CKPT else None
 
 
 def parts(path):
@@ -207,10 +240,18 @@ def run(bench, model, outdir, shard, nshards, threads=4, limit=None, max_methods
                 with open(ppath, "a") as f:
                     f.write(json.dumps(rec) + "\n")
                 have[(i, m)] = rec
+                cp = ckpt_path(outdir, tag, i, m)
+                if os.path.exists(cp):
+                    os.remove(cp)
                 if budget[0] is not None:
                     budget[0] -= 1
 
-            solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3), which, done=keep)
+            def save(m, st, seconds, jobs, i=i):
+                write_ckpt(ckpt_path(outdir, tag, i, m), {"index": i, "method": m, "repo": model, "bench": bench,
+                           "engine": ENGINE, "fix": FIX, "seconds": round(seconds, 1), "jobs": jobs, "state": st})
+
+            resume = {m: c for m in which if m in VK.METHODS for c in [read_ckpt(ckpt_path(outdir, tag, i, m))] if c}
+            solve(lm, prm, B, pr, BUDGET.get(model, 2 * 1024 ** 3), which, done=keep, resume=resume, save=save)
         if any((i, m) not in have for m in need):
             return                                   # out of method budget mid-problem; the next call resumes
         got = {m: have[(i, m)] for m in need}
@@ -308,7 +349,18 @@ def prep(prior, outdir, bench, model, shard):
     if part:
         with open(os.path.join(outdir, f"part-{tag}.jsonl"), "w") as f:
             f.write("".join(json.dumps(part[k]) + "\n" for k in sorted(part)))
-    print(tag, "beam", len(beam), "back", len(new), "to rerun B21 R21", len(old), "methods kept", len(part))
+    ck = {}                                          # record 5037: the furthest checkpoint of each unfinished method
+    for p in sorted(glob.glob(os.path.join(prior, "**", f"ckpt-{tag}-*.json"), recursive=True)):
+        c = read_ckpt(p)
+        if c is None or c["index"] in new or (c["index"], c["method"]) in part:
+            continue
+        k = (c["index"], c["method"])
+        if k not in ck or (c["state"]["it"], c["seconds"]) > (ck[k]["state"]["it"], ck[k]["seconds"]):
+            ck[k] = c
+    for (i, m), c in ck.items():
+        write_ckpt(ckpt_path(outdir, tag, i, m), c)
+    print(tag, "beam", len(beam), "back", len(new), "to rerun B21 R21", len(old), "methods kept", len(part),
+          "checkpoints", {f"{i}-{m}": c["state"]["it"] for (i, m), c in sorted(ck.items())})
 
 
 def fetch(bench, model):

@@ -108,6 +108,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 3 and 4 of the shard (resumable; retried once)
@@ -125,6 +126,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 5 and 6 of the shard (resumable; retried once)
@@ -142,6 +144,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 7 and 8 of the shard (resumable; retried once)
@@ -159,6 +162,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 9 and 10 of the shard (resumable; retried once)
@@ -176,6 +180,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 11 and 12 of the shard (resumable; retried once)
@@ -193,6 +198,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 13 and 14 of the shard (resumable; retried once)
@@ -210,6 +216,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 15 and 16 of the shard (resumable; retried once)
@@ -227,6 +234,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 17 and 18 of the shard (resumable; retried once)
@@ -244,6 +252,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 19 and 20 of the shard (resumable; retried once)
@@ -261,6 +270,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 21 and 22 of the shard (resumable; retried once)
@@ -278,6 +288,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 23 and 24 of the shard (resumable; retried once)
@@ -295,6 +306,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 25 and 26 of the shard (resumable; retried once)
@@ -312,6 +324,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run methods 27 and 28 of the shard (resumable; retried once)
@@ -329,6 +342,7 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true
       - name: Run whatever remains of the shard
@@ -345,5 +359,6 @@ jobs:
             tree-out/beam-*.jsonl
             tree-out/back-*[0-9].jsonl
             tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
           overwrite: true

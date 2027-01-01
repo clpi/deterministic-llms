@@ -169,17 +169,24 @@ def wvote_plural(pool):
 
 
 # ---------------------------------------------------------------- the search
-def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, record=True, eng=None):
+def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, record=True, eng=None, resume=None, ckpt=None):
     """Returns (pool [(tokens, last-step reward)], tokens sampled, log). cfg: theta, kappa, horizon, tau, sigma,
     smell_drop. code: the seed code (1 reproduces B19's seeds). eng: a tree_engine.Tree (amendment 22) or None
-    for the batch_lm engine; the search rule is the same."""
+    for the batch_lm engine; the search rule is the same. Record 5037: ckpt(state) is called after every iteration
+    with the whole search state (snapshot()); resume=state continues from it and returns what the uninterrupted
+    search returns."""
     lm = bl.lm
-    root = Node(0, None, -1, [], [], "", False)
-    nodes = [root]
-    pool, scored, spent, log = [], [], 0, {"blame": [], "selected": []}
-    completions = 0
-    active = None
-    for it in range(MAX_STEPS):
+    start = 0
+    if resume is not None:
+        nodes, pool, scored, spent, log, completions, active, start = restore(resume, code, index)
+        root = nodes[0]
+    else:
+        root = Node(0, None, -1, [], [], "", False)
+        nodes = [root]
+        pool, scored, spent, log = [], [], 0, {"blame": [], "selected": []}
+        completions = 0
+        active = None
+    for it in range(start, MAX_STEPS):
         if it == 0:
             parents, slots = [root] * N_SAMPLES, list(range(N_SAMPLES))
         else:
@@ -257,12 +264,53 @@ def search(bl, prm, B, problem, state, index, code, cfg, random_blame=False, rec
         active = [n for n in active if not n.condemned]
         if not active:
             break
+        if ckpt is not None:
+            ckpt(snapshot(nodes, pool, scored, spent, log, completions, active, it + 1, code, index))
     for n in active or []:                         # the step cap: still-growing paths join the pool as they stand
         pool.append((n.toks, n.prm))
     if record:
         log["nodes"] = [[n.id, n.parent.id if n.parent else -1, n.it, len(n.step), int(n.complete), n.prm, n.ent, n.ent_max,
                          n.smell, n.re_smell, RE(n), int(n.condemned), n.expansions] for n in nodes[1:]]
     return pool, spent, log
+
+
+CKPT = 1      # snapshot format
+
+
+def _plain(x):
+    return x is None or isinstance(x, (str, int, float, bool))
+
+
+def snapshot(nodes, pool, scored, spent, log, completions, active, it, code, index):
+    """The whole state of search() before iteration it, as JSON values (record 5037). Pool entries are node
+    tokens; answers and histogram keys are kept as values (pairs), never as JSON object keys."""
+    ns = []
+    for n in nodes:
+        assert _plain(n.answer) and all(_plain(a) for a in n.hist), "answer not a JSON scalar"
+        ns.append([n.id, -1 if n.parent is None else n.parent.id, n.it, list(n.toks), list(n.step), n.text,
+                   bool(n.complete), n.prm, n.ent, n.ent_max, n.smell, list(n.re), n.re_smell, n.expansions,
+                   bool(n.condemned), [[a, c] for a, c in n.hist.items()], n.answer, list(n.children)])
+    assert all(_plain(a) for a, _ in scored)
+    return {"format": CKPT, "code": code, "index": index, "it": it, "nodes": ns,
+            "pool": [[list(t), s] for t, s in pool], "scored": [[a, s] for a, s in scored], "spent": spent,
+            "log": {k: v for k, v in log.items()}, "completions": completions, "active": [n.id for n in active]}
+
+
+def restore(st, code, index):
+    assert st["format"] == CKPT and st["code"] == code and st["index"] == index, "checkpoint of another search"
+    nodes = []
+    for (i, par, it, toks, step, text, comp, prm, ent, ent_max, smell, re_, re_smell, exp, cond, hist, ans,
+         kids) in st["nodes"]:
+        assert i == len(nodes)
+        n = Node(i, None if par < 0 else nodes[par], it, toks, step, text, comp)
+        n.prm, n.ent, n.ent_max, n.smell, n.re, n.re_smell = prm, ent, ent_max, smell, list(re_), re_smell
+        n.expansions, n.condemned, n.hist, n.answer, n.children = exp, cond, {a: c for a, c in hist}, ans, list(kids)
+        nodes.append(n)
+    pool = [(list(t), s) for t, s in st["pool"]]
+    scored = [(a, s) for a, s in st["scored"]]
+    log = {k: v for k, v in st["log"].items()}
+    active = [nodes[i] for i in st["active"]]
+    return nodes, pool, scored, st["spent"], log, st["completions"], active, st["it"]
 
 
 def reexamine(prm, problem, B, lm, leaf, cfg, eng=None):
