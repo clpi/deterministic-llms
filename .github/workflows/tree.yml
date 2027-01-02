@@ -13,6 +13,9 @@ permissions:
   contents: read
   actions: read
 env:
+  MALLOC_MMAP_THRESHOLD_: "131072"
+  MALLOC_TRIM_THRESHOLD_: "131072"
+  MALLOC_ARENA_MAX: "2"
   PINS: torch==2.15.0 transformers==5.24.1 numpy==2.5.3 huggingface_hub safetensors pyarrow sympy==1.14.0 math-verify==0.8.0
 jobs:
   plan:
@@ -47,7 +50,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.any == '1'
     runs-on: ubuntu-24.04
-    timeout-minutes: 340
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -57,7 +60,28 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
+      # Record 5033: 1.7B shards (models about 13 GB in float32) lost the runner within an hour; a 24 GB swap file
+      # makes a memory peak slow the job down instead of starving the runner.
+      - name: Swap file
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 24G /mnt/tree-swap && sudo chmod 600 /mnt/tree-swap && sudo mkswap /mnt/tree-swap && sudo swapon /mnt/tree-swap
+          free -m
+      # Record 5034: glibc keeps freed tensor memory once its mmap threshold has risen, so resident memory grows by
+      # gigabytes beyond the weights; a fixed threshold returns large frees to the system. A sampler logs memory.
+      - name: Memory sampler
+        run: |
+          nohup bash -c 'while sleep 120; do p=$(pgrep -f "^python value_tree.py run" | head -1); [ -n "$p" ] && echo "MEM $(date -u +%H:%M) $(grep -E "VmHWM|VmRSS|RssAnon|RssFile" /proc/$p/status 2>/dev/null | tr -s " \t\n" " ") $(free -m | awk "/Swap/{print \"swap \" \$3}")"; done' >> "$RUNNER_TEMP/mem.log" 2>&1 &
       - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu $PINS
+      # Record 5036: twenty jobs loading both models in every two-method step hit the Hub's request limit (429).
+      # Resolve the commits and download everything once; the method steps then run offline on the pinned commits.
+      - name: Fetch models and bench data once (retried)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}"}
+        run: |
+          cd harness
+          for t in 1 2 3; do revs=$(python value_tree.py fetch "$BENCH" "$MODEL" | tail -n 1) && break; revs=; sleep $((120 * t)); done
+          case "$revs" in "{"*"}") ;; *) revs= ;; esac
+          if [ -n "$revs" ]; then echo "HUB_REVS=$revs" >> "$GITHUB_ENV"; echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"; echo "pinned $revs"; fi
       - name: Resume from earlier runs' files for this shard, if any
         env: {GH_TOKEN: "${{ github.token }}", BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}"}
         run: |
@@ -66,15 +90,275 @@ jobs:
             for t in 1 2 3 4 5; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "tree-[0-9]*" -D "prior/$r" && break; sleep $((60 * t)); done
           done
           cd harness && python value_tree.py prep ../prior ../tree-out "$BENCH" "$MODEL" "$SHARD"
-      - name: Run the shard (resumable; retried once)
+      # Record 5032: each method is saved to part-*.jsonl as soon as it is computed, and every step below computes
+      # at most two methods and is followed by an upload that replaces the artifact, so a runner that dies or a job
+      # that hits its time limit (one 0.6B problem took 3 h 44 min on 2026-12-25) keeps every finished method.
+      - name: Run methods 1 and 2 of the shard (resumable; retried once)
         env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
         run: |
           cd harness
-          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" \
-            || (sleep 60 && python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH")
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
         with:
           name: tree-${{ strategy.job-index }}
-          path: tree-out/*.jsonl
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
           if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 3 and 4 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 5 and 6 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 7 and 8 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 9 and 10 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 11 and 12 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 13 and 14 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 15 and 16 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 17 and 18 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 19 and 20 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 21 and 22 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 23 and 24 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 25 and 26 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run methods 27 and 28 of the shard (resumable; retried once)
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2 \
+            || (sleep 60 && HF_HUB_OFFLINE=0 python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH" --max-methods 2); r=$?; tail -n 3 "$RUNNER_TEMP/mem.log" 2>/dev/null; exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Run whatever remains of the shard
+        env: {BENCH: "${{ matrix.bench }}", MODEL: "${{ matrix.model }}", SHARD: "${{ matrix.shard }}", NSH: "${{ matrix.n }}"}
+        run: |
+          cd harness
+          python value_tree.py run "$BENCH" "$MODEL" ../tree-out --shard "$SHARD" --nshards "$NSH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true   # an overwrite race (409) must not stop the shard's later methods
+        with:
+          name: tree-${{ strategy.job-index }}
+          path: |
+            tree-out/beam-*.jsonl
+            tree-out/back-*[0-9].jsonl
+            tree-out/part-*.jsonl
+            tree-out/ckpt-*.json
+          if-no-files-found: ignore
+          overwrite: true

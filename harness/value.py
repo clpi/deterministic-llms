@@ -106,14 +106,30 @@ def vote(answers):
 
 
 # ---------------------------------------------------------------- models
+def hub_rev(repo):
+    """Commit of a Hub model repository. Record 5036: a job pins the commits once (env HUB_REVS, a JSON map
+    written by its fetch step), so later steps make no Hub request; otherwise ask the Hub, waiting out a 429."""
+    pinned = json.loads(os.environ.get("HUB_REVS") or "{}")
+    if repo in pinned:
+        return pinned[repo]
+    from huggingface_hub import HfApi
+    for t in range(8):
+        try:
+            return HfApi().model_info(repo).sha
+        except Exception as e:
+            if "429" not in str(e) or t == 7:
+                raise
+            time.sleep(min(600, 30 * 2 ** t))
+
+
 class HF:
     def __init__(self, repo, threads=4):
         import torch
-        from huggingface_hub import snapshot_download, HfApi
+        from huggingface_hub import snapshot_download
         from transformers import AutoTokenizer, AutoModelForCausalLM
         torch.set_num_threads(threads)
         self.torch = torch
-        rev = HfApi().model_info(repo).sha
+        rev = hub_rev(repo)
         d = snapshot_download(repo, revision=rev, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.tiktoken"])
         self.inputs = {"repo": repo, "commit": rev,
                        "weights_sha256": {os.path.relpath(p, d): sha256_file(p) for p in sorted(glob.glob(os.path.join(d, "*.safetensors")))}}
